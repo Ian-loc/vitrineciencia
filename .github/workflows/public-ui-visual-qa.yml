@@ -235,6 +235,9 @@ jobs:
                     if (!cardLabels.includes(label)) { console.error(`Dimensão científica ausente no card de produto: ${label}`); failed=true; }
                   }
                   if (cardLabels.includes('Escala?')) { console.error('Card de produto voltou a misturar suporte e resolução sob Escala'); failed=true; }
+                  const representative = page.locator('#product-list [data-product-id="DP000011"] .product-meta-tags');
+                  if (!(await representative.innerText()).includes('Amostra representativa (incompleta)') || !(await representative.innerText()).includes('Natureza: Derivado')) { console.error('Card não explicita escopo representativo e natureza do produto'); failed=true; }
+                  if (!(await page.locator('label[for="product-format"]').innerText()).includes('Formato ou representação') || !(await page.locator('label[for="product-origin"]').innerText()).includes('Natureza do produto')) { console.error('Filtros de produto não seguem o vocabulário controlado'); failed=true; }
                   const count = page.locator('#product-count');
                   const clear = page.locator('#product-clear');
                   const moreFilters = page.locator('#product-advanced-filters');
@@ -289,7 +292,7 @@ jobs:
                   await page.locator('#compare-dialog[open]').waitFor({state:'visible'});
                   if (await page.locator('#compare-content [data-remove-compare]').count() !== 3) { console.error('Comparação não contém 3 produtos'); failed=true; }
                   const compareLabels = await page.locator('#compare-content .compare-table tbody th').allTextContents();
-                  for (const label of ['Suporte espacial','Resolução espacial','Resolução temporal']) { if (!compareLabels.some(value => value.includes(label))) { console.error(`Comparação não distingue ${label}`); failed=true; } }
+                  for (const label of ['Escopo do catálogo','Natureza do produto','Suporte espacial','Resolução espacial','Resolução temporal']) { if (!compareLabels.some(value => value.includes(label))) { console.error(`Comparação não distingue ${label}`); failed=true; } }
                   if (await page.locator('#compare-content .compare-table').count() !== 1) { console.error('Comparação não usa matriz tabular'); failed=true; }
                   if (await page.locator('#compare-content .comparison-diff').count() < 1) { console.error('Comparação não destaca diferenças'); failed=true; }
                   if (await page.locator('#product-list .card-details').count()) { console.error('Cards detalhados ainda carregam ficha expansível redundante'); failed=true; }
