@@ -125,7 +125,7 @@ def validate_counts() -> None:
     live = {
         "data/data_resources.csv": 64,
         "data/data_products.csv": 25,
-        "data/product_distributions.csv": 41,
+        "data/product_distributions.csv": 43,
     }
     for filename, expected in live.items():
         found = csv_rows(filename)
@@ -306,4 +306,4 @@ for page in PUBLIC_PAGES: validate_page(page)
 validate_identity()
 validate_functional_contracts()
 validate_required_assets()
-print("OK: Vitrine validada — 64 registros públicos (51 do núcleo preservados + 13 pós-core), 25 produtos, 41 distribuições; A–E 51/51 no núcleo e gate P1–P6 promovido ao catálogo")
+print("OK: Vitrine validada — 64 registros públicos (51 do núcleo preservados + 13 pós-core), 25 produtos, 43 distribuições; A–E 51/51 no núcleo e gate P1–P6 promovido ao catálogo")
