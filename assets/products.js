@@ -245,9 +245,9 @@ function productFormatCategories(product) {
   if (/xlsx|xls|excel/.test(text)) out.push("excel");
   if (/raster/.test(text)) out.push("raster");
   if (/vector|vetor/.test(text)) out.push("vetor");
-  if (/servi[cç]o ogc|\\bogc\\b|\\bwms\\b|\\bwfs\\b|\\bwcs\\b/.test(text)) out.push("servico");
+  if (/servi[cç]o ogc|\bogc\b|\bwms\b|\bwfs\b|\bwcs\b/.test(text)) out.push("servico");
   if (/mapa interativo|visualiza[cç][aã]o web|visualizador|explorador visual/.test(text)) out.push("visualizacao");
-  if (/metadados web|\\bhtml\\b|ckan|cat[aá]logo web/.test(text)) out.push("metadados");
+  if (/metadados web|\bhtml\b|ckan|cat[aá]logo web/.test(text)) out.push("metadados");
   if (/c[oó]digo.?fonte|notebook|tensorflow|modelo/.test(text)) out.push("codigo");
   if (/imagecollection|cole[cç][aã]o de imagens|cole[cç][aã]o raster/.test(text)) out.push("colecao");
   return unique(out.length ? out : ["outro"]);
@@ -563,7 +563,7 @@ function renderActiveFilters(f) {
     f.yearEnd ? {key:"yearEnd",label:`Até: ${f.yearEnd}`} : null,
     activeItem("temporal","Resolução temporal",f.temporal,els.temporal), activeItem("support","Suporte espacial",f.support,els.support),
     activeItem("spatial","Resolução espacial",f.spatial,els.spatial), activeItem("access","Acesso",f.access,els.access),
-    activeItem("format","Formato ou representação",f.format,els.format), activeItem("free","Download gratuito de dados",f.free,els.free), activeItem("license","Licença",f.license,els.license),
+    activeItem("format","Formato ou representação",f.format,els.format), activeItem("free","Download gratuito de dados",f.free,els.free), activeItem("license","Licença/termos de uso",f.license,els.license),
     activeItem("area","Área",f.area,els.area), activeItem("source","Fonte",f.source,els.source), activeItem("kind","Tipo",f.kind,els.kind),
     activeItem("auth","Autenticação",f.auth,els.auth), activeItem("status","Estado",f.status,els.status), activeItem("origin","Natureza do produto",f.origin,els.origin), activeItem("brazil","Brasil",f.brazil,els.brazil)
   ].filter(Boolean).forEach(item => items.push(item));
