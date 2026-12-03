@@ -494,6 +494,8 @@ def render_record_page(record: dict) -> str:
 def build_sitemap(output: Path, records: list[dict]) -> None:
     base_urls = [
         SITE_BASE,
+        SITE_BASE + "investigacoes/",
+        SITE_BASE + "investigacoes/ilhas-de-calor/",
         SITE_BASE + "products.html",
         SITE_BASE + "products-list.html",
         SITE_BASE + "sources.html",
