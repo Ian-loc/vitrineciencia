@@ -25,7 +25,7 @@ Toda mudança de interface precisa passar por build/validação, QA visual quand
 
 Não há uma migração de backend em andamento no estado público. O site continua sendo um artefato estático publicado por GitHub Pages.
 
-A **fase ativa de QA/QC e manutenção** continua vigente para o runtime e o catálogo público existentes. Em paralelo, a frente de entrega do novo site foi iniciada pela reorganização do repositório e segue pela arquitetura técnica, arquitetura da informação, auditoria de dados, implementação e publicação. A expansão automática ou em lote permanece **pausada**; novas entradas só podem ser incorporadas por decisão curatorial e instrução humana explícita.
+A **fase ativa de QA/QC e manutenção** continua vigente para o runtime e o catálogo público existentes. A frente de entrega do novo site já concluiu reorganização, arquitetura, auditoria orbital, reconciliação do catálogo e fundação de interface; está agora na produção dos capítulos científicos e validação dos ativos visuais. A expansão automática ou em lote permanece **pausada**; novas entradas só podem ser incorporadas por decisão curatorial e instrução humana explícita.
 
 ## 2. Catálogo vivo
 
@@ -171,6 +171,9 @@ Características atuais:
 - conteúdo essencial das páginas de registro pré-renderizado;
 - JavaScript usado para filtros, refinamentos e melhoria progressiva;
 - `sources.html` como superfície principal de descoberta;
+- `investigacoes/index.html` como índice editorial e `investigacoes/ilhas-de-calor/index.html` como primeiro hub científico;
+- navegação global compartilhada entre catálogo, fichas individuais e investigações;
+- `assets/investigations.css` como camada editorial complementar, reutilizando os tokens e componentes existentes;
 - `products.html` como subconjunto detalhado;
 - uma página por registro;
 - JSONs públicos derivados do mesmo read model;

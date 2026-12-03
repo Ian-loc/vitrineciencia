@@ -1,7 +1,7 @@
 # Arquitetura do novo site — Vitrine Ciência
 
 **Data:** 3 de dezembro de 2026  
-**Status:** arquitetura de implementação em consolidação  
+**Status:** baseline técnico e de interface implementado; conteúdo científico em desenvolvimento  
 **Base:** main após a reorganização do repositório (PR #291)  
 **Objetivo:** entregar uma Vitrine integrada, científica, educativa, acessível e publicável sem substituir desnecessariamente o catálogo que já funciona.
 
@@ -352,11 +352,11 @@ Mapas e gráficos são meios de explicar evidências, não decoração. A mensag
 | 0. Repositório | PR #291 integrado à main | Estrutura e CI estáveis |
 | 1. Arquitetura do site | Este contrato técnico e editorial | Stack, páginas, navegação, dados e interação definidos |
 | 2. Auditoria de conteúdo | Inventário de produtos orbitais e registros DR/DP/DD | Status e proveniência comprovados |
-| 3. Fundação de interface | Navegação, breadcrumb, layout, tokens e templates | Sem regressão no catálogo atual |
-| 4. Índice e hub | Investigações e página de entrada da investigação | Percurso claro e responsivo |
-| 5. Conteúdo científico | Fenômeno, dados orbitais e caso Lavras | Conteúdo e figuras revisados |
+| 3. Fundação de interface | PR #296 integrado: navegação global, camada CSS editorial e templates | QA responsivo sem regressão |
+| 4. Índice e hub | PR #296 integrado: `/investigacoes/` e `/investigacoes/ilhas-de-calor/` | Percurso inicial publicado e responsivo |
+| 5. Conteúdo científico | Fenômeno, dados orbitais e caso Lavras | Conteúdo e figuras revisados — **em andamento** |
 | 6. Interações | Busca/filtros, estado de URL e navegação contextual | Testes funcionais e acessibilidade |
-| 7. Publicação | Build, QA, deploy e smoke | Site completo e verificado em produção |
+| 7. Publicação final | Build, QA, deploy e smoke de todas as páginas | Site completo e verificado em produção |
 
 A etapa 2 deve ocorrer antes de publicar resultados ou afirmar que um produto foi usado. As etapas de interface podem ser construídas em paralelo apenas quando não dependem de metadados ainda não verificados.
 
@@ -376,6 +376,8 @@ A etapa 2 deve ocorrer antes de publicar resultados ou afirmar que um produto fo
 
 ## 12. Estado desta etapa
 
-A reorganização do repositório foi integrada à main pelo PR #291, commit e79f107ddf7e1818b02337b8ddc720bbd64ee164. Ela não alterou os dados canônicos nem a superfície de conteúdo publicada.
+A reorganização do repositório foi integrada à main pelo PR #291, commit e79f107ddf7e1818b02337b8ddc720bbd64ee164. A arquitetura técnica e informacional foi consolidada pelo PR #292. A auditoria orbital e a reconciliação do catálogo foram concluídas pelos PRs #293–#295.
 
-Esta arquitetura define o caminho de implementação do novo site. Ainda não publica páginas novas, mapas ou resultados científicos. O PR #289 permanece em rascunho como fonte potencial de conteúdo e componentes; não é a arquitetura de referência.
+A fundação da interface e o primeiro percurso editorial foram publicados pelo PR #296, commit `7abcc5a582118bc31f55952f2718b6570008bd61`: navegação global, índice de investigações e hub de Lavras. O hub apresenta o escopo, os produtos confirmados e os limites de interpretação; ainda não publica mapas nem resultados derivados.
+
+A etapa atual é a produção dos capítulos sobre o fenômeno, os dados orbitais e o estudo de caso, com revisão dos ativos visuais antes de sua promoção. O PR #289 foi encerrado sem merge; sua branch permanece apenas como material para reaproveitamento seletivo e não é a arquitetura de referência.

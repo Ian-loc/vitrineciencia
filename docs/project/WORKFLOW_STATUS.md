@@ -4,7 +4,7 @@
 
 ## Atualização de 03/12/2026 — entrega do novo site
 
-**Estado canônico:** `main` após integração dos PRs #291–#294; consultar o HEAD diretamente no GitHub.
+**Estado canônico:** `main` após integração dos PRs #291–#296; consultar o HEAD diretamente no GitHub.
 
 **Concluído nesta sequência:**
 1. Reorganização física do repositório — PR #291 integrado; estrutura documental, arquivo de protótipos e separação de materiais fora do runtime.
@@ -13,19 +13,22 @@
 
 **Etapa concluída:** reconciliação de MapBiomas e Landsat/USGS. DR0010 foi corrigido para a Coleção 11; DR0143, DP000868 e DD000906–DD000908 identificam o produtor USGS, o produto Landsat ST e suas rotas EarthExplorer/Earth Engine. ECOSTRESS continua candidato, não produto comprovadamente usado na execução V3.
 
-**Próxima etapa:** fundação visual e componentes reutilizáveis.
+**Fundação de interface concluída:** PR #296 integrado em `7abcc5a582118bc31f55952f2718b6570008bd61`. Navegação global, índice `/investigacoes/`, hub `/investigacoes/ilhas-de-calor/`, camada CSS editorial, allowlist, sitemap, validação, Playwright visual QA e smoke foram adicionados. O QA do PR passou em desktop, tablet e mobile; revisão de código não encontrou achados.
 
-**Estado de publicação:** o catálogo atual (59 DR, 18 DP, 33 DD) permanece publicado e operacional. Nenhuma nova página educativa foi publicada. PR #289 foi encerrado sem merge e sua branch permanece apenas como referência de conteúdo/ativos; qualquer reaproveitamento ocorrerá em nova branch baseada em `main`.
+**Próxima etapa:** produzir os capítulos científicos do fenômeno, dos dados orbitais e do estudo de caso de Lavras. Os mapas e gráficos do pacote V3 ainda precisam de revisão: o mapa térmico tem título cortado, o mapa MapBiomas usa códigos sem legenda nominal e gráficos por parcela não sustentam inferência térmica por hectare. Não publicar esses ativos sem correção e validação.
+
+**Estado de publicação:** o catálogo (59 DR, 18 DP, 33 DD) e 59 fichas individuais permanecem publicados. O índice e o hub inicial de investigações também estão publicados; nenhum mapa ou resultado derivado foi promovido. PR #289 foi encerrado sem merge e sua branch permanece apenas como referência para reaproveitamento seletivo.
 
 **Sequência obrigatória da entrega:**
 1. Repositório — **concluído** (PR #291).
 2. Arquitetura técnica e da informação — **concluída** (PR #292).
 3. Auditoria dos produtos orbitais — **concluída** (PR #293).
 4. Reconciliação com o catálogo e fontes oficiais — **concluída** (MapBiomas C11 e Landsat/USGS).
-5. Estrutura visual, componentes e templates — **próxima etapa**.
-6. Conteúdo científico e páginas da investigação, com limites e proveniência.
-7. Interações, busca, filtros e estados acessíveis.
-8. QA funcional, científico, responsivo e de acessibilidade; publicação e smoke pós-deploy.
+5. Estrutura visual, componentes e templates — **concluída** (PR #296).
+6. Índice e hub de investigação — **concluídos** (PR #296).
+7. Conteúdo científico: fenômeno, dados orbitais e estudo de caso — **em andamento**; mapas e figuras exigem revisão antes da publicação.
+8. Interações, navegação contextual, acessibilidade e refinamentos.
+9. QA funcional, científico, responsivo e de acessibilidade; publicação e smoke pós-deploy.
 
 **Automação:** tarefa horária ativa até a verificação do site completo em produção. Cada execução deve implementar uma unidade verificável, sem criar branches concorrentes ou repetir etapas concluídas; desativar a própria tarefa apenas após os critérios de aceite estarem comprovados na `main` e no site publicado.
 
@@ -42,13 +45,14 @@ Runtime corrente: `HEAD` validado de `main`. O checkpoint público 58 anterior a
 - 33 distribuições `DD`;
 - na terminologia física dos validadores: **59 fontes, 18 produtos e 33 distribuições**;
 - 59 páginas individuais;
+- índice e hub de investigações em `/investigacoes/`;
 - read model público agregado e JSON individual por registro;
 - descoberta temática/facetada;
 - expansão histórica 135/843/876 preservada em quarentena.
 
 O marco histórico `VITRINE_STATIC_51_STABLE` continua válido como checkpoint do núcleo 51, mas **não é mais a descrição suficiente do runtime público atual**. O estado público vigente é o catálogo 59 com páginas individuais.
 
-A fase ativa é a **entrega do novo site**, atualmente na fundação visual e nos componentes reutilizáveis, após a conclusão do repositório, arquitetura, auditoria orbital e reconciliação do catálogo. QA/QC e manutenção do catálogo publicado permanecem requisitos contínuos. A expansão automática/em lote permanece **pausada**; inclusões pontuais exigem instrução humana explícita e gate curatorial.
+A fase ativa é a **entrega do novo site**, atualmente na produção e validação do conteúdo científico, após a conclusão do repositório, arquitetura, auditoria orbital, reconciliação do catálogo e fundação de interface. QA/QC e manutenção do catálogo publicado permanecem requisitos contínuos. A expansão automática/em lote permanece **pausada**; inclusões pontuais exigem instrução humana explícita e gate curatorial.
 
 ## Estado das frentes
 
@@ -61,7 +65,7 @@ Concluído:
 - descoberta tema-first;
 - filtros controlados;
 - distinção de papéis de acesso;
-- 58 páginas de registro;
+- 59 páginas de registro;
 - JSONs públicos;
 - canonical/sitemap;
 - QA estrutural e visual;
