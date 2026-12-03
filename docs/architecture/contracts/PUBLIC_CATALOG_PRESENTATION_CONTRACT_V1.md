@@ -8,6 +8,8 @@
 
 Definir como dados canônicos são apresentados em cards, fichas e navegação, sem alterar identidades nem duplicar o catálogo. Este contrato não é nova fonte de dados; define campos, rótulos e superfícies.
 
+**Localização:** a interface usa português do Brasil. Valores descritivos em inglês podem receber tradução/capitalização apenas na camada de apresentação; nomes oficiais de fontes, produtos, versões, formatos e protocolos permanecem como definidos pelos provedores. O CSV/JSON canônico não é sobrescrito pela tradução.
+
 ## 2. Hierarquia pública
 
 1. **Fontes e plataformas** — descoberta de recursos descritos pela Vitrine, com busca, temas, cobertura e formas de acesso. Rota preservada: `sources.html`.
