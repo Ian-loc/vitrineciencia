@@ -417,7 +417,7 @@ function productCard(product) {
     <dl class="triage-strip" aria-label="Cobertura, período, suporte espacial, resoluções e acesso">
       <div><dt>Cobertura geográfica</dt><dd>${esc(product.geographic_coverage || "Não informado")}</dd></div>
       <div><dt>Período coberto</dt><dd>${esc(product.temporal_coverage || "Não informado")}</dd></div>
-      <div><dt>Suporte espacial</dt><dd>${esc(product.spatial_support || "Não informado")}</dd></div>
+      <div><dt>${esc(spatialSupportLabel(product))}</dt><dd>${esc(product.spatial_support || "Não informado")}</dd></div>
       <div><dt>Resolução espacial</dt><dd>${esc(product.spatial_resolution || "Não informado")}</dd></div>
       <div><dt>Resolução temporal</dt><dd>${esc(product.temporal_resolution || "Não informado")}</dd></div>
       <div><dt>Acesso</dt><dd>${esc(displayAccess(product))}</dd></div>
