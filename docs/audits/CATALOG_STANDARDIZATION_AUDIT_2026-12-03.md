@@ -1,7 +1,7 @@
 # Auditoria inicial de padronização do Catálogo Científico
 
 **Data:** 3 de dezembro de 2026  
-**Estado:** inventário e integridade estrutural iniciais concluídos; revisão manual semântica/factual pendente.
+**Estado:** inventário estrutural e primeira triagem de completude/atualidade concluídos; revisão semântica e factual externa pendente.
 
 ## Escopo e método
 
@@ -101,3 +101,60 @@ A navegação separava “Explorar dados” e “Dados detalhados”. A proposta
 - validar navegação e componentes em desktop, tablet e celular.
 
 Nenhuma correção factual será feita apenas com base nesta auditoria estrutural. Mudanças nos dados exigem evidência rastreável e atualização coordenada dos validadores/documentação.
+
+
+## 8. Revisão de completude, versões, rotas e atualidade (03/12/2026)
+
+A matriz foi ampliada para explicitar IDs de produtos, distribuições, versões e rotas, URLs de documentação, campos de acesso e evidências. O vínculo entre entidades deixa de depender apenas de contagens.
+
+### Completude dos campos
+
+| Camada | Resultado no CSV canônico | Interpretação |
+|---|---:|---|
+| Fontes/DR | 18/59 sem `access_documentation_url` | Lacuna documental explícita; não significa ausência de documentação no provedor. |
+| Produtos/DP | 0 campos vazios nas 18 linhas | Há valores textuais como “varia”, “consultar documentação” e “coleção corrente”; preenchimento não equivale a especificação suficiente. |
+| Distribuições/DD | 0 campos vazios nas 33 linhas | Os valores precisam ser avaliados semanticamente por rota; não equivale a verificação externa. |
+
+Os 18 DR sem URL de documentação de acesso são: DR0001, DR0004, DR0005, DR0007, DR0014, DR0018, DR0022, DR0023, DR0035, DR0039, DR0040, DR0041, DR0043, DR0045, DR0046, DR0049, DR0051 e DR0136.
+
+### Versões e coleções
+
+- `offering_versions.json` contém 6 versões/coleções, ligadas a 6 produtos DP; não há versão órfã.
+- Os outros 12 produtos mantêm texto em `version_or_collection`, mas não têm objeto correspondente em `offering_versions.json`. Isso não significa necessariamente que não tenham versão; significa que a versão/coleção ainda não está normalizada como entidade própria.
+- Os seis IDs formalizados são: DP000011-V1, DP000862-C11, DP000863-C51, DP000865-V2, DP000866-2017 e DP000868-C2L2.
+
+### Rotas e relações
+
+- As 143 rotas de recurso estão ligadas aos 59 DR; todos os 59 DR têm exatamente uma rota marcada como principal.
+- As 33 rotas de oferta correspondem a 33/33 distribuições DD e apontam para o DP pai correto.
+- Nenhuma das 33 rotas de oferta está marcada como `primary`. Confirmar se a semântica de rota principal é deliberadamente restrita ao nível DR ou se produtos também precisam de uma rota preferencial.
+- Os 18 DP estão ligados a 8 DR; os demais 51 DR não têm DP detalhado associado no catálogo atual.
+
+### Atualidade da verificação
+
+Para triagem, foi usado um limiar operacional de 90 dias em relação a 03/12/2026. O limiar apenas prioriza revisão; não prova que a fonte esteja desatualizada.
+
+| Camada | Verificações com mais de 90 dias |
+|---|---:|
+| DR | 50/59 |
+| DP | 11/18 |
+| DD | 19/33 |
+
+A data de verificação deve ser tratada como metadado de curadoria, não como data de atualização do produto ou período dos dados.
+
+### Outros pontos semânticos a revisar
+
+- A URL de evidência acadêmica `https://doi.org/10.5380/raega.v60i0.95566` aparece em DR0006 e DR0012. Pode ser uma referência compartilhada válida; confirmar se sustenta ambos os recursos e registrar a relação sem duplicar a evidência.
+- As áreas de pesquisa dos DP incluem termos em inglês e português. A camada de interface traduz os termos mapeados, mas `Biogeography` e `Meteorology` ainda não tinham rótulo PT-BR; a tradução deve ser completada sem alterar os valores canônicos.
+- `version_or_collection` é texto descritivo; não deve ser confundido com a entidade normalizada em `offering_versions.json`.
+- Campos de acesso em DR descrevem o recurso em termos gerais; campos de DD descrevem uma distribuição concreta. Não substituir as condições de uma distribuição por um resumo geral da fonte.
+- `data_formats`/ `access_protocols` no DR e `format`/`access_protocol`/`access_tool` no DD têm granularidades diferentes; não são duplicatas intercambiáveis.
+
+### Próximas ações de curadoria
+
+1. Revisar primeiro os 18 DR sem documentação de acesso e os 50 DR cuja verificação ultrapassa 90 dias.
+2. Revisar as 12 ofertas sem versão/coleção normalizada, preservando o texto atual até obter evidência.
+3. Confirmar a regra de `primary` nas rotas de oferta.
+4. Examinar as 33 distribuições DD por formato, protocolo, ferramenta, licença, autenticação, condição e suporte de subconjunto.
+5. Resolver a referência acadêmica compartilhada apenas após conferir o escopo da publicação.
+6. Completar a localização dos termos de área de pesquisa sem modificar o catálogo canônico.
