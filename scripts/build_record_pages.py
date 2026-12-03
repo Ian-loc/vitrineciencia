@@ -583,7 +583,7 @@ def render_record_page(record: dict) -> str:
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{esc(title)} · Vitrine Ciência">
 <meta name="twitter:description" content="{esc(description)}">
-<meta name="theme-color" content="#173f32">
+<meta name="theme-color" content="#183b54">
 <meta name="color-scheme" content="light">
 <title>{esc(title)} · Vitrine Ciência</title>
 <link rel="stylesheet" href="../../assets/style.css">
@@ -593,6 +593,7 @@ def render_record_page(record: dict) -> str:
 <link rel="stylesheet" href="../../assets/ux-simple.css">
 <link rel="stylesheet" href="../../assets/record-page.css">
 <script type="application/ld+json">{json_ld}</script>
+<link rel="stylesheet" href="../../assets/thermal-editorial.css" media="screen">
 </head>
 <body class="record-page">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>

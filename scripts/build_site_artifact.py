@@ -18,7 +18,8 @@ OUTPUT = ROOT / "_site"
 REQUIRED_FILES = (
     "index.html", "investigacoes/index.html", "investigacoes/ilhas-de-calor/index.html", "investigacoes/ilhas-de-calor/fenomeno/index.html", "investigacoes/ilhas-de-calor/dados-orbitais/index.html", "investigacoes/ilhas-de-calor/caso-lavras/index.html", "products.html", "products-list.html", "sources.html", "analytics.html", "analytics-products.html", "about.html",
     "LICENSE", "LICENSE-DATA.md", "robots.txt", "sitemap.xml",
-    "assets/institutional-support.css", "assets/investigations.css",
+    "assets/institutional-support.css", "assets/investigations.css", "assets/thermal-editorial.css",
+    "assets/investigacoes/ilustracao-termica-multiescala.webp",
     "assets/investigacoes/lavras-landsat-lst.webp", "assets/investigacoes/lavras-mapbiomas-c11.webp",
     "assets/institutions/ufla.png", "assets/institutions/ppg-ecologia-aplicada-ufla.png", "assets/institutions/fapemig.png",
     "assets/style.css", "assets/accessibility.css", "assets/brazil-scope.css", "assets/products.css",
