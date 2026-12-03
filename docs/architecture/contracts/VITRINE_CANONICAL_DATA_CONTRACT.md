@@ -1,4 +1,4 @@
-# Vitrine Ciência — contrato de dados físico e transição pública
+# Vitrine Ciência — contrato de dados físico e modelo público
 
 **Status:** contrato físico legado ativo; modelo público v2 implementado; v1 preservado para compatibilidade  
 **Atualização:** 3 de dezembro de 2026
@@ -13,7 +13,7 @@ O contrato continua necessário para:
 - validar o catálogo vivo;
 - reproduzir a release histórica;
 - gerar o site;
-- manter rastreabilidade durante a transição para um modelo público mais expressivo.
+- manter rastreabilidade entre o contrato físico e o read model público v2.
 
 Ele **não é a ontologia final**.
 
@@ -73,7 +73,7 @@ record
 
 ## 6. Estrutura lógica materializada
 
-O contrato lógico alvo deverá comportar:
+O modelo público v2 já representa as seguintes entidades e relações:
 
 - `record`;
 - `resource`;
