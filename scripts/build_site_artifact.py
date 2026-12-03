@@ -36,11 +36,11 @@ REQUIRED_FILES = (
 
 OPTIONAL_FILES = ("404.html", "CNAME", "favicon.ico", "favicon.svg")
 FORBIDDEN_PUBLIC_PATHS = (
-    "explorer.html", "abordagens.html", "data/data_resources.csv", "data/data_products.csv", "data/product_distributions.csv",
-    "data/product_distributions.json", "data/federated_layers.json", "data/build-meta.json", "data/quarantine",
-    "assets/product-ux-v2.js", "assets/product-ux-compat.js", "assets/explorer.js", "assets/explorer.css", "assets/approaches.css",
-    "assets/quality-summary.js", "assets/build-meta.js", "WORKFLOW_STATUS.md", "IMPLEMENTATION_WORKFLOW.md", "DOCUMENTATION_CONSISTENCY_AUDIT.md",
-    "migration", "scripts", ".github", "audit", "schema", "database", "docs", "config", "release",
+    "data/data_resources.csv", "data/data_products.csv", "data/product_distributions.csv",
+    "data/product_distributions.json", "data/build-meta.json", "data/quarantine",
+    "assets/product-ux-v2.js", "assets/product-ux-compat.js",
+    "assets/quality-summary.js", "assets/build-meta.js",
+    "migration", "scripts", ".github", "schema", "docs", "config", "release", "archive", "candidates",
 )
 
 HTML_REF_RE = re.compile(r"(?:src|href)=[\"']([^\"']+)[\"']", re.IGNORECASE)
