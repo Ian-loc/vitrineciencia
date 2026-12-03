@@ -74,7 +74,9 @@
 .product-card-head{min-width:0}
 .product-card-head h3{margin:0;font-size:1.05rem;line-height:1.22}
 .product-card .product-source{margin:0 0 .3rem;color:#557067;font-size:.67rem;font-weight:800;letter-spacing:.025em;text-transform:uppercase}
-.product-card .identity{margin:.28rem 0 0;font-size:.72rem}
+ .product-card .identity{margin:.28rem 0 0;font-size:.72rem}
+.product-meta-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin:.38rem 0 .1rem}
+.product-meta-tags span{display:inline-flex;max-width:100%;padding:.2rem .42rem;border:1px solid var(--line);border-radius:999px;color:#52645d;background:#f7faf8;font-size:.59rem;font-weight:700;line-height:1.25}
 .product-description{display:-webkit-box;min-height:3.8em;overflow:hidden;margin:.65rem 0 .55rem;font-size:.83rem;line-height:1.42;-webkit-box-orient:vertical;-webkit-line-clamp:3}
 .product-area-chips{margin:.05rem 0 .65rem}
 .product-area-chips .chip{font-size:.65rem}
