@@ -135,7 +135,7 @@ jobs:
                 }
                 if (name === 'investigations-index' || name === 'investigation-heat') {
                   if (await page.locator('.institutional-logos img').count() !== 3) { console.error('Os três logos institucionais devem aparecer nas páginas de investigação'); failed=true; }
-                  if (await page.locator('#site-nav-links a[href*="investigacoes"]').count() !== 1) { console.error('Entrada Investigações ausente na navegação global'); failed=true; }
+                  if (await page.locator('#site-nav-links a').filter({hasText:'Investigações'}).count() !== 1) { console.error('Entrada Investigações ausente na navegação global'); failed=true; }
                 }
                 if (name === 'products') {
                   await page.waitForFunction(() => document.querySelector('#product-list .product-card') || /Falha ao carregar os produtos/i.test(document.querySelector('#product-list')?.textContent || ''), null, {timeout:10000});
