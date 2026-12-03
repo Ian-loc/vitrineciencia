@@ -49,7 +49,9 @@ Plano ativo: `docs/roadmap/CATALOG_STANDARDIZATION_AND_SCIENTIFIC_EXPERIENCE_PLA
 - Vocabulário: `docs/governance/PUBLIC_INTERFACE_VOCABULARY_V1.md`.
 - Padrão editorial: quatro etapas, com a relação entre fenômeno e pessoas na abertura.
 
-**Estado:** auditoria estrutural inicial registrada; revisão manual de conteúdo, semântica e evidência externa permanece em andamento. Não iniciar expansão automática nem modificar dados canônicos sem evidência rastreável.
+**Triagem ampliada:** 18 DR sem URL de documentação de acesso; 50 DR, 11 DP e 19 DD com `last_verified` há mais de 90 dias; 12 DP com texto em `version_or_collection`, mas sem entidade normalizada em `offering_versions.json`; 33/33 DD correspondem a rotas de oferta; nenhuma rota de oferta está marcada como `primary` (regra a confirmar). DR0006 e DR0012 compartilham URL de evidência acadêmica, a revisar.
+
+**Estado:** inventário e primeira triagem de completude/atualidade registrados; revisão manual semântica e factual externa permanece em andamento. Não iniciar expansão automática nem modificar dados canônicos sem evidência rastreável.
 
 ## Autoridade operacional
 
