@@ -399,7 +399,7 @@ def render_record_page(record: dict) -> str:
 <link rel="stylesheet" href="../../assets/record-page.css?v=20261116-5">
 <link rel="stylesheet" href="../../assets/print.css" media="print">
 <script type="application/ld+json">{json_ld}</script>
-<link rel="stylesheet" href="../../assets/institutional-support.css?v=20261012"><link rel="stylesheet" href="../../assets/thermal-editorial.css" media="screen">
+<link rel="stylesheet" href="../../assets/institutional-support.css?v=20261203"><link rel="stylesheet" href="../../assets/thermal-editorial.css" media="screen">
 </head>
 <body class="record-page" data-public-record-schema="public-record-v2">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -487,7 +487,7 @@ def render_record_page(record: dict) -> str:
 <aside class="record-nav" aria-label="Nesta página"><strong>Nesta página</strong>{nav}</aside>
 </main>
 <footer class="wrap"><p><strong>Vitrine Ciência</strong> · <a href="../../investigacoes/">Investigações</a> · <a href="../../sources.html">Explorar dados</a> · <a href="../../products.html">Dados detalhados</a> · <a href="../../about.html">Sobre a Vitrine</a></p><div class="institutional-support" aria-label="Instituições vinculadas ao projeto"><p class="institutional-support-label">Instituições vinculadas ao projeto</p><div class="institutional-logos"><img src="../../assets/institutions/ufla.png" alt="Universidade Federal de Lavras" width="229" height="103" loading="lazy" decoding="async"><img src="../../assets/institutions/ppg-ecologia-aplicada-ufla.png" alt="Programa de Pós-Graduação em Ecologia Aplicada da UFLA" width="121" height="118" loading="lazy" decoding="async"><img src="../../assets/institutions/fapemig.png" alt="FAPEMIG" width="140" height="117" loading="lazy" decoding="async"></div></div></footer>
-<script src="../../assets/navigation.js" defer></script>
+<script src="../../assets/navigation.js?v=20261203" defer></script>
 </body></html>
 '''
 
