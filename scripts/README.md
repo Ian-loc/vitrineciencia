@@ -20,7 +20,7 @@ Scripts com prefixos audit_, report_ e apply_ executam auditorias, relatórios e
 
 ## Legado
 
-Ferramentas que validam protótipos ou contratos substituídos ficarão em scripts/legacy/. Elas são preservadas para reprodutibilidade, mas não são gates do site atual.
+Ferramentas que validavam protótipos ou contratos substituídos foram movidas para archive/. Elas são preservadas para rastreabilidade, mas não são gates do site atual.
 
 ## Execução
 
