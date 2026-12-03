@@ -8,7 +8,7 @@ Este diretório reúne a documentação mantida do projeto. O índice separa est
 |---|---|
 | project/ | Estado canônico, direção científica e estado do workflow |
 | architecture/ | Arquitetura do repositório, novo site, dados e contratos; começar por SITE_ARCHITECTURE.md |
-| governance/ | Fronteira institucional, responsabilidades e modelo operacional |
+| governance/ | Fronteira institucional, responsabilidades, modelo operacional e padrão editorial das investigações |
 | operations/ | Procedimentos de desenvolvimento, QA, auditoria e publicação |
 | policies/ | Políticas vigentes |
 | decisions/ | Decisões técnicas e científicas registradas |
@@ -38,3 +38,4 @@ Se dois documentos divergirem, prevalecem os arquivos canônicos e a documentaç
 - Usar nomes descritivos, estáveis e sem espaços.
 - Atualizar links internos quando arquivos forem movidos.
 - Não guardar logs transitórios ou notas de sessão como documentação permanente.
+- Nas investigações públicas, priorizar fenômeno, mecanismos, evidências, resultados e limites; manter detalhes de scripts e execução fora da interface, conforme `governance/INVESTIGATION_EDITORIAL_STANDARD.md`.
