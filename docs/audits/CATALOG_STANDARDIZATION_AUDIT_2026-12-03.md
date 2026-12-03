@@ -188,3 +188,8 @@ O validador confere contagens DR/DP/DD, unicidade dos IDs, integridade dos vínc
 A categorização de apresentação foi testada contra as 33 DD: todas recebem pelo menos uma categoria pública; nenhuma permanece no agrupamento genérico. As categorias derivadas incluem arquivo raster/vetorial, serviço geoespacial, visualização web, metadados/catálogo, tabela, código/modelo/notebook, coleção geoespacial e formato variável/não especificado.
 
 Quatro descrições antes agrupadas como “outra representação” foram classificadas sem alterar o texto canônico: DD000006 e DD000007 como formato variável/não especificado; DD000011 como metadados/catálogo; DD000904 como tabela de dados. A classificação é uma regra de apresentação e descoberta, não uma normalização do campo DD.
+## 11. Triagem externa de documentação de acesso
+
+Foi criada a triagem `docs/audits/ACCESS_DOCUMENTATION_CANDIDATES_2026-12-03.md` para os 18 DR sem `access_documentation_url`. Foram identificados sete candidatos oficiais fortes/plausíveis (CEMADEN, INMET, GBIF IPT, TRY, FLUXNET, DEIMS-SDR e REDEMET), seis referências de escopo limitado e cinco fontes sem documentação técnica separada localizada nesta busca.
+
+Nenhum candidato foi promovido ao CSV canônico. O campo deve representar documentação técnica de acesso (API, protocolo, autenticação, credenciais ou fluxo de solicitação), e cada promoção exige criação da rota `access_documentation` correspondente. O resultado evita preencher os campos vazios com homepage ou página de acesso apenas para aumentar a completude aparente.
