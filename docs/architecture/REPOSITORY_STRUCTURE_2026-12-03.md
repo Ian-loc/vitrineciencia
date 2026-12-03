@@ -134,3 +134,23 @@ O builder deve bloquear explicitamente a entrada de archive/ no artefato públic
 - build e validadores existentes passando;
 - PR com diff legível, read-back e execução de CI;
 - nenhuma regressão no site publicado.
+
+
+## 10. Referências técnicas e decisões de governança
+
+A política de branches segue o GitHub Flow: branch curta e descritiva, commits compreensíveis, PR para revisão, integração após os gates e exclusão da branch temporária após o merge. O histórico do PR e dos commits permanece disponível após a exclusão da branch.
+
+- GitHub Flow: https://docs.github.com/en/get-started/using-github/github-flow
+- Gerenciamento de branches: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository
+- Exclusão automática de branches após merge: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches
+
+A publicação segue o fluxo oficial do GitHub Pages com GitHub Actions: disparo na branch padrão, checkout, build, upload do artefato e deploy condicionado à conclusão do build. O workflow atual da Vitrine já segue esse modelo e acrescenta validação do catálogo e isolamento do artefato.
+
+- GitHub Pages — custom publishing workflow: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+- GitHub Pages — custom workflows: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+
+### Proteção da branch de produção
+
+A consulta ao GitHub indica que main está atualmente sem proteção de branch (protected=false). A prática recomendada é configurar proteção ou ruleset para exigir PR, checks de build/validação e impedir force-push e exclusão acidental. O conector disponível nesta execução permite consultar configurações, mas não possui ação administrativa para alterá-las. Portanto, esta melhoria fica registrada como configuração de governança a aplicar nas configurações do repositório; não será simulada como concluída.
+
+Referência: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
