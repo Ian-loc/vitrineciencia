@@ -167,6 +167,76 @@
       "role": "DATASERVICE",
       "access_class": "C",
       "action": "Consultar dataset Landsat 9"
+    },
+    "DD000909": {
+      "product_id": "DP000869",
+      "distribution_name": "AdaptaBrasil — Recursos Hídricos",
+      "role": "VIEWER_PORTAL",
+      "access_class": "D",
+      "action": "Explorar indicadores e mapas do setor Recursos Hídricos"
+    },
+    "DD000910": {
+      "product_id": "DP000870",
+      "distribution_name": "MapBiomas — Estatísticas por unidade territorial",
+      "role": "DATA_PAGE",
+      "access_class": "B",
+      "action": "Consultar estatísticas e exportar a tabela conforme opções do portal"
+    },
+    "DD000911": {
+      "product_id": "DP000871",
+      "distribution_name": "IEDE-MG — Base da Divisão Territorial",
+      "role": "UNCONFIRMED_ACCESS",
+      "access_class": "E",
+      "action": "Consultar a página da base; confirmar a disponibilidade do download atual"
+    },
+    "DD000912": {
+      "product_id": "DP000872",
+      "distribution_name": "BDMG — Financiamentos ao setor público (XLSX)",
+      "role": "DATA_PAGE",
+      "access_class": "B",
+      "action": "Consultar a página de distribuição XLSX"
+    },
+    "DD000913": {
+      "product_id": "DP000872",
+      "distribution_name": "BDMG — Financiamentos ao setor público (CSV)",
+      "role": "DATA_PAGE",
+      "access_class": "B",
+      "action": "Consultar a página de distribuição CSV"
+    },
+    "DD000914": {
+      "product_id": "DP000872",
+      "distribution_name": "BDMG — Financiamentos ao setor público (PDF)",
+      "role": "DATA_PAGE",
+      "access_class": "B",
+      "action": "Consultar a página de distribuição PDF"
+    },
+    "DD000915": {
+      "product_id": "DP000873",
+      "distribution_name": "SFB — Painel da Regularização Ambiental Rural",
+      "role": "VIEWER_PORTAL",
+      "access_class": "D",
+      "action": "Explorar o painel Power BI"
+    },
+    "DD000916": {
+      "product_id": "DP000873",
+      "distribution_name": "SFB — Dicionário do Painel da Regularização Ambiental Rural",
+      "role": "DISTRIBUTION",
+      "access_class": "A",
+      "action": "Baixar o dicionário de dados em PDF"
+    },
+    "DD000917": {
+      "product_id": "DP000874",
+      "distribution_name": "INCRA — Imóveis rurais certificados",
+      "role": "DATA_PAGE",
+      "access_class": "B",
+      "action": "Consultar o serviço e obter arquivos dos imóveis certificados"
+    },
+    "DD000918": {
+      "product_id": "DP000875",
+      "distribution_name": "IBGE — Indicadores Cidades e Estados",
+      "role": "DATA_PAGE",
+      "access_class": "B",
+      "action": "Consultar e exportar indicadores por território"
     }
   }
 }
