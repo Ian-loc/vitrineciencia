@@ -145,7 +145,7 @@ A data de verificação deve ser tratada como metadado de curadoria, não como d
 ### Outros pontos semânticos a revisar
 
 - A URL de evidência acadêmica `https://doi.org/10.5380/raega.v60i0.95566` aparece em DR0006 e DR0012. Pode ser uma referência compartilhada válida; confirmar se sustenta ambos os recursos e registrar a relação sem duplicar a evidência.
-- As áreas de pesquisa dos DP incluem termos em inglês e português. A camada de interface traduz os termos mapeados, mas `Biogeography` e `Meteorology` ainda não tinham rótulo PT-BR; a tradução deve ser completada sem alterar os valores canônicos.
+- As áreas de pesquisa dos DP incluem termos em inglês e português. A camada de interface traduz os termos mapeados. `Biogeography` e `Meteorology` foram identificados como ausentes e receberam rótulos PT-BR nesta implementação, sem alterar os valores canônicos.
 - `version_or_collection` é texto descritivo; não deve ser confundido com a entidade normalizada em `offering_versions.json`.
 - Campos de acesso em DR descrevem o recurso em termos gerais; campos de DD descrevem uma distribuição concreta. Não substituir as condições de uma distribuição por um resumo geral da fonte.
 - `data_formats`/ `access_protocols` no DR e `format`/`access_protocol`/`access_tool` no DD têm granularidades diferentes; não são duplicatas intercambiáveis.
