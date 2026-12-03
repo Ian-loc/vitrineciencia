@@ -2,6 +2,22 @@
 
 **Atualização:** 3 de dezembro de 2026 (`America/Sao_Paulo`)
 
+## Prioridade operacional definida em 03/12/2026 — Fase 1
+
+**Prioridade corrente:** Padronização do Catálogo Científico, antes de desenvolver novas experiências narrativas.
+
+A sequência de trabalho definida é:
+1. Fase 1 — inventário e auditoria de 59 DR, 18 DP, 33 DD e 176 rotas; relações, metadados, vocabulário e apresentação pública.
+2. Fase 2 — modelo editorial e experiência narrativa reutilizável.
+3. Fase 3 — aplicação piloto na investigação de Lavras.
+4. Fase 4 — validação e publicação.
+
+**Estado desta retomada:** auditoria documental e contratos preliminares produzidos na branch `docs/catalog-public-standardization-2026-12-03`. O trabalho ainda aguarda revisão e integração; nenhum dado canônico ou arquivo de runtime foi alterado.
+
+**Entregas da auditoria:** `docs/audits/CATALOG_PUBLIC_PRESENTATION_AUDIT_2026-12-03.md`, matrizes de entidades/rotas, contrato de apresentação, vocabulário público, modelo de cards/fichas e proposta de navegação.
+
+**Regra de escopo:** Integration Registry, conectores, harvesting e API continuam no roadmap futuro. Não são pré-requisitos nem a próxima ação enquanto a Fase 1 não estiver concluída.
+
 ## Atualização de 03/12/2026 — entrega do novo site
 
 **Estado canônico:** `main` após integração dos PRs #291–#299; consultar o HEAD diretamente no GitHub.
