@@ -4,15 +4,16 @@
 
 **Fuso:** `America/Sao_Paulo`
 
-## Atualização de 03/12/2026 — reestruturação e novo site
+## Atualização de 03/12/2026 — entrega do novo site
 
-- A reorganização física do repositório foi integrada à main pelo PR #291, commit e79f107ddf7e1818b02337b8ddc720bbd64ee164.
-- A documentação foi classificada por função; protótipos e materiais do Simbiotrama foram arquivados. CSVs canônicos, IDs do catálogo e conteúdo público não foram alterados.
-- A arquitetura técnica e informacional do novo site está documentada em docs/architecture/SITE_ARCHITECTURE.md e em revisão na branch docs/site-architecture-2026-12-03.
-- O runtime público permanece o catálogo estático existente (58 registros, 17 produtos e 30 distribuições). Nenhuma página nova de investigação foi publicada ainda.
-- PR #289 permanece em rascunho como material potencialmente reaproveitável; PR #290 foi encerrado por substituição de abordagem.
-- Foi criada execução recorrente horária para concluir a implementação, validação e publicação do novo site.
-
+- **PR #291 — reorganização física:** integrado à `main` no commit `e79f107ddf7e1818b02337b8ddc720bbd64ee164`. Documentação classificada, protótipos e materiais fora do runtime arquivados, dados canônicos preservados.
+- **PR #292 — arquitetura técnica e informacional:** integrado à `main` no commit `d5c78142e1435ff0961775a659f6a5ee6814e535`. Stack, páginas, navegação, modelo de conteúdo e comportamento de busca/filtros definidos.
+- **PR #293 — auditoria orbital de Lavras:** integrado à `main` no commit `07d101b8eee19ee126991814381d5ca54738214b`. Produtos usados, candidatos, limitações espaciais e lacunas de catálogo documentados.
+- O `HEAD` validado de `main` é `07d101b8eee19ee126991814381d5ca54738214b`. Build/deploy e verificação pós-deploy passaram.
+- O runtime público continua sendo o catálogo existente: 58 registros, 17 produtos e 30 distribuições. Nenhuma nova página de investigação foi publicada.
+- PR #289 foi encerrado sem merge; sua branch foi preservada temporariamente apenas como material para reaproveitamento seletivo. PR #290 foi encerrado e substituído pela arquitetura integrada no PR #292.
+- **Etapa corrente da entrega:** reconciliar os produtos orbitais com as fontes e os registros DR/DP/DD existentes, antes de construir a interface e publicar conteúdo.
+- A tarefa recorrente horária permanece ativa até que o novo site completo, funcional e validado esteja publicado; deve ser desativada somente após comprovação de todos os critérios de aceite.
 
 ## 1. Autoridade e estado material
 

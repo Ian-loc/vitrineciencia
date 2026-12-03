@@ -1,8 +1,9 @@
 # Arquitetura do repositório — Vitrine Ciência
 
 **Data:** 3 de dezembro de 2026  
-**Status:** baseline de reorganização em implementação  
-**Branch de trabalho:** chore/repository-structure-2026-12-03  
+**Status:** baseline integrado à main em 3 de dezembro de 2026  
+**PR de implementação:** [#291](https://github.com/Ian-loc/vitrineciencia/pull/291)  
+**Commit de integração:** e79f107ddf7e1818b02337b8ddc720bbd64ee164  
 **Branch de produção:** main
 
 ## 1. Modelo adotado
