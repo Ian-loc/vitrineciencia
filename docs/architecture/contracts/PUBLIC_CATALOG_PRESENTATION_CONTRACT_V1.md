@@ -85,6 +85,8 @@ A descoberta por fonte permanece disponível como percurso alternativo.
 | Versão/coleção | Identificação de uma edição ou coleção | Usar a entidade Version quando promovida; não duplicar o resumo legado |
 | Status | Condição declarada do produto | Sinalizar especialmente experimental, descontinuado e arquivado |
 | Escopo de enumeração | Extensão do inventário/representação catalogada | Informar se é completo no escopo declarado, família, índice externo ou amostra; nunca confundir com completude espacial ou temporal |
+| Tipo do produto | Dataset, série, serviço, catálogo etc. | `product_kind` é controlado e não deve ser substituído por `product_family` |
+| Família do produto | Linha temática ou família descritiva | Apresentar como agrupamento/subtítulo, não como tipo |
 | Natureza | Primário, derivado, agregador, serviço etc. | Apresentar separadamente do tipo de produto |
 | Unidade/variável | Unidade e variável efetivamente representadas | Exibir somente quando documentadas no nível adequado; não inferir a partir do nome do produto |
 
@@ -139,6 +141,8 @@ A interface deve distinguir:
 O rótulo da ação deve descrever o destino real. “Acessar dados” só é permitido quando a rota oferece acesso efetivo a dados ou a uma página específica que explicita sua obtenção.
 
 Uma página institucional, documentação ou visualizador não deve receber CTA de download apenas por pertencer ao mesmo provedor.
+
+Quando as licenças diferirem entre DD de um mesmo DP, apresentá-las por distribuição. Um filtro agregado só pode ser rotulado como “possui ao menos uma distribuição com licença aberta” se essa for, de fato, sua regra; não declarar que o produto inteiro é aberto quando apenas uma rota possui licença aberta.
 
 As classes A–E são classificações curatoriais de acesso, não tipos de produto. A interface pública deve usar descrições humanas, sem exigir que o visitante conheça os códigos.
 
