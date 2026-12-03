@@ -148,12 +148,15 @@ jobs:
                 if (name === 'case-lavras') {
                   if (!await page.getByRole('heading', {name:/Caso Lavras: o que a execução V3 permite afirmar/}).count()) { console.error('Capítulo do caso Lavras ausente'); failed=true; }
                   if (!await page.getByText('74,23%', {exact:true}).count()) { console.error('Cobertura válida não está visível no caso Lavras'); failed=true; }
-                  const map = page.locator('.investigation-map img');
-                  await map.scrollIntoViewIfNeeded();
-                  await map.evaluate(image => image.decode());
-                  const mapBox = await map.boundingBox();
-                  if (!mapBox || mapBox.x < 0 || mapBox.x + mapBox.width > viewport.width + 1) {
-                    console.error('Mapa municipal ultrapassa a largura da página'); failed=true;
+                  const maps = page.locator('.investigation-map img');
+                  if (await maps.count() !== 2) { console.error('A página deve apresentar os dois mapas municipais'); failed=true; }
+                  for (const map of await maps.all()) {
+                    await map.scrollIntoViewIfNeeded();
+                    await map.evaluate(image => image.decode());
+                    const mapBox = await map.boundingBox();
+                    if (!mapBox || mapBox.x < 0 || mapBox.x + mapBox.width > viewport.width + 1) {
+                      console.error('Mapa municipal ultrapassa a largura da página'); failed=true;
+                    }
                   }
                 }
                 if (['investigation-heat','phenomenon','satellite-data','case-lavras'].includes(name)) {

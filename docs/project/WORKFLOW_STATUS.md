@@ -19,7 +19,7 @@
 
 **Estado de publicação:** o catálogo (59 DR, 18 DP, 33 DD) e 59 fichas individuais permanecem publicados. O índice, o hub e os três capítulos de investigações estão publicados. PR #289 foi encerrado sem merge e sua branch permanece apenas como referência para reaproveitamento seletivo.
 
-**Auditoria dos ativos visuais:** `docs/audits/INVESTIGATION_VISUAL_ASSET_AUDIT_LAVRAS_2026-12-03.md`. O próximo ativo visual a revisar é o mapa de cobertura e uso da terra, usando a legenda nominal da Coleção 11. O checklist registra ausência de rasters de drone, suporte insuficiente por parcela, 10 zonas radiais térmicas com baixo suporte e 6 pares de faixas sobrepostas. O mapa original MapBiomas e os gráficos de composição exibem códigos sem nomes de classes. Os gráficos térmicos por parcela não podem ser usados como médias representativas de 1 ha.
+**Auditoria dos ativos visuais:** `docs/audits/INVESTIGATION_VISUAL_ASSET_AUDIT_LAVRAS_2026-12-03.md`. O mapa municipal de cobertura e uso da terra foi reexportado com a legenda nominal da Coleção 11. A revisão dos gráficos e mapas radiais segue a auditoria. O checklist registra ausência de rasters de drone, suporte insuficiente por parcela, 10 zonas radiais térmicas com baixo suporte e 6 pares de faixas sobrepostas. Os gráficos originais de composição exibem códigos sem nomes de classes. Os gráficos térmicos por parcela não podem ser usados como médias representativas de 1 ha.
 
 **Sitemap:** o smoke pós-deploy de PR #296 detectou que o gerador v2 sobrescrevia o sitemap sem as novas rotas. PR #298 corrigiu o último escritor (`build_record_pages_v2.py`) e foi integrado em `91188da0fff5caafbdc83cfeb6e0339b3ff88d7c`; o smoke pós-deploy passou, confirmando as rotas no sitemap publicado.
 

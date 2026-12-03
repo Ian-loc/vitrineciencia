@@ -63,6 +63,7 @@ jobs:
           fetch "$SITE/investigacoes/ilhas-de-calor/dados-orbitais/?v=$TARGET_SHA" "$tmp/dados-orbitais.html"
           fetch "$SITE/investigacoes/ilhas-de-calor/caso-lavras/?v=$TARGET_SHA" "$tmp/caso-lavras.html"
           fetch "$SITE/assets/investigacoes/lavras-landsat-lst.webp?v=$TARGET_SHA" "$tmp/lavras-landsat-lst.webp"
+          fetch "$SITE/assets/investigacoes/lavras-mapbiomas-c11.webp?v=$TARGET_SHA" "$tmp/lavras-mapbiomas-c11.webp"
           fetch "$SITE/sitemap.xml?v=$TARGET_SHA" "$tmp/sitemap.xml"
           fetch "$SITE/assets/discovery-guardrails.js?v=$TARGET_SHA" "$tmp/discovery-guardrails.js"
           fetch "$SITE/assets/public-interface-guardrails.js?v=$TARGET_SHA" "$tmp/public-interface-guardrails.js"
@@ -106,8 +107,10 @@ jobs:
           grep -q 'investigacoes/ilhas-de-calor/caso-lavras/' "$tmp/ilhas-de-calor.html"
           grep -q 'Landsat 8/9 Collection 2 Level-2 Surface Temperature' "$tmp/dados-orbitais.html"
           grep -q '74,23%' "$tmp/caso-lavras.html"
-          grep -q 'assets/investigacoes/lavras-landsat-lst.webp' "$tmp/caso-lavras.html"
-          test "$(dd if="$tmp/lavras-landsat-lst.webp" bs=1 skip=8 count=4 status=none)" = WEBP
+          for map in lavras-landsat-lst lavras-mapbiomas-c11; do
+            grep -q "assets/investigacoes/$map.webp" "$tmp/caso-lavras.html"
+            test "$(dd if="$tmp/$map.webp" bs=1 skip=8 count=4 status=none)" = WEBP
+          done
           grep -q 'action="sources.html"' "$tmp/index.html"
           grep -q 'id="home-all-sources">59' "$tmp/index.html"
           grep -q 'Como usar a Vitrine' "$tmp/index.html"

@@ -115,3 +115,21 @@ python3 scripts/render_lavras_lst_map.py \
   municipal_raster_mask_audit.csv \
   assets/investigacoes/lavras-landsat-lst.webp
 ```
+
+## 8. Reexportação do mapa municipal de cobertura e uso da terra
+
+O mapa usa o [GeoTIFF MapBiomas C11 2025](https://drive.google.com/file/d/1FJ1mt_ltBtgU6VNnQdwHj-F4mlK1mUSg/view)
+indicado na auditoria de entradas. O recorte reproduziu os 626.979
+pixels municipais válidos da [auditoria do recorte](https://drive.google.com/file/d/1mN1dFeeDCe5ASkTxNC9xIvvFc3InBSx6/view).
+As 14 classes presentes foram conferidas contra o
+[CSV de cores e códigos publicado pelo MapBiomas](https://github.com/mapbiomas/user-toolkit/blob/master/legend-colors/coverage/brazil-collection-11.0.csv).
+A legenda é categórica e usa os nomes em português. A extensão fora do
+município permanece em branco.
+
+```sh
+python3 scripts/render_lavras_landcover_map.py \
+  mapbiomas_c11_2025_lavras_30m.tif \
+  limite_municipal_lavras.gpkg \
+  municipal_raster_mask_audit.csv \
+  assets/investigacoes/lavras-mapbiomas-c11.webp
+```

@@ -58,7 +58,7 @@
   <p class="eyebrow">Pergunta aplicada</p>
   <h2 id="case-intro">Como os padrões térmicos se distribuem na paisagem de Lavras?</h2>
   <p>A execução V3 foi organizada para analisar o território municipal, contextualizar 12 áreas de estudo de 1 ha e descrever faixas radiais de 100 m até 1.000 m em torno dessas áreas. A análise usa temperatura da superfície derivada de Landsat 8/9 e cobertura e uso da terra do MapBiomas Coleção 11.</p>
-  <p>O mapa de temperatura mostra onde há observações válidas e como os valores variam dentro dessa área. A ficha da execução registra os dados e o suporte espacial usados na análise.</p>
+  <p>Os mapas permitem examinar onde há observações térmicas válidas e quais usos e coberturas da terra foram classificados na paisagem municipal. A ficha da execução registra os dados e o suporte espacial usados na análise.</p>
 </section>
 
 <section id="ficha-execucao" aria-labelledby="case-facts">
@@ -89,6 +89,17 @@
     <figcaption>Mediana sazonal de abril a julho de 2026, em °C. Dos 56.405 pixels de 100 m no limite municipal usado na análise, 41.872 têm observação válida (74,23%). O cinza indica áreas sem observação válida. Fonte térmica: <a href="../../../registros/dr0143/#dp000868">Landsat 8/9 Collection 2 Level-2 ST</a>, composição no Google Earth Engine e recorte pela execução V3.</figcaption>
   </figure>
   <p>As cores mostram diferenças descritivas entre os pixels observados. O cinza concentra-se no sul e sudeste e marca uma lacuna de cobertura. Comparar áreas exige levar essa distribuição das lacunas em conta.</p>
+</section>
+
+<section id="mapa-cobertura" aria-labelledby="mapa-cobertura-heading">
+  <div class="investigation-section-heading"><h2 id="mapa-cobertura-heading">Mapa municipal de cobertura e uso da terra</h2></div>
+  <figure class="investigation-map">
+    <a href="../../../assets/investigacoes/lavras-mapbiomas-c11.webp" aria-label="Abrir mapa municipal de cobertura e uso da terra em tamanho integral">
+      <img src="../../../assets/investigacoes/lavras-mapbiomas-c11.webp" alt="Mapa de Lavras com 14 classes do MapBiomas. Pastagens distribuem-se pelo município, a área urbanizada concentra-se no centro-leste e as formações florestais aparecem em manchas dispersas." width="1260" height="1494" loading="lazy" decoding="async">
+    </a>
+    <figcaption><a href="../../../registros/dr0010/#dp000862">MapBiomas Brasil, Coleção 11</a>, ano de referência 2025. O recorte contém 626.979 pixels municipais classificados na grade de 30 m. As 14 classes têm nomes e cores da <a href="https://brasil.mapbiomas.org/downloads/codigos-de-legenda/">legenda da coleção</a>.</figcaption>
+  </figure>
+  <p>Pastagem corresponde a 50,6% dos pixels classificados no recorte, outras lavouras temporárias a 14,6% e formação florestal a 11,8%. Use o mapa para localizar esses contextos na paisagem. Uma comparação térmica por classe exigiria combinar as grades com suporte espacial comum e considerar onde há observações Landsat válidas.</p>
 </section>
 
 <section id="limites-caso" aria-labelledby="coverage-heading">
