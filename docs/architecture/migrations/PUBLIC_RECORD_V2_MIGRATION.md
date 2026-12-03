@@ -163,11 +163,11 @@ Após o renderer v2:
 4. manter `access-routes-v1` validado como autoridade;
 5. aprofundar seletivamente versões e proveniência nos casos prioritários.
 
-Contrato detalhado: `docs/VERSIONS_PROVENANCE_V1.md`.
+Contrato detalhado: `docs/architecture/contracts/VERSIONS_PROVENANCE_V1.md`.
 
 Referências:
 
 - `schema/public-record-v2.json`;
 - `scripts/build_public_records_v2.py`;
 - `scripts/validate_public_records_v2.py`;
-- `docs/WEB_API_EVOLUTION_PLAN.md`.
+- `docs/architecture/web/WEB_API_EVOLUTION_PLAN.md`.
