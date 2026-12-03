@@ -64,6 +64,7 @@ jobs:
           fetch "$SITE/investigacoes/ilhas-de-calor/caso-lavras/?v=$TARGET_SHA" "$tmp/caso-lavras.html"
           fetch "$SITE/assets/investigacoes/lavras-landsat-lst.webp?v=$TARGET_SHA" "$tmp/lavras-landsat-lst.webp"
           fetch "$SITE/assets/investigacoes/lavras-mapbiomas-c11.webp?v=$TARGET_SHA" "$tmp/lavras-mapbiomas-c11.webp"
+          fetch "$SITE/assets/investigation-story.css?v=$TARGET_SHA" "$tmp/investigation-story.css"
           fetch "$SITE/sitemap.xml?v=$TARGET_SHA" "$tmp/sitemap.xml"
           fetch "$SITE/assets/discovery-guardrails.js?v=$TARGET_SHA" "$tmp/discovery-guardrails.js"
           fetch "$SITE/assets/public-interface-guardrails.js?v=$TARGET_SHA" "$tmp/public-interface-guardrails.js"
@@ -109,6 +110,7 @@ jobs:
           grep -q 'Como a cobertura da paisagem se relaciona' "$tmp/ilhas-de-calor.html"
           grep -q 'Landsat 8/9 Collection 2 Level-2 Surface Temperature' "$tmp/dados-orbitais.html"
           grep -q '74,23%' "$tmp/caso-lavras.html"
+          grep -q '.story-process-list' "$tmp/investigation-story.css"
           ! grep -E -q 'execução V3|produtos abaixo constam|rasters de drone processados|manifesto de drone' "$tmp/ilhas-de-calor.html" "$tmp/fenomeno.html" "$tmp/dados-orbitais.html" "$tmp/caso-lavras.html"
           for map in lavras-landsat-lst lavras-mapbiomas-c11; do
             grep -q "assets/investigacoes/$map.webp" "$tmp/caso-lavras.html"
