@@ -233,7 +233,7 @@ Esta ordem descreve exclusivamente a evolução futura da via API/federação; n
 4. simplificar cards e eliminar redundância/guardrails desnecessários — **concluído**;
 5. rotas de acesso canônicas — **concluído**;
 6. versões e proveniência estruturadas — **concluído no nível conservador de baseline**;
-7. Integration Registry — **próxima ação**;
+7. Integration Registry — **próximo marco dessa trilha futura, após a prioridade corrente**;
 8. pilotos de conectores;
 9. pipeline de harvesting;
 10. API de leitura;
