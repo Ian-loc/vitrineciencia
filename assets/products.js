@@ -144,6 +144,7 @@ function themeMatches(product, key) {
 function productTechnologyText(product) {
   return [
     product.product_name, product.product_acronym, product.product_description, product.keywords,
+    product.source?.resource_name, product.source?.data_formats, product.source?.data_product_types, product.source?.access_protocols,
     product.spatial_support, product.spatial_resolution,
     ...(product.distributions || []).flatMap(d => [d.distribution_name,d.format,d.access_protocol,d.access_tool,d.access_conditions])
   ].join(" ");
@@ -553,11 +554,11 @@ function render() {
   els.list.setAttribute("aria-busy", "false");
   els.empty.hidden = filtered.length > 0;
   els.count.textContent = filtered.length < all.length
-    ? `${filtered.length} de ${all.length} ${all.length === 1 ? "item" : "itens"}`
-    : `${filtered.length} ${filtered.length === 1 ? "item encontrado" : "itens encontrados"}`;
+    ? `${filtered.length} de ${all.length} produtos`
+    : `${filtered.length} ${filtered.length === 1 ? "produto encontrado" : "produtos encontrados"}`;
   const hasMore = shown.length < filtered.length;
   els.resultsMore.hidden = !hasMore;
-  els.shownCount.textContent = hasMore ? `${shown.length} de ${filtered.length} exibidos` : `${shown.length} exibidos`;
+  els.shownCount.textContent = hasMore ? `${shown.length} de ${filtered.length} produtos exibidos` : `${shown.length} produtos exibidos`;
   els.list.querySelectorAll("[data-compare]").forEach(input => input.addEventListener("change", handleCompareChange));
 }
 
