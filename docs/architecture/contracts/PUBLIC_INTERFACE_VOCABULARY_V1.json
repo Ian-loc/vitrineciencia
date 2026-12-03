@@ -219,5 +219,59 @@
     "distributor": "Distribuidor",
     "methodological_responsibility": "Responsável metodológico",
     "other_curated_role": "Outro papel curado"
+  },
+  "product_access_categories": {
+    "status": "current_ui_heuristic_not_authoritative",
+    "labels": {
+      "arquivo": "Download de dados",
+      "api": "API ou acesso programático",
+      "ogc": "Serviços WMS, WFS ou OGC",
+      "gee": "Google Earth Engine",
+      "banco": "Banco de dados",
+      "pagina": "Página de dados",
+      "web": "Catálogo ou visualização na web",
+      "outro": "Outra forma de acesso"
+    },
+    "caution": "Categorias atuais são parcialmente derivadas por regex sobre protocolo e ferramenta. Devem ser tratadas como indicação de mecanismo, não como confirmação de acesso a dados nem como classe A–E."
+  },
+  "product_license_category": {
+    "status": "current_ui_heuristic_not_authoritative",
+    "labels": {
+      "aberta": "Há licença aberta identificada",
+      "outros_termos": "Outros termos ou condições",
+      "nao_informada": "Licença não identificada"
+    },
+    "rule": "A implementação atual agrega textos de todas as DD e classifica como aberta se qualquer texto corresponder a termos abertos.",
+    "required_public_semantics": "Quando as licenças diferirem entre DD, a interface deve apresentar a condição por distribuição. Um filtro agregado deve dizer explicitamente 'possui ao menos uma distribuição com licença aberta'."
+  },
+  "product_format_categories": {
+    "status": "current_ui_heuristic_not_authoritative",
+    "labels": {
+      "geotiff": "GeoTIFF",
+      "csv": "CSV",
+      "shapefile": "Shapefile",
+      "geojson": "GeoJSON",
+      "netcdf": "NetCDF",
+      "parquet": "Parquet",
+      "json": "JSON",
+      "kml": "KML/KMZ",
+      "excel": "Excel",
+      "raster": "Raster",
+      "vetor": "Vetor"
+    },
+    "caution": "A categoria deve ser derivada de formatos documentados nas DD; não substitui o formato específico nem o texto original."
+  },
+  "coverage_categories": {
+    "status": "current_ui_heuristic_requires_review",
+    "values": {
+      "global": "Global",
+      "mg": "Minas Gerais",
+      "eua": "Estados Unidos",
+      "americas": "Américas",
+      "amazonia": "Amazônia",
+      "brasil": "Brasil",
+      "outro": "Outra abrangência"
+    },
+    "caution": "A função atual retorna uma única categoria por texto e usa precedência. Não deve ocultar coberturas múltiplas ou substituir geographic_coverage do produto."
   }
 }
