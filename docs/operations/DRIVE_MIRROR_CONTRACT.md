@@ -13,7 +13,7 @@ Autoridade ativa:
 
 ## Estado vivo
 
-As contagens e o estado operacional corrente não são replicados neste contrato. Para o estado vivo, consultar `docs/PROJECT_STATE.md`, `WORKFLOW_STATUS.md` e as três tabelas canônicas em `data/`.
+As contagens e o estado operacional corrente não são replicados neste contrato. Para o estado vivo, consultar `docs/project/PROJECT_STATE.md`, `docs/project/WORKFLOW_STATUS.md` e as três tabelas canônicas em `data/`.
 
 O workbook legado existente no Drive foi criado em fase anterior e **não deve ser apresentado como cópia corrente da base sem comparação contra um commit explícito da `main`**. Uma divergência do espelho é um problema de sincronização do derivado e não altera a autoridade dos dados canônicos do GitHub.
 
@@ -92,7 +92,7 @@ Comparações datadas e seu escopo ficam em `docs/audits/DRIVE_SYNC_*.md` e `.js
 Uma comparação das três tabelas físicas não certifica automaticamente o espelho
 das autoridades auxiliares do modelo público v2 (rotas, versões e proveniência).
 Documentos administrativos antigos devem ser identificados como históricos quando
-novas cópias de `docs/PROJECT_STATE.md` e `WORKFLOW_STATUS.md` forem disponibilizadas.
+novas cópias de `docs/project/PROJECT_STATE.md` e `docs/project/WORKFLOW_STATUS.md` forem disponibilizadas.
 
 ## Origem histórica
 
