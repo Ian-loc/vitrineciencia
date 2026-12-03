@@ -1,6 +1,16 @@
 # Estado do workflow — Vitrine Ciência
 
-**Atualização:** 16 de novembro de 2026 (`America/Sao_Paulo`)
+**Atualização:** 3 de dezembro de 2026 (`America/Sao_Paulo`)
+
+## Atualização de 03/12/2026 — entrega do novo site
+
+**Repositório reestruturado:** PR #291 integrado à main (e79f107ddf7e1818b02337b8ddc720bbd64ee164). Os gates de validação e QA visual passaram antes do merge. O conteúdo público e o catálogo canônico permaneceram inalterados.
+
+**Fase atual:** arquitetura do novo site. O documento técnico-editorial está em docs/architecture/SITE_ARCHITECTURE.md, na branch docs/site-architecture-2026-12-03. A próxima etapa é auditar os produtos orbitais existentes e reconciliar suas fontes com DR/DP/DD antes de construir páginas e publicar conteúdo científico.
+
+**Sequência de execução:** arquitetura → auditoria de produtos → reconciliação do catálogo → fundação de interface → conteúdo científico → interações → QA → publicação e smoke pós-deploy.
+
+**Automação:** execução recorrente de hora em hora até a verificação do site completo em produção.
 
 ## Autoridade operacional
 
@@ -21,7 +31,7 @@ Runtime corrente: `HEAD` validado de `main`. O checkpoint público 58 anterior a
 
 O marco histórico `VITRINE_STATIC_51_STABLE` continua válido como checkpoint do núcleo 51, mas **não é mais a descrição suficiente do runtime público atual**. O estado público vigente é o catálogo 58 com páginas individuais.
 
-A fase ativa é de **QA/QC e manutenção do catálogo publicado**, combinada ao desenho do modelo v2. A expansão automática/em lote permanece **pausada**; inclusões pontuais exigem instrução humana explícita e gate curatorial.
+A fase ativa é a **entrega do novo site**, começando pela arquitetura técnica e informacional. QA/QC e manutenção do catálogo publicado permanecem requisitos contínuos. A expansão automática/em lote permanece **pausada**; inclusões pontuais exigem instrução humana explícita e gate curatorial.
 
 ## Estado das frentes
 
