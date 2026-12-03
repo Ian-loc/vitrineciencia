@@ -34,6 +34,7 @@ A correção desta branch mantém DR0010 como registro da organização/família
 
 Referências oficiais:
 - [MapBiomas — Cobertura e Uso da Terra, 30 m](https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/cobertura-30m/cobertura/)
+- [MapBiomas — FAQ da rede colaborativa](https://brasil.mapbiomas.org/faq/?tema=rede)
 - [Lançamento da Coleção 11, 12/08/2026](https://brasil.mapbiomas.org/mapbiomas-lanca-colecao-11-de-cobertura-e-uso-da-terra/)
 
 ## 4. Reconciliação necessária para Landsat/USGS
