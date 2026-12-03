@@ -55,6 +55,8 @@ Período, resolução, licença, limitações, documentação e detalhes de prod
 | Fonte associada | `resource_id` + fonte | Link para ficha DR. |
 | Nome do produto | `product_name` | Identidade do produto, não do arquivo/serviço. |
 | Família/tipo | `product_family`, `product_kind` | Distinguir conjunto, série, catálogo e serviço. |
+| Natureza do produto | `primary_or_derived` | Exibir como natureza (primário, derivado, agregador, serviço etc.), não como “origem”. |
+| Escopo do catálogo | `enumeration_scope` | Distinguir portfólio enumerado, detalhamento por família, índice externo e amostra representativa incompleta. |
 | Descrição | `product_description` | Descrever conteúdo científico. |
 | Temas | `research_areas` | Termos para descoberta. |
 | Cobertura geográfica | `geographic_coverage` | Onde cobre. |
@@ -83,7 +85,7 @@ Não criar páginas para cada arquivo, endpoint, formato, asset, cena ou versão
 
 ## 7. Interações e critérios de aceite
 
-Busca por nome/sigla/tema; filtros facetados; expansão progressiva; comparação de dois ou três produtos; links para fichas e rotas verificadas; navegação responsiva, teclado e leitor de tela.
+Busca por nome/sigla/tema; filtros facetados (incluindo natureza do produto, formato/representação e licença/termos de uso); expansão progressiva; comparação de dois ou três produtos; links para fichas e rotas verificadas; navegação responsiva, teclado e leitor de tela.
 
 Não criar chamadas a provedores externos obrigatórias para renderizar cards/fichas. O catálogo estático continua funcional sem API externa.
 
