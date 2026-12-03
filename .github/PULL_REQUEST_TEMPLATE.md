@@ -9,8 +9,14 @@ Descreva a alteração e seu objetivo.
 - [ ] interface pública
 - [ ] documentação
 - [ ] validação ou infraestrutura
+- [ ] arquitetura/estrutura do repositório
+- [ ] navegação ou experiência educativa
 
 > Durante a fase atual de QA/QC, a expansão de fontes, produtos ou distribuições permanece pausada salvo instrução humana explícita.
+
+## Arquitetura e impacto
+
+Explique em qual camada a mudança se encaixa (repositório, build, dados, catálogo, página, navegação ou interação). Informe se altera contratos, rotas, IDs, artefatos derivados ou comportamento público.
 
 ## Evidência e justificativa
 
@@ -36,6 +42,8 @@ Liste os comandos executados e os resultados relevantes.
 - [ ] `python3 scripts/validate_active_documentation.py`
 - [ ] derivados versionados permanecem sincronizados após o rebuild
 - [ ] `python3 scripts/validate_vitrine.py`
+- [ ] `python3 scripts/build_site_artifact.py` gera `_site` sem conteúdo de `archive/`, `migration/`, `candidates/` ou `data/quarantine/`
+- [ ] QA visual/responsivo e smoke pós-deploy executados quando a mudança afeta a interface pública
 - [ ] `python3 scripts/build_site_artifact.py`
 - [ ] `git diff --check`
 
@@ -46,6 +54,7 @@ Liste os comandos executados e os resultados relevantes.
 - [ ] atualizei classificações e contratos vinculados;
 - [ ] não generalizei propriedades de produto para a fonte inteira;
 - [ ] não criei nova fonte/produto/distribuição durante QA/QC sem instrução humana explícita;
+- [ ] não inventei metadados, IDs, resultados, licença ou status de acesso;
 - [ ] registrei a alteração pública no changelog quando aplicável.
 
 ## Publicação
