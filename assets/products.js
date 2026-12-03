@@ -420,7 +420,7 @@ function productCard(product) {
     </header>
     <p class="description product-description" id="${descriptionId}">${esc(product.product_description)}</p>
     <div class="chips product-area-chips" aria-label="Áreas de pesquisa">${areaChips(product)}</div>
-    <dl class="triage-strip" aria-label="Cobertura, período, suporte espacial, resoluções e acesso">
+    <dl class="triage-strip" aria-label="Cobertura, período, suporte ou estrutura espacial, resoluções e acesso">
       <div><dt>Cobertura geográfica</dt><dd>${esc(product.geographic_coverage || "Não informado")}</dd></div>
       <div><dt>Período coberto</dt><dd>${esc(product.temporal_coverage || "Não informado")}</dd></div>
       <div><dt>${esc(spatialSupportLabel(product))}</dt><dd>${esc(product.spatial_support || "Não informado")}</dd></div>
@@ -569,7 +569,7 @@ function renderActiveFilters(f) {
     activeItem("coverage","Cobertura geográfica",f.coverage,els.coverage),
     f.yearStart ? {key:"yearStart",label:`De: ${f.yearStart}`} : null,
     f.yearEnd ? {key:"yearEnd",label:`Até: ${f.yearEnd}`} : null,
-    activeItem("temporal","Resolução temporal",f.temporal,els.temporal), activeItem("support","Suporte espacial",f.support,els.support),
+    activeItem("temporal","Resolução temporal",f.temporal,els.temporal), activeItem("support","Suporte/estrutura espacial",f.support,els.support),
     activeItem("spatial","Resolução espacial",f.spatial,els.spatial), activeItem("access","Acesso",f.access,els.access),
     activeItem("format","Formato ou representação",f.format,els.format), activeItem("free","Download gratuito de dados",f.free,els.free), activeItem("license","Licença/termos de uso",f.license,els.license),
     activeItem("area","Área",f.area,els.area), activeItem("source","Fonte",f.source,els.source), activeItem("kind","Tipo",f.kind,els.kind),
@@ -672,7 +672,7 @@ function renderComparison() {
   const products = [...selected].map(id => all.find(product => product.product_id === id)).filter(Boolean);
   if (products.length < 2) return false;
   const rows = [
-    ["Escopo do catálogo","enumeration"],["Natureza do produto","nature"],["Cobertura geográfica","where"],["Período coberto","when"],["Suporte espacial","support"],["Resolução espacial","spatial"],["Resolução temporal","temporal"],
+    ["Escopo do catálogo","enumeration"],["Natureza do produto","nature"],["Cobertura geográfica","where"],["Período coberto","when"],["Suporte espacial / estrutura do produto","support"],["Resolução espacial","spatial"],["Resolução temporal","temporal"],
     ["Frequência de atualização","update"],["Acesso","access"],["Formatos e representações","formats"],["Fonte associada","source"],
     ["Versão/coleção declarada","version"],["Licença/termos de uso","license"],["Documentação metodológica","methodology"],
     ["Limitações","limitations"],["Verificação da Vitrine em","verified"]
