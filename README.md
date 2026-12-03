@@ -12,7 +12,8 @@ Repositório canônico: https://github.com/Ian-loc/vitrineciencia
 UFLA · Programa de Pós-Graduação em Ecologia Aplicada da UFLA · FAPEMIG.
 
 Aplicação dos logos: [identidade institucional](docs/governance/INSTITUTIONAL_IDENTITY.md).  
-Arquitetura do novo site: [SITE_ARCHITECTURE.md](docs/architecture/SITE_ARCHITECTURE.md).
+Arquitetura do novo site: [SITE_ARCHITECTURE.md](docs/architecture/SITE_ARCHITECTURE.md).  
+Investigações científicas: [índice público](https://ian-loc.github.io/vitrineciencia/investigacoes/) · [investigação de Lavras](https://ian-loc.github.io/vitrineciencia/investigacoes/ilhas-de-calor/).
 
 ## Estado público atual — 3 de dezembro de 2026
 
@@ -46,6 +47,8 @@ A experiência pública segue, em termos funcionais:
 A unidade pública persistente é o **Registro da Vitrine** (`DR####`). Cada registro agrega as informações que a Vitrine conhece sobre um recurso externo, seus produtos, coleções, versões, distribuições, serviços, visualizadores e documentos, sem criar automaticamente uma nova página para cada item técnico.
 
 O contrato público corrente é `schema/public-record-v2.json`. Ele separa explicitamente o **Registro da Vitrine** do **Recurso catalogado** descrito por esse registro. O v1 permanece temporariamente publicado como camada de compatibilidade e regressão.
+
+A experiência pública combina duas rotas: **descobrir dados** no catálogo e **compreender investigações** que relacionam perguntas, fenômenos, evidências e limitações. O índice de investigações (`/investigacoes/`) e o primeiro hub científico (`/investigacoes/ilhas-de-calor/`) já estão publicados. O hub de Lavras apresenta o escopo exploratório e os produtos orbitais confirmados; mapas e resultados derivados ainda não foram publicados, pois aguardam revisão de qualidade e interpretação.
 
 ## Dados e autoridades materiais
 
@@ -92,6 +95,7 @@ O cliente público é deliberadamente simples:
 As superfícies principais são:
 
 - `index.html` — entrada e orientação temática;
+- `investigacoes/` — índice de investigações e hub científico de Lavras;
 - `sources.html` — descoberta dos 59 registros;
 - `products.html` — subconjunto de 18 itens detalhados e 33 distribuições;
 - `/registros/dr####/` — página persistente de cada registro;
