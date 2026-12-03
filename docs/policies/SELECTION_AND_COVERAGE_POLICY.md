@@ -144,6 +144,6 @@ IDs não devem ser reciclados.
 
 Mudanças devem preservar rastreabilidade e, quando possível, redirecionamento ou relação explícita entre estados.
 
-Estado factual: `docs/PROJECT_STATE.md`.  
-Execução: `WORKFLOW_STATUS.md`.  
-Plano de evolução: `docs/WEB_API_EVOLUTION_PLAN.md`.
+Estado factual: `docs/project/PROJECT_STATE.md`.  
+Execução: `docs/project/WORKFLOW_STATUS.md`.  
+Plano de evolução: `docs/architecture/web/WEB_API_EVOLUTION_PLAN.md`.
