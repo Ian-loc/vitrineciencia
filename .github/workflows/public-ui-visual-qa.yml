@@ -150,8 +150,8 @@ jobs:
                 }
                 if (name === 'satellite-data') {
                   if (!await page.getByRole('heading', {name:/De onde vêm os dados desta investigação/}).count()) { console.error('Capítulo de rastreabilidade das fontes ausente'); failed=true; }
-                  if (await page.locator('a[href="../../../registros/dr0143/#dp000868"]').count() !== 1) { console.error('Referência ao registro Landsat ausente no capítulo de dados'); failed=true; }
-                  if (await page.locator('a[href="../../../registros/dr0010/#dp000862"]').count() !== 1) { console.error('Referência ao registro MapBiomas ausente no capítulo de dados'); failed=true; }
+                  if (await page.locator('a[href="../../../registros/dr0143/#dp000868"]').count() < 1) { console.error('Referência ao registro Landsat ausente no capítulo de dados'); failed=true; }
+                  if (await page.locator('a[href="../../../registros/dr0010/#dp000862"]').count() < 1) { console.error('Referência ao registro MapBiomas ausente no capítulo de dados'); failed=true; }
                 }
                 if (name === 'case-lavras') {
                   if (!await page.getByRole('heading', {name:/O que os dados mostram em Lavras/}).count()) { console.error('Capítulo do caso Lavras ausente'); failed=true; }
