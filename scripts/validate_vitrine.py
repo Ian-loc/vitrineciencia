@@ -38,15 +38,14 @@ REQUIRED_IDS = {
         "produtos", "product-search", "product-q", "product-filters", "product-theme", "product-coverage",
         "product-year-start", "product-year-end", "product-temporal", "product-support", "product-spatial",
         "product-access", "product-format", "product-free", "product-license", "product-area", "product-source",
-        "product-kind", "product-auth", "product-status", "product-origin", "product-brazil", "product-sort",
+        "product-kind", "product-technology", "product-auth", "product-status", "product-origin", "product-brazil", "product-sort",
         "product-clear", "product-list", "product-count", "product-results-more", "product-show-more",
         "product-shown-count", "product-scope", "product-advanced-filters", "interpreted-query", "compare-bar", "compare-dialog"
     },
     "sources.html": {
         "conteudo", "catalogo", "hero-search", "q", "source-theme-shortcut", "source-theme-status", "filters",
         "scope", "area", "brazil", "download", "programmatic", "coverage", "information", "access-role", "format",
-        "evidence", "sort", "clear", "list", "count", "results-more", "show-more", "shown-count",
-        "dados-aplicados", "priority-applied-status", "priority-applied-list"
+        "evidence", "technology", "sort", "clear", "list", "count", "results-more", "show-more", "shown-count"
     },
     "analytics.html": {"analise", "summary", "chart-areas", "chart-download", "chart-programmatic", "chart-brazil", "chart-evidence", "chart-formats", "chart-visualizations"},
     "analytics-products.html": {"analise-produtos", "product-summary", "product-chart-areas", "product-chart-kinds", "product-chart-brazil", "product-chart-temporal", "product-chart-support", "product-chart-formats", "product-chart-access"},
@@ -124,9 +123,9 @@ def load_json(relative_path: str):
 
 def validate_counts() -> None:
     live = {
-        "data/data_resources.csv": 59,
-        "data/data_products.csv": 18,
-        "data/product_distributions.csv": 33,
+        "data/data_resources.csv": 64,
+        "data/data_products.csv": 25,
+        "data/product_distributions.csv": 41,
     }
     for filename, expected in live.items():
         found = csv_rows(filename)
@@ -147,10 +146,10 @@ def validate_counts() -> None:
 def validate_post_core_access_audit() -> None:
     payload = load_json("data/post_core_access_audit.json")
     records = payload.get("records") or []
-    expected = {"DR0136": "E", "DR0137": "A", "DR0138": "D", "DR0139": "D", "DR0140": "B", "DR0141": "D", "DR0142": "D", "DR0143": "B"}
+    expected = {"DR0136": "E", "DR0137": "A", "DR0138": "D", "DR0139": "D", "DR0140": "B", "DR0141": "D", "DR0142": "D", "DR0143": "B", "DR0144": "E", "DR0145": "B", "DR0146": "D", "DR0147": "B", "DR0148": "B"}
     actual = {item.get("resource_id"): item.get("access_role") for item in records}
-    if len(records) != 8 or actual != expected:
-        fail("post_core_access_audit.json: identificadores e funções A/E/D divergentes")
+    if len(records) != 13 or actual != expected:
+        fail("post_core_access_audit.json: identificadores e funções A–E divergentes")
     if any(not item.get("reason") or not item.get("source_last_verified") for item in records):
         fail("post_core_access_audit.json: ausência de justificativa/data")
 
@@ -182,6 +181,11 @@ def validate_applied_priority() -> None:
     joined = " ".join(str(item.get("platform") or "") for item in items)
     if any(token not in joined for token in required_platform_tokens):
         fail("applied_priority_gate.json: plataforma obrigatória ausente")
+    expected_products = {"AdaptaBrasil":("DR0003","DP000869"),"MapBiomas":("DR0010","DP000870"),"IEDE":("DR0144","DP000871"),"BDMG":("DR0145","DP000872"),"SICAR":("DR0146","DP000873"),"SIGEF":("DR0147","DP000874"),"IBGE":("DR0148","DP000875")}
+    for token,(resource_id,product_id) in expected_products.items():
+        item = next((entry for entry in items if token in str(entry.get("platform") or "")),None)
+        if not item or item.get("resource_id") != resource_id or item.get("product_id") != product_id:
+            fail(f"applied_priority_gate.json: promoção canônica ausente ou divergente para {token}")
     for item in items:
         if item.get("access_role") not in ACCESS_ROLES:
             fail(f"applied_priority_gate.json: papel de acesso inválido em {item.get('gate')}")
@@ -229,14 +233,15 @@ def validate_page(filename: str) -> None:
         if not any(item.get("type") == "search" and item.get("id") == "home-q" and "hidden" not in item for item in parser.inputs): fail("index.html: campo de busca livre ausente")
         if "home-all-sources" not in content: fail("index.html: contador de acesso ao catálogo completo ausente")
     elif filename == "sources.html":
-        for asset in ("assets/static-catalog-51.js", "assets/source-discovery-v2.js", "assets/applied-priority.js"):
+        for asset in ("assets/static-catalog-51.js", "assets/source-discovery-v2.js", "assets/discovery-vocabulary.js"):
             if asset not in content: fail(f"sources.html: controlador ausente: {asset}")
         if "source-theme-shortcut" not in content: fail("sources.html: filtro temático controlado ausente")
         if not any(item.get("type") == "search" and item.get("id") == "q" and "hidden" not in item for item in parser.inputs): fail("sources.html: campo de busca livre ausente")
     elif filename == "products.html":
         if not any(item.get("type") == "search" and item.get("id") == "product-q" and "hidden" not in item for item in parser.inputs): fail("products.html: campo de busca livre ausente")
-        if "assets/products.js" not in content: fail("products.html: controlador canônico ausente")
-        if 'id="product-scope"' not in content: fail("products.html: escopo e origens do subconjunto detalhado devem estar explícitos")
+        if "assets/products.js" not in content or "assets/discovery-vocabulary.js" not in content: fail("products.html: controlador ou vocabulário compartilhado ausente")
+        if 'id="product-technology"' not in content: fail("products.html: dimensão de tecnologia/infraestrutura ausente")
+        if 'id="product-scope"' not in content: fail("products.html: escopo parcial do catálogo deve estar explícito")
 
 
 def validate_identity() -> None:
@@ -255,21 +260,25 @@ def validate_functional_contracts() -> None:
     guardrails = (ROOT / "assets/discovery-guardrails.js").read_text(encoding="utf-8")
     theme = (ROOT / "assets/static-catalog-51.js").read_text(encoding="utf-8")
     discovery = (ROOT / "assets/source-discovery-v2.js").read_text(encoding="utf-8")
-    priority = (ROOT / "assets/applied-priority.js").read_text(encoding="utf-8")
+    vocabulary = (ROOT / "assets/discovery-vocabulary.js").read_text(encoding="utf-8")
     if "const PAGE_SIZE = 12;" not in app or "filtered.slice(0, visibleCount)" not in app: fail("assets/app.js: divulgação progressiva ausente")
     if "recordUrl" not in app or "Ver ficha da fonte" not in app: fail("assets/app.js: navegação principal para páginas individuais de registro ausente")
     for legacy in ("card-details", "detail-groups", "status-grid"):
         if legacy in app: fail(f"assets/app.js: ficha técnica redundante ainda gerada nos cards: {legacy}")
-    for token in ("const PAGE_SIZE = 18;", "THEME_GROUPS", "productAccessCategories", "parseQuery"):
+    for token in ("const PAGE_SIZE = 18;", "THEME_GROUPS", "TECHNOLOGY_GROUPS", "productAccessCategories", "parseQuery", "product-technology"):
         if token not in products: fail(f"assets/products.js: contrato ausente: {token}")
     for token in ("Dados / download", "access-review-note"):
         if token not in guardrails: fail(f"discovery-guardrails.js: semântica de acesso ausente: {token}")
-    for token in ("source-theme-shortcut", "URLSearchParams", "sources.html"):
+    for token in ("source-theme-shortcut", "URLSearchParams", "sources.html", "VitrineDiscoveryVocabulary"):
         if token not in theme: fail(f"static-catalog-51.js: contrato temático ausente: {token}")
-    for token in ("information", "access-role", "data/access_routes.json", "discovery-facts", "Como acessar", "Responsável: "):
+    for token in ("phenomena", "technologies", "classificationPrinciple"):
+        if token not in vocabulary: fail(f"discovery-vocabulary.js: dimensão controlada ausente: {token}")
+    for token in ("information", "access-role", "technology", "data/access_routes.json", "data/data_products.json", "source-products-summary", "Como acessar", "Responsável: "):
         if token not in discovery: fail(f"source-discovery-v2.js: contrato de descoberta ausente: {token}")
-    for token in ("applied_priority_gate.json", "priority-applied-list", "VitrinePublicAccess"):
-        if token not in priority: fail(f"applied-priority.js: contrato aplicado ausente: {token}")
+    if "applied_priority_gate.json" in (ROOT / "assets/home.js").read_text(encoding="utf-8"):
+        fail("home.js: o gate editorial não deve alimentar componentes da interface pública")
+    if "vitrine:sources-filtered" not in app or "technology" not in app:
+        fail("app.js: filtros derivados de fonte não estão integrados ao controlador principal")
 
 
 def validate_required_assets() -> None:
@@ -279,7 +288,7 @@ def validate_required_assets() -> None:
         "assets/discovery-guardrails.css", "assets/app.js", "assets/ptbr.js", "assets/products.js", "assets/home.js",
         "assets/navigation.js", "assets/analytics.js", "assets/analytics-products.js", "assets/export-selective.js",
         "assets/source-comparison.js", "assets/discovery-guardrails.js", "assets/static-catalog-51.js",
-        "assets/source-discovery-v2.js", "assets/applied-priority.js",
+        "assets/source-discovery-v2.js", "assets/discovery-vocabulary.js",
         "data/data_resources.csv", "data/data_resources.json", "data/data_products.csv", "data/data_products.json",
         "investigacoes/index.html", "investigacoes/ilhas-de-calor/index.html", "investigacoes/ilhas-de-calor/fenomeno/index.html", "investigacoes/ilhas-de-calor/dados-orbitais/index.html", "investigacoes/ilhas-de-calor/caso-lavras/index.html",
         "data/product_distributions.csv", "data/brazil_scope_priorities.json", "data/static_core_51_access_audit.json",
@@ -297,4 +306,4 @@ for page in PUBLIC_PAGES: validate_page(page)
 validate_identity()
 validate_functional_contracts()
 validate_required_assets()
-print("OK: Vitrine validada — 59 registros públicos (51 do núcleo preservados + 8 pós-core), 18 produtos, 33 distribuições; A–E 51/51 no núcleo e gate P1–P6")
+print("OK: Vitrine validada — 64 registros públicos (51 do núcleo preservados + 13 pós-core), 25 produtos, 41 distribuições; A–E 51/51 no núcleo e gate P1–P6 promovido ao catálogo")
