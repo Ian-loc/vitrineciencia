@@ -19,6 +19,17 @@
 
 A presença de texto em `version_or_collection` não significa que exista um objeto formal em `offering_versions.json`. A interface deve preservar essa distinção e não fabricar IDs ou datas.
 
+### Escopo do catálogo
+
+| Valor canônico | Rótulo público | Significado |
+|---|---|---|
+| `complete` | Portfólio relevante enumerado | O portfólio relevante foi enumerado. |
+| `family_level` | Detalhamento por família | O catálogo caracteriza a família, não necessariamente cada instância. |
+| `external_index` | Índice externo | O catálogo completo permanece no provedor externo. |
+| `representative_sample` | Amostra representativa (incompleta) | A representação é explicitamente incompleta. |
+
+O escopo do catálogo descreve o grau de enumeração do portfólio representado pela Vitrine; não é sinônimo da completude científica do dataset.
+
 ## 2. Cobertura e escala
 
 | Rótulo preferido | Campo canônico | Definição |
@@ -30,7 +41,7 @@ A presença de texto em `version_or_collection` não significa que exista um obj
 | Resolução temporal | `temporal_resolution` | Granularidade temporal da observação/produto. |
 | Frequência de atualização | `update_frequency` | Política/periodicidade de atualização ou publicação. |
 
-Não usar “Escala” como substituto de suporte, resolução espacial e resolução temporal. Não inferir resolução a partir de zoom, tamanho de tela ou grade de exportação sem evidência.
+Não usar “Escala” como substituto de suporte, resolução espacial e resolução temporal. Não inferir resolução a partir de zoom, tamanho de tela ou grade de exportação sem evidência. Em catálogos e serviços, `spatial_support` pode descrever a estrutura de camadas/coleções, e não uma unidade de observação; não apresentar esses valores como suporte espacial de um dado sem curadoria.
 
 ## 3. Responsabilidade e proveniência
 
@@ -69,7 +80,7 @@ Não transformar cadeias institucionais em agentes ou papéis por inferência. O
 | `misto` | Misto |
 | `desconhecido` | Não confirmado |
 
-“Primário” não significa necessariamente “produtor original”. A atribuição de produtor é relação de proveniência separada.
+“Primário” não significa necessariamente “produtor original”. A atribuição de produtor é relação de proveniência separada. Na interface, o campo `primary_or_derived` é rotulado como **Natureza do produto**, pois também inclui agregador e serviço.
 
 ## 6. Acesso e disponibilidade
 
@@ -79,9 +90,10 @@ Não transformar cadeias institucionais em agentes ou papéis por inferência. O
 | `programmatic_access` | Acesso programático | Capacidade automatizada; não significa que toda API seja aberta. |
 | `authentication_required` | Exige conta ou credencial | “Parcial” permanece quando depende da rota/produto. |
 | `access_conditions` | Condições de acesso | Não misturar classe controlada com nota operacional longa. |
-| `format` | Formato | Formato concreto da distribuição, não tipo de produto. |
-| `access_protocol` | Protocolo de acesso | HTTP(S), REST, OGC etc.; não é formato de arquivo. |
-| `access_tool` | Ferramenta de acesso | Navegador, cliente, plataforma ou software, quando verificado. |
+| `license` | Licença/termos de uso | Distinguir licença formal do dataset, termos da plataforma/provedor, exigência de atribuição e ausência de informação. |
+| `format` | Formato ou representação | Saída/representação concreta da distribuição: arquivo, serviço, visualização, metadados, coleção ou código. Não presumir que toda distribuição seja arquivo baixável. |
+| `access_protocol` | Protocolo/canal de acesso | HTTP(S), REST, OGC etc. A plataforma/provedor (Earth Engine, EarthExplorer, GitHub) e a ferramenta usada devem permanecer identificáveis em campos próprios; valores mistos precisam de curadoria. |
+| `access_tool` | Ferramenta de acesso | Navegador, cliente ou software utilizado, quando verificado. Não substituir protocolo ou formato. |
 
 Disponibilidade: `sim` → Sim; `parcial` → Parcial; `não` → Não; `desconhecido` → Não confirmado; `não se aplica` → Não se aplica. Não converter vazio, desconhecido ou não documentado em “Não”.
 
