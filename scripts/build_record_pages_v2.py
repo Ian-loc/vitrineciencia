@@ -343,7 +343,7 @@ def render_record_page(record: dict) -> str:
     )
     compare_link = (
         f'<p><a href="../../products.html?source={quote(title)}">'
-        f'{"Comparar itens desta fonte" if len(offerings) > 1 else "Ver na busca de dados detalhados"} →</a></p>'
+        f'{"Comparar produtos desta fonte" if len(offerings) > 1 else "Ver produtos de dados"} →</a></p>'
         if offerings else ""
     )
 
@@ -463,9 +463,9 @@ def render_record_page(record: dict) -> str:
 </section>
 
 <section class="record-section" id="proveniencia-referencias">
-<h2>Responsáveis, licenças e referências</h2>
+<h2>Proveniência, licenças e referências</h2>
 <div class="record-grid">
-{fact("Instituição ou organização responsável", responsible)}
+{fact("Responsabilidade declarada", responsible)}
 {fact("Natureza institucional", resource.get("institutional_status"))}
 </div>
 {provenance_note}
