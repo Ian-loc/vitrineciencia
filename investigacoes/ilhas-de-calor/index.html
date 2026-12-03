@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Visão geral da investigação exploratória sobre temperatura da superfície e cobertura da terra em Lavras, MG.">
+<meta name="description" content="Entenda como a cobertura da paisagem se relaciona com os padrões de temperatura da superfície em Lavras e o que as evidências disponíveis permitem concluir.">
 <link rel="canonical" href="https://ian-loc.github.io/vitrineciencia/investigacoes/ilhas-de-calor/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vitrine Ciência">
-<meta property="og:title" content="Temperatura da superfície em Lavras · Vitrine Ciência">
-<meta property="og:description" content="Investigação exploratória com Landsat 8/9 e MapBiomas sobre padrões térmicos e cobertura da terra em Lavras.">
+<meta property="og:title" content="Padrões de temperatura da superfície em Lavras">
+<meta property="og:description" content="Entenda como a cobertura da paisagem se relaciona com os padrões de temperatura da superfície em Lavras e o que as evidências disponíveis permitem concluir.">
 <meta property="og:url" content="https://ian-loc.github.io/vitrineciencia/investigacoes/ilhas-de-calor/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Temperatura da superfície em Lavras · Vitrine Ciência">
-<meta name="twitter:description" content="Investigação exploratória com dados orbitais em Lavras, MG.">
+<meta name="twitter:title" content="Padrões de temperatura da superfície em Lavras">
+<meta name="twitter:description" content="Entenda como a cobertura da paisagem se relaciona com os padrões de temperatura da superfície em Lavras e o que as evidências disponíveis permitem concluir.">
 <meta name="theme-color" content="#183b54">
 <meta name="color-scheme" content="light">
-<title>Temperatura da superfície em Lavras · Vitrine Ciência</title>
+<title>Padrões de temperatura da superfície em Lavras · Vitrine Ciência</title>
 <link rel="stylesheet" href="../../assets/style.css">
 <link rel="stylesheet" href="../../assets/accessibility.css">
 <link rel="stylesheet" href="../../assets/visual-refinement.css">
@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="../../assets/print.css" media="print">
 <link rel="stylesheet" href="../../assets/institutional-support.css?v=20261203">
 <link rel="stylesheet" href="../../assets/thermal-editorial.css" media="screen">
+  <link rel="stylesheet" href="../../assets/investigation-story.css" media="screen">
 </head>
 <body class="investigations-page">
 <a class="skip" href="#ilhas-calor-main">Ir ao conteúdo</a>
@@ -43,82 +44,58 @@
 <header class="investigation-hero">
   <div class="investigation-container">
     <p class="investigation-breadcrumbs"><a href="../../index.html">Início</a> <span aria-hidden="true">/</span> <a href="../">Investigações</a> <span aria-hidden="true">/</span> Lavras</p>
-    <p class="eyebrow">Investigação orbital · Lavras, Minas Gerais</p>
-    <h1>Ilhas de calor superficiais em Lavras</h1>
-    <p class="lead">Como os padrões de temperatura da superfície se distribuem no território municipal e como podem ser interpretados em conjunto com a cobertura e o uso da terra?</p>
+    <p class="eyebrow">Investigação científica · Lavras, Minas Gerais</p>
+    <h1>Padrões de temperatura da superfície em Lavras</h1>
+    <p class="lead">Como a cobertura da paisagem se relaciona com a distribuição espacial da temperatura da superfície?</p>
   </div>
 </header>
 <main id="ilhas-calor-main" class="investigation-container investigation-main">
-  <nav class="investigation-chapter-nav" aria-label="Percurso da investigação">
+<nav class="investigation-chapter-nav" aria-label="Percurso da investigação">
   <a href="../../investigacoes/ilhas-de-calor/" aria-current="page"><span>01</span> Visão geral</a>
-  <a href="../../investigacoes/ilhas-de-calor/fenomeno/" ><span>02</span> O fenômeno</a>
-  <a href="../../investigacoes/ilhas-de-calor/dados-orbitais/" ><span>03</span> Dados orbitais</a>
-  <a href="../../investigacoes/ilhas-de-calor/caso-lavras/" ><span>04</span> Caso Lavras</a>
+  <a href="../../investigacoes/ilhas-de-calor/fenomeno/"><span>02</span> O fenômeno</a>
+  <a href="../../investigacoes/ilhas-de-calor/dados-orbitais/"><span>03</span> Fontes de evidência</a>
+  <a href="../../investigacoes/ilhas-de-calor/caso-lavras/"><span>04</span> Lavras: evidências</a>
 </nav>
-  <section class="investigation-intro" aria-labelledby="scope-heading">
-    <p class="eyebrow">Pergunta e escopo</p>
-    <h2 id="scope-heading">Uma análise exploratória em escala municipal</h2>
-    <p>Esta investigação descreve padrões espaciais de temperatura da superfície terrestre e os contextualiza pela composição da cobertura e do uso da terra em Lavras (MG). A primeira versão se concentra em dados orbitais efetivamente processados na execução V3: Landsat 8/9 Surface Temperature e MapBiomas Coleção 11.</p>
-    <p>O escopo atual não corresponde a uma estimativa validada de intensidade de ilha de calor superficial (SUHII). A auditoria não encontrou, até aqui, evidência suficiente para uma comparação térmica robusta entre áreas de 1 ha, inferência em escala de parcela ou comparação radiométrica com voos de drone.</p>
-  </section>
-
-
-  <section aria-labelledby="products-confirmed-heading">
-    <div class="investigation-section-heading">
-      <div><p class="eyebrow">Base de evidências</p><h2 id="products-confirmed-heading">Produtos orbitais confirmados</h2></div>
-      <p>Os produtos abaixo constam da execução V3 e têm papéis científicos distintos.</p>
-    </div>
-    <div class="investigation-product-grid" id="produtos-confirmados">
-      <article class="investigation-product">
-        <p class="investigation-product-kicker">Observação térmica orbital</p>
-        <h3>Landsat 8/9 Collection 2 Level-2 Surface Temperature</h3>
-        <p>Mediana sazonal de abril a julho de 2026. A variável é temperatura da superfície terrestre, não temperatura do ar.</p>
-        <dl class="investigation-facts">
-          <div><dt>Suporte térmico efetivo informado</dt><dd>100 m</dd></div>
-          <div><dt>Grade de análise/exportação</dt><dd>100 m</dd></div>
-          <div><dt>Cobertura municipal válida</dt><dd>Aproximadamente 74,2%</dd></div>
-          <div><dt>Grade de entrega do produto Level-2</dt><dd>30 m; não equivale ao suporte térmico efetivo</dd></div>
-        </dl>
-        <p class="investigation-caution">A máscara NoData é preservada. Áreas sem observação válida não representam temperatura zero e não devem receber valores interpolados sem procedimento explícito.</p>
-        <a class="investigation-record-link" href="../../registros/dr0143/#dp000868">Consultar a ficha USGS/Landsat na Vitrine <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="investigation-product">
-        <p class="investigation-product-kicker">Contexto de cobertura e uso da terra</p>
-        <h3>MapBiomas Cobertura e Uso da Terra, Coleção 11</h3>
-        <p>Mapa temático de 2025, com grade de 30 m, utilizado para contextualizar a composição da paisagem. Não é uma medição térmica.</p>
-        <dl class="investigation-facts">
-          <div><dt>Ano de referência</dt><dd>2025</dd></div>
-          <div><dt>Grade espacial</dt><dd>30 m</dd></div>
-          <div><dt>Papel na investigação</dt><dd>Contexto de cobertura e uso da terra</dd></div>
-        </dl>
-        <a class="investigation-record-link" href="../../registros/dr0010/#dp000862">Consultar a ficha MapBiomas na Vitrine <span aria-hidden="true">→</span></a>
-      </article>
-    </div>
-  </section>
-
-  <section class="investigation-support" aria-labelledby="support-heading">
-    <p class="eyebrow">Qualidade e suporte</p>
-    <h2 id="support-heading">Camadas auxiliares não são novas temperaturas</h2>
-    <p><strong>ST_QA</strong> acompanha a qualidade/incerteza associada à banda térmica. <strong>NOBS</strong> informa o número de observações válidas. Ambas ajudam a avaliar a confiabilidade e o suporte da análise; não devem ser interpretadas como variáveis de temperatura nem cadastradas como produtos térmicos independentes.</p>
-  </section>
-
-  <section aria-labelledby="limits-heading">
-    <div class="investigation-section-heading">
-      <div><p class="eyebrow">Limites de interpretação</p><h2 id="limits-heading">O que os dados permitem — e o que não permitem</h2></div>
-      <p>As limitações fazem parte do resultado científico e precisam acompanhar mapas, gráficos e comparações.</p>
-    </div>
-    <div class="investigation-limits" id="limites-interpretacao">
-      <article><h3>Escala das áreas de 1 ha</h3><p>O produto térmico apresenta no máximo um pixel válido por parcela e pelo menos uma parcela sem pixel válido. Esses valores não representam médias térmicas robustas do hectare.</p></article>
-      <article><h3>Perfis radiais</h3><p>As faixas de 100 m até 1.000 m são descritivas, têm suporte espacial limitado e incluem sobreposições. Não são réplicas independentes; a unidade amostral continua sendo a área.</p></article>
-      <article><h3>Ilha de calor superficial</h3><p>Não apresentar SUHII validada nem atribuir diferenças térmicas a efeitos causais da vegetação ou urbanização sem referência não urbana comparável, controle de qualidade e desenho analítico adequado.</p></article>
-      <article><h3>Comparação com drones</h3><p>Não comparar diretamente a mediana sazonal orbital com temperaturas de voos realizados em horários e condições de aquisição diferentes. Essa comparação exige validação radiométrica e temporal específica.</p></article>
-    </div>
-  </section>
-
-  <aside class="investigation-note" aria-label="Estado editorial da investigação">
-    <strong>Sobre esta primeira versão</strong>
-    <p>O capítulo <a href="./caso-lavras/#mapa-temperatura">Caso Lavras</a> apresenta o mapa de temperatura da superfície Landsat, com as áreas sem observação, e o mapa de cobertura e uso da terra MapBiomas.</p>
-  </aside>
+<section class="investigation-intro story-intro" aria-labelledby="scope-heading">
+  <p class="eyebrow">A pergunta científica</p>
+  <h2 id="scope-heading">Como a cobertura da paisagem se relaciona com a temperatura da superfície?</h2>
+  <p>Superfícies urbanas, vegetadas, agrícolas e expostas recebem, refletem, armazenam e liberam energia de maneiras diferentes. Essas diferenças ajudam a explicar por que a temperatura da superfície varia de um lugar para outro e ao longo do tempo.</p>
+  <p>Esta investigação examina a distribuição espacial da temperatura da superfície em Lavras (MG) e a interpreta em conjunto com informações sobre a cobertura e o uso da terra. O objetivo é compreender os padrões observados, identificar o que as evidências permitem afirmar e deixar explícito o que ainda precisa ser investigado.</p>
+</section>
+<section class="story-question-grid" aria-label="Perguntas que orientam a investigação">
+  <article><p class="story-card-kicker">O fenômeno</p><h3>Por que algumas superfícies aquecem mais?</h3><p>Vegetação, água, solo e materiais construídos diferem na reflexão da radiação, na evaporação e no armazenamento de energia.</p></article>
+  <article><p class="story-card-kicker">A paisagem</p><h3>Onde os padrões térmicos se distribuem?</h3><p>Mapas de temperatura da superfície permitem localizar contrastes e observar como eles se organizam no território.</p></article>
+  <article><p class="story-card-kicker">A evidência</p><h3>O que sustenta uma interpretação?</h3><p>Temperatura observada, cobertura da terra, período, suporte espacial e ausência de dados precisam ser considerados em conjunto.</p></article>
+</section>
+<section class="story-evidence-bridge" aria-labelledby="evidence-bridge-heading">
+  <div class="investigation-section-heading"><div><p class="eyebrow">Evidências disponíveis</p><h2 id="evidence-bridge-heading">Duas fontes complementares, duas informações diferentes</h2></div><p>Uma descreve a resposta térmica da superfície; a outra caracteriza a paisagem onde essa resposta ocorre.</p></div>
+  <div class="story-evidence-grid">
+    <article class="story-evidence-card"><p class="story-card-kicker">Temperatura da superfície</p><h3>Landsat 8/9</h3><p>Fornece estimativas radiométricas da temperatura da superfície terrestre. Na análise de Lavras, a composição representa o período de abril a julho de 2026.</p><a class="story-link" href="../../registros/dr0143/#dp000868">Conheça a fonte Landsat</a></article>
+    <article class="story-evidence-card"><p class="story-card-kicker">Cobertura e uso da terra</p><h3>MapBiomas — Coleção 11</h3><p>Descreve as classes de cobertura e uso da terra em 2025. Ajuda a caracterizar os contextos da paisagem, mas não mede temperatura.</p><a class="story-link" href="../../registros/dr0010/#dp000862">Conheça a fonte MapBiomas</a></article>
+  </div>
+  <div class="story-stat-strip" aria-label="Características relevantes das evidências atuais">
+    <div><strong>74,23%</strong><span>do recorte municipal tem observação térmica válida</span></div>
+    <div><strong>100 m</strong><span>suporte espacial efetivo adotado para a temperatura</span></div>
+    <div><strong>2025</strong><span>ano de referência da cobertura da terra</span></div>
+  </div>
+</section>
+<section class="story-boundary" aria-labelledby="scope-limits-heading">
+  <p class="eyebrow">Interpretação responsável</p><h2 id="scope-limits-heading">O que esta investigação ainda não demonstra</h2>
+  <ul>
+    <li>Uma intensidade validada de ilha de calor superficial: isso exige um contraste explicitamente definido com uma referência não urbana comparável.</li>
+    <li>Temperatura do ar, exposição humana ou conforto térmico: o dado Landsat representa a temperatura radiométrica da superfície.</li>
+    <li>Um efeito causal da vegetação ou de qualquer classe de cobertura sobre a temperatura: a associação precisa ser testada com análise apropriada.</li>
+    <li>Uma temperatura média representativa de cada parcela de 1 ha: o suporte térmico disponível não sustenta essa interpretação.</li>
+  </ul>
+</section>
+<section class="story-path" aria-labelledby="path-heading">
+  <div class="investigation-section-heading"><div><p class="eyebrow">Percurso científico</p><h2 id="path-heading">Explore a investigação</h2></div><p>Comece pelo mecanismo físico, conheça as evidências e depois examine o que os mapas mostram em Lavras.</p></div>
+  <div class="story-path-grid">
+    <a href="fenomeno/"><span>02 · Compreender</span><strong>Como surge o aquecimento diferencial?</strong><small>Mecanismos físicos, vegetação, água e estrutura urbana</small></a>
+    <a href="dados-orbitais/"><span>03 · Conhecer as evidências</span><strong>O que cada fonte permite observar?</strong><small>Temperatura da superfície e contexto da paisagem</small></a>
+    <a href="caso-lavras/"><span>04 · Examinar o caso</span><strong>O que os dados mostram em Lavras?</strong><small>Mapas, padrões observados e limites das conclusões</small></a>
+  </div>
+</section>
 </main>
 <footer class="wrap">
   <p><strong>Vitrine Ciência</strong> · <a href="../../index.html">Início</a> · <a href="../">Investigações</a> · <a href="../../sources.html">Explorar dados</a> · <a href="../../products.html">Dados detalhados</a> · <a href="../../about.html">Sobre a Vitrine</a></p>
