@@ -136,6 +136,19 @@ def expect_value(row: dict[str, str], field: str, expected: str, label: str) -> 
         fail(f"{label}: {field}={actual!r}; esperado={expected!r}")
 
 
+def joined_values(values: list[str], split_tokens: bool = False) -> str:
+    output: list[str] = []
+    seen: set[str] = set()
+    for value in values:
+        parts = (value or "").split("|") if split_tokens else [value or ""]
+        for part in parts:
+            item = part.strip()
+            if item and item not in seen:
+                seen.add(item)
+                output.append(item)
+    return " | ".join(output)
+
+
 for resource_id, source in source_by_id.items():
     label = f"DR {resource_id}"
     row = matrix_by_key.get(("source", resource_id))
@@ -166,6 +179,23 @@ for resource_id, source in source_by_id.items():
     expect_count(row, "linked_distributions_count", len(linked_distributions), label)
     expect_count(row, "version_count", len(linked_versions), label)
     expect_count(row, "access_route_count", len(source_routes), label)
+    for field, canonical_field in {
+        "name": "resource_name",
+        "homepage_url": "homepage_url",
+        "data_access_url": "data_access_url",
+        "access_documentation_url": "access_documentation_url",
+        "format": "data_formats",
+        "access_protocol": "access_protocols",
+        "free_download": "free_download",
+        "authentication_required": "authentication_required",
+        "access_conditions": "access_conditions",
+        "license": "license",
+        "academic_evidence_type": "academic_evidence_type",
+        "academic_evidence_url": "academic_evidence_url",
+        "academic_evidence_note": "academic_evidence_note",
+        "last_verified": "last_verified",
+    }.items():
+        expect_value(row, field, source.get(canonical_field, ""), label)
     expect_value(row, "last_verified", source["last_verified"], label)
 
 for product_id, product in product_by_id.items():
@@ -187,6 +217,42 @@ for product_id, product in product_by_id.items():
     expect_count(row, "linked_distributions_count", len(linked_distributions), label)
     expect_count(row, "version_count", len(linked_versions), label)
     expect_count(row, "access_route_count", len(product_routes), label)
+    for field, canonical_field in {
+        "name": "product_name",
+        "kind_or_route_type": "product_kind",
+        "geographic_coverage": "geographic_coverage",
+        "spatial_support": "spatial_support",
+        "spatial_resolution": "spatial_resolution",
+        "temporal_coverage": "temporal_coverage",
+        "temporal_resolution": "temporal_resolution",
+        "update_frequency": "update_frequency",
+        "version_or_collection": "version_or_collection",
+        "product_page_url": "product_page_url",
+        "methodology_url": "methodology_url",
+        "access_url": "product_page_url",
+        "last_verified": "last_verified",
+    }.items():
+        expect_value(row, field, product.get(canonical_field, ""), label)
+    source = source_by_id[resource_id]
+    expect_value(row, "homepage_url", source.get("homepage_url", ""), label)
+    expect_value(row, "data_access_url", source.get("data_access_url", ""), label)
+    linked_access = distributions_by_product[product_id]
+    for field, canonical_field in {
+        "format": "format",
+        "access_protocol": "access_protocol",
+        "access_tool": "access_tool",
+        "free_download": "free_download",
+        "authentication_required": "authentication_required",
+        "access_conditions": "access_conditions",
+        "license": "license",
+        "subset_support": "subset_support",
+    }.items():
+        expect_value(
+            row,
+            field,
+            joined_values([item.get(canonical_field, "") for item in linked_access], split_tokens=True),
+            label,
+        )
     expect_value(row, "last_verified", product["last_verified"], label)
 
 for distribution_id, distribution in distribution_by_id.items():
@@ -210,6 +276,23 @@ for distribution_id, distribution in distribution_by_id.items():
     expect_ids(row, "access_route_ids", {item["route_id"] for item in distribution_routes}, label)
     expect_count(row, "version_count", len(linked_versions), label)
     expect_count(row, "access_route_count", len(distribution_routes), label)
+    for field, canonical_field in {
+        "name": "distribution_name",
+        "access_url": "access_url",
+        "format": "format",
+        "access_protocol": "access_protocol",
+        "access_tool": "access_tool",
+        "free_download": "free_download",
+        "authentication_required": "authentication_required",
+        "access_conditions": "access_conditions",
+        "license": "license",
+        "subset_support": "subset_support",
+        "last_verified": "last_verified",
+    }.items():
+        expect_value(row, field, distribution.get(canonical_field, ""), label)
+    expect_value(row, "version_or_collection", product.get("version_or_collection", ""), label)
+    expect_value(row, "product_page_url", product.get("product_page_url", ""), label)
+    expect_value(row, "methodology_url", product.get("methodology_url", ""), label)
     expect_value(row, "last_verified", distribution["last_verified"], label)
     if len(distribution_routes) != 1:
         fail(f"{label}: deveria corresponder a exatamente uma rota v2 de oferta")
