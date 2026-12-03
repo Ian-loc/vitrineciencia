@@ -137,7 +137,7 @@ def main() -> None:
     if "pausada" not in selection or "instrução humana explícita" not in selection:
         fail("SELECTION_AND_COVERAGE_POLICY.md não preserva a pausa de expansão")
 
-    operating = read(ROOT / "docs" / "VITRINE_OPERATING_MODEL.md").lower()
+    operating = read(ROOT / "docs" / "governance" / "VITRINE_OPERATING_MODEL.md").lower()
     if "expansão de novas fontes, produtos e distribuições está **pausada**" not in operating:
         fail("VITRINE_OPERATING_MODEL.md não preserva a pausa de expansão")
 
@@ -148,11 +148,11 @@ def main() -> None:
         fail("PROJECT_SCIENTIFIC_DIRECTION.md não preserva a pausa de expansão")
     if "instrução humana explícita" not in scientific_direction:
         fail("PROJECT_SCIENTIFIC_DIRECTION.md não exige decisão humana para retomar expansão")
-    if "docs/project_state.md" not in scientific_direction or "workflow_status.md" not in scientific_direction:
+    if "docs/project/project_state.md" not in scientific_direction or "docs/project/workflow_status.md" not in scientific_direction:
         fail("PROJECT_SCIENTIFIC_DIRECTION.md não aponta para as fontes do estado vivo")
 
     drive_mirror = read(ROOT / "docs" / "operations" / "DRIVE_MIRROR_CONTRACT.md").lower()
-    if "docs/project_state.md" not in drive_mirror or "workflow_status.md" not in drive_mirror:
+    if "docs/project/project_state.md" not in drive_mirror or "docs/project/workflow_status.md" not in drive_mirror:
         fail("DRIVE_MIRROR_CONTRACT.md não aponta para as fontes do estado vivo")
     if re.search(r"^##\s+estado corrente\s+[—-]\s+\d{2}/\d{2}/\d{4}\b", drive_mirror, flags=re.MULTILINE):
         fail("DRIVE_MIRROR_CONTRACT.md volta a apresentar snapshot datado como estado corrente")
@@ -174,7 +174,7 @@ def main() -> None:
         fail("QUALITY_CORRECTION_WORKFLOW.md não preserva a pausa de expansão")
     if "instrução humana explícita" not in quality:
         fail("QUALITY_CORRECTION_WORKFLOW.md não exige decisão humana para retomar expansão")
-    if "docs/project_state.md" not in quality or "workflow_status.md" not in quality:
+    if "docs/project/project_state.md" not in quality or "docs/project/workflow_status.md" not in quality:
         fail("QUALITY_CORRECTION_WORKFLOW.md não aponta para as fontes do estado vivo")
 
     ux6 = read(ROOT / "docs" / "architecture" / "implementation" / "UX6_PRODUCT_DISCOVERY_IMPLEMENTATION.md").lower()
@@ -184,7 +184,7 @@ def main() -> None:
         fail("UX6_PRODUCT_DISCOVERY_IMPLEMENTATION.md não preserva a pausa de expansão")
     if "instrução humana explícita" not in ux6:
         fail("UX6_PRODUCT_DISCOVERY_IMPLEMENTATION.md não exige decisão humana para retomar expansão")
-    if "docs/project_state.md" not in ux6 or "workflow_status.md" not in ux6:
+    if "docs/project/project_state.md" not in ux6 or "docs/project/workflow_status.md" not in ux6:
         fail("UX6_PRODUCT_DISCOVERY_IMPLEMENTATION.md não aponta para as fontes do estado vivo")
 
     validate_release_state()
