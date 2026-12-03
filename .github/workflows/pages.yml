@@ -79,6 +79,7 @@ jobs:
           test -s _site/investigacoes/ilhas-de-calor/dados-orbitais/index.html
           test -s _site/investigacoes/ilhas-de-calor/caso-lavras/index.html
           test -s _site/assets/investigations.css
+          test -s _site/assets/investigation-story.css
           test -s _site/products.html
           test -s _site/sources.html
           test -s _site/analytics.html
