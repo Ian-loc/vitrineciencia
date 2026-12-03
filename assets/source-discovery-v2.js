@@ -10,21 +10,8 @@
     E: "Acesso a confirmar"
   };
 
-  const THEMES = [
-    {key:"clima", label:"Clima e mudanças climáticas", terms:["clima","climate","mudancas climaticas","mudança climática","temperatura","precipitacao","chuva","atmosfera","risco climatico"]},
-    {key:"hidrologia", label:"Água e hidrologia", terms:["agua","hidrologia","hydrology","recursos hidricos","rio","rios","vazao","bacia hidrografica","water"]},
-    {key:"fogo", label:"Fogo e queimadas", terms:["fogo","queimada","queimadas","fire","burned area","area queimada","hotspot","hotspots"]},
-    {key:"uso da terra", label:"Uso e cobertura da terra", terms:["uso da terra","cobertura da terra","land use","land cover","lulc"]},
-    {key:"desmatamento", label:"Desmatamento e degradação", terms:["desmatamento","deforestation","degradacao","degradation","forest loss"]},
-    {key:"vegetação", label:"Vegetação e florestas", terms:["vegetacao","floresta","florestas","vegetation","forest","forests","cobertura vegetal"]},
-    {key:"restauração", label:"Restauração e regeneração", terms:["restauracao","regeneracao","restoration","regeneration","regrowth"]},
-    {key:"biodiversidade", label:"Biodiversidade e espécies", terms:["biodiversidade","biodiversity","especie","especies","species","ocorrencia","ocorrencias","occurrence","occurrences","taxonomia","taxonomy"]},
-    {key:"carbono", label:"Carbono e emissões", terms:["carbono","carbon","emissao","emissoes","emission","emissions","co2","gases de efeito estufa"]},
-    {key:"solo", label:"Solos", terms:["solo","solos","soil","soils","pedologia","soil profile","soil profiles"]},
-    {key:"agricultura", label:"Agricultura e pecuária", terms:["agricultura","agriculture","pecuaria","livestock","pastagem","pastagens","pasture","pastures","crop","crops"]},
-    {key:"territorial", label:"Território e sociedade", terms:["territorio","territorios","territorial","demografia","demographic","demographics","populacao","population","socioeconomico","socioeconomicos","socioeconomica","socioeconomicas","socioeconomic","governanca","governance","municipio","municipios","municipal"]},
-    {key:"geoinformação", label:"Bases territoriais e geoespaciais", terms:["geoinformacao","geoespacial","geoespaciais","geospatial","sensoriamento remoto","remote sensing","cartografia","cartography","infraestrutura de dados espaciais","spatial data infrastructure"]}
-  ];
+  const THEMES = window.VitrineDiscoveryVocabulary?.phenomena || [];
+  const TECHNOLOGIES = window.VitrineDiscoveryVocabulary?.technologies || [];
 
   const splitValues = value => String(value || "").split("|").map(item => item.trim()).filter(Boolean);
   const flexNorm = value => String(value || "")
@@ -34,8 +21,8 @@
     .trim()
     .replace(/\s+/g, " ");
   const THEME_BY_KEY = new Map(THEMES.map(theme => [theme.key, theme]));
-  const THEME_BY_NORM = new Map(THEMES.map(theme => [flexNorm(theme.key), theme]));
-  const themeForQuery = value => THEME_BY_KEY.get(value) || THEME_BY_NORM.get(flexNorm(value)) || null;
+  const THEME_BY_NORM = new Map(THEMES.flatMap(theme => [[flexNorm(theme.key), theme], [flexNorm(theme.label), theme]]));
+  const themeForQuery = value => THEME_BY_KEY.get(String(value || "")) || THEME_BY_NORM.get(flexNorm(value)) || null;
   const flexibleContains = (haystack, needle) => {
     const words = new Set(flexNorm(haystack).split(" ").filter(Boolean));
     const tokens = flexNorm(needle).split(" ").filter(Boolean);
@@ -46,11 +33,27 @@
     resource.research_areas, resource.keywords, resource.data_product_types,
     resource.academic_uses, resource.geographic_coverage, resource.data_sources
   ].join(" ");
+  const termMatches = (text, term) => {
+    const haystack = ` ${flexNorm(text)} `;
+    const needle = ` ${flexNorm(term)} `;
+    return needle.length > 2 && haystack.includes(needle);
+  };
   const themeMatches = (resource, key) => {
     const theme = themeForQuery(key);
     if (!theme) return flexibleContains(searchText(resource), key);
     const text = scientificText(resource);
-    return theme.terms.some(term => flexibleContains(text, term));
+    return theme.terms.some(term => termMatches(text, term));
+  };
+  const technologyText = resource => [resource.resource_name,resource.acronym,resource.keywords,resource.data_sources,resource.data_formats,resource.data_product_types,resource.visualization_types,resource.access_protocols,resource.access_conditions,resource.programmatic_access].join(" ");
+  const technologyMatches = (resource, key) => {
+    if (!key) return true;
+    const technology = TECHNOLOGIES.find(item => item.key === key);
+    return technology ? technology.terms.some(term => termMatches(technologyText(resource),term)) : false;
+  };
+  const queryMatches = (resource, value) => {
+    const raw = String(value || "").trim();
+    const theme = themeForQuery(raw);
+    return !raw || (theme ? themeMatches(resource,theme.key) : flexibleContains(searchText(resource),raw));
   };
 
   // Agrupamentos de descoberta; descrições e ressalvas originais ficam nos cards.
@@ -90,17 +93,20 @@
     ? coverageCategory(resource) === value : resource.geographic_coverage === value);
   const informationMatches = (resource, value) => !value || (INFORMATION_LABELS[value]
     ? informationCategories(resource).includes(value) : splitValues(resource.data_product_types).includes(value));
-  window.VitrineSourceFacets = {coverageCategory, informationCategories, coverageMatches, informationMatches};
+  window.VitrineSourceFacets = {coverageCategory, informationCategories, coverageMatches, informationMatches, themeMatches, technologyMatches, queryMatches};
 
   const sourceAccess = window.VitrineSourceAccess;
   let verifiedRoutes = null;
   let informationSelect = null;
   let accessSelect = null;
   let themeSelect = null;
+  let technologySelect = null;
+  let productCounts = new Map();
 
   const routesFor = resource => verifiedRoutes?.get(resource.resource_id) || [];
   const accessModes = resource => sourceAccess.modes(routesFor(resource));
-  const accessMatches = resource => !accessSelect.value || accessModes(resource).includes(accessSelect.value);
+  const accessMatches = (resource, value = accessSelect?.value || "") => !value || accessModes(resource).includes(value);
+  window.VitrineSourceFacets.accessMatches = accessMatches;
 
   function addAccessLink(container, label, url, external = true) {
     const link = document.createElement("a");
@@ -122,15 +128,16 @@
       A: "Arquivos para baixar",
       B: "Abrir página de dados",
       C: "Ver API ou serviço",
-      D: "Abrir visualização ou consulta"
+      D: "Abrir visualização ou consulta",
+      E: "Consultar situação do acesso"
     };
     const urls = new Set();
     for (const mode of modes) {
-      if (mode === "E") continue;
       const route = sourceAccess.destination(routes, mode);
+      if (!route?.url) continue;
       const url = mode === "C" ? `${recordUrl(resource)}#acesso-tecnico` : route.url;
       if (urls.has(url)) continue;
-      const customLabel = ["A", "D"].includes(mode) &&
+      const customLabel = ["A", "D", "E"].includes(mode) &&
         !["Acessar dados", "Abrir visualizador ou página de consulta"].includes(route.label) ? route.label : null;
       addAccessLink(actions, customLabel || labels[mode], url, mode !== "C");
       urls.add(url);
@@ -206,6 +213,19 @@
     if (items.length) els.activeFilters.hidden = false;
   }
 
+  async function loadProductCounts() {
+    try {
+      const response = await fetch("data/data_products.json");
+      if (!response.ok) throw new Error("Catálogo de produtos indisponível");
+      const products = await response.json();
+      productCounts = new Map();
+      products.forEach(product => productCounts.set(product.resource_id,(productCounts.get(product.resource_id)||0)+1));
+    } catch (error) {
+      productCounts = new Map();
+      console.error("Falha ao carregar a associação entre fontes e produtos",error);
+    }
+  }
+
   function decorateCards() {
     const byId = new Map(all.map(resource => [resource.resource_id, resource]));
     document.querySelectorAll("#list .card[data-resource-id]").forEach(card => {
@@ -243,6 +263,21 @@
       });
       if (recordAction) recordAction.insertAdjacentElement("beforebegin", facts);
       else if (actions) actions.insertAdjacentElement("beforebegin", facts);
+      if (!card.querySelector(".source-products-summary")) {
+        const count = productCounts.get(resource.resource_id) || 0;
+        const summary = document.createElement("div");
+        summary.className = "source-products-summary";
+        const text = document.createElement("span");
+        text.textContent = count ? `${count} ${count === 1 ? "produto com ficha individual" : "produtos com ficha individual"} na Vitrine` : "Nenhum produto com ficha individual cadastrado na Vitrine";
+        summary.appendChild(text);
+        if (count) {
+          const link = document.createElement("a");
+          link.href = `products.html?source=${encodeURIComponent(resource.resource_id)}`;
+          link.textContent = "Ver produtos desta fonte";
+          summary.appendChild(link);
+        }
+        if (facts.parentNode) facts.insertAdjacentElement("afterend",summary);
+      }
     });
   }
 
@@ -256,12 +291,20 @@
 
   function baseMatches(resource, exclude = "") {
     const rawQuery = els.q.value.trim();
-    const theme = themeForQuery(rawQuery);
-    const queryMatch = !rawQuery || (theme ? themeMatches(resource, theme.key) : flexibleContains(searchText(resource), rawQuery));
+    const queryTheme = themeForQuery(rawQuery);
+    const queryMatch = !rawQuery || (queryTheme ? (exclude === "theme" || themeMatches(resource,queryTheme.key)) : flexibleContains(searchText(resource),rawQuery));
     return queryMatch &&
-      (exclude === "coverage" || coverageMatches(resource, els.coverage.value)) &&
-      (exclude === "information" || informationMatches(resource, informationSelect.value)) &&
-      (exclude === "access" || accessMatches(resource));
+      (!els.scope.value || resource._scope?.brazil_scope_class === els.scope.value) &&
+      (!els.area.value || splitValues(resource.research_areas).includes(els.area.value)) &&
+      (!els.brazil.value || resource.covers_brazil === els.brazil.value) &&
+      (!els.download.value || resource.free_download === els.download.value) &&
+      (!els.programmatic.value || resource.programmatic_access === els.programmatic.value) &&
+      (exclude === "coverage" || coverageMatches(resource,els.coverage.value)) &&
+      (exclude === "information" || informationMatches(resource,informationSelect.value)) &&
+      (exclude === "access" || accessMatches(resource,accessSelect.value)) &&
+      (exclude === "technology" || technologyMatches(resource,technologySelect.value)) &&
+      (!els.format.value || splitValues(resource.data_formats).includes(els.format.value)) &&
+      (!els.evidence.value || resource.academic_evidence_type === els.evidence.value);
   }
 
   function refreshPrimaryFacets() {
@@ -288,44 +331,30 @@
 
     if (themeSelect) {
       const current = themeSelect.value;
-      const themeCounts = THEMES.map(theme => [theme, all.filter(resource => {
-        if (!themeMatches(resource, theme.key)) return false;
-        return (coverageMatches(resource, els.coverage.value)) &&
-          (informationMatches(resource, informationSelect.value)) &&
-          accessMatches(resource);
-      }).length]);
-      themeSelect.innerHTML = '<option value="">Todos os temas</option>';
+      const themeCounts = THEMES.map(theme => [theme, all.filter(resource => baseMatches(resource,"theme") && themeMatches(resource,theme.key)).length]);
+      themeSelect.innerHTML = '<option value="">Todos os fenômenos e processos</option>';
       themeCounts.filter(([, count]) => count > 0).forEach(([theme, count]) => themeSelect.add(new Option(`${theme.label} (${count})`, theme.key)));
       if (current && ![...themeSelect.options].some(option => option.value === current)) {
         const theme = themeForQuery(current);
         themeSelect.add(new Option(`${theme?.label || current} (0)`, theme?.key || current));
       }
-      const canonicalCurrent = themeForQuery(current)?.key || current;
-      themeSelect.value = canonicalCurrent;
+      themeSelect.value = themeForQuery(current)?.key || current;
+    }
+    if (technologySelect) {
+      const current = technologySelect.value;
+      const technologyCounts = TECHNOLOGIES.map(technology => [technology,all.filter(resource => baseMatches(resource,"technology") && technologyMatches(resource,technology.key)).length]);
+      technologySelect.innerHTML = '<option value="">Qualquer tecnologia ou infraestrutura</option>';
+      technologyCounts.filter(([,count])=>count>0).forEach(([technology,count])=>technologySelect.add(new Option(`${technology.label} (${count})`,technology.key)));
+      if(current && ![...technologySelect.options].some(option=>option.value===current)) technologySelect.add(new Option(`${TECHNOLOGIES.find(x=>x.key===current)?.label||current} (0)`,current));
+      technologySelect.value=current;
     }
   }
 
   function apply(syncUrl = true) {
     if (!informationSelect || !accessSelect || !all.length) return;
-    const rawQuery = els.q.value.trim();
-    const theme = themeForQuery(rawQuery);
-    filtered = all.filter(resource =>
-      (!rawQuery || (theme ? themeMatches(resource, theme.key) : flexibleContains(searchText(resource), rawQuery))) &&
-      (coverageMatches(resource, els.coverage.value)) &&
-      (informationMatches(resource, informationSelect.value)) &&
-      accessMatches(resource)
-    );
-    sortResults(flexNorm(rawQuery));
-    visibleCount = PAGE_SIZE;
-    render();
-    renderActiveFilters();
-    addDerivedActiveFilters(informationSelect, accessSelect);
+    filter(syncUrl);
     decorateCards();
     refreshPrimaryFacets();
-    if (syncUrl) {
-      writeUrl();
-      syncDerivedUrl();
-    }
   }
 
   async function loadVerifiedAccess() {
@@ -343,12 +372,13 @@
     informationSelect = document.querySelector("#information");
     accessSelect = document.querySelector("#access-role");
     themeSelect = document.querySelector("#source-theme-shortcut");
-    if (!informationSelect || !accessSelect || !all.length) {
+    technologySelect = els.technology;
+    if (!informationSelect || !accessSelect || !technologySelect || !all.length) {
       window.setTimeout(initialize, 60);
       return;
     }
 
-    await loadVerifiedAccess();
+    await Promise.all([loadVerifiedAccess(),loadProductCounts()]);
 
     refreshPrimaryFacets();
     const params = new URLSearchParams(location.search);
@@ -359,21 +389,20 @@
     if ([...els.coverage.options].some(option => option.value === params.get("coverage"))) els.coverage.value = params.get("coverage") || "";
     if ([...informationSelect.options].some(option => option.value === params.get("information"))) informationSelect.value = params.get("information") || "";
     restoreAccessFilter(params.get("access"));
+    if ([...technologySelect.options].some(option => option.value === params.get("technology"))) technologySelect.value = params.get("technology") || "";
 
-    [informationSelect, accessSelect, els.coverage, els.sort].forEach(element => element.addEventListener("change", () => window.setTimeout(() => apply(), 0)));
-    els.activeFilters.addEventListener("click", event => {
-      if (event.target.closest("[data-remove]")) window.setTimeout(() => apply(), 0);
-    });
-    els.q.addEventListener("input", () => window.setTimeout(() => apply(), 0));
-    document.querySelector("#clear")?.addEventListener("click", () => window.setTimeout(() => apply(), 0));
+    [informationSelect, accessSelect, technologySelect].forEach(element => element.addEventListener("change", () => window.setTimeout(() => apply(), 0)));
+    document.addEventListener("vitrine:sources-filtered", () => { decorateCards(); refreshPrimaryFacets(); });
     window.addEventListener("popstate", () => window.setTimeout(() => {
       const current = new URLSearchParams(location.search);
       informationSelect.value = [...informationSelect.options].some(option => option.value === current.get("information")) ? (current.get("information") || "") : "";
       restoreAccessFilter(current.get("access"));
-      apply(false);
+      technologySelect.value = [...technologySelect.options].some(option => option.value === current.get("technology")) ? (current.get("technology") || "") : "";
+      filter(false);
     }, 0));
 
-    apply(false);
+    filter(false);
+    decorateCards();
     new MutationObserver(decorateCards).observe(els.list, {childList:true});
   }
 
