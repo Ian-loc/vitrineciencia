@@ -93,3 +93,46 @@
   .home-investigation-feature,.investigation-card,.investigation-product,.investigation-limits article{box-shadow:none}
   .investigation-action,.investigation-record-link{background:#fff;color:var(--ink);border-color:var(--line)}
 }
+
+/* Scientific chapter navigation and editorial components. */
+.investigation-chapter{max-width:1120px}
+.investigation-chapter-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin:0 0 2.7rem}
+.investigation-chapter-nav a{display:flex;align-items:center;gap:.55rem;min-height:48px;padding:.65rem .75rem;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-size:.78rem;font-weight:750;text-decoration:none}
+.investigation-chapter-nav a[aria-current="page"]{border-color:var(--green);background:#eaf2ed;color:var(--dark)}
+.investigation-chapter-nav a span{color:var(--green);font-size:.68rem;font-weight:900}
+.investigation-concept-grid,.investigation-driver-grid,.investigation-energy-flow,.investigation-claims-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:1.2rem 0 2.2rem}
+.investigation-concept,.investigation-driver-grid article,.investigation-energy-flow article,.investigation-claims-grid article{min-width:0;padding:1.1rem;border:1px solid var(--line);border-radius:11px;background:#fff}
+.investigation-concept-number{display:inline-block;margin-bottom:.7rem;color:var(--green);font-size:.72rem;font-weight:900}
+.investigation-concept h3,.investigation-driver-grid h3,.investigation-energy-flow h3,.investigation-claims-grid h3{margin:0 0 .5rem;font-size:1rem}
+.investigation-concept p,.investigation-driver-grid p,.investigation-energy-flow p,.investigation-claims-grid p{margin:0;color:#40534d;font-size:.88rem}
+.investigation-energy-flow{grid-template-columns:repeat(4,minmax(0,1fr))}
+.investigation-energy-flow article{border-top:3px solid var(--green)}
+.investigation-source-note{margin:1rem 0 2rem;padding:.85rem 1rem;border-left:3px solid #9a7b32;background:var(--amber);color:#51472e;font-size:.84rem}
+.investigation-steps{display:grid;gap:.65rem;padding-left:1.5rem}
+.investigation-steps li{padding:.2rem 0 .55rem .2rem;color:#40534d}
+.investigation-references{display:grid;gap:.65rem;padding-left:1.4rem}
+.investigation-references li{padding-left:.2rem;color:#40534d;font-size:.84rem}
+.investigation-references a,.investigation-source-list a{overflow-wrap:anywhere}
+.investigation-formula{display:inline-block;margin:.2rem 0 1rem;padding:.65rem .9rem;border-radius:8px;background:#f1f4f2;font-size:1rem}
+.investigation-backlink{display:inline-flex;margin:2rem 0 0;color:var(--green);font-size:.85rem;font-weight:800;text-decoration:none}
+.investigation-case-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.investigation-claims-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.investigation-claim-supported{border-top:3px solid #3c7859!important}
+.investigation-claim-limited{border-top:3px solid #9a7b32!important}
+.investigation-claims-grid ul{margin:.5rem 0 0;padding-left:1.15rem}
+.investigation-claims-grid li{margin:.45rem 0;color:#40534d;font-size:.85rem}
+.investigation-source-list{display:grid;gap:.6rem;padding-left:1.25rem}
+@media(max-width:900px){
+  .investigation-energy-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .investigation-chapter-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .investigation-case-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .investigation-concept-grid,.investigation-driver-grid,.investigation-energy-flow,.investigation-claims-grid{grid-template-columns:1fr}
+  .investigation-chapter-nav{grid-template-columns:1fr 1fr}
+  .investigation-case-facts{grid-template-columns:1fr}
+}
+@media print{
+  .investigation-chapter-nav{display:none}
+  .investigation-concept,.investigation-driver-grid article,.investigation-energy-flow article,.investigation-claims-grid article{break-inside:avoid;box-shadow:none}
+}
