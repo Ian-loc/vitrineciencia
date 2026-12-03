@@ -11,6 +11,7 @@ on:
       - "sources.html"
       - "analytics.html"
       - "about.html"
+      - "investigacoes/**"
       - "assets/**"
       - "data/**"
       - "scripts/build_catalog.py"
@@ -88,7 +89,7 @@ jobs:
           const { chromium } = require('playwright');
           const fs = require('fs');
           const base = process.env.CANDIDATE_URL;
-          const pages = [['home',''],['products','products.html'],['product-index','products-list.html'],['sources','sources.html'],['about','about.html'],['catalog-overview','analytics.html'],['record-mapbiomas','registros/dr0010/'],['record-terrabrasilis','registros/dr0011/'],['record-gee','registros/dr0019/'],['record-carbon-mapper','registros/dr0139/'],['record-planet-carbon','registros/dr0141/'],['record-usgs-landsat','registros/dr0143/']];
+          const pages = [['home',''],['investigations-index','investigacoes/'],['investigation-heat','investigacoes/ilhas-de-calor/'],['products','products.html'],['product-index','products-list.html'],['sources','sources.html'],['about','about.html'],['catalog-overview','analytics.html'],['record-mapbiomas','registros/dr0010/'],['record-terrabrasilis','registros/dr0011/'],['record-gee','registros/dr0019/'],['record-carbon-mapper','registros/dr0139/'],['record-planet-carbon','registros/dr0141/'],['record-usgs-landsat','registros/dr0143/']];
           const viewports = [['desktop',{width:1440,height:1100}],['tablet',{width:820,height:1180}],['mobile',{width:390,height:844}]];
           const allowedActions = new Set(['Acessar site','Acessar dados']);
           const sourceActions = new Set(['Abrir visualização ou consulta', 'Abrir página de dados', 'Ver API ou serviço', 'Abrir site oficial', 'Arquivos para baixar', 'Baixar o arquivo de ecorregiões (ZIP)', 'Abrir o diretório de arquivos SoilGrids', 'Consultar o guia de dados climáticos', 'Consultar a documentação do Planet Forest Carbon']);
@@ -122,6 +123,15 @@ jobs:
                 const url = base + path;
                 const response = await page.goto(url,{waitUntil:'networkidle',timeout:60000});
                 if (!response || !response.ok()) { console.error(`HTTP inválido: ${url}`); failed=true; await page.close(); continue; }
+                if (name === 'investigations-index') {
+                  if (!await page.getByRole('heading', {name:'Investigações científicas'}).count()) { console.error('Título do índice de investigações ausente'); failed=true; }
+                  if (await page.locator('a[href="ilhas-de-calor/"]').count() !== 1) { console.error('Entrada para a investigação de Lavras ausente'); failed=true; }
+                }
+                if (name === 'investigation-heat') {
+                  if (!await page.getByRole('heading', {name:/Ilhas de calor superficiais em Lavras/}).count()) { console.error('Título da investigação de Lavras ausente'); failed=true; }
+                  if (await page.locator('a[href="../../registros/dr0143/#dp000868"]').count() !== 1) { console.error('Ligação ao produto Landsat/USGS ausente'); failed=true; }
+                  if (await page.locator('a[href="../../registros/dr0010/#dp000862"]').count() !== 1) { console.error('Ligação ao produto MapBiomas ausente'); failed=true; }
+                }
                 if (name === 'products') {
                   await page.waitForFunction(() => document.querySelector('#product-list .product-card') || /Falha ao carregar os produtos/i.test(document.querySelector('#product-list')?.textContent || ''), null, {timeout:10000});
                   if (await page.locator('#product-list .product-card').count() === 0) {
@@ -146,7 +156,7 @@ jobs:
                 if (mode !== 'desktop') {
                   const toggle = page.locator('.nav-toggle');
                   if (!await toggle.isVisible()) { console.error(`Menu responsivo ausente em ${mode}/${name}`); failed=true; }
-                  else { await toggle.click(); if (await page.locator('#site-nav-links a:visible').count() < 4) { console.error(`Navegação responsiva incompleta em ${mode}/${name}`); failed=true; } await toggle.click(); }
+                  else { await toggle.click(); if (await page.locator('#site-nav-links a:visible').count() < 5) { console.error(`Navegação responsiva incompleta em ${mode}/${name}`); failed=true; } await toggle.click(); }
                 }
 
                 if (name === 'home') {

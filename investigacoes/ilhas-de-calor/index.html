@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Visão geral da investigação exploratória sobre temperatura da superfície e cobertura da terra em Lavras, MG.">
+<link rel="canonical" href="https://ian-loc.github.io/vitrineciencia/investigacoes/ilhas-de-calor/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vitrine Ciência">
+<meta property="og:title" content="Temperatura da superfície em Lavras · Vitrine Ciência">
+<meta property="og:description" content="Investigação exploratória com Landsat 8/9 e MapBiomas sobre padrões térmicos e cobertura da terra em Lavras.">
+<meta property="og:url" content="https://ian-loc.github.io/vitrineciencia/investigacoes/ilhas-de-calor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Temperatura da superfície em Lavras · Vitrine Ciência">
+<meta name="twitter:description" content="Investigação exploratória com dados orbitais em Lavras, MG.">
+<meta name="theme-color" content="#173f32">
+<meta name="color-scheme" content="light">
+<title>Temperatura da superfície em Lavras · Vitrine Ciência</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/accessibility.css">
+<link rel="stylesheet" href="../../assets/visual-refinement.css">
+<link rel="stylesheet" href="../../assets/ux-v2.css">
+<link rel="stylesheet" href="../../assets/ux-simple.css">
+<link rel="stylesheet" href="../../assets/investigations.css">
+<link rel="stylesheet" href="../../assets/print.css" media="print">
+<link rel="stylesheet" href="../../assets/institutional-support.css">
+</head>
+<body class="investigations-page">
+<a class="skip" href="#ilhas-calor-main">Ir ao conteúdo</a>
+<nav class="site-nav" aria-label="Navegação principal">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../index.html" aria-label="Vitrine Ciência — página inicial"><span>Vitrine Ciência</span><small>dados científicos sobre o Brasil</small></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links"><span aria-hidden="true">☰</span><span>Menu</span></button>
+    <div class="nav-links" id="site-nav-links">
+      <a href="../" aria-current="location">Investigações</a>
+      <a href="../../sources.html">Explorar dados</a>
+      <a href="../../products.html">Dados detalhados</a>
+      <span class="nav-about"><a href="../../about.html">Sobre a Vitrine</a><a class="nav-sub" href="../../analytics.html">Sobre o acervo</a></span>
+    </div>
+  </div>
+</nav>
+<header class="investigation-hero">
+  <div class="investigation-container">
+    <p class="investigation-breadcrumbs"><a href="../../index.html">Início</a> <span aria-hidden="true">/</span> <a href="../">Investigações</a> <span aria-hidden="true">/</span> Lavras</p>
+    <p class="eyebrow">Investigação orbital · Lavras, Minas Gerais</p>
+    <h1>Ilhas de calor superficiais em Lavras</h1>
+    <p class="lead">Como os padrões de temperatura da superfície se distribuem no território municipal e como podem ser interpretados em conjunto com a cobertura e o uso da terra?</p>
+  </div>
+</header>
+<main id="ilhas-calor-main" class="investigation-container investigation-main">
+  <section class="investigation-intro" aria-labelledby="scope-heading">
+    <p class="eyebrow">Pergunta e escopo</p>
+    <h2 id="scope-heading">Uma análise exploratória em escala municipal</h2>
+    <p>Esta investigação descreve padrões espaciais de temperatura da superfície terrestre e os contextualiza pela composição da cobertura e do uso da terra em Lavras (MG). A primeira versão se concentra em dados orbitais efetivamente processados na execução V3: Landsat 8/9 Surface Temperature e MapBiomas Coleção 11.</p>
+    <p>O escopo atual não corresponde a uma estimativa validada de intensidade de ilha de calor superficial (SUHII). A auditoria não encontrou, até aqui, evidência suficiente para uma comparação térmica robusta entre áreas de 1 ha, inferência em escala de parcela ou comparação radiométrica com voos de drone.</p>
+  </section>
+
+  <section aria-labelledby="products-confirmed-heading">
+    <div class="investigation-section-heading">
+      <div><p class="eyebrow">Base de evidências</p><h2 id="products-confirmed-heading">Produtos orbitais confirmados</h2></div>
+      <p>Os produtos abaixo constam da execução V3 e têm papéis científicos distintos.</p>
+    </div>
+    <div class="investigation-product-grid" id="produtos-confirmados">
+      <article class="investigation-product">
+        <p class="investigation-product-kicker">Observação térmica orbital</p>
+        <h3>Landsat 8/9 Collection 2 Level-2 Surface Temperature</h3>
+        <p>Mediana sazonal de abril a julho de 2026. A variável é temperatura da superfície terrestre, não temperatura do ar.</p>
+        <dl class="investigation-facts">
+          <div><dt>Suporte térmico efetivo informado</dt><dd>100 m</dd></div>
+          <div><dt>Grade de análise/exportação</dt><dd>100 m</dd></div>
+          <div><dt>Cobertura municipal válida</dt><dd>Aproximadamente 74,2%</dd></div>
+          <div><dt>Grade de entrega do produto Level-2</dt><dd>30 m; não equivale ao suporte térmico efetivo</dd></div>
+        </dl>
+        <p class="investigation-caution">A máscara NoData é preservada. Áreas sem observação válida não representam temperatura zero e não devem receber valores interpolados sem procedimento explícito.</p>
+        <a class="investigation-record-link" href="../../registros/dr0143/#dp000868">Consultar a ficha USGS/Landsat na Vitrine <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="investigation-product">
+        <p class="investigation-product-kicker">Contexto de cobertura e uso da terra</p>
+        <h3>MapBiomas Cobertura e Uso da Terra, Coleção 11</h3>
+        <p>Mapa temático de 2025, com grade de 30 m, utilizado para contextualizar a composição da paisagem. Não é uma medição térmica.</p>
+        <dl class="investigation-facts">
+          <div><dt>Ano de referência</dt><dd>2025</dd></div>
+          <div><dt>Grade espacial</dt><dd>30 m</dd></div>
+          <div><dt>Papel na investigação</dt><dd>Contexto de cobertura e uso da terra</dd></div>
+        </dl>
+        <a class="investigation-record-link" href="../../registros/dr0010/#dp000862">Consultar a ficha MapBiomas na Vitrine <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="investigation-support" aria-labelledby="support-heading">
+    <p class="eyebrow">Qualidade e suporte</p>
+    <h2 id="support-heading">Camadas auxiliares não são novas temperaturas</h2>
+    <p><strong>ST_QA</strong> acompanha a qualidade/incerteza associada à banda térmica. <strong>NOBS</strong> informa o número de observações válidas. Ambas ajudam a avaliar a confiabilidade e o suporte da análise; não devem ser interpretadas como variáveis de temperatura nem cadastradas como produtos térmicos independentes.</p>
+  </section>
+
+  <section aria-labelledby="limits-heading">
+    <div class="investigation-section-heading">
+      <div><p class="eyebrow">Limites de interpretação</p><h2 id="limits-heading">O que os dados permitem — e o que não permitem</h2></div>
+      <p>As limitações fazem parte do resultado científico e precisam acompanhar mapas, gráficos e comparações.</p>
+    </div>
+    <div class="investigation-limits" id="limites-interpretacao">
+      <article><h3>Escala das áreas de 1 ha</h3><p>O produto térmico apresenta no máximo um pixel válido por parcela e pelo menos uma parcela sem pixel válido. Esses valores não representam médias térmicas robustas do hectare.</p></article>
+      <article><h3>Perfis radiais</h3><p>As faixas de 100 m até 1.000 m são descritivas, têm suporte espacial limitado e incluem sobreposições. Não são réplicas independentes; a unidade amostral continua sendo a área.</p></article>
+      <article><h3>Ilha de calor superficial</h3><p>Não apresentar SUHII validada nem atribuir diferenças térmicas a efeitos causais da vegetação ou urbanização sem referência não urbana comparável, controle de qualidade e desenho analítico adequado.</p></article>
+      <article><h3>Comparação com drones</h3><p>Não comparar diretamente a mediana sazonal orbital com temperaturas de voos realizados em horários e condições de aquisição diferentes. Essa comparação exige validação radiométrica e temporal específica.</p></article>
+    </div>
+  </section>
+
+  <aside class="investigation-note" aria-label="Estado editorial da investigação">
+    <strong>Sobre esta primeira versão</strong>
+    <p>Esta página estabelece a pergunta, os produtos confirmados e os limites de interpretação. Mapas e resultados derivados só serão incorporados após revisão de legenda, unidade, NoData, suporte espacial, proveniência e condições de uso.</p>
+  </aside>
+</main>
+<footer class="wrap">
+  <p><strong>Vitrine Ciência</strong> · <a href="../../index.html">Início</a> · <a href="../">Investigações</a> · <a href="../../sources.html">Explorar dados</a> · <a href="../../products.html">Dados detalhados</a> · <a href="../../about.html">Sobre a Vitrine</a></p>
+  <p>Metadados da Vitrine: CC BY 4.0 · Código: MIT</p>
+  <div class="institutional-support" aria-label="Instituições vinculadas ao projeto">
+    <p class="institutional-support-label">Instituições vinculadas ao projeto</p>
+    <div class="institutional-logos">
+      <img src="../../assets/institutions/ufla.png" alt="Universidade Federal de Lavras" width="229" height="103" loading="lazy" decoding="async">
+      <img src="../../assets/institutions/ppg-ecologia-aplicada-ufla.png" alt="Programa de Pós-Graduação em Ecologia Aplicada da UFLA" width="121" height="118" loading="lazy" decoding="async">
+      <img src="../../assets/institutions/fapemig.png" alt="FAPEMIG" width="140" height="117" loading="lazy" decoding="async">
+    </div>
+  </div>
+</footer>
+<script src="../../assets/navigation.js" defer></script>
+</body>
+</html>

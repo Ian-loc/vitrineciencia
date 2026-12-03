@@ -599,7 +599,7 @@ def render_record_page(record: dict) -> str:
 <nav class="site-nav" aria-label="Navegação principal"><div class="wrap nav-inner">
 <a class="brand" href="../../index.html" aria-label="Vitrine Ciência — página inicial"><span>Vitrine Ciência</span><small>dados científicos sobre o Brasil</small></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links"><span aria-hidden="true">☰</span><span>Menu</span></button>
-<div class="nav-links" id="site-nav-links"><a href="../../sources.html">Explorar dados</a><a href="../../products.html">Dados detalhados</a><span class="nav-about"><a href="../../about.html">Sobre a Vitrine</a><a class="nav-sub" href="../../analytics.html">Sobre o acervo</a></span></div>
+<div class="nav-links" id="site-nav-links"><a href="../../investigacoes/">Investigações</a><a href="../../sources.html">Explorar dados</a><a href="../../products.html">Dados detalhados</a><span class="nav-about"><a href="../../about.html">Sobre a Vitrine</a><a class="nav-sub" href="../../analytics.html">Sobre o acervo</a></span></div>
 </div></nav>
 <header class="record-hero"><div class="wrap">
 <p class="record-breadcrumbs"><a href="../../index.html">Vitrine Ciência</a> › <a href="../../sources.html">Explorar dados</a> › {esc(rid)}</p>
@@ -686,7 +686,7 @@ def render_record_page(record: dict) -> str:
 </div>
 <aside class="record-nav" aria-label="Nesta página"><strong>Nesta página</strong>{nav}</aside>
 </main>
-<footer class="wrap"><p><strong>Vitrine Ciência</strong> · <a href="../../sources.html">Explorar dados</a> · <a href="../../products.html">Dados detalhados</a> · <a href="../../about.html">Sobre a Vitrine</a></p><p>Brasil · Registro curado pela Vitrine Ciência</p></footer>
+<footer class="wrap"><p><strong>Vitrine Ciência</strong> · <a href="../../investigacoes/">Investigações</a> · <a href="../../sources.html">Explorar dados</a> · <a href="../../products.html">Dados detalhados</a> · <a href="../../about.html">Sobre a Vitrine</a></p><p>Brasil · Registro curado pela Vitrine Ciência</p></footer>
 <script src="../../assets/navigation.js" defer></script>
 </body></html>
 '''
@@ -695,6 +695,8 @@ def render_record_page(record: dict) -> str:
 def build_sitemap(output: Path, records: list[dict]) -> None:
     base_urls = [
         SITE_BASE,
+        SITE_BASE + "investigacoes/",
+        SITE_BASE + "investigacoes/ilhas-de-calor/",
         SITE_BASE + "products.html",
         SITE_BASE + "products-list.html",
         SITE_BASE + "sources.html",
