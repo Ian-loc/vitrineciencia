@@ -246,7 +246,7 @@ def offering_html(record: dict, offering: dict) -> str:
     action_links = " ".join(
         item
         for item in (
-            external_link("Abrir página do produto", links.get("product_page")),
+            external_link("Consultar página do produto na fonte", links.get("product_page")),
             external_link("Ver metodologia", links.get("methodology")),
         )
         if item
@@ -342,8 +342,8 @@ def render_record_page(record: dict) -> str:
         )
     )
     compare_link = (
-        f'<p><a href="../../products.html?source={quote(title)}">'
-        f'{"Comparar itens desta fonte" if len(offerings) > 1 else "Ver na busca de dados detalhados"} →</a></p>'
+        f'<p class="source-products-catalog-link"><a href="../../products.html?source={quote(rid)}">'
+        f'Ver produtos desta fonte no catálogo</a></p>'
         if offerings else ""
     )
 
