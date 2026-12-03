@@ -8,7 +8,7 @@
 
 O repositório `Ian-loc/vitrineciencia` é a autoridade canônica. A branch `main` representa o estado público corrente. Drive, planilhas, worktrees, handoffs e conversas são auxiliares ou espelhos e não substituem o que está materializado e validado no GitHub.
 
-O runtime público corrente é sempre o `HEAD` validado da branch `main`. O checkpoint factual anterior ao modelo v2 permanece registrado em `docs/CHECKPOINT_PUBLIC_58_2026-10-09.md`; SHAs de checkpoints não devem ser confundidos com o head móvel do projeto.
+O runtime público corrente é sempre o `HEAD` validado da branch `main`. O checkpoint factual anterior ao modelo v2 permanece registrado em `docs/milestones/checkpoints/CHECKPOINT_PUBLIC_58_2026-10-09.md`; SHAs de checkpoints não devem ser confundidos com o head móvel do projeto.
 
 Toda mudança de interface precisa passar por build/validação, QA visual quando aplicável e smoke pós-deploy.
 
@@ -261,4 +261,4 @@ com proveniência, evidência e curadoria transversais.
 
 Integration Registry e conectores continuam posteriores à estabilização da interface e das rotas canônicas.
 
-Plano: `docs/WEB_API_EVOLUTION_PLAN.md`.
+Plano: `docs/architecture/web/WEB_API_EVOLUTION_PLAN.md`.
