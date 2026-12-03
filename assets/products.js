@@ -408,7 +408,7 @@ function productCard(product) {
       <p class="product-source">${product.source?.resource_id ? `<a href="registros/${esc(String(product.source.resource_id).toLowerCase())}/">${esc(product.source?.resource_name || "Fonte não informada")}</a>` : esc(product.source?.resource_name || "Fonte não informada")}</p>
       <h3 id="${cardId}">${recordLink ? `<a href="${esc(recordLink)}">${title}</a>` : title}</h3>
       <p class="identity">${esc(product.product_family || KIND_LABELS[product.product_kind] || "Produto de dados")}</p>
-      <div class="product-meta-tags" aria-label="Natureza do produto e escopo do catálogo"><span>Natureza: ${esc(natureLabel)}</span><span>Escopo: ${esc(enumerationLabel)}</span></div>
+      <div class="product-meta-tags" aria-label="Natureza do produto e escopo do catálogo"><span>Natureza: ${esc(natureLabel)}</span><span>Escopo do catálogo: ${esc(enumerationLabel)}</span></div>
     </header>
     <p class="description product-description" id="${descriptionId}">${esc(product.product_description)}</p>
     <div class="chips product-area-chips" aria-label="Áreas de pesquisa">${areaChips(product)}</div>
