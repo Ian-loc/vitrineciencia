@@ -73,6 +73,9 @@ jobs:
       - name: Confirmar fronteira pública
         run: |
           test -s _site/index.html
+          test -s _site/investigacoes/index.html
+          test -s _site/investigacoes/ilhas-de-calor/index.html
+          test -s _site/assets/investigations.css
           test -s _site/products.html
           test -s _site/sources.html
           test -s _site/analytics.html
@@ -114,7 +117,7 @@ jobs:
           test ! -e _site/scripts
           test ! -e _site/.github
           test ! -e _site/docs
-          ! grep -R -n -E 'Simbiotrama|Simbioscópio|Simbioscopio' _site/index.html _site/products.html _site/sources.html _site/analytics.html _site/analytics-products.html _site/about.html
+          ! grep -R -n -E 'Simbiotrama|Simbioscópio|Simbioscopio' _site/index.html _site/investigacoes _site/products.html _site/sources.html _site/analytics.html _site/analytics-products.html _site/about.html
 
       - name: Enviar artefato validado da Vitrine
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

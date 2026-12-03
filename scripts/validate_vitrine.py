@@ -11,11 +11,13 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 SITE_URL = "https://ian-loc.github.io/vitrineciencia/"
 REPO_URL = "https://github.com/Ian-loc/vitrineciencia"
-PUBLIC_PAGES = ("index.html", "products.html", "sources.html", "analytics.html", "analytics-products.html", "about.html")
+PUBLIC_PAGES = ("index.html", "investigacoes/index.html", "investigacoes/ilhas-de-calor/index.html", "products.html", "sources.html", "analytics.html", "analytics-products.html", "about.html")
 INTERACTIVE_PAGES = {"products.html", "sources.html", "analytics.html", "analytics-products.html"}
 ACCESS_ROLES = {"A", "B", "C", "D", "E"}
 CANONICAL_URLS = {
     "index.html": SITE_URL,
+    "investigacoes/index.html": SITE_URL + "investigacoes/",
+    "investigacoes/ilhas-de-calor/index.html": SITE_URL + "investigacoes/ilhas-de-calor/",
     "products.html": SITE_URL + "products.html",
     "sources.html": SITE_URL + "sources.html",
     "analytics.html": SITE_URL + "analytics.html",
@@ -24,6 +26,8 @@ CANONICAL_URLS = {
 }
 REQUIRED_IDS = {
     "index.html": {"conteudo", "home-theme", "home-products", "home-sources", "home-access", "home-product-areas", "home-all-sources"},
+    "investigacoes/index.html": {"investigacoes-main", "investigacao-ilhas-calor"},
+    "investigacoes/ilhas-de-calor/index.html": {"ilhas-calor-main", "produtos-confirmados", "limites-interpretacao"},
     "products.html": {
         "produtos", "product-search", "product-q", "product-filters", "product-theme", "product-coverage",
         "product-year-start", "product-year-end", "product-temporal", "product-support", "product-spatial",
@@ -264,13 +268,14 @@ def validate_functional_contracts() -> None:
 
 def validate_required_assets() -> None:
     required = (
-        "assets/style.css", "assets/accessibility.css", "assets/brazil-scope.css", "assets/products.css",
+        "assets/style.css", "assets/accessibility.css", "assets/brazil-scope.css", "assets/products.css", "assets/investigations.css",
         "assets/visual-refinement.css", "assets/ux-v2.css", "assets/ux-simple.css", "assets/product-card-refinement.css", "assets/record-page.css", "assets/print.css",
         "assets/discovery-guardrails.css", "assets/app.js", "assets/ptbr.js", "assets/products.js", "assets/home.js",
         "assets/navigation.js", "assets/analytics.js", "assets/analytics-products.js", "assets/export-selective.js",
         "assets/source-comparison.js", "assets/discovery-guardrails.js", "assets/static-catalog-51.js",
         "assets/source-discovery-v2.js", "assets/applied-priority.js",
         "data/data_resources.csv", "data/data_resources.json", "data/data_products.csv", "data/data_products.json",
+        "investigacoes/index.html", "investigacoes/ilhas-de-calor/index.html",
         "data/product_distributions.csv", "data/brazil_scope_priorities.json", "data/static_core_51_access_audit.json",
         "data/applied_priority_gate.json", "data/access_routes.json", "data/offering_versions.json", "data/provenance_statements.json", "schema/public-record-v1.json", "schema/public-record-v2.json", "schema/access-routes-v1.json", "schema/offering-versions-v1.json", "schema/provenance-v1.json", "scripts/build_record_pages.py", "scripts/validate_record_pages.py", "scripts/build_public_records_v2.py", "scripts/build_record_pages_v2.py", "scripts/validate_access_routes.py", "scripts/validate_version_provenance.py", "scripts/validate_public_records_v2.py",
     )
