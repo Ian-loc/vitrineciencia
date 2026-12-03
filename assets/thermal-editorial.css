@@ -1,0 +1,199 @@
+/* Public editorial theme inspired by Dinâmica Térmica Multiescala. */
+:root {
+  --editorial-navy: #183b54;
+  --editorial-blue: #1e5878;
+  --editorial-rust: #953d28;
+  --editorial-line: #d2dce3;
+  --editorial-ochre: #f8ede3;
+  --ink: #19242d;
+  --muted: #465561;
+  --paper: #f7f8f9;
+  --line: var(--editorial-line);
+}
+
+.site-nav {
+  background: #fff;
+  border-color: var(--editorial-line);
+}
+
+.brand span { color: var(--editorial-navy); }
+.nav-links a { color: var(--editorial-navy); }
+
+.hero {
+  background: linear-gradient(120deg, #153348, #204d66);
+}
+
+.hero .eyebrow { color: #d1e7f4; }
+
+/* The cover composition puts the illustration beside the question and the tools below. */
+.hero.home-hero {
+  color: var(--ink);
+  background: #fff;
+  border-bottom: 1px solid var(--editorial-line);
+}
+
+.home-hero .home-hero-grid {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  column-gap: clamp(1rem, 5vw, 4.75rem);
+  row-gap: 1.25rem;
+  padding-block: clamp(1.75rem, 4vw, 3.5rem) 1.5rem;
+}
+
+.home-hero .eyebrow,
+.investigation-hero .eyebrow {
+  color: var(--editorial-rust);
+}
+
+.home-hero h1 {
+  max-width: 16ch;
+  font-size: clamp(2.35rem, 5vw, 4.55rem);
+  line-height: 1.01;
+}
+
+.home-hero .lead,
+.investigation-hero .lead { color: var(--muted); }
+
+.home-thermal-figure {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: min(100%, 21rem);
+  margin: 0;
+  text-align: center;
+}
+
+.home-thermal-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-thermal-figure figcaption {
+  margin-top: .35rem;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.home-hero .main-search-instrument {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.25rem);
+  width: 100%;
+  padding: 1rem clamp(.9rem, 3vw, 1.5rem);
+  border: 1px solid var(--editorial-line);
+  border-top: 3px solid var(--editorial-blue);
+  border-radius: 8px;
+  background: #f1f6f9;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.home-hero .main-search-instrument form {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.home-hero .main-search-instrument label { color: var(--editorial-navy); }
+.home-hero .main-search-instrument .search-help { color: var(--muted); }
+
+.home-hero .main-search-instrument .search-row button {
+  color: #fff;
+  background: var(--editorial-navy);
+}
+
+.home-hero .main-search-instrument .search-row button:hover {
+  background: var(--editorial-blue);
+}
+
+.stats strong {
+  color: var(--editorial-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-investigation-feature {
+  border-color: var(--editorial-line);
+  border-left-color: var(--editorial-rust);
+  border-radius: 8px;
+  background: var(--editorial-ochre);
+  box-shadow: none;
+}
+
+.home-investigation-feature .eyebrow { color: var(--editorial-rust); }
+
+.home-main .product-area-card {
+  border-color: var(--editorial-line);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.home-main .product-area-card strong,
+.home-main .product-area-card b { color: var(--editorial-blue); }
+
+.home-main .product-area-card:hover {
+  border-color: var(--editorial-blue);
+  background: #f1f6f9;
+}
+
+.investigation-hero {
+  color: var(--ink);
+  background: #fff;
+  border-bottom: 1px solid var(--editorial-line);
+}
+
+.investigation-hero .investigation-breadcrumbs,
+.investigation-hero .investigation-breadcrumbs a {
+  color: var(--editorial-blue);
+}
+
+.investigation-card,
+.investigation-product {
+  border-top: 3px solid var(--editorial-blue);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.investigation-product + .investigation-product { border-top-color: var(--editorial-rust); }
+
+.investigation-action,
+.investigation-record-link {
+  border-color: var(--editorial-navy);
+  background: var(--editorial-navy);
+}
+
+.investigation-action:hover,
+.investigation-record-link:hover { background: var(--editorial-blue); }
+
+.investigation-chapter-nav a[aria-current="page"] {
+  border-color: var(--editorial-blue);
+  background: #e8f1f7;
+  color: var(--editorial-navy);
+}
+
+.investigation-chapter-nav a span { color: var(--editorial-blue); }
+.investigation-caution,
+.investigation-source-note {
+  border-left-color: var(--editorial-rust);
+  background: var(--editorial-ochre);
+}
+
+@media (min-width: 780px) {
+  .investigation-hero .investigation-container {
+    min-height: 12rem;
+    padding-right: clamp(12rem, 24vw, 18rem);
+    background: url("investigacoes/ilustracao-termica-multiescala.webp") right center / clamp(11rem, 22vw, 15rem) no-repeat;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-hero .home-hero-grid { grid-template-columns: 1fr; }
+  .home-hero .main-search-instrument { grid-template-columns: 1fr; }
+  .home-thermal-figure {
+    grid-column: 1;
+    grid-row: 3;
+    width: min(52vw, 12rem);
+  }
+}
