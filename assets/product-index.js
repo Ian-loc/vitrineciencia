@@ -23,14 +23,14 @@
     const shown = term ? products.filter(product => norm(`${product.product_name} ${product.source?.resource_name || ""} ${product.product_family || ""}`).includes(term)) : products;
     list.innerHTML = shown.map(product => {
       const source = product.source?.resource_name || "Fonte não informada";
-      const kind = kindLabels[product.product_kind] || product.product_family || "Dado científico";
+      const sourceHref = product.source?.resource_id ? `registros/${String(product.source.resource_id).toLowerCase()}/` : "";
+      const kind = kindLabels[product.product_kind] || product.product_family || "Produto de dados";
       const distribution = window.VitrineProductDataLink(product, routeRoles);
       const site = https(product.product_page_url) ? product.product_page_url : (https(product.source?.homepage_url) ? product.source.homepage_url : "");
       const href = distribution?.access_url || site;
-      const action = distribution ? "Acessar dados" : "Acessar site";
       const recordLink = window.VitrineProductRecordLink(product);
       const title = esc(product.product_name);
-      return `<article class="product-index-row" data-product-id="${esc(product.product_id)}" role="listitem"><div><h3>${recordLink ? `<a href="${esc(recordLink)}">${title}</a>` : title}</h3><p class="index-source">${esc(source)}</p></div><div class="index-kind">${esc(kind)}</div><div class="index-actions">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(action)} <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>` : "Link de acesso não informado"}</div></article>`;
+      return `<article class="product-index-row" data-product-id="${esc(product.product_id)}" role="listitem"><div><h3>${title}</h3><p class="index-record-link">${recordLink ? `<a href="${esc(recordLink)}">Ficha do produto e proveniência na Vitrine</a>` : "Ficha do produto não disponível"}</p><p class="index-source">Fonte responsável: ${sourceHref ? `<a href="${esc(sourceHref)}">${esc(source)}</a>` : esc(source)}</p></div><div class="index-kind">${esc(kind)}</div><div class="index-actions">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">Consultar na fonte <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>` : "Link externo não informado"}</div></article>`;
     }).join("");
     list.setAttribute("aria-busy", "false");
     empty.hidden = shown.length !== 0;
