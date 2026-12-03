@@ -216,13 +216,16 @@
       const actions = card.querySelector(".card-actions");
       const recordAction = card.querySelector(".record-detail-actions");
       const chips = card.querySelector(".chips");
-      const provenance = resource.owner_or_manager || resource.official_identity || "Não informada";
-      if (!card.querySelector(".provenance-line") && description) {
+      const declaredResponsibility = String(resource.owner_or_manager || "").trim();
+      const officialIdentity = String(resource.official_identity || "").trim();
+      const provenanceValue = declaredResponsibility || officialIdentity;
+      const provenanceLabel = declaredResponsibility ? "Responsabilidade informada: " : "Identidade oficial: ";
+      if (!card.querySelector(".provenance-line") && description && provenanceValue) {
         const line = document.createElement("p");
         line.className = "provenance-line";
         const strong = document.createElement("strong");
-        strong.textContent = "Responsável: ";
-        line.append(strong, document.createTextNode(provenance));
+        strong.textContent = provenanceLabel;
+        line.append(strong, document.createTextNode(provenanceValue));
         description.insertAdjacentElement("afterend", line);
       }
       if (chips) chips.classList.add("source-topic-chips");
