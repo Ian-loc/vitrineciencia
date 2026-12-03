@@ -88,7 +88,7 @@ jobs:
           const { chromium } = require('playwright');
           const fs = require('fs');
           const base = process.env.CANDIDATE_URL;
-          const pages = [['home',''],['products','products.html'],['product-index','products-list.html'],['sources','sources.html'],['about','about.html'],['catalog-overview','analytics.html'],['record-mapbiomas','registros/dr0010/'],['record-terrabrasilis','registros/dr0011/'],['record-gee','registros/dr0019/'],['record-carbon-mapper','registros/dr0139/'],['record-planet-carbon','registros/dr0141/']];
+          const pages = [['home',''],['products','products.html'],['product-index','products-list.html'],['sources','sources.html'],['about','about.html'],['catalog-overview','analytics.html'],['record-mapbiomas','registros/dr0010/'],['record-terrabrasilis','registros/dr0011/'],['record-gee','registros/dr0019/'],['record-carbon-mapper','registros/dr0139/'],['record-planet-carbon','registros/dr0141/'],['record-usgs-landsat','registros/dr0143/']];
           const viewports = [['desktop',{width:1440,height:1100}],['tablet',{width:820,height:1180}],['mobile',{width:390,height:844}]];
           const allowedActions = new Set(['Acessar site','Acessar dados']);
           const sourceActions = new Set(['Abrir visualização ou consulta', 'Abrir página de dados', 'Ver API ou serviço', 'Abrir site oficial', 'Arquivos para baixar', 'Baixar o arquivo de ecorregiões (ZIP)', 'Abrir o diretório de arquivos SoilGrids', 'Consultar o guia de dados climáticos', 'Consultar a documentação do Planet Forest Carbon']);
@@ -150,8 +150,8 @@ jobs:
                 }
 
                 if (name === 'home') {
-                  await page.waitForFunction(() => document.querySelector('#home-products')?.textContent.trim() === '17' && document.querySelector('#home-sources')?.textContent.trim() === '58');
-                  if (await page.locator('#home-all-sources').innerText() !== '58' || await page.locator('#home-access').innerText() !== '42' || await page.locator('#home-free').innerText() !== '9') { console.error('Contagens da inicial divergentes do catálogo completo'); failed=true; }
+                  await page.waitForFunction(() => document.querySelector('#home-products')?.textContent.trim() === '18' && document.querySelector('#home-sources')?.textContent.trim() === '59');
+                  if (await page.locator('#home-all-sources').innerText() !== '59' || await page.locator('#home-access').innerText() !== '43' || await page.locator('#home-free').innerText() !== '10') { console.error('Contagens da inicial divergentes do catálogo completo'); failed=true; }
                   const theme = page.locator('#home-theme[name="q"]');
                   if (await theme.count() !== 1 || await theme.evaluate(el => el.tagName) !== 'SELECT') { console.error('Seleção controlada de fenômeno ausente'); failed=true; }
                   if (await page.locator('#home-product-areas .process-card').count() < 10) { console.error('Atalhos socioecológicos insuficientes'); failed=true; }
@@ -163,11 +163,11 @@ jobs:
 
                 if (name === 'products') {
                   const cards = page.locator('#product-list .product-card');
-                  if (await cards.count() !== 17) { console.error(`Visão detalhada deve exibir 17 itens: ${await cards.count()}`); failed=true; }
+                  if (await cards.count() !== 18) { console.error(`Visão detalhada deve exibir 18 itens: ${await cards.count()}`); failed=true; }
                   const count = page.locator('#product-count');
                   const clear = page.locator('#product-clear');
                   const moreFilters = page.locator('#product-advanced-filters');
-                  if (!(await page.locator('#product-scope').innerText()).startsWith('17 itens de 7 fontes') || await count.innerText() !== '17 itens encontrados' || await clear.isVisible()) { console.error('Resumo, contagem ou estado inicial dos filtros incorretos'); failed=true; }
+                  if (!(await page.locator('#product-scope').innerText()).startsWith('18 itens de 8 fontes') || await count.innerText() !== '18 itens encontrados' || await clear.isVisible()) { console.error('Resumo, contagem ou estado inicial dos filtros incorretos'); failed=true; }
                   if (await page.locator('.stats, #product-result-insights').count()) { console.error('Indicadores e atalhos substituídos continuam presentes'); failed=true; }
                   for (const selector of ['#product-theme','#product-coverage','#product-kind','#product-access']) {
                     const control = page.locator(selector); if (!await control.count() || await control.evaluate(el => el.tagName) !== 'SELECT') { console.error(`Filtro controlado ausente: ${selector}`); failed=true; }
@@ -185,10 +185,10 @@ jobs:
                   }
                   await moreFilters.locator('summary').first().click();
                   await page.locator('#product-free').selectOption('sim');
-                  if (await cards.count() !== 9 || await count.innerText() !== '9 de 17 itens') { console.error('Download gratuito precisa retornar nove itens com dados para baixar'); failed=true; }
+                  if (await cards.count() !== 10 || await count.innerText() !== '10 de 18 itens') { console.error('Download gratuito precisa retornar nove itens com dados para baixar'); failed=true; }
                   await page.reload();
                   await page.waitForSelector('#product-list .product-card');
-                  if (await page.locator('#product-free').inputValue() !== 'sim' || !await page.locator('#product-free').isVisible() || await cards.count() !== 9) { console.error('Filtro de download gratuito perdeu o estado após recarregar'); failed=true; }
+                  if (await page.locator('#product-free').inputValue() !== 'sim' || !await page.locator('#product-free').isVisible() || await cards.count() !== 10) { console.error('Filtro de download gratuito perdeu o estado após recarregar'); failed=true; }
                   await clear.click();
                   await moreFilters.locator('summary').first().click();
                   await page.locator('#product-source').selectOption('TerraBrasilis');
@@ -225,7 +225,7 @@ jobs:
 
                 if (name === 'product-index') {
                   const rows = page.locator('#product-index-list .product-index-row');
-                  if (await rows.count() !== 17) { console.error(`Lista deve conter 17 itens: ${await rows.count()}`); failed=true; }
+                  if (await rows.count() !== 18) { console.error(`Lista deve conter 18 itens: ${await rows.count()}`); failed=true; }
                   const inmet = rows.filter({hasText:'INMET — observações horárias'});
                   if (await inmet.locator('.index-actions a').getAttribute('href') !== 'https://portal.inmet.gov.br/dadoshistoricos') { console.error('Arquivo anual do INMET ausente na lista'); failed=true; }
                   if (!await validatePublicActions(page, '#product-index-list .index-actions a:visible', 'Lista de dados')) failed=true;
@@ -246,6 +246,10 @@ jobs:
                   if (/entity_type|source_origin|access_role|dataset_page|DIRECT_DATA|BROKEN_UNCERTAIN/i.test(body)) { console.error(`Vocabulário interno exposto em ${name}`); failed=true; }
                   if (name === 'record-terrabrasilis' && await page.locator('.record-product').count() !== 7) { console.error('TerraBrasilis deve exibir 7 produtos detalhados'); failed=true; }
                   if (name === 'record-gee' && await page.locator('.record-product').count() !== 4) { console.error('GEE deve exibir 4 produtos detalhados'); failed=true; }
+                  if (name === 'record-usgs-landsat') {
+                    if (await page.locator('.record-product').count() !== 1) { console.error('USGS Landsat deve exibir um produto detalhado'); failed=true; }
+                    if (await page.locator('#dp000868 .distribution .route-actions a[href="https://earthexplorer.usgs.gov/"]').count() !== 1) { console.error('Distribuição EarthExplorer ausente na ficha USGS Landsat'); failed=true; }
+                  }
                   if (name === 'record-mapbiomas') {
                     const mapbiomasProducts = await page.locator('.record-product').evaluateAll(items => items.map(item => item.id).sort());
                     if (mapbiomasProducts.join(',') !== 'dp000862,dp000863') { console.error('Produtos de cobertura e fogo ausentes na ficha MapBiomas'); failed=true; }

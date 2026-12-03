@@ -87,13 +87,16 @@ jobs:
           test -s _site/data/v2/public_records.json
           test -s _site/data/offering_versions.json
           test -s _site/data/provenance_statements.json
-          test "$(find _site/data/v2/registros -maxdepth 1 -name "dr*.json" | wc -l)" -eq 58
-          test "$(find _site/registros -mindepth 2 -maxdepth 2 -name index.html | wc -l)" -eq 58
-          test "$(find _site/data/registros -maxdepth 1 -name "dr*.json" | wc -l)" -eq 58
+          test "$(find _site/data/v2/registros -maxdepth 1 -name "dr*.json" | wc -l)" -eq 59
+          test "$(find _site/registros -mindepth 2 -maxdepth 2 -name index.html | wc -l)" -eq 59
+          test "$(find _site/data/registros -maxdepth 1 -name "dr*.json" | wc -l)" -eq 59
           test -s _site/registros/dr0010/index.html
           test -s _site/registros/dr0139/index.html
+          test -s _site/registros/dr0143/index.html
           grep -q 'data-public-record-schema="public-record-v2"' _site/registros/dr0010/index.html
           grep -q 'Dados e produtos disponíveis' _site/registros/dr0011/index.html
+          test -s _site/data/v2/registros/dr0143.json
+          test -s _site/data/registros/dr0143.json
           test -s _site/data/data_resources.json
           test -s _site/data/data_products.json
           test -s _site/data/brazil_scope_priorities.json
