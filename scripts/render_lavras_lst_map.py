@@ -18,7 +18,7 @@ from matplotlib.patches import Patch
 from osgeo import gdal, ogr, osr
 
 
-def render(raster_path, boundary_path, audit_path, output_path):
+def load_municipal_raster(raster_path, boundary_path, resolution):
     gdal.UseExceptions()
     ogr.UseExceptions()
     raster = gdal.Open(raster_path)
@@ -30,8 +30,8 @@ def render(raster_path, boundary_path, audit_path, output_path):
         raise ValueError("Expected SIRGAS 2000 / UTM zone 23S for both inputs.")
 
     transform = raster.GetGeoTransform()
-    if transform[1:3] != (100, 0) or transform[4:6] != (0, -100):
-        raise ValueError("Expected a north-up 100 m grid.")
+    if transform[1:3] != (resolution, 0) or transform[4:6] != (0, -resolution):
+        raise ValueError(f"Expected a north-up {resolution} m grid.")
     mask = gdal.GetDriverByName("MEM").Create("", raster.RasterXSize, raster.RasterYSize, 1)
     mask.SetGeoTransform(transform)
     mask.SetSpatialRef(crs)
@@ -41,6 +41,34 @@ def render(raster_path, boundary_path, audit_path, output_path):
     values = band.ReadAsArray()
     valid = inside & np.isfinite(values) & (values != band.GetNoDataValue())
 
+    left, pixel_width, _, top, _, pixel_height = transform
+    right = left + raster.RasterXSize * pixel_width
+    bottom = top + raster.RasterYSize * pixel_height
+    extent = left, right, bottom, top
+
+    layer.ResetReading()
+    feature = layer.GetNextFeature()
+    rings = [np.array(ring.GetPoints()) for ring in feature.GetGeometryRef()]
+    return values, inside, valid, extent, rings
+
+
+def draw_municipal_context(ax, extent, rings):
+    left, right, bottom, top = extent
+    for coordinates in rings:
+        ax.plot(coordinates[:, 0], coordinates[:, 1], color="#334c52", linewidth=0.7)
+
+    ax.set(xlim=(left - 500, right + 500), ylim=(bottom - 500, top + 500))
+    ax.set_axis_off()
+    scale_x, scale_y = left + 350, bottom + 600
+    ax.plot([scale_x, scale_x + 5000], [scale_y, scale_y], color="#243e45", lw=2)
+    ax.text(scale_x + 2500, scale_y + 450, "5 km", ha="center", color="#243e45", size=9)
+    ax.annotate("N", xy=(0.96, 0.96), xytext=(0.96, 0.885), xycoords="axes fraction",
+                ha="center", va="top", color="#243e45",
+                arrowprops={"arrowstyle": "-|>", "color": "#243e45", "lw": 1.4})
+
+
+def render(raster_path, boundary_path, audit_path, output_path):
+    values, inside, valid, extent, rings = load_municipal_raster(raster_path, boundary_path, 100)
     with open(audit_path, encoding="utf-8", newline="") as audit_file:
         row = next(row for row in csv.DictReader(audit_file) if row["raster"].startswith("Landsat LST"))
     observed = values[valid]
@@ -51,11 +79,6 @@ def render(raster_path, boundary_path, audit_path, output_path):
                            [float(row[key]) for key in ("min", "median", "max")])
     ):
         raise ValueError("Raster and boundary do not reproduce the audited municipal counts and temperatures.")
-
-    left, pixel_width, _, top, _, pixel_height = transform
-    right = left + raster.RasterXSize * pixel_width
-    bottom = top + raster.RasterYSize * pixel_height
-    extent = left, right, bottom, top
 
     missing_color = "#d3dce2"
     fig = plt.figure(figsize=(7, 7.3), dpi=180, facecolor="white")
@@ -69,21 +92,7 @@ def render(raster_path, boundary_path, audit_path, output_path):
               origin="upper", vmin=0, vmax=1)
     image = ax.imshow(np.ma.masked_where(~valid, values), extent=extent, cmap="inferno",
                       interpolation="nearest", origin="upper", vmin=18, vmax=44)
-    layer.ResetReading()
-    feature = layer.GetNextFeature()
-    polygon = feature.GetGeometryRef()
-    for ring in polygon:
-        coordinates = np.array(ring.GetPoints())
-        ax.plot(coordinates[:, 0], coordinates[:, 1], color="#334c52", linewidth=0.7)
-
-    ax.set(xlim=(left - 500, right + 500), ylim=(bottom - 500, top + 500))
-    ax.set_axis_off()
-    scale_x, scale_y = left + 350, bottom + 600
-    ax.plot([scale_x, scale_x + 5000], [scale_y, scale_y], color="#243e45", lw=2)
-    ax.text(scale_x + 2500, scale_y + 450, "5 km", ha="center", color="#243e45", size=9)
-    ax.annotate("N", xy=(0.96, 0.96), xytext=(0.96, 0.885), xycoords="axes fraction",
-                ha="center", va="top", color="#243e45",
-                arrowprops={"arrowstyle": "-|>", "color": "#243e45", "lw": 1.4})
+    draw_municipal_context(ax, extent, rings)
 
     bar = fig.colorbar(image, cax=fig.add_axes((0.06, 0.145, 0.53, 0.02)),
                       orientation="horizontal", ticks=[18, 24, 30, 36, 44])
