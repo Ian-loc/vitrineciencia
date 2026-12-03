@@ -1,7 +1,7 @@
 {
   "registry_version": "1.0.0",
   "scope_statement": "O catálogo prioriza fontes brasileiras e fontes que oferecem dados efetivos sobre o Brasil. Recursos sem cobertura brasileira direta são secundários e exigem justificativa estratégica explícita.",
-  "reviewed_at": "2026-10-08",
+  "reviewed_at": "2026-12-03",
   "tier_order": [
     "P0",
     "P1",
@@ -68,7 +68,8 @@
         "DR0138",
         "DR0139",
         "DR0140",
-        "DR0141"
+        "DR0141",
+        "DR0143"
       ]
     },
     {

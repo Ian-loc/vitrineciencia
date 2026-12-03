@@ -69,6 +69,19 @@
       "source_summary": "Edição de 2017",
       "evidence_source": "https://developers.google.com/earth-engine/datasets/catalog/RESOLVE_ECOREGIONS_2017",
       "verified_at": "2026-11-16"
+    },
+    {
+      "version_id": "DP000868-C2L2",
+      "offering_id": "DP000868",
+      "version_label": "Collection 2 Level-2",
+      "version_kind": "collection",
+      "external_identifier": null,
+      "issued": null,
+      "relation": "version_of",
+      "status": "documented",
+      "source_summary": "Collection 2 Level-2",
+      "evidence_source": "https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature",
+      "verified_at": "2026-12-03"
     }
   ],
   "unresolved_legacy_summaries": [
