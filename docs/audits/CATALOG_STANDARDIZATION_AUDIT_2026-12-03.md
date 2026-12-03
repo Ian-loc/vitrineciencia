@@ -183,3 +183,8 @@ O card e o comparador passaram a expor natureza e escopo do catálogo. O filtro 
 A matriz contém 110 linhas e 52 colunas. A validação manual de relações encontrou 0 divergências em identificadores, pais, versões e rotas. Para impedir dessincronização futura, foi criado `scripts/validate_catalog_audit_matrix.py` e integrado ao workflow `pages.yml`.
 
 O validador confere contagens DR/DP/DD, unicidade dos IDs, integridade dos vínculos DR→DP→DD, IDs de versão, rotas de recurso/oferta, correspondência DD↔rota, uma rota principal por DR e datas de verificação. A etapa do workflow que executa esse validador concluiu com sucesso no PR #305; a validação global e o QA visual continuam em execução.
+### Cobertura das categorias de representação na interface
+
+A categorização de apresentação foi testada contra as 33 DD: todas recebem pelo menos uma categoria pública; nenhuma permanece no agrupamento genérico. As categorias derivadas incluem arquivo raster/vetorial, serviço geoespacial, visualização web, metadados/catálogo, tabela, código/modelo/notebook, coleção geoespacial e formato variável/não especificado.
+
+Quatro descrições antes agrupadas como “outra representação” foram classificadas sem alterar o texto canônico: DD000006 e DD000007 como formato variável/não especificado; DD000011 como metadados/catálogo; DD000904 como tabela de dados. A classificação é uma regra de apresentação e descoberta, não uma normalização do campo DD.
