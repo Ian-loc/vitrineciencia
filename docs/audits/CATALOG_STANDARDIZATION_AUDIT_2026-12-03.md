@@ -158,3 +158,23 @@ A data de verificação deve ser tratada como metadado de curadoria, não como d
 4. Examinar as 33 distribuições DD por formato, protocolo, ferramenta, licença, autenticação, condição e suporte de subconjunto.
 5. Resolver a referência acadêmica compartilhada apenas após conferir o escopo da publicação.
 6. Completar a localização dos termos de área de pesquisa sem modificar o catálogo canônico.
+
+## 9. Revisão semântica inicial dos campos de produto e distribuição
+
+A leitura das 18 DP e 33 DD encontrou ambiguidades de granularidade que precisam ser preservadas na documentação antes de qualquer alteração canônica.
+
+| Campo | Problema semântico | Exemplos observados | Tratamento recomendado |
+|---|---|---|---|
+| `enumeration_scope` | Campo controlado descreve o grau de enumeração do portfólio, não a completude científica do dataset. Não aparecia nos cards. | DP000008/DP000009 = índice externo; DP000011 = amostra representativa. | Exibir “Escopo do catálogo” nos cards e na comparação; manter os quatro valores definidos no codebook. |
+| `version_or_collection` | Texto livre mistura versão/coleção, ano de referência, data de atualização, estado operacional e forma de acesso. | DP000001 = data de atualização; DP000004 = produto experimental desde 2023; DP000005 = ano 2020; DP000010 = acesso via projetos Google Cloud; DP000011 = V1; DP000862 = Coleção 11. | Não converter automaticamente. Curar cada valor e promover entidade em `offering_versions.json` apenas quando houver edição/versão identificável e evidência. |
+| `spatial_support` | Em produtos do tipo catálogo/serviço, o texto pode descrever estrutura de catálogo ou serviço, não suporte de observação. | DP000008 = catálogo de coleções raster/vetoriais; DP000009 = catálogo federado; DP000010 = serviço de processamento. | Manter distinção entre suporte do dado e estrutura do produto; não exibir os últimos como unidade espacial observada. |
+| `spatial_support` + `spatial_resolution` | Alguns valores combinam suporte, grade nominal, resolução efetiva do sensor e grade de análise. | DP000868 descreve grade Level-2 de 30 m, suporte térmico efetivo aproximado de 100 m e grade analítica de 100 m no caso Lavras. | Separar resolução nominal do produto, suporte efetivo do sensor e grade derivada de análise antes de comparações automáticas. |
+| `format` em DD | O campo não contém apenas formatos de arquivo; também descreve serviços, visualizações, metadados, coleções e código. | DD000008 = serviço OGC; DD000012 = HTML/metadados; DD000018 = visualização web; DD000019 = código/modelo/notebook; DD000897 = mapa interativo. | Rótulo público “Formato ou representação”; distinguir categoria de representação de extensão/serialização de arquivo quando necessário. |
+| `access_protocol` em DD | Valores podem misturar protocolo de transporte, API, serviço ou plataforma. | “Google Earth Engine”, “HTTP download”, “GitHub | HTTPS”, “EarthExplorer”. | Não interpretar todos os valores como protocolos de rede. Curar protocolo, plataforma/serviço e ferramenta em dimensões separadas. |
+| `license` em DD | Valores podem misturar licença do dataset, termos do provedor/plataforma, citação/atribuição e estado não localizado. | DD000001 combina orientação de licença/citação com CC BY-SA; DD000014 combina termos do Earth Engine e licença do dataset; DD000904 remete a termos de uso. | Exibir “Licença/termos de uso” enquanto a separação não estiver curada; não afirmar licença aberta por inferência. |
+| `primary_or_derived` | O conjunto de valores inclui primário, derivado, agregador e serviço; “origem” é rótulo insuficiente. | DP000008/DP000009 = agregador; DP000007/DP000010 = serviço. | Rótulo público “Natureza do produto”, sem alterar os valores canônicos. |
+| `research_areas` | Fontes usam áreas em português e produtos incluem termos em inglês. | Biogeography e Meteorology não tinham tradução na interface. | Mapeamentos PT-BR adicionados na camada de apresentação; valores canônicos permanecem intactos. |
+
+O card e o comparador passaram a expor natureza e escopo do catálogo. O filtro de formato foi renomeado para “Formato ou representação”; a comparação distingue escopo, natureza, cobertura geográfica, período, suporte e resoluções.
+
+**Limite:** estes achados não autorizam alterar o CSV, schema ou read model. Primeiro é necessário definir o contrato semântico e confirmar a evidência de cada valor; a revisão das 33 distribuições continua aberta.
