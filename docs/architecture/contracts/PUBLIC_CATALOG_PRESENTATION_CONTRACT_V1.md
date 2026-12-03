@@ -61,7 +61,7 @@ Período, resolução, licença, limitações, documentação e detalhes de prod
 | Temas | `research_areas` | Termos para descoberta. |
 | Cobertura geográfica | `geographic_coverage` | Onde cobre. |
 | Período coberto | `temporal_coverage` | Quando os dados se referem. |
-| Suporte espacial | `spatial_support` | Unidade/objeto espacial representado. |
+| Suporte espacial ou estrutura do produto | `spatial_support` | Em datasets, unidade/objeto espacial representado; em catálogos/serviços, rotular como estrutura do catálogo/serviço quando o valor descrever a organização do produto, não a unidade observada. |
 | Resolução espacial | `spatial_resolution` | Granularidade/escala; não inferir pelo zoom. |
 | Resolução temporal | `temporal_resolution` | Granularidade temporal. |
 | Acesso | distribuições/rotas | Rotas e condições verificadas. |
