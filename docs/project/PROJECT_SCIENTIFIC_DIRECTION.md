@@ -2,7 +2,7 @@
 
 **Status:** vigente  
 **Atualização:** 12 de outubro de 2026  
-**Fase operacional:** QA/QC do catálogo público 58, manutenção do cliente estático e desenho do modelo público v2. Estado factual: `docs/PROJECT_STATE.md`; execução: `WORKFLOW_STATUS.md`.
+**Fase operacional:** QA/QC do catálogo público 58, manutenção do cliente estático e desenho do modelo público v2. Estado factual: `docs/project/PROJECT_STATE.md`; execução: `docs/project/WORKFLOW_STATUS.md`.
 
 ## Missão
 

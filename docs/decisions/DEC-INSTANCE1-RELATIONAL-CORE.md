@@ -87,10 +87,10 @@ Se a resposta for negativa e a mudança servir apenas às Instâncias 2 ou 3, el
 
 ## Referências internas
 
-- `docs/PROJECT_STATE.md`;
-- `docs/PROJECT_SCIENTIFIC_DIRECTION.md`;
-- `docs/INSTANCE_1_RELATIONAL_SCIENTIFIC_CATALOG.md`;
-- `database/schema/001_instance1_core.sql`;
-- `database/README.md`;
-- `PRODUCT_CATALOG_MODEL.md`;
+- `docs/project/PROJECT_STATE.md`;
+- `docs/project/PROJECT_SCIENTIFIC_DIRECTION.md`;
+- `docs/legacy/INSTANCE_1_RELATIONAL_SCIENTIFIC_CATALOG.md`;
+- `archive/simbiotrama/database/schema/001_instance1_core.sql`;
+- `archive/simbiotrama/database/README.md`;
+- `docs/legacy/PRODUCT_CATALOG_MODEL.md`;
 - `docs/roadmap/SIMBIOTRAMA_IMPLEMENTATION_ROADMAP.md`.

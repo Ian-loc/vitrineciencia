@@ -15,26 +15,26 @@ CANONICAL = {
 }
 
 STATE_DOCS = [
-    ROOT / "docs" / "PROJECT_STATE.md",
-    ROOT / "WORKFLOW_STATUS.md",
+    ROOT / "docs" / "project" / "PROJECT_STATE.md",
+    ROOT / "docs" / "project" / "WORKFLOW_STATUS.md",
 ]
 
 NO_VOLATILE_SNAPSHOT_DOCS = [
-    ROOT / "AUDIT_REPORT.md",
-    ROOT / "DRIVE_MIRROR_CONTRACT.md",
-    ROOT / "IMPLEMENTATION_WORKFLOW.md",
-    ROOT / "PRODUCT_CATALOG_MODEL.md",
-    ROOT / "QUALITY_CORRECTION_WORKFLOW.md",
-    ROOT / "SELECTION_AND_COVERAGE_POLICY.md",
-    ROOT / "docs" / "PROJECT_SCIENTIFIC_DIRECTION.md",
-    ROOT / "docs" / "UX6_PRODUCT_DISCOVERY_IMPLEMENTATION.md",
-    ROOT / "docs" / "VITRINE_BOUNDARY.md",
-    ROOT / "docs" / "VITRINE_CANONICAL_DATA_CONTRACT.md",
-    ROOT / "docs" / "VITRINE_OPERATING_MODEL.md",
+    ROOT / "docs" / "audits" / "legacy" / "AUDIT_REPORT_0.7.0.md",
+    ROOT / "docs" / "operations" / "DRIVE_MIRROR_CONTRACT.md",
+    ROOT / "docs" / "operations" / "IMPLEMENTATION_WORKFLOW.md",
+    ROOT / "docs" / "legacy" / "PRODUCT_CATALOG_MODEL.md",
+    ROOT / "docs" / "operations" / "QUALITY_CORRECTION_WORKFLOW.md",
+    ROOT / "docs" / "policies" / "SELECTION_AND_COVERAGE_POLICY.md",
+    ROOT / "docs" / "project" / "PROJECT_SCIENTIFIC_DIRECTION.md",
+    ROOT / "docs" / "architecture" / "implementation" / "UX6_PRODUCT_DISCOVERY_IMPLEMENTATION.md",
+    ROOT / "docs" / "governance" / "VITRINE_BOUNDARY.md",
+    ROOT / "docs" / "architecture" / "contracts" / "VITRINE_CANONICAL_DATA_CONTRACT.md",
+    ROOT / "docs" / "governance" / "VITRINE_OPERATING_MODEL.md",
 ]
 
 HISTORICAL_SNAPSHOT_DOCS = [
-    ROOT / "DOCUMENTATION_CONSISTENCY_AUDIT.md",
+    ROOT / "docs" / "audits" / "DOCUMENTATION_CONSISTENCY_AUDIT_2026-08-18.md",
 ]
 
 COUNT_PATTERN = re.compile(
@@ -99,7 +99,7 @@ def validate_historical_snapshots() -> None:
             fail(f"{path.relative_to(ROOT)} contém snapshot histórico sem marcador HISTORICAL_EVIDENCE")
         if "não representa o estado corrente" not in normalized:
             fail(f"{path.relative_to(ROOT)} não declara explicitamente que o snapshot não representa o estado corrente")
-        if "docs/project_state.md" not in normalized or "workflow_status.md" not in normalized:
+        if "docs/project/project_state.md" not in normalized or "docs/project/workflow_status.md" not in normalized:
             fail(f"{path.relative_to(ROOT)} não aponta para as fontes do estado vivo")
         if re.search(r"^##\s+revisão corrente\b", text, flags=re.IGNORECASE | re.MULTILINE):
             fail(f"{path.relative_to(ROOT)} volta a apresentar snapshot histórico como revisão corrente")
@@ -133,33 +133,33 @@ def main() -> None:
 
     validate_historical_snapshots()
 
-    selection = read(ROOT / "SELECTION_AND_COVERAGE_POLICY.md").lower()
+    selection = read(ROOT / "docs" / "policies" / "SELECTION_AND_COVERAGE_POLICY.md").lower()
     if "pausada" not in selection or "instrução humana explícita" not in selection:
         fail("SELECTION_AND_COVERAGE_POLICY.md não preserva a pausa de expansão")
 
-    operating = read(ROOT / "docs" / "VITRINE_OPERATING_MODEL.md").lower()
+    operating = read(ROOT / "docs" / "governance" / "VITRINE_OPERATING_MODEL.md").lower()
     if "expansão de novas fontes, produtos e distribuições está **pausada**" not in operating:
         fail("VITRINE_OPERATING_MODEL.md não preserva a pausa de expansão")
 
-    scientific_direction = read(ROOT / "docs" / "PROJECT_SCIENTIFIC_DIRECTION.md").lower()
+    scientific_direction = read(ROOT / "docs" / "project" / "PROJECT_SCIENTIFIC_DIRECTION.md").lower()
     if "qa/qc" not in scientific_direction:
         fail("PROJECT_SCIENTIFIC_DIRECTION.md não declara a fase corrente de QA/QC")
     if "expansão de novas fontes, produtos e distribuições está **pausada**" not in scientific_direction:
         fail("PROJECT_SCIENTIFIC_DIRECTION.md não preserva a pausa de expansão")
     if "instrução humana explícita" not in scientific_direction:
         fail("PROJECT_SCIENTIFIC_DIRECTION.md não exige decisão humana para retomar expansão")
-    if "docs/project_state.md" not in scientific_direction or "workflow_status.md" not in scientific_direction:
+    if "docs/project/project_state.md" not in scientific_direction or "docs/project/workflow_status.md" not in scientific_direction:
         fail("PROJECT_SCIENTIFIC_DIRECTION.md não aponta para as fontes do estado vivo")
 
-    drive_mirror = read(ROOT / "DRIVE_MIRROR_CONTRACT.md").lower()
-    if "docs/project_state.md" not in drive_mirror or "workflow_status.md" not in drive_mirror:
+    drive_mirror = read(ROOT / "docs" / "operations" / "DRIVE_MIRROR_CONTRACT.md").lower()
+    if "docs/project/project_state.md" not in drive_mirror or "docs/project/workflow_status.md" not in drive_mirror:
         fail("DRIVE_MIRROR_CONTRACT.md não aponta para as fontes do estado vivo")
     if re.search(r"^##\s+estado corrente\s+[—-]\s+\d{2}/\d{2}/\d{4}\b", drive_mirror, flags=re.MULTILINE):
         fail("DRIVE_MIRROR_CONTRACT.md volta a apresentar snapshot datado como estado corrente")
     if "não deve ser apresentado como cópia corrente" not in drive_mirror:
         fail("DRIVE_MIRROR_CONTRACT.md não explicita o caráter derivado do workbook legado")
 
-    implementation = read(ROOT / "IMPLEMENTATION_WORKFLOW.md").lower()
+    implementation = read(ROOT / "docs" / "operations" / "IMPLEMENTATION_WORKFLOW.md").lower()
     if "qa/qc" not in implementation:
         fail("IMPLEMENTATION_WORKFLOW.md não declara a fase corrente de QA/QC")
     if "expansão de novas fontes, produtos e distribuições" not in implementation or "pausada" not in implementation:
@@ -167,24 +167,24 @@ def main() -> None:
     if "instrução humana explícita" not in implementation:
         fail("IMPLEMENTATION_WORKFLOW.md não exige decisão humana para retomar expansão")
 
-    quality = read(ROOT / "QUALITY_CORRECTION_WORKFLOW.md").lower()
+    quality = read(ROOT / "docs" / "operations" / "QUALITY_CORRECTION_WORKFLOW.md").lower()
     if "qa/qc" not in quality:
         fail("QUALITY_CORRECTION_WORKFLOW.md não declara a fase corrente de QA/QC")
     if "expansão de novas fontes, produtos e distribuições" not in quality or "pausada" not in quality:
         fail("QUALITY_CORRECTION_WORKFLOW.md não preserva a pausa de expansão")
     if "instrução humana explícita" not in quality:
         fail("QUALITY_CORRECTION_WORKFLOW.md não exige decisão humana para retomar expansão")
-    if "docs/project_state.md" not in quality or "workflow_status.md" not in quality:
+    if "docs/project/project_state.md" not in quality or "docs/project/workflow_status.md" not in quality:
         fail("QUALITY_CORRECTION_WORKFLOW.md não aponta para as fontes do estado vivo")
 
-    ux6 = read(ROOT / "docs" / "UX6_PRODUCT_DISCOVERY_IMPLEMENTATION.md").lower()
+    ux6 = read(ROOT / "docs" / "architecture" / "implementation" / "UX6_PRODUCT_DISCOVERY_IMPLEMENTATION.md").lower()
     if "qa/qc" not in ux6:
         fail("UX6_PRODUCT_DISCOVERY_IMPLEMENTATION.md não declara a fase corrente de QA/QC")
     if "expansão de novas fontes, produtos e distribuições" not in ux6 or "pausada" not in ux6:
         fail("UX6_PRODUCT_DISCOVERY_IMPLEMENTATION.md não preserva a pausa de expansão")
     if "instrução humana explícita" not in ux6:
         fail("UX6_PRODUCT_DISCOVERY_IMPLEMENTATION.md não exige decisão humana para retomar expansão")
-    if "docs/project_state.md" not in ux6 or "workflow_status.md" not in ux6:
+    if "docs/project/project_state.md" not in ux6 or "docs/project/workflow_status.md" not in ux6:
         fail("UX6_PRODUCT_DISCOVERY_IMPLEMENTATION.md não aponta para as fontes do estado vivo")
 
     validate_release_state()

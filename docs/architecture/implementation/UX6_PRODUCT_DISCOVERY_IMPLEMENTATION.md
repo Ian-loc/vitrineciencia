@@ -4,7 +4,7 @@
 
 **Implementado e em manutenção.** Este documento descreve a camada pública de produtos como um subconjunto detalhado do catálogo.
 
-As contagens correntes não são replicadas aqui; consultar `docs/PROJECT_STATE.md`, `WORKFLOW_STATUS.md` e as tabelas canônicas.
+As contagens correntes não são replicadas aqui; consultar `docs/project/PROJECT_STATE.md`, `docs/project/WORKFLOW_STATUS.md` e as tabelas canônicas.
 
 A fase corrente é de **QA/QC e manutenção**. A expansão de novas fontes, produtos e distribuições está **pausada** como processo automático/em lote até nova **instrução humana explícita**.
 
@@ -76,4 +76,4 @@ O próximo passo não é aumentar indiscriminadamente o número de produtos.
 
 ## GitHub Pages
 
-A publicação oficial continua via GitHub Actions. A fronteira pública é definida em `docs/VITRINE_BOUNDARY.md` e `scripts/build_site_artifact.py`.
+A publicação oficial continua via GitHub Actions. A fronteira pública é definida em `docs/governance/VITRINE_BOUNDARY.md` e `scripts/build_site_artifact.py`.

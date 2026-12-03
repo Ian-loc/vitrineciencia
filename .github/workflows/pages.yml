@@ -104,6 +104,10 @@ jobs:
           test ! -e _site/explorer.html
           test ! -e _site/abordagens.html
           test ! -e _site/database
+          test ! -e _site/archive
+          test ! -e _site/migration
+          test ! -e _site/candidates
+          test ! -e _site/release
           test ! -e _site/scripts
           test ! -e _site/.github
           test ! -e _site/docs

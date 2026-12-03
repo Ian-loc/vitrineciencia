@@ -4,7 +4,7 @@
 
 A fase corrente é de **QA/QC e manutenção** do catálogo público 58, em paralelo ao desenho controlado do modelo público v2.
 
-A expansão de novas fontes, produtos e distribuições está **pausada** como processo automático/em lote e requer **instrução humana explícita** para adições pontuais ou retomada mais ampla. Para o estado vivo, consultar `docs/PROJECT_STATE.md` e `WORKFLOW_STATUS.md`.
+A expansão de novas fontes, produtos e distribuições está **pausada** como processo automático/em lote e requer **instrução humana explícita** para adições pontuais ou retomada mais ampla. Para o estado vivo, consultar `docs/project/PROJECT_STATE.md` e `docs/project/WORKFLOW_STATUS.md`.
 
 ## Objetivo
 

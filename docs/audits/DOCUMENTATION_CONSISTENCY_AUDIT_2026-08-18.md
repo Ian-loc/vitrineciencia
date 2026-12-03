@@ -1,7 +1,7 @@
 # Auditoria de consistência documental
 
 > **HISTORICAL_EVIDENCE — não representa o estado corrente da Vitrine Ciência.**
-> Este documento registra a auditoria executada em 18 de agosto de 2026. Contagens, IDs, prioridades e diagnósticos abaixo são um snapshot histórico e não devem ser usados como fonte do estado atual. Para o estado vivo, consulte `docs/PROJECT_STATE.md`, `WORKFLOW_STATUS.md` e as três tabelas canônicas em `data/`.
+> Este documento registra a auditoria executada em 18 de agosto de 2026. Contagens, IDs, prioridades e diagnósticos abaixo são um snapshot histórico e não devem ser usados como fonte do estado atual. Para o estado vivo, consulte `docs/project/PROJECT_STATE.md`, `docs/project/WORKFLOW_STATUS.md` e as três tabelas canônicas em `data/`.
 
 ## Revisão histórica — 18 de agosto de 2026
 
@@ -32,8 +32,8 @@ Em 18/08/2026:
 
 ## Problemas encontrados naquela revisão
 
-1. `WORKFLOW_STATUS.md`, `IMPLEMENTATION_WORKFLOW.md` e `QUALITY_CORRECTION_WORKFLOW.md` ainda descreviam o baseline de 51 fontes e ciclos DATA1/38 campos já superados.
-2. `METHODOLOGY.md`, `CODEBOOK.md`, `PRODUCT_CATALOG_MODEL.md`, `docs/PROJECT_STATE.md`, `docs/PROJECT_SCIENTIFIC_DIRECTION.md` e `docs/GOVERNANCE.md` ainda apresentavam Instância 1/PostgreSQL/PostGIS como destino ativo da Vitrine.
+1. `docs/project/WORKFLOW_STATUS.md`, `IMPLEMENTATION_WORKFLOW.md` e `QUALITY_CORRECTION_WORKFLOW.md` ainda descreviam o baseline de 51 fontes e ciclos DATA1/38 campos já superados.
+2. `METHODOLOGY.md`, `CODEBOOK.md`, `PRODUCT_CATALOG_MODEL.md`, `docs/project/PROJECT_STATE.md`, `docs/PROJECT_SCIENTIFIC_DIRECTION.md` e `docs/GOVERNANCE.md` ainda apresentavam Instância 1/PostgreSQL/PostGIS como destino ativo da Vitrine.
 3. `docs/VITRINE_OPERATING_MODEL.md` e `docs/VITRINE_CANONICAL_DATA_CONTRACT.md` ainda congelavam metas de 51 fontes/11 produtos/19 distribuições.
 4. `SELECTION_AND_COVERAGE_POLICY.md` ainda bloqueava expansão até conclusão do antigo baseline, embora a `main` já possuísse 125 fontes.
 5. documentos de release/DOI e alguns status confundiam maiores IDs (`DP000756`, `DD000787`) com contagens efetivas; os validadores canônicos confirmavam 752 produtos e 783 distribuições naquele snapshot.
@@ -44,11 +44,11 @@ Em 18/08/2026:
 
 A documentação passou a seguir esta hierarquia:
 
-1. `docs/PROJECT_STATE.md` — estado canônico e ciclo de vida dos artefatos;
+1. `docs/project/PROJECT_STATE.md` — estado canônico e ciclo de vida dos artefatos;
 2. `docs/PROJECT_SCIENTIFIC_DIRECTION.md` — missão e princípios;
 3. `docs/VITRINE_CANONICAL_DATA_CONTRACT.md` — unidades/campos/relações;
 4. `docs/VITRINE_OPERATING_MODEL.md` e `docs/GOVERNANCE.md` — operação e gates;
-5. `WORKFLOW_STATUS.md` — estado temporal e prioridades;
+5. `docs/project/WORKFLOW_STATUS.md` — estado temporal e prioridades;
 6. `METHODOLOGY.md`, `CODEBOOK.md`, `PRODUCT_CATALOG_MODEL.md` e política de seleção — interpretação do catálogo;
 7. release/DOI e changelog — preservação/citação;
 8. documentos datados, roadmaps relacionais antigos e materiais Simbiotrama — `HISTORICAL_EVIDENCE`.

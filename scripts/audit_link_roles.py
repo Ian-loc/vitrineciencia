@@ -21,8 +21,8 @@ REPORT_PATH = ROOT / "data" / "link_role_audit.json"
 EXCEPTIONS_PATH = ROOT / "data" / "link_role_exceptions.json"
 BUILD_META_PATH = ROOT / "data" / "build-meta.json"
 BUILD_META_JS_PATH = ROOT / "assets" / "build-meta.js"
-METHODOLOGY_PATH = ROOT / "METHODOLOGY.md"
-CODEBOOK_PATH = ROOT / "CODEBOOK.md"
+METHODOLOGY_PATH = ROOT / "docs" / "legacy" / "METHODOLOGY.md"
+CODEBOOK_PATH = ROOT / "docs" / "legacy" / "CODEBOOK.md"
 
 REQUIRED_FIELDS = {"resource_id", "resource_name", "homepage_url", "data_access_url"}
 EXCEPTION_REQUIRED_FIELDS = {"resource_id", "rationale", "evidence_url", "reviewed_at"}

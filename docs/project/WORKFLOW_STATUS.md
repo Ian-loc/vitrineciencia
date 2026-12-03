@@ -6,7 +6,7 @@
 
 `main` no GitHub é a autoridade canônica do estado público.
 
-Runtime corrente: `HEAD` validado de `main`. O checkpoint público 58 anterior ao v2 está preservado em `docs/CHECKPOINT_PUBLIC_58_2026-10-09.md`.
+Runtime corrente: `HEAD` validado de `main`. O checkpoint público 58 anterior ao v2 está preservado em `docs/milestones/checkpoints/CHECKPOINT_PUBLIC_58_2026-10-09.md`.
 
 ## Estado publicado
 
@@ -199,9 +199,9 @@ Atualização sob demanda deverá ser assíncrona e limitada por freshness/TTL, 
 
 ## Documentos operacionais
 
-- estado: `docs/PROJECT_STATE.md`;
-- arquitetura WEB/API: `docs/WEB_API_EVOLUTION_PLAN.md`;
-- páginas v1: `docs/PUBLIC_RECORD_PAGES_V1.md`;
-- direção científica: `docs/PROJECT_SCIENTIFIC_DIRECTION.md`;
-- seleção: `SELECTION_AND_COVERAGE_POLICY.md`;
-- checkpoint atual: `docs/CHECKPOINT_PUBLIC_58_2026-10-09.md`.
+- estado: `docs/project/PROJECT_STATE.md`;
+- arquitetura WEB/API: `docs/architecture/web/WEB_API_EVOLUTION_PLAN.md`;
+- páginas v1: `docs/architecture/contracts/PUBLIC_RECORD_PAGES_V1.md`;
+- direção científica: `docs/project/PROJECT_SCIENTIFIC_DIRECTION.md`;
+- seleção: `docs/policies/SELECTION_AND_COVERAGE_POLICY.md`;
+- checkpoint atual: `docs/milestones/checkpoints/CHECKPOINT_PUBLIC_58_2026-10-09.md`.

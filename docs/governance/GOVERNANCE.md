@@ -15,7 +15,7 @@ A expansão de novas fontes, produtos e distribuições está **pausada**. Esses
 2. tag/release `v1.0.0` para o snapshot histórico imutável;
 3. branch/PR em revisão para mudanças ainda não incorporadas;
 4. dados, contratos e validadores do respectivo estado Git;
-5. `docs/PROJECT_STATE.md` e `WORKFLOW_STATUS.md` para estado e execução;
+5. `docs/project/PROJECT_STATE.md` e `docs/project/WORKFLOW_STATUS.md` para estado e execução;
 6. evidências/auditorias;
 7. artefatos derivados e espelhos.
 
@@ -69,7 +69,7 @@ Automação pode coletar evidência, validar, comparar, detectar regressões e m
 
 ## Publicação
 
-O Pages publica somente a superfície definida em `docs/VITRINE_BOUNDARY.md`. Quarentena, auditorias, segredos e material operacional não podem vazar para `_site`.
+O Pages publica somente a superfície definida em `docs/governance/VITRINE_BOUNDARY.md`. Quarentena, auditorias, segredos e material operacional não podem vazar para `_site`.
 
 Publicação só é consolidada depois de build/CI e verificação pós-deploy aplicáveis.
 
@@ -77,4 +77,4 @@ Publicação só é consolidada depois de build/CI e verificação pós-deploy a
 
 `v1.0.0` permanece imutável. Novo marco citável exige snapshot reproduzível, QA, tag/commit e decisão humana específica.
 
-O limite da consolidação atual é `VITRINE_FEDERATED_CORE_V1_CONSOLIDATED`, definido em `WORKFLOW_STATUS.md`.
+O limite da consolidação atual é `VITRINE_FEDERATED_CORE_V1_CONSOLIDATED`, definido em `docs/project/WORKFLOW_STATUS.md`.
