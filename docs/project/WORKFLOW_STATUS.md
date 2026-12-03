@@ -4,13 +4,28 @@
 
 ## Atualização de 03/12/2026 — entrega do novo site
 
-**Repositório reestruturado:** PR #291 integrado à main (e79f107ddf7e1818b02337b8ddc720bbd64ee164). Os gates de validação e QA visual passaram antes do merge. O conteúdo público e o catálogo canônico permaneceram inalterados.
+**Estado canônico:** `main` em `07d101b8eee19ee126991814381d5ca54738214b`.
 
-**Fase atual:** arquitetura do novo site. O documento técnico-editorial está em docs/architecture/SITE_ARCHITECTURE.md, na branch docs/site-architecture-2026-12-03. A próxima etapa é auditar os produtos orbitais existentes e reconciliar suas fontes com DR/DP/DD antes de construir páginas e publicar conteúdo científico.
+**Concluído nesta sequência:**
+1. Reorganização física do repositório — PR #291 integrado; estrutura documental, arquivo de protótipos e separação de materiais fora do runtime.
+2. Arquitetura técnica e informacional — PR #292 integrado; HTML/CSS/JavaScript, build Python, Playwright, GitHub Actions e GitHub Pages; mapa de páginas, navegação, modelo de conteúdo e contrato de busca/filtros.
+3. Auditoria dos produtos orbitais de Lavras — PR #293 integrado; inventário de produtos efetivamente processados, candidatos, suporte espacial e lacunas de catálogo.
 
-**Sequência de execução:** arquitetura → auditoria de produtos → reconciliação do catálogo → fundação de interface → conteúdo científico → interações → QA → publicação e smoke pós-deploy.
+**Etapa corrente:** reconciliação dos produtos com as fontes e entidades DR/DP/DD. A auditoria identificou uma descrição desatualizada em DR0010 (MapBiomas) e ausência de registro específico para o produto Landsat 8/9 Collection 2 Level-2 Surface Temperature e seu produtor USGS. ECOSTRESS continua candidato, não produto comprovadamente usado na execução V3.
 
-**Automação:** execução recorrente de hora em hora até a verificação do site completo em produção.
+**Estado de publicação:** o catálogo atual (58 DR, 17 DP, 30 DD) permanece publicado e operacional. Nenhuma nova página educativa foi publicada. PR #289 foi encerrado sem merge e sua branch permanece apenas como referência de conteúdo/ativos; qualquer reaproveitamento ocorrerá em nova branch baseada em `main`.
+
+**Sequência obrigatória da entrega:**
+1. Repositório — **concluído** (PR #291).
+2. Arquitetura técnica e da informação — **concluída** (PR #292).
+3. Auditoria dos produtos orbitais — **concluída** (PR #293).
+4. Reconciliação com o catálogo e fontes oficiais — **em andamento**.
+5. Estrutura visual, componentes e templates.
+6. Conteúdo científico e páginas da investigação, com limites e proveniência.
+7. Interações, busca, filtros e estados acessíveis.
+8. QA funcional, científico, responsivo e de acessibilidade; publicação e smoke pós-deploy.
+
+**Automação:** tarefa horária ativa até a verificação do site completo em produção. Cada execução deve implementar uma unidade verificável, sem criar branches concorrentes ou repetir etapas concluídas; desativar a própria tarefa apenas após os critérios de aceite estarem comprovados na `main` e no site publicado.
 
 ## Autoridade operacional
 
@@ -132,7 +147,7 @@ Estado material:
 - cadeias institucionais não são convertidas automaticamente em Agents;
 - `agents[]` fica reservado à resolução curatorial de identidade e papel.
 
-### C. Integration Registry — PRÓXIMO MILESTONE
+### C. Integration Registry — FUTURO CONTROLADO (fora do caminho crítico do novo site)
 
 Status: planejado; não iniciado em `main`.
 
@@ -182,7 +197,9 @@ A API deve servir o mesmo modelo que alimenta o HTML/JSON estático.
 
 Atualização sob demanda deverá ser assíncrona e limitada por freshness/TTL, cooldown e rate limits. Abrir uma página não deve equivaler a uma chamada obrigatória ao provedor.
 
-## Ordem de execução recomendada
+## Ordem de execução recomendada — via API/federação
+
+Esta ordem descreve exclusivamente a evolução futura da via API/federação; não substitui a sequência de entrega do novo site registrada no início deste documento.
 
 1. documentação e estado canônico — **concluído**;
 2. read model `public-record-v2` paralelo — **concluído**;
