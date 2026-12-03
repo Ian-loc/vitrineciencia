@@ -4,7 +4,7 @@
 
 ## Atualização de 03/12/2026 — entrega do novo site
 
-**Estado canônico:** `main` após integração dos PRs #291–#296; consultar o HEAD diretamente no GitHub.
+**Estado canônico:** `main` após integração dos PRs #291–#299; consultar o HEAD diretamente no GitHub.
 
 **Concluído nesta sequência:**
 1. Reorganização física do repositório — PR #291 integrado; estrutura documental, arquivo de protótipos e separação de materiais fora do runtime.
@@ -15,11 +15,11 @@
 
 **Fundação de interface concluída:** PR #296 integrado em `7abcc5a582118bc31f55952f2718b6570008bd61`. Navegação global, índice `/investigacoes/`, hub `/investigacoes/ilhas-de-calor/`, camada CSS editorial, allowlist, sitemap, validação, Playwright visual QA e smoke foram adicionados. O QA do PR passou em desktop, tablet e mobile; revisão de código não encontrou achados.
 
-**Próxima etapa:** produzir os capítulos científicos do fenômeno, dos dados orbitais e do estudo de caso de Lavras. Os mapas e gráficos do pacote V3 ainda precisam de revisão: o mapa térmico tem título cortado, o mapa MapBiomas usa códigos sem legenda nominal e gráficos por parcela não sustentam inferência térmica por hectare. Não publicar esses ativos sem correção e validação.
+**Conteúdo científico:** o PR #299 integrou os capítulos do fenômeno, dos dados orbitais e do caso de Lavras. O mapa térmico municipal foi reexportado a partir do GeoTIFF da execução V3, com escala gráfica, CRS, legenda NoData e conferência de cobertura.
 
-**Estado de publicação:** o catálogo (59 DR, 18 DP, 33 DD) e 59 fichas individuais permanecem publicados. O índice e o hub inicial de investigações também estão publicados; nenhum mapa ou resultado derivado foi promovido. PR #289 foi encerrado sem merge e sua branch permanece apenas como referência para reaproveitamento seletivo.
+**Estado de publicação:** o catálogo (59 DR, 18 DP, 33 DD) e 59 fichas individuais permanecem publicados. O índice, o hub e os três capítulos de investigações estão publicados. PR #289 foi encerrado sem merge e sua branch permanece apenas como referência para reaproveitamento seletivo.
 
-**Auditoria dos ativos visuais:** `docs/audits/INVESTIGATION_VISUAL_ASSET_AUDIT_LAVRAS_2026-12-03.md`. A execução V3 está pronta para análise orbital municipal, mas os mapas/gráficos existentes ainda não atendem ao padrão de publicação. O checklist registra ausência de rasters de drone, suporte insuficiente por parcela, 10 zonas radiais térmicas com baixo suporte e 6 pares de faixas sobrepostas. O mapa LST tem título cortado; o mapa MapBiomas e os gráficos de composição exibem códigos sem nomes de classes. Os gráficos térmicos por parcela não podem ser usados como médias representativas de 1 ha.
+**Auditoria dos ativos visuais:** `docs/audits/INVESTIGATION_VISUAL_ASSET_AUDIT_LAVRAS_2026-12-03.md`. O próximo ativo visual a revisar é o mapa de cobertura e uso da terra, usando a legenda nominal da Coleção 11. O checklist registra ausência de rasters de drone, suporte insuficiente por parcela, 10 zonas radiais térmicas com baixo suporte e 6 pares de faixas sobrepostas. O mapa original MapBiomas e os gráficos de composição exibem códigos sem nomes de classes. Os gráficos térmicos por parcela não podem ser usados como médias representativas de 1 ha.
 
 **Sitemap:** o smoke pós-deploy de PR #296 detectou que o gerador v2 sobrescrevia o sitemap sem as novas rotas. PR #298 corrigiu o último escritor (`build_record_pages_v2.py`) e foi integrado em `91188da0fff5caafbdc83cfeb6e0339b3ff88d7c`; o smoke pós-deploy passou, confirmando as rotas no sitemap publicado.
 
@@ -30,7 +30,7 @@
 4. Reconciliação com o catálogo e fontes oficiais — **concluída** (MapBiomas C11 e Landsat/USGS).
 5. Estrutura visual, componentes e templates — **concluída** (PR #296).
 6. Índice e hub de investigação — **concluídos** (PR #296).
-7. Conteúdo científico: fenômeno, dados orbitais e estudo de caso — **em andamento**; mapas e figuras exigem revisão antes da publicação.
+7. Conteúdo científico: fenômeno, dados orbitais e estudo de caso — **capítulos publicados** (PR #299); revisão e publicação das figuras em andamento.
 8. Interações, navegação contextual, acessibilidade e refinamentos.
 9. QA funcional, científico, responsivo e de acessibilidade; publicação e smoke pós-deploy.
 
