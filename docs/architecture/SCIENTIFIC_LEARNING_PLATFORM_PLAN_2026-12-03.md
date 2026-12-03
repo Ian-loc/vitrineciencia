@@ -415,6 +415,24 @@ A estrutura inicial do contrato está em schema/investigation-content-v1.json. O
 
 ---
 
+### 9.5. Inventário inicial conhecido para planejar a página de dados
+
+A inspeção dos materiais orbitais do projeto identificou os seguintes produtos de trabalho. A presença de um arquivo na pasta de processamento significa que existe um produto de trabalho; **não significa, por si só, que ele esteja validado ou pronto para publicação**.
+
+| Produto/arquivo identificado | Papel científico | Situação para a arquitetura |
+|---|---|---|
+| landsat89_lst_median_2026_apr_jul_lavras_100m.tif | Mediana sazonal de temperatura da superfície Landsat 8/9, abril–julho de 2026 | Raster de trabalho existente; elegível para o caso após revisão de QA, legenda, interpretação e proveniência |
+| landsat89_stqa_median_2026_apr_jul_lavras_100m.tif | Camada auxiliar de qualidade/incerteza da temperatura de superfície | Raster de trabalho existente; deve acompanhar a interpretação do LST, não ser apresentado como temperatura |
+| landsat89_nobs_mean_2026_apr_jul_lavras_100m.tif | Número médio de observações Landsat válidas | Raster de trabalho existente; camada de suporte para avaliar suficiência de observação |
+| mapbiomas_c11_2025_lavras_30m.tif | Classificação temática de cobertura e uso da terra, Coleção 11, 2025 | Raster de trabalho existente; produto derivado de imagens, não medição térmica; DR0010 e DP000862 são referências internas disponíveis |
+| emc_built_2022_10m_landscape_54009.tif | Fração/superfície construída, referência temporal 2022 | Produto contextual identificado; confirmar proveniência, licença, cobertura e uso no caso antes de promovê-lo |
+| Sentinel-2 SR Harmonized e índices derivados | Reflectância óptica e variáveis espectrais de vegetação/umidade | Família prevista no notebook; tratar como contexto espectral, não como temperatura; confirmar quais saídas foram efetivamente exportadas |
+| ECOSTRESS L2T LSTE V003 | Temperatura da superfície e camadas auxiliares de qualidade | Candidato no pipeline; exige confirmação de aquisição, autenticação, cobertura e QA antes de aparecer como utilizado |
+| ECOSTRESS L3T JET V003 | Estimativa de evapotranspiração diária | Candidato modelado/derivado; não equivale a uma medição instantânea de temperatura e não deve ser apresentado como LST |
+| Dynamic World V1 e GHSL | Contexto de cobertura e estrutura construída | Produtos contextuais candidatos; registrar ano, resolução, dependência de Sentinel-2 e limitações |
+
+O primeiro recorte público do caso deverá priorizar apenas os produtos com saída existente e revisão concluída. Produtos candidatos poderão aparecer em uma seção separada de “outras fontes que podem ampliar a investigação”, desde que sua situação seja inequívoca.
+
 ## 10. Regras científicas para dados e imagens orbitais
 
 As regras abaixo são invariantes editoriais do módulo:
