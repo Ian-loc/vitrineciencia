@@ -136,3 +136,8 @@
   .investigation-chapter-nav{display:none}
   .investigation-concept,.investigation-driver-grid article,.investigation-energy-flow article,.investigation-claims-grid article{break-inside:avoid;box-shadow:none}
 }
+
+.investigation-map{margin:0 0 1rem;max-width:720px}
+.investigation-map a{display:block}
+.investigation-map img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.investigation-map figcaption{margin-top:.7rem;color:var(--muted);font-size:.9rem}

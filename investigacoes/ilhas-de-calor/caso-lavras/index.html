@@ -58,7 +58,7 @@
   <p class="eyebrow">Pergunta aplicada</p>
   <h2 id="case-intro">Como os padrões térmicos se distribuem na paisagem de Lavras?</h2>
   <p>A execução V3 foi organizada para analisar o território municipal, contextualizar 12 áreas de estudo de 1 ha e descrever faixas radiais de 100 m até 1.000 m em torno dessas áreas. A análise usa temperatura da superfície derivada de Landsat 8/9 e cobertura e uso da terra do MapBiomas Coleção 11.</p>
-  <p>O objetivo desta página é explicitar o que foi processado, qual suporte os dados oferecem e quais conclusões ainda não são justificadas. Os mapas e gráficos da execução não foram promovidos porque precisam de correção visual e validação de publicação.</p>
+  <p>O mapa de temperatura mostra onde há observações válidas e como os valores variam dentro dessa área. A ficha da execução registra os dados e o suporte espacial usados na análise.</p>
 </section>
 
 <section id="ficha-execucao" aria-labelledby="case-facts">
@@ -78,6 +78,17 @@
     <div><dt>Rasters de drone processados nesta execução</dt><dd>0</dd></div>
   </div>
   <p class="investigation-source-note">A área de 564,29 km² corresponde ao polígono municipal carregado nesta execução; o checklist não informa o ano da malha. Não deve ser apresentada como uma atualização independente da área oficial do município.</p>
+</section>
+
+<section id="mapa-temperatura" aria-labelledby="mapa-temperatura-heading">
+  <div class="investigation-section-heading"><h2 id="mapa-temperatura-heading">Mapa municipal de temperatura da superfície</h2></div>
+  <figure class="investigation-map">
+    <a href="../../../assets/investigacoes/lavras-landsat-lst.webp" aria-label="Abrir mapa municipal de temperatura da superfície em tamanho integral">
+      <img src="../../../assets/investigacoes/lavras-landsat-lst.webp" alt="Mapa de Lavras. Pixels válidos variam em temperatura, de tons escuros a amarelos. Uma extensa área sem observações válidas aparece em cinza no setor sul e sudeste do município." width="1260" height="1314" loading="lazy" decoding="async">
+    </a>
+    <figcaption>Mediana sazonal de abril a julho de 2026, em °C. Dos 56.405 pixels de 100 m no limite municipal usado na análise, 41.872 têm observação válida (74,23%). O cinza indica áreas sem observação válida. Fonte térmica: <a href="../../../registros/dr0143/#dp000868">Landsat 8/9 Collection 2 Level-2 ST</a>, composição no Google Earth Engine e recorte pela execução V3.</figcaption>
+  </figure>
+  <p>As cores mostram diferenças descritivas entre os pixels observados. O cinza concentra-se no sul e sudeste e marca uma lacuna de cobertura. Comparar áreas exige levar essa distribuição das lacunas em conta.</p>
 </section>
 
 <section id="limites-caso" aria-labelledby="coverage-heading">
@@ -113,11 +124,6 @@
       </ul>
     </article>
   </div>
-</section>
-
-<section class="investigation-note" aria-label="Estado de publicação dos resultados">
-  <strong>Estado dos resultados visuais</strong>
-  <p>Os mapas e gráficos produzidos na execução V3 ainda não estão publicados. Eles serão incorporados quando a legenda, a cobertura válida, o suporte espacial, a incerteza e a proveniência estiverem documentados de forma legível e compatível com a pergunta científica.</p>
 </section>
 
 <section aria-labelledby="case-data-sources">

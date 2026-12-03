@@ -87,3 +87,31 @@ Antes de promover qualquer ativo para `assets/` ou para uma página pública, ex
 Localizar o notebook/script que gerou os PNGs, corrigir a função de exportação e reexportar primeiro os três mapas municipais/radiais e os dois gráficos radiais. Excluir a comparação térmica por parcela como resultado; caso seja útil, substituí-la por um diagnóstico de suporte válido. Só depois de revisão visual e científica os arquivos devem ser incorporados ao site.
 
 Esta auditoria é uma triagem de publicação, não uma validação radiométrica completa dos rasters nem uma reanálise estatística dos dados.
+
+## 7. Reexportação do mapa térmico municipal
+
+A versão para a Vitrine substitui o PNG inspecionado na seção 2. O mapa
+usa o [GeoTIFF térmico](https://drive.google.com/file/d/1SrkL_KlcZKQtx1s0U636NmG69zwKsvBB/view)
+indicado no [manifesto orbital](https://drive.google.com/file/d/1rgDfNyg8H9g0-7m2BkfzvQot88_MmER-/view)
+e o [limite municipal da execução](https://drive.google.com/file/d/1qZkO2f56J7YMfFjxruNP472FVvZhNadf/view).
+O notebook de origem contém o identificador da execução `20261202T181857Z`
+e as rotinas que geraram os mapas auditados.
+[Notebook de origem](https://drive.google.com/file/d/1MOhw-duoc7RvCYDa1PBd4gl5KTL_eUEJ/view)
+
+O mapa preserva a grade de 100 m e usa NoData explícito. O script confere
+41.872 pixels válidos entre 56.405 pixels municipais, bem como os valores
+mínimo, mediano e máximo em °C, contra a
+[auditoria do recorte](https://drive.google.com/file/d/1mN1dFeeDCe5ASkTxNC9xIvvFc3InBSx6/view).
+O manifesto informa escala 1 e deslocamento 0 para o GeoTIFF já em °C.
+O mapa apresenta o padrão municipal e omite a posição das parcelas de 1 ha.
+
+Para reproduzir com GDAL (bindings Python), NumPy e Matplotlib,
+use os três arquivos de entrada acima com seus nomes originais:
+
+```sh
+python3 scripts/render_lavras_lst_map.py \
+  landsat89_lst_median_2026_apr_jul_lavras_100m.tif \
+  limite_municipal_lavras.gpkg \
+  municipal_raster_mask_audit.csv \
+  assets/investigacoes/lavras-landsat-lst.webp
+```
