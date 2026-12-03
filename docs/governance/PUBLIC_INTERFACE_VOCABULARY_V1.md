@@ -30,6 +30,14 @@ A presença de texto em `version_or_collection` não significa que exista um obj
 
 O escopo do catálogo descreve o grau de enumeração do portfólio representado pela Vitrine; não é sinônimo da completude científica do dataset.
 
+### Suporte espacial e estrutura de produtos não-dataset
+
+- **Suporte espacial**: unidade/objeto espacial observado ou representado por um dataset.
+- **Estrutura do catálogo**: organização das coleções e camadas oferecidas por um catálogo.
+- **Estrutura do serviço**: tipo de camada, dado ou operação disponibilizada por um serviço.
+
+Não rotular estrutura de catálogo/serviço como unidade espacial de observação.
+
 ## 2. Cobertura e escala
 
 | Rótulo preferido | Campo canônico | Definição |
