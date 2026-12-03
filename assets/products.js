@@ -549,11 +549,11 @@ function renderActiveFilters(f) {
   if (f.parsed.raw) items.push({key:"q",label:`Busca: ${els.q.value.trim()}`});
   [
     activeItem("theme","Tema",f.theme,els.theme),
-    activeItem("coverage","Território",f.coverage,els.coverage),
+    activeItem("coverage","Cobertura geográfica",f.coverage,els.coverage),
     f.yearStart ? {key:"yearStart",label:`De: ${f.yearStart}`} : null,
     f.yearEnd ? {key:"yearEnd",label:`Até: ${f.yearEnd}`} : null,
     activeItem("temporal","Resolução temporal",f.temporal,els.temporal), activeItem("support","Suporte espacial",f.support,els.support),
-    activeItem("spatial","Resolução",f.spatial,els.spatial), activeItem("access","Acesso",f.access,els.access),
+    activeItem("spatial","Resolução espacial",f.spatial,els.spatial), activeItem("access","Acesso",f.access,els.access),
     activeItem("format","Formato ou exportação",f.format,els.format), activeItem("free","Download gratuito de dados",f.free,els.free), activeItem("license","Licença",f.license,els.license),
     activeItem("area","Área",f.area,els.area), activeItem("source","Fonte",f.source,els.source), activeItem("kind","Tipo",f.kind,els.kind),
     activeItem("auth","Autenticação",f.auth,els.auth), activeItem("status","Estado",f.status,els.status), activeItem("origin","Origem",f.origin,els.origin), activeItem("brazil","Brasil",f.brazil,els.brazil)
@@ -653,10 +653,10 @@ function renderComparison() {
   const products = [...selected].map(id => all.find(product => product.product_id === id)).filter(Boolean);
   if (products.length < 2) return false;
   const rows = [
-    ["Território","where"],["Período","when"],["Suporte espacial","support"],["Resolução espacial","spatial"],["Resolução temporal","temporal"],
-    ["Atualização","update"],["Acesso","access"],["Formatos","formats"],["Fonte / provedor","source"],
-    ["Versão / coleção","version"],["Licença(s)","license"],["Metodologia","methodology"],
-    ["Limitações","limitations"],["Registro revisado em","verified"]
+    ["Cobertura geográfica","where"],["Período coberto","when"],["Suporte espacial","support"],["Resolução espacial","spatial"],["Resolução temporal","temporal"],
+    ["Frequência de atualização","update"],["Acesso","access"],["Formatos","formats"],["Fonte associada","source"],
+    ["Versão/coleção declarada","version"],["Licença(s)","license"],["Documentação metodológica","methodology"],
+    ["Limitações","limitations"],["Verificação da Vitrine em","verified"]
   ];
   const body = rows.map(([label,key]) => {
     const values = products.map(product => comparisonValue(product,key));
