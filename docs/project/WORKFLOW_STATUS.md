@@ -21,7 +21,7 @@
 
 **Auditoria dos ativos visuais:** `docs/audits/INVESTIGATION_VISUAL_ASSET_AUDIT_LAVRAS_2026-12-03.md`. A execução V3 está pronta para análise orbital municipal, mas os mapas/gráficos existentes ainda não atendem ao padrão de publicação. O checklist registra ausência de rasters de drone, suporte insuficiente por parcela, 10 zonas radiais térmicas com baixo suporte e 6 pares de faixas sobrepostas. O mapa LST tem título cortado; o mapa MapBiomas e os gráficos de composição exibem códigos sem nomes de classes. Os gráficos térmicos por parcela não podem ser usados como médias representativas de 1 ha.
 
-**Sitemap:** o smoke pós-deploy de PR #296 detectou que o gerador v2 sobrescrevia o sitemap sem as novas rotas. PR #298 corrigiu o último escritor (`build_record_pages_v2.py`) e foi integrado em `91188da0fff5caafbdc83cfeb6e0339b3ff88d7c`; aguardar e registrar o smoke pós-deploy desse commit.
+**Sitemap:** o smoke pós-deploy de PR #296 detectou que o gerador v2 sobrescrevia o sitemap sem as novas rotas. PR #298 corrigiu o último escritor (`build_record_pages_v2.py`) e foi integrado em `91188da0fff5caafbdc83cfeb6e0339b3ff88d7c`; o smoke pós-deploy passou, confirmando as rotas no sitemap publicado.
 
 **Sequência obrigatória da entrega:**
 1. Repositório — **concluído** (PR #291).
