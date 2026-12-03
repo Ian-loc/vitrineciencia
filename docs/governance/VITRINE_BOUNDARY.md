@@ -48,7 +48,7 @@ PostgreSQL/PostGIS e jobs do Simbiotrama permanecem proibidos no grafo de deploy
 
 ## Estado e ontologia
 
-Contagens e tipos de entidade são estado, não contrato da fronteira. Consultar `docs/PROJECT_STATE.md` e `WORKFLOW_STATUS.md`.
+Contagens e tipos de entidade são estado, não contrato da fronteira. Consultar `docs/project/PROJECT_STATE.md` e `docs/project/WORKFLOW_STATUS.md`.
 
 `DR → DP → DD` pode persistir como estrutura física transitória sem ser tratado como ontologia final. Uma futura implementação federada deve preservar a mesma regra de fronteira: a Vitrine publica metadados aprovados e rotas de acesso; dados externos permanecem, em regra, nos provedores.
 
