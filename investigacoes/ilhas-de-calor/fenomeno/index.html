@@ -60,7 +60,7 @@
   <p>O termo descreve um contraste térmico associado ao ambiente urbano, mas a interpretação depende de como a temperatura foi medida, de qual superfície ou camada atmosférica foi observada e de qual referência foi escolhida. Estudos com satélites e estudos com estações meteorológicas podem, portanto, medir fenômenos relacionados, mas não idênticos.</p>
 </section>
 
-<section aria-labelledby="concepts-heading">
+<section id="conceitos-chave" aria-labelledby="concepts-heading">
   <div class="investigation-section-heading"><div><p class="eyebrow">Quatro conceitos</p><h2 id="concepts-heading">O que está sendo medido?</h2></div><p>Use estas distinções antes de interpretar qualquer mapa térmico.</p></div>
   <div class="investigation-concept-grid">
     <article class="investigation-concept"><span class="investigation-concept-number">01</span><h3>Ilha de calor superficial (SUHI)</h3><p>Contraste entre a temperatura da superfície terrestre em áreas urbanas e a temperatura da superfície em uma referência não urbana definida. É estimada com dados de temperatura da superfície, frequentemente obtidos por satélite.</p></article>
@@ -76,7 +76,7 @@
   <p>Em uma comparação de 342 aglomerações urbanas europeias durante uma onda de calor, Venter e colaboradores encontraram diferenças importantes entre o contraste de temperatura superficial e o contraste de temperatura do ar. O estudo mostra por que SUHI e CUHI não devem ser tratados como medidas intercambiáveis e por que LST, sozinha, não deve ser usada como indicador direto de risco à saúde <a href="https://doi.org/10.1126/sciadv.abb9569">[Venter et al., 2021]</a>.</p>
 </section>
 
-<section aria-labelledby="energy-heading">
+<section id="balanco-energia" aria-labelledby="energy-heading">
   <div class="investigation-section-heading"><div><p class="eyebrow">Mecanismo físico</p><h2 id="energy-heading">O balanço de energia da superfície</h2></div><p>A temperatura emerge da partilha de energia entre a superfície, o ar, a água e os materiais.</p></div>
   <div class="investigation-energy-flow" role="group" aria-label="Componentes do balanço de energia da superfície">
     <article><h3>Radiação líquida</h3><p>Energia disponível após considerar a radiação solar recebida e a radiação de onda longa trocada com o ambiente.</p></article>
@@ -84,7 +84,7 @@
     <article><h3>Calor latente (LE)</h3><p>Energia associada à evaporação da água e à transpiração da vegetação; depende da disponibilidade hídrica.</p></article>
     <article><h3>Armazenamento</h3><p>Energia retida e liberada por solo, edifícios e outros materiais, com efeitos que variam ao longo do dia e da noite.</p></article>
   </div>
-  <p class="investigation-source-note">Em áreas urbanas, fontes antropogênicas de calor e a geometria dos edifícios também alteram a partição e o armazenamento de energia. A equação conceitual não substitui medições de fluxos nem um modelo energético local.</p>
+  <p class="investigation-formula"><code>Q* + QF = QH + QE + ΔQS</code></p><p class="investigation-source-note">Q* é a radiação líquida; QF, o calor antropogênico; QH, o fluxo de calor sensível; QE, o fluxo de calor latente; e ΔQS, a variação do armazenamento de energia. A convenção de sinais pode variar entre formulações. A equação é conceitual e não substitui medições de fluxos nem um modelo energético local.</p>
 </section>
 
 <section aria-labelledby="drivers-heading">
@@ -124,12 +124,12 @@
   <p>A investigação começa por padrões municipais de temperatura da superfície e contexto de cobertura da terra. Como ainda não há uma referência não urbana comparável validada, o estudo não apresenta SUHII validada. <a href="../caso-lavras/">Veja o que a execução V3 permite afirmar.</a></p>
 </section>
 
-<section aria-labelledby="phenomenon-refs">
+<section id="referencias-fenomeno" aria-labelledby="phenomenon-refs">
   <p class="eyebrow">Leitura científica</p><h2 id="phenomenon-refs">Referências essenciais</h2>
   <ol class="investigation-references">
-    <li>Zhou D. et al. (2018). <em>Satellite Remote Sensing of Surface Urban Heat Islands: Progress, Challenges, and Perspectives.</em> Remote Sensing. <a href="https://doi.org/10.3390/rs11010048">doi:10.3390/rs11010048</a>.</li>
+    <li>Zhou D. et al. (2019). <em>Satellite Remote Sensing of Surface Urban Heat Islands: Progress, Challenges, and Perspectives.</em> Remote Sensing. <a href="https://doi.org/10.3390/rs11010048">doi:10.3390/rs11010048</a>.</li>
     <li>Venter Z.S., Chakraborty T., Lee X. (2021). <em>Crowdsourced air temperatures contrast satellite measures of the urban heat island and its mechanisms.</em> Science Advances. <a href="https://doi.org/10.1126/sciadv.abb9569">doi:10.1126/sciadv.abb9569</a>.</li>
-    <li>Sobrino J.A., Irakulis-Loitxate I. (2020). <em>A Methodology for Comparing the Surface Urban Heat Island...</em> Remote Sensing. <a href="https://doi.org/10.3390/rs12122052">doi:10.3390/rs12122052</a>.</li>
+    <li>Sobrino J.A., Irakulis I. (2020). <em>A Methodology for Comparing the Surface Urban Heat Island in Selected Urban Agglomerations Around the World from Sentinel-3 SLSTR Data.</em> Remote Sensing. <a href="https://doi.org/10.3390/rs12122052">doi:10.3390/rs12122052</a>.</li>
     <li>Chakraborty T. et al. (2021). <em>On the land emissivity assumption and Landsat-derived surface urban heat islands: A global analysis.</em> Remote Sensing of Environment. <a href="https://doi.org/10.1016/j.rse.2021.112682">doi:10.1016/j.rse.2021.112682</a>.</li>
     <li>Krelaus L. et al. (2024). <em>Differences in the Intensity of Surface and Canopy-Layer Urban Heat Islands in Europe.</em> IEEE JSTARS. <a href="https://doi.org/10.1109/JSTARS.2024.3435543">doi:10.1109/JSTARS.2024.3435543</a>.</li>
     <li>Yang Q. et al. (2024). <em>Satellite Clear-Sky Observations Overestimate Surface Urban Heat Islands in Humid Cities.</em> Geophysical Research Letters. <a href="https://doi.org/10.1029/2023GL106995">doi:10.1029/2023GL106995</a>.</li>

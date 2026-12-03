@@ -133,7 +133,7 @@ jobs:
                   if (await page.locator('a[href="../../registros/dr0143/#dp000868"]').count() !== 1) { console.error('Ligação ao produto Landsat/USGS ausente'); failed=true; }
                   if (await page.locator('a[href="../../registros/dr0010/#dp000862"]').count() !== 1) { console.error('Ligação ao produto MapBiomas ausente'); failed=true; }
                 }
-                if (name === 'investigations-index' || name === 'investigation-heat') {
+                if (['investigations-index','investigation-heat','phenomenon','satellite-data','case-lavras'].includes(name)) {
                   if (await page.locator('.institutional-logos img').count() !== 3) { console.error('Os três logos institucionais devem aparecer nas páginas de investigação'); failed=true; }
                   if (await page.locator('#site-nav-links a').filter({hasText:'Investigações'}).count() !== 1) { console.error('Entrada Investigações ausente na navegação global'); failed=true; }
                 }

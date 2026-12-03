@@ -60,10 +60,10 @@
   <p>A investigação de Lavras combina uma variável física derivada do infravermelho termal com uma classificação temática da paisagem. O Landsat responde “qual é a temperatura radiométrica estimada da superfície observada?”; o MapBiomas responde “quais classes de cobertura e uso da terra estão representadas?”.</p>
 </section>
 
-<section aria-labelledby="landsat-heading">
+<section id="produtos-orbitais" aria-labelledby="landsat-heading">
   <div class="investigation-section-heading"><div><p class="eyebrow">Produto térmico</p><h2 id="landsat-heading">Landsat 8/9 Collection 2 Level-2 Surface Temperature</h2></div><p>Produto oficial do USGS, derivado de observações do sensor TIRS.</p></div>
   <div class="investigation-product">
-    <p>O Thermal Infrared Sensor (TIRS) registra radiação emitida pela superfície em duas bandas térmicas. A banda 10 cobre aproximadamente 10,6–11,2 µm e a banda 11, 11,5–12,5 µm. O produto Level-2 fornece uma estimativa de temperatura da superfície em Kelvin, com fatores de escala definidos pelo USGS.</p>
+    <p>O Thermal Infrared Sensor (TIRS) registra radiação emitida pela superfície em duas bandas térmicas: banda 10 (aproximadamente 10,6–11,2 µm) e banda 11 (11,5–12,5 µm). No produto Collection 2 Level-2 utilizado aqui, a estimativa de temperatura é disponibilizada na banda ST_B10, baseada na banda térmica 10. O USGS recomenda cautela com a banda 11 em análises quantitativas devido à maior incerteza de calibração.</p>
     <div class="investigation-facts">
       <div><dt>Bandas térmicas</dt><dd>TIRS 10 e 11</dd></div>
       <div><dt>Resolução espacial do TIRS</dt><dd>100 m</dd></div>
@@ -86,7 +86,7 @@
   </div>
 </section>
 
-<section aria-labelledby="quality-heading">
+<section id="qualidade-no-data" aria-labelledby="quality-heading">
   <div class="investigation-section-heading"><div><p class="eyebrow">Qualidade e observabilidade</p><h2 id="quality-heading">Máscaras, incerteza e número de observações</h2></div></div>
   <div class="investigation-driver-grid">
     <article><h3>QA_PIXEL</h3><p>Camada de qualidade usada para identificar condições como preenchimento, nuvem, cirrus, sombra de nuvem e neve. A máscara precisa ser aplicada antes da composição temporal.</p></article>
@@ -109,7 +109,7 @@
   <p>Landsat 8/9 Surface Temperature, mediana abril–julho de 2026, suporte térmico efetivo de 100 m, grade de análise de 100 m e cobertura municipal válida de aproximadamente 74,23%; MapBiomas Coleção 11, ano 2025, grade de 30 m para contexto de cobertura e uso da terra. <a href="../caso-lavras/">Veja a ficha da execução.</a></p>
 </section>
 
-<section aria-labelledby="data-refs">
+<section id="referencias-dados" aria-labelledby="data-refs">
   <p class="eyebrow">Documentação e literatura</p><h2 id="data-refs">Fontes técnicas</h2>
   <ol class="investigation-references">
     <li>USGS. <em>Landsat Collection 2 Surface Temperature.</em> <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature">Documentação oficial e fatores de escala</a>.</li>
