@@ -1,5 +1,13 @@
 # Histórico de mudanças
 
+
+## 2026-12-03 — Reconciliação orbital e atualização do catálogo
+
+- Corrigida a descrição de DR0010 para refletir MapBiomas Coleção 11, mantendo DP000862 e as distribuições existentes.
+- Incluídos DR0143 (USGS Landsat Collection 2), DP000868 (Landsat 8/9 Collection 2 Level-2 Surface Temperature) e DD000906–DD000908 (EarthExplorer e coleções Landsat 8/9 no Earth Engine).
+- Preservada a distinção entre produtor USGS e plataforma Google Earth Engine; ST_QA permanece banda de incerteza do produto, não produto independente.
+- Catálogo vivo atualizado para 59 DR, 18 DP, 33 DD e 59 páginas individuais; release histórica v1.0.0 preservada sem alteração.
+
 O projeto segue versionamento semântico. A `main` pode avançar entre releases; itens posteriores ao último snapshot congelado permanecem em **Não lançado**.
 
 ## Não lançado

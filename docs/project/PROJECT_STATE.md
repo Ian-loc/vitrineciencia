@@ -9,10 +9,10 @@
 - **PR #291 — reorganização física:** integrado à `main` no commit `e79f107ddf7e1818b02337b8ddc720bbd64ee164`. Documentação classificada, protótipos e materiais fora do runtime arquivados, dados canônicos preservados.
 - **PR #292 — arquitetura técnica e informacional:** integrado à `main` no commit `d5c78142e1435ff0961775a659f6a5ee6814e535`. Stack, páginas, navegação, modelo de conteúdo e comportamento de busca/filtros definidos.
 - **PR #293 — auditoria orbital de Lavras:** integrado à `main` no commit `07d101b8eee19ee126991814381d5ca54738214b`. Produtos usados, candidatos, limitações espaciais e lacunas de catálogo documentados.
-- O `HEAD` validado de `main` é `07d101b8eee19ee126991814381d5ca54738214b`. Build/deploy e verificação pós-deploy passaram.
-- O runtime público continua sendo o catálogo existente: 58 registros, 17 produtos e 30 distribuições. Nenhuma nova página de investigação foi publicada.
+- O PR #294 foi integrado em `f56edb5eeab3d95bff997d40049d8fedbd7c19ef`; build/deploy e verificação pós-deploy passaram. O `HEAD` corrente deve ser consultado diretamente em `main`.
+- O catálogo público foi atualizado para 59 registros, 18 produtos e 33 distribuições. Nenhuma nova página de investigação foi publicada.
 - PR #289 foi encerrado sem merge; sua branch foi preservada temporariamente apenas como material para reaproveitamento seletivo. PR #290 foi encerrado e substituído pela arquitetura integrada no PR #292.
-- **Etapa corrente da entrega:** reconciliar os produtos orbitais com as fontes e os registros DR/DP/DD existentes, antes de construir a interface e publicar conteúdo.
+- **Etapa corrente da entrega:** fundação visual e componentes reutilizáveis, após a reconciliação de MapBiomas e Landsat/USGS.
 - A tarefa recorrente horária permanece ativa até que o novo site completo, funcional e validado esteja publicado; deve ser desativada somente após comprovação de todos os critérios de aceite.
 
 ## 1. Autoridade e estado material
@@ -31,16 +31,16 @@ A **fase ativa de QA/QC e manutenção** continua vigente para o runtime e o cat
 
 O estado vivo contém:
 
-- **58 registros `DR####`**;
-- **17 produtos detalhados `DP######`**;
-- **30 distribuições `DD######`**;
+- **59 registros `DR####`**;
+- **18 produtos detalhados `DP######`**;
+- **33 distribuições `DD######`**;
 
-Na terminologia física usada pelos validadores, o catálogo corrente corresponde a **58 fontes, 17 produtos e 30 distribuições**; “fonte” é um rótulo legado do schema físico.
-- 58 páginas individuais em `/registros/dr####/`;
+Na terminologia física usada pelos validadores, o catálogo corrente corresponde a **59 fontes, 18 produtos e 33 distribuições**; “fonte” é um rótulo legado do schema físico.
+- 59 páginas individuais em `/registros/dr####/`;
 - `data/public_records.json`;
-- 58 JSONs individuais em `data/registros/dr####.json`.
+- 59 JSONs individuais em `data/registros/dr####.json`.
 
-O núcleo histórico `DR0001–DR0051` permanece preservado. As entradas pós-core são:
+O núcleo histórico `DR0001–DR0051` permanece preservado. As oito entradas pós-core são:
 
 - `DR0136` — REDEMET;
 - `DR0137` — RESOLVE Ecoregions 2017;
@@ -49,6 +49,7 @@ O núcleo histórico `DR0001–DR0051` permanece preservado. As entradas pós-co
 - `DR0140` — Global Human Modification v3;
 - `DR0141` — Planet Forest Carbon;
 - `DR0142` — Climate Finance Tracker, mantido como referência comparativa sem cobertura brasileira.
+- `DR0143` — USGS Landsat Collection 2, produtor dos produtos Landsat Level-2.
 
 Os IDs `DR0052–DR0135` permanecem associados ao snapshot histórico v1.0.0 em quarentena e não devem ser reciclados.
 
@@ -83,21 +84,21 @@ A classificação da rota principal do núcleo é:
 A auditoria pós-core, em `data/post_core_access_audit.json`, registra:
 
 - A=1;
-- B=1;
+- B=2;
 - C=0;
 - D=4;
 - E=1.
 
-No catálogo vivo completo de 58 registros, portanto:
+No catálogo vivo completo de 59 registros, portanto:
 
-**A=2, B=39, C=0, D=14, E=3.**
+**A=2, B=40, C=0, D=14, E=3.**
 
 A classe descreve a rota principal verificada e não exclui serviços técnicos secundários. Carbon Mapper, por exemplo, pode ter visualizador como rota pública principal e REST/STAC como capacidades complementares.
 
 A classificação territorial corrente em `data/brazil_scope_priorities.json` é:
 
 - P0 — fonte brasileira: 18;
-- P1 — cobertura sistemática do Brasil: 24;
+- P1 — cobertura sistemática do Brasil: 25;
 - P2 — cobertura parcial/indireta: 14;
 - P3 — referência comparativa: 2.
 
@@ -121,7 +122,7 @@ O v2 é publicado como:
 
 O v2 separa `record` e `resource`, preserva as URLs, migra os produtos atuais para `offerings` e preserva as distribuições como rotas direcionadas às ofertas. O v1 continua publicado em JSON como camada de compatibilidade e regressão durante a transição.
 
-As rotas de acesso do v2 possuem autoridade canônica própria em `data/access_routes.json`, sob o contrato `schema/access-routes-v1.json`. O catálogo vivo contém 140 rotas no nível dos recursos e 30 distribuições, totalizando 170 objetos. Referências científicas e fontes de verificação permanecem separadas em `references`.
+As rotas de acesso do v2 possuem autoridade canônica própria em `data/access_routes.json`, sob o contrato `schema/access-routes-v1.json`. O catálogo vivo contém 143 rotas no nível dos recursos e 33 distribuições, totalizando 176 objetos. Referências científicas e fontes de verificação permanecem separadas em `references`.
 
 Versões e proveniência também receberam semântica explícita:
 
@@ -157,7 +158,7 @@ Registro da Vitrine
 Recurso catalogado
 ```
 
-`DR####` identifica o registro mantido pela Vitrine. Tipos como iniciativa, plataforma, catálogo, base ou rede pertencem ao recurso catalogado. As 58 URLs foram preservadas.
+`DR####` identifica o registro mantido pela Vitrine. Tipos como iniciativa, plataforma, catálogo, base ou rede pertencem ao recurso catalogado. As 59 URLs foram preservadas.
 
 ## 6. Cliente web
 

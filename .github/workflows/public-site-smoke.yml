@@ -43,7 +43,7 @@ jobs:
 
           ready=0
           for attempt in {1..20}; do
-            if fetch "$SITE/?v=$TARGET_SHA-$attempt" "$tmp/index.html" && grep -q 'id="home-products">17<' "$tmp/index.html"; then
+            if fetch "$SITE/?v=$TARGET_SHA-$attempt" "$tmp/index.html" && grep -q 'id="home-products">18<' "$tmp/index.html"; then
               ready=1
               break
             fi
@@ -71,15 +71,18 @@ jobs:
           fetch "$SITE/data/offering_versions.json?v=$TARGET_SHA" "$tmp/product-versions.json"
           fetch "$SITE/data/provenance_statements.json?v=$TARGET_SHA" "$tmp/provenance.json"
           fetch "$SITE/data/v2/registros/dr0139.json?v=$TARGET_SHA" "$tmp/dr0139-v2.json"
+          fetch "$SITE/data/v2/registros/dr0143.json?v=$TARGET_SHA" "$tmp/dr0143-v2.json"
           fetch "$SITE/registros/dr0010/?v=$TARGET_SHA" "$tmp/dr0010.html"
           fetch "$SITE/registros/dr0011/?v=$TARGET_SHA" "$tmp/dr0011.html"
           fetch "$SITE/registros/dr0139/?v=$TARGET_SHA" "$tmp/dr0139.html"
           fetch "$SITE/registros/dr0141/?v=$TARGET_SHA" "$tmp/dr0141.html"
+          fetch "$SITE/registros/dr0143/?v=$TARGET_SHA" "$tmp/dr0143.html"
           fetch "$SITE/data/registros/dr0139.json?v=$TARGET_SHA" "$tmp/dr0139.json"
+          fetch "$SITE/data/registros/dr0143.json?v=$TARGET_SHA" "$tmp/dr0143.json"
 
           grep -q 'Que fenômeno ou processo você quer investigar?' "$tmp/index.html"
           grep -q 'action="sources.html"' "$tmp/index.html"
-          grep -q 'id="home-all-sources">58' "$tmp/index.html"
+          grep -q 'id="home-all-sources">59' "$tmp/index.html"
           grep -q 'Como usar a Vitrine' "$tmp/index.html"
           grep -q 'fontes com arquivos ou página de dados' "$tmp/index.html"
           grep -q 'applied_priority_gate.json' "$tmp/home.js"
@@ -114,6 +117,10 @@ jobs:
           grep -q 'Instituição ou organização responsável' "$tmp/dr0139.html"
           grep -q 'consulte a documentação desse conjunto' "$tmp/dr0139.html"
           grep -q 'Condições de uso e licença' "$tmp/dr0141.html"
+          grep -q 'id="dp000868"' "$tmp/dr0143.html"
+          grep -q 'Landsat 8/9' "$tmp/dr0143.html"
+          grep -q 'https://earthexplorer.usgs.gov/' "$tmp/dr0143.html"
+          grep -q 'DR0143' "$tmp/dr0143-v2.json"
 
           grep -q 'id="product-scope"' "$tmp/products.html"
           grep -q 'Conjuntos de dados, catálogos e serviços descritos na Vitrine' "$tmp/products.html"
@@ -149,15 +156,15 @@ jobs:
           product_versions = json.load(open(sys.argv[8], encoding='utf-8'))
           provenance = json.load(open(sys.argv[9], encoding='utf-8'))
 
-          assert len(resources) == 58, len(resources)
-          assert len(products) == 17, len(products)
-          assert len({p["resource_id"] for p in products}) == 7
-          assert len(public_records) == 58, len(public_records)
+          assert len(resources) == 59, len(resources)
+          assert len(products) == 18, len(products)
+          assert len({p["resource_id"] for p in products}) == 8
+          assert len(public_records) == 59, len(public_records)
           assert {r["resource_id"] for r in public_records} == {r["resource_id"] for r in resources}
           assert all(sum(bool(x.get("primary")) for x in r["access"]["routes"]) == 1 for r in public_records)
           assert carbon["resource_id"] == "DR0139"
           assert carbon["url"].endswith("/registros/dr0139/")
-          assert len(public_records_v2) == 58, len(public_records_v2)
+          assert len(public_records_v2) == 59, len(public_records_v2)
           assert {r["record"]["id"] for r in public_records_v2} == {r["resource_id"] for r in resources}
           assert all(r["record"]["resource_ref"] == r["resource"]["local_id"] for r in public_records_v2)
           assert all(r["record"]["id"] != r["resource"]["local_id"] for r in public_records_v2)
@@ -171,14 +178,14 @@ jobs:
           assert carbon_v2["provenance"]["responsibility_statement"]
           assert carbon_v2["provenance"]["agent_resolution_status"] == "unresolved_legacy_statement"
           assert carbon_v2["agents"] == []
-          assert len(product_versions["versions"]) == 5
+          assert len(product_versions["versions"]) == 6
           assert len(product_versions["unresolved_legacy_summaries"]) == 12
-          assert len(provenance["statements"]) == 58
+          assert len(provenance["statements"]) == 59
           assert sum(bool(r.get("primary")) for r in carbon_v2["access_routes"] if r.get("target_type") == "resource") == 1
           assert not any({"scientific_reference", "verification_source"} & set(r.get("roles") or []) for r in carbon_v2["access_routes"])
           assert len({p['resource_id'] for p in products}) <= len(resources)
           distributions = sum(len(p.get('distributions', [])) for p in products)
-          assert distributions == 30, distributions
+          assert distributions == 33, distributions
 
           items = priority.get('items') or []
           gates = [str(item.get('gate') or '') for item in items]
@@ -187,5 +194,5 @@ jobs:
           assert all(item.get('access_role') in {'A', 'B', 'C', 'D', 'E'} for item in items)
           assert all(str(item.get('access_url') or '').startswith('https://') for item in items)
 
-          print('OK: Vitrine pública 58 registros + v2 com rotas, versões e proveniência canônicas / 58 páginas / 17 itens / 30 distribuições')
+          print('OK: Vitrine pública 59 registros + v2 com rotas, versões e proveniência canônicas / 59 páginas / 18 itens / 33 distribuições')
           PY

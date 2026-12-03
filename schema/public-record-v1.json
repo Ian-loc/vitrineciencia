@@ -92,7 +92,8 @@
     "DR0139": "platform_system",
     "DR0140": "database_collection",
     "DR0141": "database_collection",
-    "DR0142": "platform_system"
+    "DR0142": "platform_system",
+    "DR0143": "database_collection"
   },
   "access_route_types": {
     "direct_data": {

@@ -584,6 +584,16 @@
       "role_resolution_status": "unresolved_legacy_statement",
       "source_field": "owner_or_manager",
       "verified_at": "2026-10-08"
+    },
+    {
+      "provenance_id": "DR0143-P01",
+      "record_id": "DR0143",
+      "responsibility_statement": "U.S. Geological Survey (USGS), Earth Resources Observation and Science (EROS) Center; programa Landsat em parceria com NASA.",
+      "institutional_status_summary": "agência governamental federal",
+      "agent_resolution_status": "unresolved_legacy_statement",
+      "role_resolution_status": "unresolved_legacy_statement",
+      "source_field": "owner_or_manager",
+      "verified_at": "2026-12-03"
     }
   ]
 }

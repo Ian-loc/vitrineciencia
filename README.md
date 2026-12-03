@@ -22,10 +22,10 @@ O estado público corrente é o `HEAD` validado de `main`. Checkpoints históric
 
 Esse estado contém:
 
-- **58 registros públicos `DR####`**;
-- **17 produtos detalhados `DP######`**;
-- **30 distribuições `DD######`**;
-- **58 páginas individuais** em `/registros/dr####/`;
+- **59 registros públicos `DR####`**;
+- **18 produtos detalhados `DP######`**;
+- **33 distribuições `DD######`**;
+- **59 páginas individuais** em `/registros/dr####/`;
 - read model v2 em `/data/v2/public_records.json` e JSON individual por registro;
 - read model v1 mantido temporariamente em `/data/public_records.json` para compatibilidade;
 - descoberta pública por fenômeno/processo, território, tipo de informação e forma de acesso;
@@ -33,7 +33,7 @@ Esse estado contém:
 
 Mudanças públicas são aceitas somente após build/validação, QA visual quando aplicável e smoke pós-deploy. O checkpoint anterior ao modelo v2 está em `docs/milestones/checkpoints/CHECKPOINT_PUBLIC_58_2026-10-09.md`.
 
-O núcleo histórico `DR0001–DR0051` permanece preservado e semanticamente auditado. As sete entradas pós-core atuais são `DR0136–DR0142`. A expansão histórica **135/843/876** continua preservada em `data/quarantine/v1.0.0-expanded/` e não retorna automaticamente à superfície pública.
+O núcleo histórico `DR0001–DR0051` permanece preservado e semanticamente auditado. As oito entradas pós-core atuais são `DR0136–DR0143`. A expansão histórica **135/843/876** continua preservada em `data/quarantine/v1.0.0-expanded/` e não retorna automaticamente à superfície pública.
 
 ## O que a Vitrine é hoje
 
@@ -65,7 +65,7 @@ As principais autoridades materiais são:
 - `data/product_distributions.csv`;
 - `data/static_core_51_progress.json` — tipagem semântica do núcleo 51;
 - `data/static_core_51_access_audit.json` — acesso A–E do núcleo;
-- `data/post_core_access_audit.json` — acesso A–E das sete entradas pós-core;
+- `data/post_core_access_audit.json` — acesso A–E das oito entradas pós-core;
 - `data/brazil_scope_priorities.json` — papel territorial;
 - `data/applied_priority_gate.json` — casos aplicados P1–P6;
 - `data/access_routes.json` — autoridade canônica de rotas de acesso e distribuições;
@@ -73,9 +73,9 @@ As principais autoridades materiais são:
 - `data/provenance_statements.json` — declarações de responsabilidade preservadas sem parsing automático;
 - scripts de build e validação.
 
-No conjunto vivo de 58 registros, a classificação da rota principal é atualmente **A=2, B=39, C=0, D=14, E=3**. Isso não mede qualidade científica; descreve o tipo de acesso principal verificado. Serviços programáticos secundários podem existir mesmo quando a rota principal é B ou D. Em Explorar dados, cada fonte é encontrada por todas as formas de acesso documentadas em suas rotas de recurso ativas. A contagem da página inicial considera fontes únicas com arquivos ou página de dados.
+No conjunto vivo de 59 registros, a classificação da rota principal é atualmente **A=2, B=40, C=0, D=14, E=3**. Isso não mede qualidade científica; descreve o tipo de acesso principal verificado. Serviços programáticos secundários podem existir mesmo quando a rota principal é B ou D. Em Explorar dados, cada fonte é encontrada por todas as formas de acesso documentadas em suas rotas de recurso ativas. A contagem da página inicial considera fontes únicas com arquivos ou página de dados.
 
-A prioridade territorial corrente é **P0=18, P1=24, P2=14, P3=2**.
+A prioridade territorial corrente é **P0=18, P1=25, P2=14, P3=2**.
 
 ## Cliente web atual
 
@@ -92,8 +92,8 @@ O cliente público é deliberadamente simples:
 As superfícies principais são:
 
 - `index.html` — entrada e orientação temática;
-- `sources.html` — descoberta dos 58 registros;
-- `products.html` — subconjunto de 17 itens detalhados e 30 distribuições;
+- `sources.html` — descoberta dos 59 registros;
+- `products.html` — subconjunto de 18 itens detalhados e 33 distribuições;
 - `/registros/dr####/` — página persistente de cada registro;
 - `analytics.html` e páginas auxiliares — composição e método do acervo.
 
@@ -109,7 +109,7 @@ O modelo público v2 e o renderer das páginas individuais já estão implementa
 
 com proveniência, evidência e curadoria como dimensões transversais.
 
-As rotas de acesso possuem autoridade em `data/access_routes.json`. Versões promovidas e declarações de proveniência também foram separadas em autoridades próprias, sem transformar automaticamente resumos ou cadeias institucionais em entidades. O próximo milestone é o Integration Registry. A federação seguirá o princípio:
+As rotas de acesso possuem autoridade em `data/access_routes.json`. Versões promovidas e declarações de proveniência também foram separadas em autoridades próprias, sem transformar automaticamente resumos ou cadeias institucionais em entidades. Na via futura de API/federação, o próximo milestone planejado é o Integration Registry; essa frente não bloqueia a entrega do site. A federação seguirá o princípio:
 
 **federado na origem; indexado localmente na descoberta; descentralizado no acesso aos dados**.
 

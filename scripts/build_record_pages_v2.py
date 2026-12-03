@@ -2,7 +2,7 @@
 """Renderiza as páginas públicas de registro a partir do read model public-record-v2.
 
 O v1 permanece publicado como JSON de compatibilidade. Este renderer altera apenas
-a representação HTML e o sitemap, preservando as 58 URLs públicas.
+a representação HTML e o sitemap, preservando todas as URLs públicas existentes.
 """
 from __future__ import annotations
 
