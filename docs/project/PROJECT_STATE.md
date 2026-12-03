@@ -34,7 +34,7 @@ Toda mudança de interface precisa passar por build/validação, QA visual quand
 
 Não há uma migração de backend em andamento no estado público. O site continua sendo um artefato estático publicado por GitHub Pages.
 
-A entrega da nova estrutura do site, do catálogo e do percurso científico de Lavras já possui baseline publicado. QA/QC e manutenção continuam como requisitos permanentes. **A prioridade corrente de implementação é a Fase 1 — Padronização do Catálogo Científico**, registrada acima e no roadmap. A revisão dos ativos radiais segue a auditoria visual. A expansão automática ou em lote permanece **pausada**; novas entradas só podem ser incorporadas por decisão curatorial e instrução humana explícita.
+A entrega da nova estrutura do site, do catálogo e do percurso científico de Lavras já possui baseline publicado. A fase ativa de QA/QC e manutenção permanece como requisito operacional transversal para o runtime e o catálogo publicados; a prioridade corrente de implementação é a Fase 1 — Padronização do Catálogo Científico. **A prioridade corrente de implementação é a Fase 1 — Padronização do Catálogo Científico**, registrada acima e no roadmap. A revisão dos ativos radiais segue a auditoria visual. A expansão automática ou em lote permanece **pausada**; novas entradas só podem ser incorporadas por decisão curatorial e instrução humana explícita.
 
 ## 2. Catálogo vivo
 
