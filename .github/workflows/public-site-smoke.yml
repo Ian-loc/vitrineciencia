@@ -91,6 +91,11 @@ jobs:
 
           grep -q 'Que fenômeno ou processo você quer investigar?' "$tmp/index.html"
           grep -q 'href="investigacoes/">Investigações</a>' "$tmp/index.html"
+          grep -q 'Acesso direto às quatro etapas da investigação de Lavras' "$tmp/index.html"
+          grep -q 'href="investigacoes/ilhas-de-calor/"' "$tmp/index.html"
+          grep -q 'href="investigacoes/ilhas-de-calor/fenomeno/"' "$tmp/index.html"
+          grep -q 'href="investigacoes/ilhas-de-calor/caso-lavras/"' "$tmp/index.html"
+          grep -q 'href="investigacoes/ilhas-de-calor/dados-orbitais/"' "$tmp/index.html"
           grep -q 'Da pergunta científica à interpretação dos dados' "$tmp/index.html"
           grep -q 'Investigações científicas' "$tmp/investigacoes.html"
           grep -q 'Acesso direto às quatro etapas' "$tmp/investigacoes.html"

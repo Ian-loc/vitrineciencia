@@ -204,11 +204,11 @@ jobs:
 
                 if (name === 'home') {
                   const direct = page.locator('.editorial-direct-links a');
-                  if (await direct.count() !== 3) { console.error('Acesso direto aos três capítulos na Home ausente'); failed=true; }
-                  for (const chapter of ['fenomeno/','dados-orbitais/','caso-lavras/']) {
-                    if (await direct.evaluateAll((links, suffix) => links.filter(a => a.getAttribute('href').endsWith(suffix)).length, chapter) !== 1) { console.error('Atalho de capítulo inválido na Home: '+chapter); failed=true; }
+                  if (await direct.count() !== 4) { console.error('A Home deve oferecer acesso direto às quatro etapas'); failed=true; }
+                  for (const stage of ['investigacoes/ilhas-de-calor/','investigacoes/ilhas-de-calor/fenomeno/','investigacoes/ilhas-de-calor/caso-lavras/','investigacoes/ilhas-de-calor/dados-orbitais/']) {
+                    if (await direct.evaluateAll((links, suffix) => links.filter(a => a.getAttribute('href').endsWith(suffix)).length, stage) !== 1) { console.error('Atalho de etapa inválido na Home: '+stage); failed=true; }
                   }
-                  if (!await direct.first().isVisible()) { console.error('Atalhos de capítulos invisíveis na Home'); failed=true; }
+                  if (!await direct.first().isVisible()) { console.error('Atalhos das quatro etapas invisíveis na Home'); failed=true; }
                 }
                 if (name === 'investigations-index') {
                   const direct = page.locator('.editorial-direct-links a');
