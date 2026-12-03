@@ -4,7 +4,7 @@
 
 ## Atualização de 03/12/2026 — entrega do novo site
 
-**Estado canônico:** `main` após integração dos PRs #291–#299; consultar o HEAD diretamente no GitHub.
+**Estado canônico:** `main` após integração dos PRs #291–#301; consultar o HEAD diretamente no GitHub.
 
 **Concluído nesta sequência:**
 1. Reorganização física do repositório — PR #291 integrado; estrutura documental, arquivo de protótipos e separação de materiais fora do runtime.
