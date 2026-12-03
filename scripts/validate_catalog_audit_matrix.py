@@ -94,8 +94,14 @@ for version in versions:
 
 for route in routes:
     if route["target_type"] == "resource":
+        if route["record_id"] not in source_by_id:
+            fail(f"rota {route['route_id']} referencia DR inexistente: {route['record_id']}")
+        if route["target_id"] != f"{route['record_id']}::resource":
+            fail(f"rota {route['route_id']} possui resource target_id inconsistente")
         routes_by_source[route["record_id"]].append(route)
     elif route["target_type"] == "offering":
+        if route["target_id"] not in product_by_id:
+            fail(f"rota {route['route_id']} referencia DP inexistente: {route['target_id']}")
         routes_by_product[route["target_id"]].append(route)
     else:
         fail(f"tipo de alvo de rota não reconhecido: {route.get('target_type')}")
