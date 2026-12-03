@@ -171,7 +171,7 @@ A release `v1.0.0`, sua tag, DOI e depósito permanecem imutáveis e reproduzív
 
 Referências:
 
-- `CODEBOOK.md`;
-- `docs/PROJECT_STATE.md`;
-- `docs/PUBLIC_RECORD_PAGES_V1.md`;
-- `docs/WEB_API_EVOLUTION_PLAN.md`.
+- `docs/legacy/CODEBOOK.md`;
+- `docs/project/PROJECT_STATE.md`;
+- `docs/architecture/contracts/PUBLIC_RECORD_PAGES_V1.md`;
+- `docs/architecture/web/WEB_API_EVOLUTION_PLAN.md`.
