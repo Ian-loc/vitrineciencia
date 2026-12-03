@@ -30,7 +30,7 @@ Uma plataforma de processamento ou catálogo agregador não substitui o produtor
 
 A página oficial da Coleção 11 confirma mapas anuais de cobertura e uso da terra a 30 m, com série 1985–2025. O DP000862 já estava alinhado a essa informação; a divergência estava no resumo de fonte DR0010, que ainda mencionava a Coleção 10.1 e 1985–2024.
 
-A correção desta branch mantém DR0010 como registro da organização/família MapBiomas, evitando transformar a versão de um único produto em atributo universal da fonte. Os detalhes específicos da Coleção 11 permanecem em DP000862.
+A correção mantém DR0010 como registro da organização/família MapBiomas, evitando transformar a versão de um único produto em atributo universal da fonte. Os detalhes específicos da Coleção 11 permanecem em DP000862.
 
 Referências oficiais:
 - [MapBiomas — Cobertura e Uso da Terra, 30 m](https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/cobertura-30m/cobertura/)
@@ -71,7 +71,7 @@ O USGS identifica EarthExplorer como via oficial de busca e download dos produto
 - Landsat 8 no Earth Engine: `LANDSAT/LC08/C02/T1_L2`
 - Landsat 9 no Earth Engine: `LANDSAT/LC09/C02/T1_L2`
 
-Antes de materializar DDs, confirmar no fluxo de ingestão a rota efetivamente usada na execução V3, os requisitos de conta/autenticação, as condições de acesso e a licença no nível de cada distribuição. A política de dados Landsat é no-cost/open data e os produtos são de domínio público, com atribuição ao USGS.
+As distribuições DD000906–DD000908 estão materializadas: EarthExplorer é a via oficial de download sem custo, com conta EROS exigida; as rotas Earth Engine requerem acesso habilitado e projeto Google Cloud, com exportações sujeitas a quotas e eventuais custos. O catálogo registra essas rotas como opções de acesso, mas não afirma qual delas foi efetivamente usada na execução V3 sem conferir o script de ingestão. A política USGS é de dados abertos sem custo; não foi atribuída licença Creative Commons.
 
 ## 5. Estrutura efetivamente integrada ao catálogo
 
@@ -82,14 +82,14 @@ A inclusão foi feita como mudança coordenada, atualizando:
 3. `data/product_distributions.csv` — DD000906 EarthExplorer, DD000907 Earth Engine Landsat 8 e DD000908 Earth Engine Landsat 9;
 4. `data/access_routes.json` — rotas de recurso e de oferta correspondentes;
 5. `data/post_core_access_audit.json` — avaliação A–E do novo DR com justificativa e evidência;
-6. validadores que atualmente fixam as contagens 58/17/30, incluindo `scripts/validate_vitrine.py`;
+6. validadores atualizados para as contagens 59/18/33, incluindo `scripts/validate_vitrine.py`;
 7. read models v1/v2 e páginas individuais, regenerados pelos builders;
 8. README, estado do projeto e documentação de contagens;
 9. testes de integridade, rotas, renderização e regressão.
 
 Os validadores e read models foram ajustados para 59 DR, 18 DP, 33 DD e 59 páginas; o núcleo histórico de 51 registros e a release v1.0.0 permanecem inalterados.
 
-A nova fonte não deve ser criada como simples cópia de DR0019 (Google Earth Engine). O produtor original é USGS; Earth Engine é ambiente de catálogo/processamento e uma possível distribuição. Também não se deve criar DP separado para ST_QA, que é banda de incerteza integrante do produto ST.
+DR0143 identifica USGS EROS como produtor e não é uma cópia de DR0019 (Google Earth Engine). Earth Engine permanece ambiente de catálogo/processamento e distribuição. ST_QA é banda de incerteza integrante do produto ST e não possui DP separado.
 
 ## 6. Limites que permanecem
 

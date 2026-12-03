@@ -89,7 +89,7 @@ A auditoria pós-core, em `data/post_core_access_audit.json`, registra:
 - D=4;
 - E=1.
 
-No catálogo vivo completo de 58 registros, portanto:
+No catálogo vivo completo de 59 registros, portanto:
 
 **A=2, B=40, C=0, D=14, E=3.**
 

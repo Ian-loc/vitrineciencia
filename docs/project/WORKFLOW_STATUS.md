@@ -48,7 +48,7 @@ Runtime corrente: `HEAD` validado de `main`. O checkpoint público 58 anterior a
 
 O marco histórico `VITRINE_STATIC_51_STABLE` continua válido como checkpoint do núcleo 51, mas **não é mais a descrição suficiente do runtime público atual**. O estado público vigente é o catálogo 59 com páginas individuais.
 
-A fase ativa é a **entrega do novo site**, começando pela arquitetura técnica e informacional. QA/QC e manutenção do catálogo publicado permanecem requisitos contínuos. A expansão automática/em lote permanece **pausada**; inclusões pontuais exigem instrução humana explícita e gate curatorial.
+A fase ativa é a **entrega do novo site**, atualmente na fundação visual e nos componentes reutilizáveis, após a conclusão do repositório, arquitetura, auditoria orbital e reconciliação do catálogo. QA/QC e manutenção do catálogo publicado permanecem requisitos contínuos. A expansão automática/em lote permanece **pausada**; inclusões pontuais exigem instrução humana explícita e gate curatorial.
 
 ## Estado das frentes
 
