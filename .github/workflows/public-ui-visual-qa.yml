@@ -90,7 +90,7 @@ jobs:
           const { chromium } = require('playwright');
           const fs = require('fs');
           const base = process.env.CANDIDATE_URL;
-          const pages = [['home',''],['investigations-index','investigacoes/'],['investigation-heat','investigacoes/ilhas-de-calor/'],['products','products.html'],['product-index','products-list.html'],['sources','sources.html'],['about','about.html'],['catalog-overview','analytics.html'],['record-mapbiomas','registros/dr0010/'],['record-terrabrasilis','registros/dr0011/'],['record-gee','registros/dr0019/'],['record-carbon-mapper','registros/dr0139/'],['record-planet-carbon','registros/dr0141/'],['record-usgs-landsat','registros/dr0143/']];
+          const pages = [['home',''],['investigations-index','investigacoes/'],['investigation-heat','investigacoes/ilhas-de-calor/'],['phenomenon','investigacoes/ilhas-de-calor/fenomeno/'],['satellite-data','investigacoes/ilhas-de-calor/dados-orbitais/'],['case-lavras','investigacoes/ilhas-de-calor/caso-lavras/'],['products','products.html'],['product-index','products-list.html'],['sources','sources.html'],['about','about.html'],['catalog-overview','analytics.html'],['record-mapbiomas','registros/dr0010/'],['record-terrabrasilis','registros/dr0011/'],['record-gee','registros/dr0019/'],['record-carbon-mapper','registros/dr0139/'],['record-planet-carbon','registros/dr0141/'],['record-usgs-landsat','registros/dr0143/']];
           const viewports = [['desktop',{width:1440,height:1100}],['tablet',{width:820,height:1180}],['mobile',{width:390,height:844}]];
           const allowedActions = new Set(['Acessar site','Acessar dados']);
           const sourceActions = new Set(['Abrir visualização ou consulta', 'Abrir página de dados', 'Ver API ou serviço', 'Abrir site oficial', 'Arquivos para baixar', 'Baixar o arquivo de ecorregiões (ZIP)', 'Abrir o diretório de arquivos SoilGrids', 'Consultar o guia de dados climáticos', 'Consultar a documentação do Planet Forest Carbon']);
@@ -136,6 +136,18 @@ jobs:
                 if (name === 'investigations-index' || name === 'investigation-heat') {
                   if (await page.locator('.institutional-logos img').count() !== 3) { console.error('Os três logos institucionais devem aparecer nas páginas de investigação'); failed=true; }
                   if (await page.locator('#site-nav-links a').filter({hasText:'Investigações'}).count() !== 1) { console.error('Entrada Investigações ausente na navegação global'); failed=true; }
+                }
+                if (name === 'phenomenon') {
+                  if (!await page.getByRole('heading', {name:/O fenômeno: ilhas de calor e temperatura da superfície/}).count()) { console.error('Capítulo do fenômeno ausente'); failed=true; }
+                  if (await page.locator('.investigation-chapter-nav a[aria-current="page"]').count() !== 1) { console.error('Navegação contextual do capítulo do fenômeno ausente'); failed=true; }
+                }
+                if (name === 'satellite-data') {
+                  if (!await page.getByRole('heading', {name:/Dados orbitais: o que cada produto observa/}).count()) { console.error('Capítulo de dados orbitais ausente'); failed=true; }
+                  if (!await page.locator('a[href="../../../registros/dr0143/#dp000868"]').count()) { console.error('Referência ao registro Landsat ausente no capítulo de dados'); failed=true; }
+                }
+                if (name === 'case-lavras') {
+                  if (!await page.getByRole('heading', {name:/Caso Lavras: o que a execução V3 permite afirmar/}).count()) { console.error('Capítulo do caso Lavras ausente'); failed=true; }
+                  if (!await page.getByText('74,23%', {exact:true}).count()) { console.error('Cobertura válida não está visível no caso Lavras'); failed=true; }
                 }
                 if (name === 'products') {
                   await page.waitForFunction(() => document.querySelector('#product-list .product-card') || /Falha ao carregar os produtos/i.test(document.querySelector('#product-list')?.textContent || ''), null, {timeout:10000});

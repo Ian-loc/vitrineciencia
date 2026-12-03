@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Como Landsat 8/9 mede temperatura da superfície, como MapBiomas descreve a cobertura da terra e como interpretar resolução, qualidade e NoData.">
+<link rel="canonical" href="https://ian-loc.github.io/vitrineciencia/investigacoes/ilhas-de-calor/dados-orbitais/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Vitrine Ciência">
+<meta property="og:title" content="Dados orbitais: Landsat e MapBiomas · Vitrine Ciência">
+<meta property="og:description" content="Como Landsat 8/9 mede temperatura da superfície, como MapBiomas descreve a cobertura da terra e como interpretar resolução, qualidade e NoData.">
+<meta property="og:url" content="https://ian-loc.github.io/vitrineciencia/investigacoes/ilhas-de-calor/dados-orbitais/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Dados orbitais: Landsat e MapBiomas · Vitrine Ciência">
+<meta name="twitter:description" content="Como Landsat 8/9 mede temperatura da superfície, como MapBiomas descreve a cobertura da terra e como interpretar resolução, qualidade e NoData.">
+<meta name="theme-color" content="#173f32">
+<meta name="color-scheme" content="light">
+<title>Dados orbitais: Landsat e MapBiomas · Vitrine Ciência</title>
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../assets/accessibility.css">
+<link rel="stylesheet" href="../../../assets/visual-refinement.css">
+<link rel="stylesheet" href="../../../assets/ux-v2.css">
+<link rel="stylesheet" href="../../../assets/ux-simple.css">
+<link rel="stylesheet" href="../../../assets/investigations.css">
+<link rel="stylesheet" href="../../../assets/print.css" media="print">
+<link rel="stylesheet" href="../../../assets/institutional-support.css">
+</head>
+<body class="investigations-page">
+<a class="skip" href="#dados-orbitais-main">Ir ao conteúdo</a>
+<nav class="site-nav" aria-label="Navegação principal">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../../index.html" aria-label="Vitrine Ciência — página inicial"><span>Vitrine Ciência</span><small>dados científicos sobre o Brasil</small></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links"><span aria-hidden="true">☰</span><span>Menu</span></button>
+    <div class="nav-links" id="site-nav-links">
+      <a href="../../../investigacoes/" aria-current="location">Investigações</a>
+      <a href="../../../sources.html">Explorar dados</a>
+      <a href="../../../products.html">Dados detalhados</a>
+      <span class="nav-about"><a href="../../../about.html">Sobre a Vitrine</a><a class="nav-sub" href="../../../analytics.html">Sobre o acervo</a></span>
+    </div>
+  </div>
+</nav>
+<header class="investigation-hero">
+  <div class="investigation-container">
+    <p class="investigation-breadcrumbs"><a href="../../../index.html">Início</a> <span aria-hidden="true">/</span> <a href="../../../investigacoes/">Investigações</a> <span aria-hidden="true">/</span> <a href="../../../investigacoes/ilhas-de-calor/">Ilhas de calor</a> <span aria-hidden="true">/</span> Dados orbitais</p>
+    <p class="eyebrow">Capítulo 2 · Sensoriamento remoto</p>
+    <h1>Dados orbitais: o que cada produto observa</h1>
+    <p class="lead">Landsat fornece a variável térmica; MapBiomas fornece contexto de cobertura e uso da terra. São dados complementares, mas não intercambiáveis.</p>
+  </div>
+</header>
+<main id="dados-orbitais-main" class="investigation-container investigation-main investigation-chapter">
+<nav class="investigation-chapter-nav" aria-label="Percurso da investigação">
+  <a href="../../../investigacoes/ilhas-de-calor/" ><span>01</span> Visão geral</a>
+  <a href="../../../investigacoes/ilhas-de-calor/fenomeno/" ><span>02</span> O fenômeno</a>
+  <a href="../../../investigacoes/ilhas-de-calor/dados-orbitais/" aria-current="page"><span>03</span> Dados orbitais</a>
+  <a href="../../../investigacoes/ilhas-de-calor/caso-lavras/" ><span>04</span> Caso Lavras</a>
+</nav>
+<section class="investigation-intro" aria-labelledby="data-intro">
+  <p class="eyebrow">Duas fontes, dois papéis</p>
+  <h2 id="data-intro">Temperatura da superfície não é cobertura da terra</h2>
+  <p>A investigação de Lavras combina uma variável física derivada do infravermelho termal com uma classificação temática da paisagem. O Landsat responde “qual é a temperatura radiométrica estimada da superfície observada?”; o MapBiomas responde “quais classes de cobertura e uso da terra estão representadas?”.</p>
+</section>
+
+<section aria-labelledby="landsat-heading">
+  <div class="investigation-section-heading"><div><p class="eyebrow">Produto térmico</p><h2 id="landsat-heading">Landsat 8/9 Collection 2 Level-2 Surface Temperature</h2></div><p>Produto oficial do USGS, derivado de observações do sensor TIRS.</p></div>
+  <div class="investigation-product">
+    <p>O Thermal Infrared Sensor (TIRS) registra radiação emitida pela superfície em duas bandas térmicas. A banda 10 cobre aproximadamente 10,6–11,2 µm e a banda 11, 11,5–12,5 µm. O produto Level-2 fornece uma estimativa de temperatura da superfície em Kelvin, com fatores de escala definidos pelo USGS.</p>
+    <div class="investigation-facts">
+      <div><dt>Bandas térmicas</dt><dd>TIRS 10 e 11</dd></div>
+      <div><dt>Resolução espacial do TIRS</dt><dd>100 m</dd></div>
+      <div><dt>Grade entregue no Level-2</dt><dd>100 m reamostrados para 30 m</dd></div>
+    </div>
+    <p class="investigation-caution">A reamostragem para uma grade de 30 m não cria novas observações térmicas independentes de 30 m. A resolução da grade de entrega e o suporte espacial efetivo do sensor são conceitos diferentes. Neste caso, a análise adota suporte térmico efetivo e grade de análise de 100 m.</p>
+    <p>Para converter o valor digital da banda Surface Temperature em Kelvin, o USGS especifica:</p>
+    <p class="investigation-formula"><code>T(K) = DN × 0,00341802 + 149,0</code></p>
+    <p>Para obter graus Celsius, subtrai-se 273,15 do valor em Kelvin. A conversão não elimina a incerteza da estimativa nem substitui a avaliação da qualidade do pixel.</p>
+    <a class="investigation-record-link" href="../../../registros/dr0143/#dp000868">Consultar o registro USGS/Landsat <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section aria-labelledby="mapbiomas-heading">
+  <div class="investigation-section-heading"><div><p class="eyebrow">Contexto da paisagem</p><h2 id="mapbiomas-heading">MapBiomas Cobertura e Uso da Terra, Coleção 11</h2></div></div>
+  <div class="investigation-product">
+    <p>O MapBiomas fornece uma classificação temática anual da cobertura e do uso da terra. Na investigação de Lavras, a Coleção 11, ano de referência 2025, é utilizada para contextualizar a composição da paisagem em uma grade de 30 m.</p>
+    <p>O produto não mede temperatura. A sobreposição com Landsat permite descrever como padrões térmicos se distribuem em diferentes contextos de cobertura, mas não demonstra, por si só, que uma classe causou determinada temperatura.</p>
+    <a class="investigation-record-link" href="../../../registros/dr0010/#dp000862">Consultar o registro MapBiomas <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section aria-labelledby="quality-heading">
+  <div class="investigation-section-heading"><div><p class="eyebrow">Qualidade e observabilidade</p><h2 id="quality-heading">Máscaras, incerteza e número de observações</h2></div></div>
+  <div class="investigation-driver-grid">
+    <article><h3>QA_PIXEL</h3><p>Camada de qualidade usada para identificar condições como preenchimento, nuvem, cirrus, sombra de nuvem e neve. A máscara precisa ser aplicada antes da composição temporal.</p></article>
+    <article><h3>ST_QA</h3><p>Camada associada à incerteza da estimativa de temperatura da superfície. Deve acompanhar a leitura do produto térmico, não ser interpretada como temperatura.</p></article>
+    <article><h3>NOBS</h3><p>Indicador derivado no processamento do projeto para resumir o número de observações válidas. É uma informação de suporte temporal, não uma variável térmica independente.</p></article>
+    <article><h3>NoData</h3><p>Representa ausência de observação válida segundo as máscaras e regras de processamento. Não significa temperatura zero e não deve ser preenchido automaticamente com valores inventados.</p></article>
+  </div>
+</section>
+
+<section aria-labelledby="composite-heading">
+  <p class="eyebrow">Composição temporal</p>
+  <h2 id="composite-heading">Uma mediana sazonal não é uma cena instantânea</h2>
+  <p>O produto usado no caso de Lavras é uma mediana sazonal de abril a julho de 2026. Ela resume as observações válidas incluídas na janela, mas não representa um único horário de passagem, uma condição meteorológica específica ou a temperatura simultânea de todas as superfícies.</p>
+  <p>Como sensores termais orbitais observam a superfície sob condições de céu sem nuvens suficientes para a recuperação, a amostra temporal não é aleatória. Uma análise global publicada em 2024 identificou tendência de superestimação da intensidade de SUHI com observações de céu claro, especialmente em regiões úmidas e tropicais. Esse resultado é um alerta metodológico, não um fator de correção que possa ser aplicado diretamente a Lavras <a href="https://doi.org/10.1029/2023GL106995">[Yang et al., 2024]</a>.</p>
+  <p>Por essa razão, a mediana sazonal não deve ser pareada diretamente com voos de drone realizados em horários e condições diferentes. Uma comparação radiométrica exige compatibilidade temporal, calibração, emissividade, suporte espacial e validação independentes.</p>
+</section>
+
+<section class="investigation-note" aria-label="Dados do caso de Lavras">
+  <strong>O que foi usado em Lavras</strong>
+  <p>Landsat 8/9 Surface Temperature, mediana abril–julho de 2026, suporte térmico efetivo de 100 m, grade de análise de 100 m e cobertura municipal válida de aproximadamente 74,23%; MapBiomas Coleção 11, ano 2025, grade de 30 m para contexto de cobertura e uso da terra. <a href="../caso-lavras/">Veja a ficha da execução.</a></p>
+</section>
+
+<section aria-labelledby="data-refs">
+  <p class="eyebrow">Documentação e literatura</p><h2 id="data-refs">Fontes técnicas</h2>
+  <ol class="investigation-references">
+    <li>USGS. <em>Landsat Collection 2 Surface Temperature.</em> <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature">Documentação oficial e fatores de escala</a>.</li>
+    <li>USGS. <em>Landsat 8–9 Collection 2 Level-2 Science Product Guide.</em> <a href="https://www.usgs.gov/media/files/landsat-8-9-collection-2-level-2-science-product-guide">Guia técnico do produto</a>.</li>
+    <li>NASA. <em>Landsat 8 Thermal Infrared Sensor.</em> <a href="https://science.nasa.gov/mission/landsat-8/">Bandas e resolução do TIRS</a>.</li>
+    <li>USGS. <em>How do I use a scale factor with Landsat Level-2 science products?</em> <a href="https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products">Fatores de escala e fill values</a>.</li>
+    <li>Yang Q. et al. (2024). <em>Satellite Clear-Sky Observations Overestimate Surface Urban Heat Islands in Humid Cities.</em> <a href="https://doi.org/10.1029/2023GL106995">doi:10.1029/2023GL106995</a>.</li>
+    <li>Reiners P. et al. (2023). <em>Satellite-Derived Land Surface Temperature Dynamics in the Context of Global Change—A Review.</em> <a href="https://doi.org/10.3390/rs15071857">doi:10.3390/rs15071857</a>.</li>
+  </ol>
+</section>
+<a class="investigation-backlink" href="../">← Voltar à visão geral da investigação</a>
+</main>
+<footer class="wrap">
+  <p><strong>Vitrine Ciência</strong> · <a href="../../../index.html">Início</a> · <a href="../../../investigacoes/">Investigações</a> · <a href="../../../sources.html">Explorar dados</a> · <a href="../../../products.html">Dados detalhados</a> · <a href="../../../about.html">Sobre a Vitrine</a></p>
+  <p>Metadados da Vitrine: CC BY 4.0 · Código: MIT</p>
+  <div class="institutional-support" aria-label="Instituições vinculadas ao projeto">
+    <p class="institutional-support-label">Instituições vinculadas ao projeto</p>
+    <div class="institutional-logos">
+      <img src="../../../assets/institutions/ufla.png" alt="Universidade Federal de Lavras" width="229" height="103" loading="lazy" decoding="async">
+      <img src="../../../assets/institutions/ppg-ecologia-aplicada-ufla.png" alt="Programa de Pós-Graduação em Ecologia Aplicada da UFLA" width="121" height="118" loading="lazy" decoding="async">
+      <img src="../../../assets/institutions/fapemig.png" alt="FAPEMIG" width="140" height="117" loading="lazy" decoding="async">
+    </div>
+  </div>
+</footer>
+<script src="../../../assets/navigation.js" defer></script>
+</body>
+</html>
