@@ -4,7 +4,7 @@
 
 ## Atualização de 03/12/2026 — entrega do novo site
 
-**Estado canônico:** `main` após integração dos PRs #291–#299; consultar o HEAD diretamente no GitHub.
+**Estado canônico:** `main` após integração dos PRs #291–#301; consultar o HEAD diretamente no GitHub.
 
 **Concluído nesta sequência:**
 1. Reorganização física do repositório — PR #291 integrado; estrutura documental, arquivo de protótipos e separação de materiais fora do runtime.
@@ -36,6 +36,25 @@
 
 **Automação:** tarefa horária ativa até a verificação do site completo em produção. Cada execução deve implementar uma unidade verificável, sem criar branches concorrentes ou repetir etapas concluídas; desativar a própria tarefa apenas após os critérios de aceite estarem comprovados na `main` e no site publicado.
 
+## Plano corrente — Fase 1: padronização do Catálogo Científico
+
+Plano ativo: `docs/roadmap/CATALOG_STANDARDIZATION_AND_SCIENTIFIC_EXPERIENCE_PLAN_2026-12-03.md`.
+
+**Prioridade corrente:** concluir a auditoria e padronização da apresentação pública do catálogo antes de ampliar as experiências narrativas.
+
+- Inventário inicial: 59 DR, 18 DP, 33 DD.
+- Integridade inicial: 176 rotas v2; 143 rotas de recurso e 33 rotas de oferta; uma rota principal por DR; 33 DD correspondentes a rotas v2.
+- Auditoria e matriz: `docs/audits/CATALOG_STANDARDIZATION_AUDIT_2026-12-03.md` e `docs/audits/CATALOG_STANDARDIZATION_MATRIX_2026-12-03.csv`.
+- Contrato público: `docs/architecture/contracts/PUBLIC_CATALOG_PRESENTATION_CONTRACT_V1.md`.
+- Vocabulário: `docs/governance/PUBLIC_INTERFACE_VOCABULARY_V1.md`.
+- Padrão editorial: quatro etapas, com a relação entre fenômeno e pessoas na abertura.
+
+**Triagem ampliada:** 18 DR sem URL de documentação de acesso; triagem externa em `docs/audits/ACCESS_DOCUMENTATION_CANDIDATES_2026-12-03.md` identificou 7 candidatos fortes/plausíveis, 6 referências de escopo limitado e 5 casos sem documentação técnica separada localizada; nenhum foi promovido ao dado canônico; 50 DR, 11 DP e 19 DD com `last_verified` há mais de 90 dias; 12 DP com texto em `version_or_collection`, mas sem entidade normalizada em `offering_versions.json`; 33/33 DD correspondem a rotas de oferta; nenhuma rota de oferta está marcada como `primary` (regra a confirmar). DR0006 e DR0012 compartilham URL de evidência acadêmica, a revisar.
+
+A revisão semântica identificou sobreposição entre escopo de enumeração, versão/coleção, suporte espacial, resolução, formato/representação, protocolo/plataforma e licença/termos. A interface passou a expor o escopo do catálogo e a natureza do produto, e a distinguir formatos/representações de arquivos. Os dados canônicos permanecem inalterados. O validador `scripts/validate_catalog_audit_matrix.py` foi integrado ao CI para impedir dessincronização da matriz; a etapa específica já passou no PR #305.
+
+**Estado:** inventário e primeira triagem de completude/atualidade registrados; revisão manual semântica e factual externa permanece em andamento. Não iniciar expansão automática nem modificar dados canônicos sem evidência rastreável.
+
 ## Autoridade operacional
 
 `main` no GitHub é a autoridade canônica do estado público.
@@ -56,7 +75,7 @@ Runtime corrente: `HEAD` validado de `main`. O checkpoint público 58 anterior a
 
 O marco histórico `VITRINE_STATIC_51_STABLE` continua válido como checkpoint do núcleo 51, mas **não é mais a descrição suficiente do runtime público atual**. O estado público vigente é o catálogo 59 com páginas individuais.
 
-A fase ativa é a **entrega do novo site**, atualmente na produção e validação do conteúdo científico, após a conclusão do repositório, arquitetura, auditoria orbital, reconciliação do catálogo e fundação de interface. QA/QC e manutenção do catálogo publicado permanecem requisitos contínuos. A expansão automática/em lote permanece **pausada**; inclusões pontuais exigem instrução humana explícita e gate curatorial.
+A fundação do novo site, do catálogo e do percurso científico de Lavras está publicada. QA/QC e manutenção permanecem requisitos contínuos. **A prioridade corrente de implementação é a Fase 1 — Padronização do Catálogo Científico**, descrita no plano registrado neste documento. A expansão automática/em lote permanece **pausada**; inclusões pontuais exigem instrução humana explícita e gate curatorial.
 
 ## Estado das frentes
 

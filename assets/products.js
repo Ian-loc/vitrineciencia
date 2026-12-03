@@ -63,15 +63,16 @@ const KIND_LABELS = {
   federated_catalog: "Catálogo federado", indicator_family: "Família de indicadores",
   map_layer_collection: "Coleção de camadas cartográficas", software_output: "Saída de software"
 };
-const ORIGIN_LABELS = {
-  primário: "Primário", derivado: "Derivado", agregador: "Agregador",
-  serviço: "Serviço", misto: "Misto", desconhecido: "Desconhecido"
+const NATURE_LABELS = {
+  primário: "Dado primário", derivado: "Dado derivado", agregador: "Agregador",
+  serviço: "Serviço", misto: "Misto", desconhecido: "Não confirmado"
 };
 const ACCESS_LABELS = {
   arquivo:"Download de dados", api:"API ou acesso programático", ogc:"Serviços WMS, WFS ou OGC",
   gee:"Google Earth Engine", banco:"Banco de dados", pagina:"Página de dados",
   web:"Catálogo ou visualização na web", outro:"Outra forma de acesso"
 };
+const ENUMERATION_LABELS = { complete:"Portfólio relevante enumerado", family_level:"Detalhamento por família", external_index:"Índice externo", representative_sample:"Amostra representativa (incompleta)" };
 const COVERAGE_GROUPS = [
   ["brasil", "Brasil"], ["amazonia", "Amazônia"], ["cerrado", "Cerrado"],
   ["mata atlantica", "Mata Atlântica"], ["caatinga", "Caatinga"], ["pantanal", "Pantanal"],
@@ -135,7 +136,7 @@ function aggregateEnum(values) {
 function productSearchBase(product) {
   return norm([
     product.product_name, product.product_acronym, product.product_family, product.product_kind,
-    product.product_description, product.research_areas, product.keywords, product.geographic_coverage,
+    product.product_description, product.research_areas, product.keywords, product.geographic_coverage, product.enumeration_scope,
     product.spatial_support, product.spatial_resolution, product.temporal_coverage, product.temporal_resolution,
     product.update_frequency, product.product_status, product.version_or_collection, product.primary_or_derived,
     product.limitations, product.source?.resource_name, product.source?.acronym, product.source?.official_identity,
@@ -244,6 +245,13 @@ function productFormatCategories(product) {
   if (/xlsx|xls|excel/.test(text)) out.push("excel");
   if (/raster/.test(text)) out.push("raster");
   if (/vector|vetor/.test(text)) out.push("vetor");
+  if (/servi[cç]o ogc|\bogc\b|\bwms\b|\bwfs\b|\bwcs\b/.test(text)) out.push("servico");
+  if (/mapa interativo|visualiza[cç][aã]o web|visualizador|explorador visual/.test(text)) out.push("visualizacao");
+  if (/metadados web|metadados.*cat[aá]logo|\bhtml\b|ckan|cat[aá]logo web/.test(text)) out.push("metadados");
+  if (/tabela/.test(text)) out.push("tabela");
+  if (/varia conforme arquivo|varia por bioma e edi[cç][aã]o/.test(text)) out.push("variavel");
+  if (/c[oó]digo.?fonte|notebook|tensorflow|modelo/.test(text)) out.push("codigo");
+  if (/imagecollection|cole[cç][aã]o de imagens|cole[cç][aã]o raster/.test(text)) out.push("colecao");
   return unique(out.length ? out : ["outro"]);
 }
 
@@ -382,22 +390,32 @@ function displayAccess(product) {
     .map(value => value === "arquivo" && downloadStatus(product) === "sim" ? "Download gratuito de dados" : ACCESS_LABELS[value])
     .join(" · ") || "Consulte a fonte";
 }
-function displayScale(product) {
-  const spatial = product.spatial_resolution && !/desconhe/i.test(product.spatial_resolution) ? product.spatial_resolution : product.spatial_support;
-  const temporal = product.temporal_resolution && !/desconhe/i.test(product.temporal_resolution) ? product.temporal_resolution : "";
-  return [spatial, temporal].filter(Boolean).join(" · ") || "não informado";
-}
 function areaChips(product) {
   const areas = split(product.research_areas).map(labelArea);
   const shown = areas.slice(0,2).map(area => `<span class="chip">${esc(area)}</span>`).join("");
   return shown + (areas.length > 2 ? `<span class="chip chip-more">+${areas.length - 2}</span>` : "");
 }
+function displayMetadata(field, value) {
+  const labeler = window.VitrinePTBR?.labelMetadataValue;
+  const translated = labeler ? labeler(field, value) : String(value || "").trim();
+  if (!translated) return "Não informado";
+  return translated.charAt(0).toLocaleUpperCase("pt-BR") + translated.slice(1);
+}
+
+function spatialSupportLabel(product) {
+  if (["catalog", "federated_catalog"].includes(product.product_kind)) return "Estrutura do catálogo";
+  if (product.product_kind === "data_service") return "Estrutura do serviço";
+  return "Suporte espacial";
+}
+
 function productCard(product) {
   const cardId = `product-${domId(product.product_id)}`;
   const descriptionId = `${cardId}-description`;
   const checked = selected.has(product.product_id) ? " checked" : "";
   const recordLink = window.VitrineProductRecordLink(product);
   const title = esc(product.product_name);
+  const enumerationLabel = ENUMERATION_LABELS[product.enumeration_scope] || "Escopo não informado";
+  const natureLabel = NATURE_LABELS[product.primary_or_derived] || "Natureza não informada";
   const limitation = product.limitations && !/desconhe|nao inform|não inform/i.test(product.limitations)
     ? `<details class="product-limitation"><summary class="limitation-flag">Ver limitação</summary><p>${esc(product.limitations)}</p></details>` : "";
   return `<article class="card product-card" data-product-id="${esc(product.product_id)}" role="listitem" aria-labelledby="${cardId}" aria-describedby="${descriptionId}">
@@ -405,14 +423,17 @@ function productCard(product) {
       <p class="product-source">${product.source?.resource_id ? `<a href="registros/${esc(String(product.source.resource_id).toLowerCase())}/">${esc(product.source?.resource_name || "Fonte não informada")}</a>` : esc(product.source?.resource_name || "Fonte não informada")}</p>
       <h3 id="${cardId}">${recordLink ? `<a href="${esc(recordLink)}">${title}</a>` : title}</h3>
       <p class="identity">${esc(product.product_family || KIND_LABELS[product.product_kind] || "Produto de dados")}</p>
+      <div class="product-meta-tags" aria-label="Natureza do produto e escopo do catálogo"><span>Natureza: ${esc(natureLabel)}</span><span>Escopo do catálogo: ${esc(enumerationLabel)}</span></div>
     </header>
     <p class="description product-description" id="${descriptionId}">${esc(product.product_description)}</p>
     <div class="chips product-area-chips" aria-label="Áreas de pesquisa">${areaChips(product)}</div>
-    <dl class="triage-strip" aria-label="Cobertura, período, escala e acesso">
-      <div><dt>Onde?</dt><dd>${esc(product.geographic_coverage || "Não informado")}</dd></div>
-      <div><dt>Quando?</dt><dd>${esc(product.temporal_coverage || "Não informado")}</dd></div>
-      <div><dt>Escala?</dt><dd>${esc(displayScale(product))}</dd></div>
-      <div><dt>Acesso?</dt><dd>${esc(displayAccess(product))}</dd></div>
+    <dl class="triage-strip" aria-label="Cobertura, período, suporte ou estrutura espacial, resoluções e acesso">
+      <div><dt>Cobertura geográfica</dt><dd>${esc(displayMetadata("geographic_coverage", product.geographic_coverage))}</dd></div>
+      <div><dt>Período coberto</dt><dd>${esc(displayMetadata("temporal_coverage", product.temporal_coverage))}</dd></div>
+      <div><dt>${esc(spatialSupportLabel(product))}</dt><dd>${esc(displayMetadata("spatial_support", product.spatial_support))}</dd></div>
+      <div><dt>Resolução espacial</dt><dd>${esc(displayMetadata("spatial_resolution", product.spatial_resolution))}</dd></div>
+      <div><dt>Resolução temporal</dt><dd>${esc(displayMetadata("temporal_resolution", product.temporal_resolution))}</dd></div>
+      <div><dt>Acesso</dt><dd>${esc(displayAccess(product))}</dd></div>
     </dl>
     <div class="product-card-bottom">${limitation}</div>
     <div class="card-actions compact-actions">
@@ -453,8 +474,8 @@ function populateFilters() {
   const spatialLabels = {ate10m:"≤ 10 m", "10a30m":"> 10–30 m", "30a100m":"> 30–100 m", "100m1km":"> 100 m–1 km", "1a10km":"> 1–10 km", mais10km:"> 10 km", administrativa:"Administrativa / agregada", variavel:"Variável", outra:"Outra", desconhecida:"Não informada"};
   populateSelect(els.spatial, sortedEntries(countBy(all.map(spatialBucket)), value => spatialLabels[value] || value), "Qualquer resolução espacial");
   populateSelect(els.access, sortedEntries(countBy(all.flatMap(productAccessCategories)), value => ACCESS_LABELS[value]), "Qualquer forma de acesso");
-  const formatLabels = {geotiff:"GeoTIFF/TIFF",csv:"CSV",shapefile:"Shapefile",geojson:"GeoJSON",netcdf:"NetCDF",parquet:"Parquet",json:"JSON",kml:"KML/KMZ",excel:"Excel",raster:"Raster",vetor:"Vetor",outro:"Outro / não padronizado"};
-  populateSelect(els.format, sortedEntries(countBy(all.flatMap(productFormatCategories)), value => formatLabels[value] || value), "Qualquer formato");
+  const formatLabels = {geotiff:"GeoTIFF/TIFF",csv:"CSV",shapefile:"Shapefile",geojson:"GeoJSON",netcdf:"NetCDF",parquet:"Parquet",json:"JSON",kml:"KML/KMZ",excel:"Excel",raster:"Raster",vetor:"Vetor",outro:"Outra representação",servico:"Serviço geoespacial",visualizacao:"Visualização web",metadados:"Metadados ou catálogo",tabela:"Tabela de dados",variavel:"Formato variável/não especificado",codigo:"Código, modelo ou notebook",colecao:"Coleção de dados geoespaciais"};
+  populateSelect(els.format, sortedEntries(countBy(all.flatMap(productFormatCategories)), value => formatLabels[value] || value), "Qualquer representação");
   populateSelect(els.free, sortedEntries(countBy(all.map(downloadStatus)), value => value === "não se aplica" ? "Sem download de dados listado" : ENUM_LABELS[value] || value), "Qualquer condição");
   const licenseLabels = {aberta:"Licença aberta identificada",outros_termos:"Outros termos declarados",nao_informada:"Licença não informada"};
   populateSelect(els.license, sortedEntries(countBy(all.map(productLicenseCategory)), value => licenseLabels[value] || value), "Qualquer licença");
@@ -464,7 +485,7 @@ function populateFilters() {
   populateSelect(els.kind, sortedEntries(countBy(all.map(p => p.product_kind)), value => KIND_LABELS[value] || value), "Todos os tipos de produto");
   populateSelect(els.auth, sortedEntries(countBy(all.flatMap(p => (p.distributions || []).map(d => d.authentication_required))), value => ENUM_LABELS[value] || value), "Qualquer autenticação");
   populateSelect(els.status, sortedEntries(countBy(all.map(p => p.product_status))), "Todos os estados");
-  populateSelect(els.origin, sortedEntries(countBy(all.map(p => p.primary_or_derived)), value => ORIGIN_LABELS[value] || value), "Qualquer origem");
+  populateSelect(els.origin, sortedEntries(countBy(all.map(p => p.primary_or_derived)), value => NATURE_LABELS[value] || value), "Qualquer natureza");
   populateSelect(els.brazil, sortedEntries(countBy(all.map(p => p.covers_brazil)), value => ENUM_LABELS[value] || value), "Qualquer disponibilidade no Brasil");
 }
 
@@ -538,8 +559,8 @@ function render() {
   els.list.setAttribute("aria-busy", "false");
   els.empty.hidden = filtered.length > 0;
   els.count.textContent = filtered.length < all.length
-    ? `${filtered.length} de ${all.length} ${all.length === 1 ? "item" : "itens"}`
-    : `${filtered.length} ${filtered.length === 1 ? "item encontrado" : "itens encontrados"}`;
+    ? `${filtered.length} de ${all.length} ${all.length === 1 ? "produto" : "produtos"}`
+    : `${filtered.length} ${filtered.length === 1 ? "produto encontrado" : "produtos encontrados"}`;
   const hasMore = shown.length < filtered.length;
   els.resultsMore.hidden = !hasMore;
   els.shownCount.textContent = hasMore ? `${shown.length} de ${filtered.length} exibidos` : `${shown.length} exibidos`;
@@ -552,14 +573,14 @@ function renderActiveFilters(f) {
   if (f.parsed.raw) items.push({key:"q",label:`Busca: ${els.q.value.trim()}`});
   [
     activeItem("theme","Tema",f.theme,els.theme),
-    activeItem("coverage","Território",f.coverage,els.coverage),
+    activeItem("coverage","Cobertura geográfica",f.coverage,els.coverage),
     f.yearStart ? {key:"yearStart",label:`De: ${f.yearStart}`} : null,
     f.yearEnd ? {key:"yearEnd",label:`Até: ${f.yearEnd}`} : null,
-    activeItem("temporal","Resolução temporal",f.temporal,els.temporal), activeItem("support","Suporte",f.support,els.support),
-    activeItem("spatial","Resolução",f.spatial,els.spatial), activeItem("access","Acesso",f.access,els.access),
-    activeItem("format","Formato ou exportação",f.format,els.format), activeItem("free","Download gratuito de dados",f.free,els.free), activeItem("license","Licença",f.license,els.license),
+    activeItem("temporal","Resolução temporal",f.temporal,els.temporal), activeItem("support","Suporte/estrutura espacial",f.support,els.support),
+    activeItem("spatial","Resolução espacial",f.spatial,els.spatial), activeItem("access","Acesso",f.access,els.access),
+    activeItem("format","Formato ou representação",f.format,els.format), activeItem("free","Download gratuito de dados",f.free,els.free), activeItem("license","Licença/termos de uso",f.license,els.license),
     activeItem("area","Área",f.area,els.area), activeItem("source","Fonte",f.source,els.source), activeItem("kind","Tipo",f.kind,els.kind),
-    activeItem("auth","Autenticação",f.auth,els.auth), activeItem("status","Estado",f.status,els.status), activeItem("origin","Origem",f.origin,els.origin), activeItem("brazil","Brasil",f.brazil,els.brazil)
+    activeItem("auth","Autenticação",f.auth,els.auth), activeItem("status","Estado",f.status,els.status), activeItem("origin","Natureza do produto",f.origin,els.origin), activeItem("brazil","Brasil",f.brazil,els.brazil)
   ].filter(Boolean).forEach(item => items.push(item));
   const advancedActive = items.filter(item => ADDITIONAL_FILTERS.includes(item.key)).length;
   els.advancedCount.textContent = advancedActive ? `(${advancedActive} ${advancedActive === 1 ? "ativo" : "ativos"})` : "";
@@ -635,15 +656,18 @@ function renderCompareBar() {
 }
 function comparisonValue(product,key) {
   const values = {
-    where:product.geographic_coverage,
-    when:product.temporal_coverage,
-    scale:displayScale(product),
-    temporal:product.temporal_resolution,
-    update:product.update_frequency,
+    enumeration:ENUMERATION_LABELS[product.enumeration_scope] || "Não informado",
+    nature:NATURE_LABELS[product.primary_or_derived] || "Não informado",
+    where:displayMetadata("geographic_coverage",product.geographic_coverage),
+    when:displayMetadata("temporal_coverage",product.temporal_coverage),
+    support:displayMetadata("spatial_support",product.spatial_support),
+    spatial:displayMetadata("spatial_resolution",product.spatial_resolution),
+    temporal:displayMetadata("temporal_resolution",product.temporal_resolution),
+    update:displayMetadata("update_frequency",product.update_frequency),
     access:displayAccess(product),
     formats:productFormatsRaw(product).join(" | "),
     source:product.source?.resource_name,
-    version:product.version_or_collection,
+    version:displayMetadata("version_or_collection",product.version_or_collection),
     license:licenses(product),
     limitations:product.limitations,
     methodology:product.methodology_url ? "Disponível" : "Não localizada",
@@ -655,10 +679,10 @@ function renderComparison() {
   const products = [...selected].map(id => all.find(product => product.product_id === id)).filter(Boolean);
   if (products.length < 2) return false;
   const rows = [
-    ["Território","where"],["Período","when"],["Escala espacial","scale"],["Resolução temporal","temporal"],
-    ["Atualização","update"],["Acesso","access"],["Formatos","formats"],["Fonte / provedor","source"],
-    ["Versão / coleção","version"],["Licença(s)","license"],["Metodologia","methodology"],
-    ["Limitações","limitations"],["Registro revisado em","verified"]
+    ["Escopo do catálogo","enumeration"],["Natureza do produto","nature"],["Cobertura geográfica","where"],["Período coberto","when"],["Suporte espacial / estrutura do produto","support"],["Resolução espacial","spatial"],["Resolução temporal","temporal"],
+    ["Frequência de atualização","update"],["Acesso","access"],["Formatos e representações","formats"],["Fonte associada","source"],
+    ["Versão/coleção declarada","version"],["Licença/termos de uso","license"],["Documentação metodológica","methodology"],
+    ["Limitações","limitations"],["Verificação da Vitrine em","verified"]
   ];
   const body = rows.map(([label,key]) => {
     const values = products.map(product => comparisonValue(product,key));
@@ -666,7 +690,7 @@ function renderComparison() {
     const differs = new Set(normalized).size > 1;
     return `<tr class="${differs ? "comparison-diff" : "comparison-same"}"><th scope="row">${label}${differs ? '<span class="diff-marker">difere</span>' : ""}</th>${values.map(value => `<td${differs ? ' class="comparison-diff-cell"' : ""}>${esc(value)}</td>`).join("")}</tr>`;
   }).join("");
-  els.compareContent.innerHTML = `<div class="compare-table-wrap"><table class="compare-table"><thead><tr><th scope="col">Dimensão</th>${products.map(product => `<th scope="col"><div class="compare-product-head"><span>${esc(product.product_name)}</span><button type="button" data-remove-compare="${esc(product.product_id)}" aria-label="Remover ${esc(product.product_name)} da comparação">Remover</button></div></th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div><p class="export-note">Confira a versão, o método e as condições de uso na documentação de cada item.</p>`;
+  els.compareContent.innerHTML = `<div class="compare-table-wrap"><table class="compare-table"><thead><tr><th scope="col">Dimensão</th>${products.map(product => `<th scope="col"><div class="compare-product-head"><span>${esc(product.product_name)}</span><button type="button" data-remove-compare="${esc(product.product_id)}" aria-label="Remover ${esc(product.product_name)} da comparação">Remover</button></div></th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div><p class="export-note">Confira a versão, o método e as condições de uso na documentação de cada produto.</p>`;
   els.compareContent.querySelectorAll("[data-remove-compare]").forEach(button => button.addEventListener("click", () => {
     selected.delete(button.dataset.removeCompare);
     syncCompareCheckboxes();
@@ -729,7 +753,7 @@ async function init() {
     bind();
     const sources = new Set(all.map(product => product.resource_id)).size;
     if (all.length) {
-      els.scope.textContent = `${all.length} ${all.length === 1 ? "item" : "itens"} de ${sources} ${sources === 1 ? "fonte" : "fontes"}.`;
+      els.scope.textContent = `${all.length} ${all.length === 1 ? "produto" : "produtos"} de ${sources} ${sources === 1 ? "fonte" : "fontes"}.`;
     }
     filter(false);
   } catch (error) {

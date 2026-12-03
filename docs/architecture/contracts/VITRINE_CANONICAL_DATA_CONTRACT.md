@@ -1,7 +1,7 @@
-# Vitrine Ciência — contrato de dados físico e transição pública
+# Vitrine Ciência — contrato de dados físico e modelo público
 
-**Status:** contrato físico legado ativo; modelo público v1 implementado; v2 planejado  
-**Atualização:** 12 de outubro de 2026
+**Status:** contrato físico legado ativo; modelo público v2 implementado; v1 preservado para compatibilidade  
+**Atualização:** 3 de dezembro de 2026
 
 ## 1. Escopo
 
@@ -13,7 +13,7 @@ O contrato continua necessário para:
 - validar o catálogo vivo;
 - reproduzir a release histórica;
 - gerar o site;
-- manter rastreabilidade durante a transição para um modelo público mais expressivo.
+- manter rastreabilidade entre o contrato físico e o read model público v2.
 
 Ele **não é a ontologia final**.
 
@@ -27,11 +27,11 @@ As tabelas canônicas são:
 
 O catálogo vivo contém:
 
-- 58 registros DR;
-- 11 produtos detalhados DP;
-- 19 distribuições DD.
+- 59 registros DR;
+- 18 produtos detalhados DP;
+- 33 distribuições DD.
 
-O núcleo `DR0001–DR0051` permanece preservado. As entradas pós-core são `DR0136–DR0142`.
+O núcleo `DR0001–DR0051` permanece preservado. As entradas pós-core são `DR0136–DR0143`.
 
 A expansão histórica `v1.0.0` com 135/843/876 permanece em quarentena e não define o runtime atual.
 
@@ -54,39 +54,26 @@ Não prova que o objeto externo seja:
 
 IDs não são reciclados.
 
-## 4. Modelo público v1
+## 4. Modelos públicos v1 e v2
 
-O contrato `schema/public-record-v1.json` é derivado do estado canônico e materializa:
+O v1 permanece publicado como camada de compatibilidade. O HTML público e os JSONs correntes são derivados do `public-record-v2`, com 59 páginas individuais e o mesmo read model como origem.
 
-- uma página por DR;
-- JSON individual;
-- índice público agregado;
-- rotas de acesso derivadas;
-- produtos e distribuições quando existentes.
+O renderer v2 consome as autoridades canônicas de rotas, versões e proveniência. As URLs públicas `/registros/dr####/` permanecem estáveis.
 
-Esse modelo é estável como representação pública atual.
+## 5. Separação registro–recurso no v2
 
-## 5. Limitação do v1
-
-O v1 ainda comprime duas entidades:
-
-```
-Registro da Vitrine
-Recurso externo descrito
-```
-
-O v2 deverá separar:
+O v2 materializa:
 
 ```
 record
   └── describes → resource
 ```
 
-Tipos como iniciativa, plataforma, base ou rede pertencem ao `resource`, não ao identificador catalográfico `DR`.
+`DR####` identifica o registro mantido pela Vitrine. Tipos como iniciativa, plataforma, catálogo, base ou rede pertencem ao recurso externo descrito, não ao identificador catalográfico.
 
-## 6. Estrutura alvo mínima
+## 6. Estrutura lógica materializada
 
-O contrato lógico alvo deverá comportar:
+O modelo público v2 já representa as seguintes entidades e relações:
 
 - `record`;
 - `resource`;
@@ -151,20 +138,11 @@ Futuramente:
 
 A API da Vitrine não está implementada em produção.
 
-## 10. Gate de evolução
+## 10. Gate de ativação do v2 — concluído
 
-`public-record-v2` só deve substituir o v1 quando:
+O v2 está ativo no renderer HTML e nos JSONs públicos. Os critérios de separação record/resource, preservação de IDs e URLs, rotas explícitas, versões curadas, proveniência conservadora e geração HTML/JSON do mesmo read model estão materializados e protegidos por validadores.
 
-1. record e resource estiverem separados;
-2. houver compatibilidade com os 58 registros;
-3. URLs públicas forem preservadas;
-4. rotas forem semanticamente explícitas;
-5. produtos/versões não forem inflados artificialmente;
-6. validadores cobrarem o novo contrato;
-7. HTML e JSON continuarem derivados do mesmo objeto.
-
-O Integration Registry vem **depois** desse gate.
-
+A evolução para Integration Registry e API/federação permanece futura e fora do escopo desta entrega de padronização do catálogo.
 ## 11. Release histórica
 
 A release `v1.0.0`, sua tag, DOI e depósito permanecem imutáveis e reproduzíveis. A transição do modelo corrente não altera retrospectivamente essa release.

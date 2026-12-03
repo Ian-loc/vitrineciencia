@@ -17,6 +17,7 @@
     "Agriculture and Livestock": "Agricultura e pecuária",
     "Atmospheric science": "Ciências atmosféricas",
     "Biodiversity": "Biodiversidade",
+    "Biogeography": "Biogeografia",
     "Carbon cycle": "Ciclo do carbono",
     "Climate": "Clima",
     "Climate science": "Ciências do clima",
@@ -44,6 +45,7 @@
     "Land use and land cover": "Uso da terra e cobertura do solo",
     "Landscape ecology": "Ecologia da paisagem",
     "Marine ecology": "Ecologia marinha",
+    "Meteorology": "Meteorologia",
     "Natural hazards": "Riscos naturais",
     "Oceanography": "Oceanografia",
     "Protected areas": "Áreas protegidas",
@@ -113,6 +115,20 @@
     "interactive maps": "mapas interativos",
     "visualization": "visualização",
     "visualizations": "visualizações"
+  };
+
+  const METADATA_VALUE_LABELS = {
+    geographic_coverage: {
+      "Global, including Brazil": "Global, incluindo o Brasil",
+      "Global; coverage by scenes, including Brazil and Lavras (MG).": "Global; cobertura por cenas, incluindo o Brasil e Lavras (MG).",
+      "global": "Global",
+      "global e regional conforme dataset": "Global e regional conforme conjunto de dados"
+    },
+    spatial_support: {
+      "célula raster": "Célula raster",
+      "polígono vetorial": "Polígono vetorial",
+      "coleção de imagens": "Coleção de imagens"
+    }
   };
 
   const STATUS_LABELS = {
@@ -263,6 +279,16 @@
 
   function labelStatus(value) {
     return exactLabel(STATUS_LABELS, value);
+  }
+
+  function labelMetadataValue(field, value) {
+    const clean = String(value || "").trim();
+    if (!clean) return clean;
+    const map = METADATA_VALUE_LABELS[field] || {};
+    if (field === "spatial_support" && clean.includes("|")) {
+      return split(clean).map(item => exactLabel(map, item)).join(" | ");
+    }
+    return exactLabel(map, clean);
   }
 
   function labelPipeList(value, mapper = labelTerm) {
@@ -446,6 +472,7 @@
     labelKeyword,
     labelTerm,
     labelStatus,
+    labelMetadataValue,
     labelPipeList
   };
 

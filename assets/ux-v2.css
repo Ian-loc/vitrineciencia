@@ -1,8 +1,8 @@
 /* Vitrine Ciência — product-first discovery UX, consolidated 2026-08-27 */
 
 .nav-toggle{display:none;min-height:42px;align-items:center;gap:.4rem;padding:.55rem .8rem;border:1px solid #b9ccc2;border-radius:10px;background:#fff;color:var(--dark);font:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
-.nav-about{display:flex;align-items:center;gap:.1rem}
-.nav-about .nav-sub,.nav-subtle{color:var(--muted)!important;font-size:.74rem!important;font-weight:650!important}
+.nav-about,.nav-catalog{display:flex;align-items:center;gap:.1rem}
+.nav-about .nav-sub,.nav-catalog .nav-sub,.nav-subtle{color:var(--muted)!important;font-size:.74rem!important;font-weight:650!important}
 
 .home-hero{padding:0}
 .home-hero-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(420px,1.15fr);gap:3rem;align-items:center;padding:4.3rem 0 4rem}
@@ -74,7 +74,9 @@
 .product-card-head{min-width:0}
 .product-card-head h3{margin:0;font-size:1.05rem;line-height:1.22}
 .product-card .product-source{margin:0 0 .3rem;color:#557067;font-size:.67rem;font-weight:800;letter-spacing:.025em;text-transform:uppercase}
-.product-card .identity{margin:.28rem 0 0;font-size:.72rem}
+ .product-card .identity{margin:.28rem 0 0;font-size:.72rem}
+.product-meta-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin:.38rem 0 .1rem}
+.product-meta-tags span{display:inline-flex;max-width:100%;padding:.2rem .42rem;border:1px solid var(--line);border-radius:999px;color:#52645d;background:#f7faf8;font-size:.59rem;font-weight:700;line-height:1.25}
 .product-description{display:-webkit-box;min-height:3.8em;overflow:hidden;margin:.65rem 0 .55rem;font-size:.83rem;line-height:1.42;-webkit-box-orient:vertical;-webkit-line-clamp:3}
 .product-area-chips{margin:.05rem 0 .65rem}
 .product-area-chips .chip{font-size:.65rem}
@@ -120,10 +122,10 @@
   .nav-toggle{display:inline-flex}
   .site-nav .nav-links{display:none;width:100%;flex-direction:column;align-items:stretch;gap:.18rem;overflow:visible;padding:.45rem 0 .25rem;border-top:1px solid var(--line)}
   .site-nav .nav-links.is-open{display:flex}
-  .site-nav .nav-links>a,.site-nav .nav-about>a{display:flex!important;width:100%;min-height:44px;align-items:center;padding:.58rem .72rem;border-radius:9px;white-space:normal}
-  .nav-about{display:grid;grid-template-columns:1fr;gap:.12rem}
+  .site-nav .nav-links>a,.site-nav .nav-about>a,.site-nav .nav-catalog>a{display:flex!important;width:100%;min-height:44px;align-items:center;padding:.58rem .72rem;border-radius:9px;white-space:normal}
+  .nav-about,.nav-catalog{display:grid;grid-template-columns:1fr;gap:.12rem}
   .site-nav .nav-links a[aria-current="page"]{background:#eaf2ed;text-decoration:none}
-  .site-nav .nav-about .nav-sub{padding-left:1.2rem!important;font-size:.76rem!important}
+  .site-nav .nav-about .nav-sub,.site-nav .nav-catalog .nav-sub{padding-left:1.2rem!important;font-size:.76rem!important}
   .home-hero-grid,.discovery-hero .discovery-hero-inner{padding:3rem 0 2.8rem}
   .home-flow{grid-template-columns:1fr}
   .provenance-callout{grid-template-columns:1fr;gap:1rem}

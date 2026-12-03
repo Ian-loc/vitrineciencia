@@ -13,8 +13,16 @@
 - O catálogo público foi atualizado para 59 registros, 18 produtos e 33 distribuições no PR #295.
 - Os PRs #296, #298 e #299 publicaram as rotas e o percurso científico de Lavras. Os PRs #300 e #301 incorporaram os mapas municipais de temperatura da superfície e de cobertura e uso da terra.
 - PR #289 foi encerrado sem merge; sua branch foi preservada temporariamente apenas como material para reaproveitamento seletivo. PR #290 foi encerrado e substituído pela arquitetura integrada no PR #292.
-- **Etapa corrente da entrega:** revisão dos ativos radiais e validação final do percurso científico em produção, incluindo navegação por teclado e leitor de tela.
+- **Estado da entrega inicial:** base do site, catálogo e percurso de Lavras publicados; QA dos ativos radiais permanece como pendência de manutenção, enquanto a próxima frente de implementação segue a Fase 1 do plano de padronização.
 - A tarefa recorrente horária permanece ativa até que o novo site completo, funcional e validado esteja publicado; deve ser desativada somente após comprovação de todos os critérios de aceite.
+
+## Prioridade corrente registrada em 03/12/2026
+
+O plano ativo de evolução da experiência pública está em `docs/roadmap/CATALOG_STANDARDIZATION_AND_SCIENTIFIC_EXPERIENCE_PLAN_2026-12-03.md`. A fase corrente é **Fase 1 — Padronização do Catálogo Científico**. A auditoria inicial e o contrato de apresentação estão em `docs/audits/CATALOG_STANDARDIZATION_AUDIT_2026-12-03.md` e `docs/architecture/contracts/PUBLIC_CATALOG_PRESENTATION_CONTRACT_V1.md`.
+
+A relação entre fenômenos e pessoas deve aparecer na abertura de cada investigação, com afirmações proporcionais às evidências. A sequência editorial de quatro etapas está registrada em `docs/governance/INVESTIGATION_EDITORIAL_STANDARD.md`.
+
+Este plano não altera o modelo físico, o read model v2, as URLs públicas nem a decisão de manter a arquitetura estática. A auditoria inicial é estrutural; revisão factual externa e revisão manual dos 110 objetos continuam pendentes.
 
 ## 1. Autoridade e estado material
 
@@ -26,7 +34,7 @@ Toda mudança de interface precisa passar por build/validação, QA visual quand
 
 Não há uma migração de backend em andamento no estado público. O site continua sendo um artefato estático publicado por GitHub Pages.
 
-A **fase ativa de QA/QC e manutenção** continua vigente para o runtime e o catálogo público existentes. A frente de entrega do novo site já concluiu reorganização, arquitetura, auditoria orbital, reconciliação do catálogo e fundação de interface. Os capítulos científicos e os dois mapas municipais já estão publicados. A revisão dos ativos radiais segue a auditoria visual. A expansão automática ou em lote permanece **pausada**; novas entradas só podem ser incorporadas por decisão curatorial e instrução humana explícita.
+A entrega da nova estrutura do site, do catálogo e do percurso científico de Lavras já possui baseline publicado. A fase ativa de QA/QC e manutenção permanece como requisito operacional transversal para o runtime e o catálogo publicados; a prioridade corrente de implementação é a Fase 1 — Padronização do Catálogo Científico, registrada acima e no roadmap. A revisão dos ativos radiais segue a auditoria visual. A expansão automática ou em lote permanece **pausada**; novas entradas só podem ser incorporadas por decisão curatorial e instrução humana explícita.
 
 ## 2. Catálogo vivo
 

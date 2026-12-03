@@ -33,6 +33,12 @@ PRIMARY_OR_DERIVED_LABELS = {
     "desconhecido": "Não confirmado",
 }
 
+OFFERING_STRUCTURE_LABELS = {
+    "catalog": "Estrutura do catálogo",
+    "federated_catalog": "Estrutura do catálogo",
+    "data_service": "Estrutura do serviço",
+}
+
 ACCESS_GROUPS = (
     ("acesso-dados", "Obter dados", ("direct_data", "data_page")),
     ("acesso-visualizacao", "Visualizar e consultar", ("viewer",)),
@@ -231,10 +237,11 @@ def offering_html(record: dict, offering: dict) -> str:
         meta.append(f"<span>Versão ou coleção: {esc(offering['version_or_collection_summary'])}</span>")
 
     coverage = offering.get("coverage") or {}
+    support_label = OFFERING_STRUCTURE_LABELS.get(type_info.get("id"), "Suporte espacial")
     facts = "".join(
         [
             fact("Cobertura geográfica", coverage.get("geographic")),
-            fact("Suporte espacial", coverage.get("spatial_support")),
+            fact(support_label, coverage.get("spatial_support")),
             fact("Resolução espacial", coverage.get("spatial_resolution")),
             fact("Período coberto", coverage.get("temporal_coverage")),
             fact("Resolução temporal", coverage.get("temporal_resolution")),
@@ -343,7 +350,7 @@ def render_record_page(record: dict) -> str:
     )
     compare_link = (
         f'<p><a href="../../products.html?source={quote(title)}">'
-        f'{"Comparar itens desta fonte" if len(offerings) > 1 else "Ver na busca de dados detalhados"} →</a></p>'
+        f'{"Comparar produtos desta fonte" if len(offerings) > 1 else "Ver produtos de dados"} →</a></p>'
         if offerings else ""
     )
 
@@ -369,7 +376,7 @@ def render_record_page(record: dict) -> str:
             nav_link("dados-produtos", "Dados e produtos"),
             nav_link("acesso", "Como acessar"),
             nav_link("interpretacao", "Usos e limitações"),
-            nav_link("proveniencia-referencias", "Responsáveis e referências"),
+            nav_link("proveniencia-referencias", "Proveniência e referências"),
         ]
     )
 
@@ -406,7 +413,7 @@ def render_record_page(record: dict) -> str:
 <nav class="site-nav" aria-label="Navegação principal"><div class="wrap nav-inner">
 <a class="brand" href="../../index.html" aria-label="Vitrine Ciência — página inicial"><span>Vitrine Ciência</span><small>dados científicos sobre o Brasil</small></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links"><span aria-hidden="true">☰</span><span>Menu</span></button>
-<div class="nav-links" id="site-nav-links"><a href="../../investigacoes/">Investigações</a><a href="../../sources.html">Explorar dados</a><a href="../../products.html">Dados detalhados</a><span class="nav-about"><a href="../../about.html">Sobre a Vitrine</a><a class="nav-sub" href="../../analytics.html">Sobre o acervo</a></span></div>
+<div class="nav-links" id="site-nav-links"><a href="../../investigacoes/">Investigações</a><span class="nav-catalog"><a href="../../sources.html">Catálogo científico</a><a class="nav-sub" href="../../products.html">Produtos de dados</a></span><span class="nav-about"><a href="../../about.html">Sobre a Vitrine</a><a class="nav-sub" href="../../analytics.html">Sobre o acervo</a></span></div>
 </div></nav>
 <header class="record-hero"><div class="wrap">
 <p class="record-breadcrumbs"><a href="../../index.html">Vitrine Ciência</a> › <a href="../../sources.html">Explorar dados</a> › {esc(rid)}</p>
@@ -463,9 +470,9 @@ def render_record_page(record: dict) -> str:
 </section>
 
 <section class="record-section" id="proveniencia-referencias">
-<h2>Responsáveis, licenças e referências</h2>
+<h2>Proveniência, licenças e referências</h2>
 <div class="record-grid">
-{fact("Instituição ou organização responsável", responsible)}
+{fact("Responsabilidade declarada", responsible)}
 {fact("Natureza institucional", resource.get("institutional_status"))}
 </div>
 {provenance_note}
@@ -486,7 +493,7 @@ def render_record_page(record: dict) -> str:
 </div>
 <aside class="record-nav" aria-label="Nesta página"><strong>Nesta página</strong>{nav}</aside>
 </main>
-<footer class="wrap"><p><strong>Vitrine Ciência</strong> · <a href="../../investigacoes/">Investigações</a> · <a href="../../sources.html">Explorar dados</a> · <a href="../../products.html">Dados detalhados</a> · <a href="../../about.html">Sobre a Vitrine</a></p><div class="institutional-support" aria-label="Instituições vinculadas ao projeto"><p class="institutional-support-label">Instituições vinculadas ao projeto</p><div class="institutional-logos"><img src="../../assets/institutions/ufla.png" alt="Universidade Federal de Lavras" width="229" height="103" loading="lazy" decoding="async"><img src="../../assets/institutions/ppg-ecologia-aplicada-ufla.png" alt="Programa de Pós-Graduação em Ecologia Aplicada da UFLA" width="121" height="118" loading="lazy" decoding="async"><img src="../../assets/institutions/fapemig.png" alt="FAPEMIG" width="140" height="117" loading="lazy" decoding="async"></div></div></footer>
+<footer class="wrap"><p><strong>Vitrine Ciência</strong> · <a href="../../investigacoes/">Investigações</a> · <a href="../../sources.html">Catálogo científico</a> · <a href="../../products.html">Produtos de dados</a> · <a href="../../about.html">Sobre a Vitrine</a></p><div class="institutional-support" aria-label="Instituições vinculadas ao projeto"><p class="institutional-support-label">Instituições vinculadas ao projeto</p><div class="institutional-logos"><img src="../../assets/institutions/ufla.png" alt="Universidade Federal de Lavras" width="229" height="103" loading="lazy" decoding="async"><img src="../../assets/institutions/ppg-ecologia-aplicada-ufla.png" alt="Programa de Pós-Graduação em Ecologia Aplicada da UFLA" width="121" height="118" loading="lazy" decoding="async"><img src="../../assets/institutions/fapemig.png" alt="FAPEMIG" width="140" height="117" loading="lazy" decoding="async"></div></div></footer>
 <script src="../../assets/navigation.js?v=20261203" defer></script>
 </body></html>
 '''

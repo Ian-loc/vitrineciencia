@@ -266,7 +266,7 @@ def validate_functional_contracts() -> None:
         if token not in guardrails: fail(f"discovery-guardrails.js: semântica de acesso ausente: {token}")
     for token in ("source-theme-shortcut", "URLSearchParams", "sources.html"):
         if token not in theme: fail(f"static-catalog-51.js: contrato temático ausente: {token}")
-    for token in ("information", "access-role", "data/access_routes.json", "discovery-facts", "Como acessar", "Responsável: "):
+    for token in ("information", "access-role", "data/access_routes.json", "discovery-facts", "Como acessar", "Responsabilidade informada: ", "Identidade oficial: "):
         if token not in discovery: fail(f"source-discovery-v2.js: contrato de descoberta ausente: {token}")
     for token in ("applied_priority_gate.json", "priority-applied-list", "VitrinePublicAccess"):
         if token not in priority: fail(f"applied-priority.js: contrato aplicado ausente: {token}")
