@@ -1,6 +1,16 @@
 # Estado do workflow — Vitrine Ciência
 
-**Atualização:** 16 de novembro de 2026 (`America/Sao_Paulo`)
+**Atualização:** 3 de dezembro de 2026 (`America/Sao_Paulo`)
+
+## Atualização de 03/12/2026 — entrega do novo site
+
+**Repositório reestruturado:** PR #291 integrado à main (e79f107ddf7e1818b02337b8ddc720bbd64ee164). Os gates de validação e QA visual passaram antes do merge. O conteúdo público e o catálogo canônico permaneceram inalterados.
+
+**Fase atual:** arquitetura do novo site. O documento técnico-editorial está em docs/architecture/SITE_ARCHITECTURE.md, na branch docs/site-architecture-2026-12-03. A próxima etapa é auditar os produtos orbitais existentes e reconciliar suas fontes com DR/DP/DD antes de construir páginas e publicar conteúdo científico.
+
+**Sequência de execução:** arquitetura → auditoria de produtos → reconciliação do catálogo → fundação de interface → conteúdo científico → interações → QA → publicação e smoke pós-deploy.
+
+**Automação:** execução recorrente de hora em hora até a verificação do site completo em produção.
 
 ## Autoridade operacional
 
