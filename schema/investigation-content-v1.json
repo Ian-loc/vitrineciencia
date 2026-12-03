@@ -1,0 +1,576 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ian-loc.github.io/vitrineciencia/schema/investigation-content-v1.json",
+  "title": "Vitrine Ciência — Investigation content manifest",
+  "description": "Contrato para relacionar páginas educativas, famílias de dados orbitais, registros canônicos da Vitrine e produtos derivados de uma investigação. Não substitui o catálogo canônico.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "investigation_id",
+    "slug",
+    "title",
+    "status",
+    "learning_path",
+    "data_families",
+    "visual_assets",
+    "references"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "investigation_id": {
+      "type": "string",
+      "pattern": "^INV[0-9]{3,}$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "review",
+        "published",
+        "archived"
+      ]
+    },
+    "primary_scope": {
+      "enum": [
+        "orbital",
+        "field",
+        "airborne",
+        "multi_sensor",
+        "other"
+      ]
+    },
+    "territory": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "learning_path": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/chapter"
+      }
+    },
+    "data_families": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dataFamily"
+      }
+    },
+    "visual_assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/visualAsset"
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      }
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date"
+    },
+    "editorial_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "chapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "route",
+        "status",
+        "purpose"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "route": {
+          "type": "string",
+          "pattern": "^/investigacoes/"
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "draft",
+            "review",
+            "published",
+            "deferred"
+          ]
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "dataFamily": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "data_role",
+        "use_status",
+        "description",
+        "vitrine_records",
+        "vitrine_products",
+        "access_routes",
+        "limitations"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
+        },
+        "label": {
+          "type": "string"
+        },
+        "data_role": {
+          "enum": [
+            "thermal_observation",
+            "optical_observation",
+            "vegetation_index",
+            "land_cover_derived",
+            "built_surface_derived",
+            "evapotranspiration_derived",
+            "terrain_context",
+            "quality_support",
+            "other"
+          ]
+        },
+        "use_status": {
+          "enum": [
+            "used_in_case",
+            "available_not_used",
+            "candidate",
+            "planned",
+            "not_verified",
+            "retired"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "provider": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mission": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sensor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "official_product_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "collection_or_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "spatial_support": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "nominal_resolution": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "effective_support": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "analysis_grid": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "temporal_coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "end": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "temporal_resolution": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "acquisition_notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "vitrine_records": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^DR[0-9]{4}$"
+          }
+        },
+        "vitrine_products": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^DP[0-9]{6}$"
+          }
+        },
+        "vitrine_distributions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^DD[0-9]{6}$"
+          }
+        },
+        "access_routes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/accessRoute"
+          }
+        },
+        "quality_layers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "project_outputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/projectOutput"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "citation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "accessRoute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "url",
+        "route_type",
+        "status"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "route_type": {
+          "enum": [
+            "direct_download",
+            "data_landing_page",
+            "catalog",
+            "api",
+            "processing_platform",
+            "viewer",
+            "documentation",
+            "other"
+          ]
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "accessible_unverified",
+            "restricted",
+            "unavailable",
+            "not_checked"
+          ]
+        },
+        "authentication": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "projectOutput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "format",
+        "status"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "GeoTIFF",
+            "COG",
+            "PNG",
+            "JPEG",
+            "SVG",
+            "CSV",
+            "GeoPackage",
+            "GeoJSON",
+            "HTML",
+            "other"
+          ]
+        },
+        "status": {
+          "enum": [
+            "available",
+            "draft",
+            "under_review",
+            "validated",
+            "not_public",
+            "retired"
+          ]
+        },
+        "repository_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "public_asset_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "visualAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "title",
+        "status",
+        "alt_text",
+        "caption",
+        "source_data_ids"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "map",
+            "satellite_image",
+            "chart",
+            "diagram",
+            "photograph",
+            "other"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "review",
+            "published",
+            "deferred"
+          ]
+        },
+        "asset_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "alt_text": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "source_data_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "temporal_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "spatial_support": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "units": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "title",
+        "url"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "scientific_publication",
+            "official_documentation",
+            "data_product",
+            "institutional_page",
+            "other"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "authors": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "year": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}
