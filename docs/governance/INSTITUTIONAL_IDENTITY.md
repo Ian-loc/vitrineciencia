@@ -2,7 +2,7 @@
 
 As instituições vinculadas ao projeto são representadas pelos três logos fornecidos pelo responsável pela Vitrine Ciência em 12 de outubro de 2026.
 
-<p><img src="../assets/institutions/ufla.png" alt="Universidade Federal de Lavras" height="80"> &nbsp; <img src="../assets/institutions/ppg-ecologia-aplicada-ufla.png" alt="Programa de Pós-Graduação em Ecologia Aplicada da UFLA" height="80"> &nbsp; <img src="../assets/institutions/fapemig.png" alt="FAPEMIG" height="80"></p>
+<p><img src="../../assets/institutions/ufla.png" alt="Universidade Federal de Lavras" height="80"> &nbsp; <img src="../../assets/institutions/ppg-ecologia-aplicada-ufla.png" alt="Programa de Pós-Graduação em Ecologia Aplicada da UFLA" height="80"> &nbsp; <img src="../../assets/institutions/fapemig.png" alt="FAPEMIG" height="80"></p>
 
 - Universidade Federal de Lavras — UFLA.
 - Programa de Pós-Graduação em Ecologia Aplicada da UFLA.
