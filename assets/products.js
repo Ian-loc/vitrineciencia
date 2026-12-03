@@ -247,7 +247,9 @@ function productFormatCategories(product) {
   if (/vector|vetor/.test(text)) out.push("vetor");
   if (/servi[cç]o ogc|\bogc\b|\bwms\b|\bwfs\b|\bwcs\b/.test(text)) out.push("servico");
   if (/mapa interativo|visualiza[cç][aã]o web|visualizador|explorador visual/.test(text)) out.push("visualizacao");
-  if (/metadados web|\bhtml\b|ckan|cat[aá]logo web/.test(text)) out.push("metadados");
+  if (/metadados web|metadados.*cat[aá]logo|\bhtml\b|ckan|cat[aá]logo web/.test(text)) out.push("metadados");
+  if (/tabela/.test(text)) out.push("tabela");
+  if (/varia conforme arquivo|varia por bioma e edi[cç][aã]o/.test(text)) out.push("variavel");
   if (/c[oó]digo.?fonte|notebook|tensorflow|modelo/.test(text)) out.push("codigo");
   if (/imagecollection|cole[cç][aã]o de imagens|cole[cç][aã]o raster/.test(text)) out.push("colecao");
   return unique(out.length ? out : ["outro"]);
