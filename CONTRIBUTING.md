@@ -83,6 +83,20 @@ python3 scripts/build_site_artifact.py
 
 Para frontend, execute também os checks JavaScript e QA de navegador aplicáveis.
 
+## Branches e integração
+
+- `main` é a branch de produção e a autoridade do site publicado.
+- Criar branches curtas a partir de `main` para cada unidade coerente: `feat/<assunto>`, `fix/<assunto>`, `chore/<assunto>` ou `docs/<assunto>`.
+- Integrar por pull request; não acumular mudanças sem relação em uma branch longa.
+- Aguardar os workflows aplicáveis antes de integrar. Mudanças públicas exigem build, validação, QA visual quando aplicável e smoke pós-deploy.
+- Após o merge, excluir a branch temporária quando não houver trabalho exclusivo a preservar. Não apagar branches antigas em lote sem verificar PRs, commits exclusivos e histórico.
+- Arquivos históricos e protótipos retirados do runtime ficam em `archive/`; não devem ser incluídos no artefato público.
+- Consultar `docs/README.md` e `docs/architecture/REPOSITORY_STRUCTURE_2026-12-03.md` antes de criar novos diretórios ou mover arquivos.
+
+## Desenvolvimento do site
+
+O site usa HTML semântico, CSS, JavaScript no cliente, JSON estático gerado no build e Python para construção/validação. O build de publicação é uma allowlist; `_site/` é gerado e nunca editado manualmente. Não adicionar framework, backend ou consulta síncrona a API externa sem necessidade demonstrada e decisão arquitetural.
+
 ## Pull request
 
 O PR deve declarar:
@@ -98,4 +112,4 @@ Alterações sem relação direta devem ser separadas.
 
 ## Drive
 
-Não corrija o workbook do Drive como fonte primária. Primeiro materialize a mudança no GitHub; depois um espelho pode ser regenerado e verificado conforme `DRIVE_MIRROR_CONTRACT.md`.
+Não corrija o workbook do Drive como fonte primária. Primeiro materialize a mudança no GitHub; depois um espelho pode ser regenerado e verificado conforme `docs/operations/DRIVE_MIRROR_CONTRACT.md`.
