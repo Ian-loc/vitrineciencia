@@ -267,7 +267,22 @@ A **release científica `v1.0.0` publicada**, sua tag, DOI `10.5281/zenodo.22130
 
 O baseline **`VITRINE_PUBLIC_MODEL_V2`** está concluído; a curadoria seletiva de versões e papéis continua incremental.
 
-O read model v2, o renderer, os cards resumidos, as rotas canônicas e a separação conservadora entre versões, resumos e declarações de proveniência estão implementados. O próximo passo é criar o Integration Registry para os primeiros provedores integráveis, sem iniciar harvesting automático.
+**Prioridade operacional definida em 03/12/2026: Fase 1 — Padronização do Catálogo Científico.** Antes de avançar para novas experiências narrativas ou para a federação/API, a Vitrine deve auditar e padronizar a apresentação dos 59 DR, 18 DP e 33 DD, suas relações, metadados, versões e rotas.
+
+A auditoria e os contratos iniciais estão documentados na branch `docs/catalog-public-standardization-2026-12-03`; ainda não foram integrados à `main` e não alteram o runtime. Entregas:
+- `docs/audits/CATALOG_PUBLIC_PRESENTATION_AUDIT_2026-12-03.md`;
+- matrizes de 110 entidades e 176 rotas em `docs/audits/`;
+- `docs/architecture/contracts/PUBLIC_CATALOG_PRESENTATION_CONTRACT_V1.md`;
+- `docs/architecture/contracts/PUBLIC_INTERFACE_VOCABULARY_V1.json`;
+- modelo de cards/fichas e proposta de navegação consolidada.
+
+A sequência operacional passa a ser:
+1. Fase 1 — auditar e padronizar o catálogo;
+2. Fase 2 — estabelecer o modelo editorial e a experiência narrativa;
+3. Fase 3 — aplicar o padrão à investigação de Lavras;
+4. Fase 4 — validar e publicar a experiência.
+
+O read model v2, o renderer, os cards resumidos, as rotas canônicas e a separação conservadora entre versões, resumos e declarações de proveniência permanecem como fundação existente. Não há motivo para reconstruí-los antes da auditoria de apresentação.
 
 A sequência semântica alvo permanece:
 
@@ -275,9 +290,9 @@ A sequência semântica alvo permanece:
 
 com proveniência, evidência e curadoria transversais.
 
-Integration Registry e conectores continuam posteriores à estabilização da interface e das rotas canônicas.
+Integration Registry, conectores, harvesting e API permanecem como evolução futura controlada; não são a próxima atividade imediata.
 
-Plano: `docs/architecture/web/WEB_API_EVOLUTION_PLAN.md`.
+Plano de API/federação: `docs/architecture/web/WEB_API_EVOLUTION_PLAN.md`.
 
 
 ### Navegação direta e identidade editorial (03/12/2026)
