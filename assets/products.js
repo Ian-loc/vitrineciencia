@@ -403,7 +403,7 @@ function productCard(product) {
     </header>
     <p class="description product-description" id="${descriptionId}">${esc(product.product_description)}</p>
     <div class="chips product-area-chips" aria-label="Áreas de pesquisa">${areaChips(product)}</div>
-    <dl class="triage-strip" aria-label="Cobertura, período, escala e acesso">
+    <dl class="triage-strip" aria-label="Cobertura, período, suporte espacial, resoluções e acesso">
       <div><dt>Cobertura geográfica</dt><dd>${esc(product.geographic_coverage || "Não informado")}</dd></div>
       <div><dt>Período coberto</dt><dd>${esc(product.temporal_coverage || "Não informado")}</dd></div>
       <div><dt>Suporte espacial</dt><dd>${esc(product.spatial_support || "Não informado")}</dd></div>
@@ -634,7 +634,8 @@ function comparisonValue(product,key) {
   const values = {
     where:product.geographic_coverage,
     when:product.temporal_coverage,
-    scale:displayScale(product),
+    support:product.spatial_support,
+    spatial:product.spatial_resolution,
     temporal:product.temporal_resolution,
     update:product.update_frequency,
     access:displayAccess(product),
@@ -652,7 +653,7 @@ function renderComparison() {
   const products = [...selected].map(id => all.find(product => product.product_id === id)).filter(Boolean);
   if (products.length < 2) return false;
   const rows = [
-    ["Território","where"],["Período","when"],["Escala espacial","scale"],["Resolução temporal","temporal"],
+    ["Território","where"],["Período","when"],["Suporte espacial","support"],["Resolução espacial","spatial"],["Resolução temporal","temporal"],
     ["Atualização","update"],["Acesso","access"],["Formatos","formats"],["Fonte / provedor","source"],
     ["Versão / coleção","version"],["Licença(s)","license"],["Metodologia","methodology"],
     ["Limitações","limitations"],["Registro revisado em","verified"]
@@ -663,7 +664,7 @@ function renderComparison() {
     const differs = new Set(normalized).size > 1;
     return `<tr class="${differs ? "comparison-diff" : "comparison-same"}"><th scope="row">${label}${differs ? '<span class="diff-marker">difere</span>' : ""}</th>${values.map(value => `<td${differs ? ' class="comparison-diff-cell"' : ""}>${esc(value)}</td>`).join("")}</tr>`;
   }).join("");
-  els.compareContent.innerHTML = `<div class="compare-table-wrap"><table class="compare-table"><thead><tr><th scope="col">Dimensão</th>${products.map(product => `<th scope="col"><div class="compare-product-head"><span>${esc(product.product_name)}</span><button type="button" data-remove-compare="${esc(product.product_id)}" aria-label="Remover ${esc(product.product_name)} da comparação">Remover</button></div></th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div><p class="export-note">Confira a versão, o método e as condições de uso na documentação de cada item.</p>`;
+  els.compareContent.innerHTML = `<div class="compare-table-wrap"><table class="compare-table"><thead><tr><th scope="col">Dimensão</th>${products.map(product => `<th scope="col"><div class="compare-product-head"><span>${esc(product.product_name)}</span><button type="button" data-remove-compare="${esc(product.product_id)}" aria-label="Remover ${esc(product.product_name)} da comparação">Remover</button></div></th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div><p class="export-note">Confira a versão, o método e as condições de uso na documentação de cada produto.</p>`;
   els.compareContent.querySelectorAll("[data-remove-compare]").forEach(button => button.addEventListener("click", () => {
     selected.delete(button.dataset.removeCompare);
     syncCompareCheckboxes();
