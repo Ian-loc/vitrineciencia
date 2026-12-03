@@ -149,6 +149,10 @@ jobs:
                   if (!await page.getByRole('heading', {name:/Caso Lavras: o que a execução V3 permite afirmar/}).count()) { console.error('Capítulo do caso Lavras ausente'); failed=true; }
                   if (!await page.getByText('74,23%', {exact:true}).count()) { console.error('Cobertura válida não está visível no caso Lavras'); failed=true; }
                 }
+                if (['investigation-heat','phenomenon','satellite-data','case-lavras'].includes(name)) {
+                  if (await page.locator('.investigation-chapter-nav a').count() !== 4) { console.error('Percurso da investigação deve conter quatro etapas'); failed=true; }
+                  if (await page.locator('.investigation-chapter-nav a[aria-current="page"]').count() !== 1) { console.error('Etapa atual do percurso não está identificada'); failed=true; }
+                }
                 if (name === 'products') {
                   await page.waitForFunction(() => document.querySelector('#product-list .product-card') || /Falha ao carregar os produtos/i.test(document.querySelector('#product-list')?.textContent || ''), null, {timeout:10000});
                   if (await page.locator('#product-list .product-card').count() === 0) {
