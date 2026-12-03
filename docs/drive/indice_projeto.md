@@ -46,8 +46,8 @@ A igualdade das tabelas físicas não faz da planilha um espelho completo do mod
 ## Documentação canônica para retomar o trabalho
 
 - [Estado do projeto](https://github.com/Ian-loc/vitrineciencia/blob/main/docs/project/PROJECT_STATE.md).
-- [Workflow e próximos passos](https://github.com/Ian-loc/vitrineciencia/blob/main/docs/project/docs/project/WORKFLOW_STATUS.md).
-- [Contrato de espelhamento](https://github.com/Ian-loc/vitrineciencia/blob/main/docs/operations/docs/operations/DRIVE_MIRROR_CONTRACT.md).
+- [Workflow e próximos passos](https://github.com/Ian-loc/vitrineciencia/blob/main/docs/project/WORKFLOW_STATUS.md).
+- [Contrato de espelhamento](https://github.com/Ian-loc/vitrineciencia/blob/main/docs/operations/DRIVE_MIRROR_CONTRACT.md).
 - [Plano WEB/API](https://github.com/Ian-loc/vitrineciencia/blob/main/docs/architecture/web/WEB_API_EVOLUTION_PLAN.md).
 
 O próximo passo de implementação é o Integration Registry, sem iniciar harvesting automático. Correções de curadoria permanecem incrementais e sustentadas por evidência.
