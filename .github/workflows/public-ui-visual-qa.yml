@@ -151,7 +151,7 @@ jobs:
 
                 if (name === 'home') {
                   await page.waitForFunction(() => document.querySelector('#home-products')?.textContent.trim() === '18' && document.querySelector('#home-sources')?.textContent.trim() === '59');
-                  if (await page.locator('#home-all-sources').innerText() !== '59' || await page.locator('#home-access').innerText() !== '43' || await page.locator('#home-free').innerText() !== '10') { console.error('Contagens da inicial divergentes do catálogo completo'); failed=true; }
+                  if (await page.locator('#home-all-sources').innerText() !== '59' || await page.locator('#home-access').innerText() !== '43' || await page.locator('#home-free').innerText() !== '9') { console.error('Contagens da inicial divergentes do catálogo completo'); failed=true; }
                   const theme = page.locator('#home-theme[name="q"]');
                   if (await theme.count() !== 1 || await theme.evaluate(el => el.tagName) !== 'SELECT') { console.error('Seleção controlada de fenômeno ausente'); failed=true; }
                   if (await page.locator('#home-product-areas .process-card').count() < 10) { console.error('Atalhos socioecológicos insuficientes'); failed=true; }
@@ -185,10 +185,10 @@ jobs:
                   }
                   await moreFilters.locator('summary').first().click();
                   await page.locator('#product-free').selectOption('sim');
-                  if (await cards.count() !== 10 || await count.innerText() !== '10 de 18 itens') { console.error('Download gratuito precisa retornar nove itens com dados para baixar'); failed=true; }
+                  if (await cards.count() !== 9 || await count.innerText() !== '9 de 18 itens') { console.error('Download gratuito precisa retornar nove itens com dados para baixar'); failed=true; }
                   await page.reload();
                   await page.waitForSelector('#product-list .product-card');
-                  if (await page.locator('#product-free').inputValue() !== 'sim' || !await page.locator('#product-free').isVisible() || await cards.count() !== 10) { console.error('Filtro de download gratuito perdeu o estado após recarregar'); failed=true; }
+                  if (await page.locator('#product-free').inputValue() !== 'sim' || !await page.locator('#product-free').isVisible() || await cards.count() !== 9) { console.error('Filtro de download gratuito perdeu o estado após recarregar'); failed=true; }
                   await clear.click();
                   await moreFilters.locator('summary').first().click();
                   await page.locator('#product-source').selectOption('TerraBrasilis');

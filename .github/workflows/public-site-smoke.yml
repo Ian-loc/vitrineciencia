@@ -129,7 +129,7 @@ jobs:
           grep -q 'id="product-kind"' "$tmp/products.html"
           grep -q 'id="product-access"' "$tmp/products.html"
           grep -q 'id="product-advanced-filters"' "$tmp/products.html"
-          grep -q 'id="home-free">10' "$tmp/index.html"
+          grep -q 'id="home-free">9' "$tmp/index.html"
           if grep -Eq 'id="p-(distributions|formats|free)"|id="product-result-insights"' "$tmp/products.html"; then
             echo "ERRO: indicadores substituídos ainda presentes nos dados detalhados"
             exit 1
