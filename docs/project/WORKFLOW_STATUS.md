@@ -36,6 +36,21 @@
 
 **Automação:** tarefa horária ativa até a verificação do site completo em produção. Cada execução deve implementar uma unidade verificável, sem criar branches concorrentes ou repetir etapas concluídas; desativar a própria tarefa apenas após os critérios de aceite estarem comprovados na `main` e no site publicado.
 
+## Plano corrente — Fase 1: padronização do Catálogo Científico
+
+Plano ativo: `docs/roadmap/CATALOG_STANDARDIZATION_AND_SCIENTIFIC_EXPERIENCE_PLAN_2026-12-03.md`.
+
+**Prioridade corrente:** concluir a auditoria e padronização da apresentação pública do catálogo antes de ampliar as experiências narrativas.
+
+- Inventário inicial: 59 DR, 18 DP, 33 DD.
+- Integridade inicial: 176 rotas v2; 143 rotas de recurso e 33 rotas de oferta; uma rota principal por DR; 33 DD correspondentes a rotas v2.
+- Auditoria e matriz: `docs/audits/CATALOG_STANDARDIZATION_AUDIT_2026-12-03.md` e `docs/audits/CATALOG_STANDARDIZATION_MATRIX_2026-12-03.csv`.
+- Contrato público: `docs/architecture/contracts/PUBLIC_CATALOG_PRESENTATION_CONTRACT_V1.md`.
+- Vocabulário: `docs/governance/PUBLIC_INTERFACE_VOCABULARY_V1.md`.
+- Padrão editorial: quatro etapas, com a relação entre fenômeno e pessoas na abertura.
+
+**Estado:** auditoria estrutural inicial registrada; revisão manual de conteúdo, semântica e evidência externa permanece em andamento. Não iniciar expansão automática nem modificar dados canônicos sem evidência rastreável.
+
 ## Autoridade operacional
 
 `main` no GitHub é a autoridade canônica do estado público.
