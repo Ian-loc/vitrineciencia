@@ -129,7 +129,7 @@ jobs:
                   if (await page.locator('a[href="ilhas-de-calor/"]').count() !== 1) { console.error('Entrada para a investigação de Lavras ausente'); failed=true; }
                 }
                 if (name === 'investigation-heat') {
-                  if (!await page.getByRole('heading', {name:/Ilhas de calor superficiais em Lavras/}).count()) { console.error('Título da investigação de Lavras ausente'); failed=true; }
+                  if (!await page.getByRole('heading', {name:/Padrões de temperatura da superfície em Lavras/}).count()) { console.error('Título da investigação de Lavras ausente'); failed=true; }
                   if (await page.locator('a[href="../../registros/dr0143/#dp000868"]').count() !== 1) { console.error('Ligação ao produto Landsat/USGS ausente'); failed=true; }
                   if (await page.locator('a[href="../../registros/dr0010/#dp000862"]').count() !== 1) { console.error('Ligação ao produto MapBiomas ausente'); failed=true; }
                 }
@@ -137,16 +137,23 @@ jobs:
                   if (await page.locator('.institutional-logos img').count() !== 3) { console.error('Os três logos institucionais devem aparecer nas páginas de investigação'); failed=true; }
                   if (await page.locator('#site-nav-links a').filter({hasText:'Investigações'}).count() !== 1) { console.error('Entrada Investigações ausente na navegação global'); failed=true; }
                 }
+                if (name === 'investigation-heat') {
+                  if (await page.locator('.story-question-grid article').count() !== 3) { console.error('A visão geral deve apresentar as três perguntas orientadoras'); failed=true; }
+                  if (await page.locator('.story-evidence-grid article').count() !== 2) { console.error('A visão geral deve apresentar as duas fontes de evidência'); failed=true; }
+                }
+                if (name === 'satellite-data') {
+                  if (await page.locator('.story-source-card').count() !== 2) { console.error('A página de fontes deve apresentar Landsat e MapBiomas'); failed=true; }
+                }
                 if (name === 'phenomenon') {
-                  if (!await page.getByRole('heading', {name:/O fenômeno: ilhas de calor e temperatura da superfície/}).count()) { console.error('Capítulo do fenômeno ausente'); failed=true; }
+                  if (!await page.getByRole('heading', {name:/Como surgem os padrões de temperatura da superfície/}).count()) { console.error('Capítulo do fenômeno ausente'); failed=true; }
                   if (await page.locator('.investigation-chapter-nav a[aria-current="page"]').count() !== 1) { console.error('Navegação contextual do capítulo do fenômeno ausente'); failed=true; }
                 }
                 if (name === 'satellite-data') {
-                  if (!await page.getByRole('heading', {name:/Dados orbitais: o que cada produto observa/}).count()) { console.error('Capítulo de dados orbitais ausente'); failed=true; }
+                  if (!await page.getByRole('heading', {name:/Fontes de evidência para investigar a temperatura da superfície/}).count()) { console.error('Capítulo de dados orbitais ausente'); failed=true; }
                   if (!await page.locator('a[href="../../../registros/dr0143/#dp000868"]').count()) { console.error('Referência ao registro Landsat ausente no capítulo de dados'); failed=true; }
                 }
                 if (name === 'case-lavras') {
-                  if (!await page.getByRole('heading', {name:/Caso Lavras: o que a execução V3 permite afirmar/}).count()) { console.error('Capítulo do caso Lavras ausente'); failed=true; }
+                  if (!await page.getByRole('heading', {name:/O que os dados mostram em Lavras/}).count()) { console.error('Capítulo do caso Lavras ausente'); failed=true; }
                   if (!await page.getByText('74,23%', {exact:true}).count()) { console.error('Cobertura válida não está visível no caso Lavras'); failed=true; }
                   const maps = page.locator('.investigation-map img');
                   if (await maps.count() !== 2) { console.error('A página deve apresentar os dois mapas municipais'); failed=true; }
@@ -160,6 +167,8 @@ jobs:
                   }
                 }
                 if (['investigation-heat','phenomenon','satellite-data','case-lavras'].includes(name)) {
+                  const publicCopy = (await page.locator('body').innerText()).toLowerCase();
+                  if (/execução v3|produtos abaixo constam|rasters de drone processados|manifesto de drone/.test(publicCopy)) { console.error('Metadado interno de processamento exposto na interface pública'); failed=true; }
                   if (await page.locator('.investigation-chapter-nav a').count() !== 4) { console.error('Percurso da investigação deve conter quatro etapas'); failed=true; }
                   if (await page.locator('.investigation-chapter-nav a[aria-current="page"]').count() !== 1) { console.error('Etapa atual do percurso não está identificada'); failed=true; }
                 }
