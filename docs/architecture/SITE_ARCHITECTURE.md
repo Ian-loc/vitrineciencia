@@ -1,7 +1,7 @@
 # Arquitetura do novo site — Vitrine Ciência
 
 **Data:** 3 de dezembro de 2026  
-**Status:** baseline técnico e de interface implementado; conteúdo científico em desenvolvimento  
+**Status:** base técnica, percurso científico inicial e mapas municipais publicados
 **Base:** main após a reorganização do repositório (PR #291)  
 **Objetivo:** entregar uma Vitrine integrada, científica, educativa, acessível e publicável sem substituir desnecessariamente o catálogo que já funciona.
 
@@ -199,7 +199,7 @@ Não duplicar conteúdo da ficha DR nas páginas educativas. A página de invest
 | /investigacoes/ilhas-de-calor/ | Qual é a pergunta e como percorrer o estudo? | Hub, contexto, pergunta central e percurso |
 | /investigacoes/ilhas-de-calor/fenomeno/ | O que é uma ilha de calor superficial e por que ocorre? | Processos físicos/ecológicos, escalas e distinção LST/ar |
 | /investigacoes/ilhas-de-calor/dados-orbitais/ | Quais dados orbitais observam o fenômeno e seu contexto? | Famílias de dados, produtos, sensores, limitações e acesso |
-| /investigacoes/ilhas-de-calor/lavras/ | Como esses dados são aplicados em uma investigação real? | Área, período, produtos usados, mapas, interpretação e limites |
+| /investigacoes/ilhas-de-calor/caso-lavras/ | Como esses dados são aplicados em uma investigação real? | Área, período, produtos usados, mapas, interpretação e limites |
 | /investigacoes/ilhas-de-calor/como-investigar/ | Como reproduzir o procedimento? | Tutoriais técnicos futuros; não publicar até validar os passos |
 
 A página Como investigar é uma reserva de arquitetura, não uma página vazia a publicar. Conteúdo de drones e sensores de campo pertence a uma trilha futura separada.
@@ -378,6 +378,6 @@ A etapa 2 deve ocorrer antes de publicar resultados ou afirmar que um produto fo
 
 A reorganização do repositório foi integrada à main pelo PR #291, commit e79f107ddf7e1818b02337b8ddc720bbd64ee164. A arquitetura técnica e informacional foi consolidada pelo PR #292. A auditoria orbital e a reconciliação do catálogo foram concluídas pelos PRs #293–#295.
 
-A fundação da interface e o primeiro percurso editorial foram publicados pelo PR #296, commit `7abcc5a582118bc31f55952f2718b6570008bd61`: navegação global, índice de investigações e hub de Lavras. O hub apresenta o escopo, os produtos confirmados e os limites de interpretação; ainda não publica mapas nem resultados derivados.
+A fundação da interface e o primeiro percurso editorial foram publicados pelo PR #296, commit `7abcc5a582118bc31f55952f2718b6570008bd61`: navegação global, índice de investigações e hub de Lavras. O hub apresenta o escopo, os produtos confirmados, os limites de interpretação e o acesso aos capítulos.
 
-A etapa atual é a produção dos capítulos sobre o fenômeno, os dados orbitais e o estudo de caso, com revisão dos ativos visuais antes de sua promoção. O PR #289 foi encerrado sem merge; sua branch permanece apenas como material para reaproveitamento seletivo e não é a arquitetura de referência.
+O PR #299 publicou os capítulos sobre o fenômeno, os dados orbitais e o estudo de caso. Os PRs #300 e #301 incorporaram os mapas municipais Landsat e MapBiomas ao Caso Lavras. O trabalho editorial segue com a revisão dos ativos radiais e os testes de aceite. O PR #289 foi encerrado sem merge; sua branch permanece apenas como material para reaproveitamento seletivo e não é a arquitetura de referência.
