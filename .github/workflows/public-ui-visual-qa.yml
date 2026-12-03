@@ -270,10 +270,10 @@ jobs:
                   await search.fill('DETER Pantanal');
                   const downloadOption = page.locator('#product-access option[value="arquivo"]');
                   const seriesOption = page.locator('#product-kind option[value="dataset_series"]');
-                  if (await seriesOption.evaluate(option => option.label) !== 'Série de conjuntos de dados (1)') { console.error('O rótulo visível de tipo de item não acompanhou a contagem'); failed=true; }
+                  if (await seriesOption.evaluate(option => option.label) !== 'Série de conjuntos de dados (1)') { console.error('O rótulo visível de tipo de produto não acompanhou a contagem'); failed=true; }
                   if (await downloadOption.textContent() !== 'Download de dados (1)') { console.error('Contagem do filtro de acesso não acompanhou a busca livre'); failed=true; }
                   await clear.click();
-                  if (!await validatePublicActions(page, '#product-list .card-actions a:visible', 'Dados detalhados')) failed=true;
+                  if (!await validatePublicActions(page, '#product-list .card-actions a:visible', 'Produtos de dados')) failed=true;
                   if (await page.locator('#product-list .entity-role-badge:visible, #product-list .distribution-semantic-role:visible').count()) { console.error('Rótulo estrutural interno visível nos dados detalhados'); failed=true; }
                   const limitation = page.locator('.product-limitation').first();
                   await limitation.locator('summary').click();
@@ -283,7 +283,9 @@ jobs:
                   for (let i=0;i<3;i++) await compareInputs.nth(i).check();
                   await page.locator('#compare-open').click();
                   await page.locator('#compare-dialog[open]').waitFor({state:'visible'});
-                  if (await page.locator('#compare-content [data-remove-compare]').count() !== 3) { console.error('Comparação não contém 3 itens'); failed=true; }
+                  if (await page.locator('#compare-content [data-remove-compare]').count() !== 3) { console.error('Comparação não contém 3 produtos'); failed=true; }
+                  const compareLabels = await page.locator('#compare-content .compare-table tbody th').allTextContents();
+                  for (const label of ['Suporte espacial','Resolução espacial','Resolução temporal']) { if (!compareLabels.some(value => value.includes(label))) { console.error(`Comparação não distingue ${label}`); failed=true; } }
                   if (await page.locator('#compare-content .compare-table').count() !== 1) { console.error('Comparação não usa matriz tabular'); failed=true; }
                   if (await page.locator('#compare-content .comparison-diff').count() < 1) { console.error('Comparação não destaca diferenças'); failed=true; }
                   if (await page.locator('#product-list .card-details').count()) { console.error('Cards detalhados ainda carregam ficha expansível redundante'); failed=true; }
@@ -299,13 +301,14 @@ jobs:
                   if (await rows.count() !== 18) { console.error(`Lista deve conter 18 itens: ${await rows.count()}`); failed=true; }
                   const inmet = rows.filter({hasText:'INMET — observações horárias'});
                   if (await inmet.locator('.index-actions a').getAttribute('href') !== 'https://portal.inmet.gov.br/dadoshistoricos') { console.error('Arquivo anual do INMET ausente na lista'); failed=true; }
-                  if (!await validatePublicActions(page, '#product-index-list .index-actions a:visible', 'Lista de dados')) failed=true;
+                  if (!await validatePublicActions(page, '#product-index-list .index-actions a:visible', 'Lista de produtos')) failed=true;
                 }
 
                 if (name.startsWith('record-')) {
                   if (await page.locator('.record-type').count() !== 1) { console.error(`Tipo público ausente em ${name}`); failed=true; }
                   if (await page.locator('body[data-public-record-schema="public-record-v2"]').count() !== 1) { console.error(`Renderer v2 ausente em ${name}`); failed=true; }
                   if (await page.locator('.record-nav a').count() !== 5) { console.error(`Navegação interna deve ter cinco blocos em ${name}`); failed=true; }
+                  if ((await page.locator('#proveniencia-referencias h2').innerText()).trim() !== 'Proveniência, licenças e referências') { console.error(`Rótulo de proveniência impreciso em ${name}`); failed=true; }
                   for (const selector of ['#visao-geral','#dados-produtos','#acesso','#interpretacao','#proveniencia-referencias','#curadoria']) {
                     if (await page.locator(selector).count() !== 1) { console.error(`Seção ausente ${selector} em ${name}`); failed=true; }
                   }
@@ -347,7 +350,9 @@ jobs:
                   for (const selector of ['#coverage','#information','#access-role']) {
                     if (await page.locator(selector).evaluate(el => el.tagName) !== 'SELECT') { console.error(`Filtro principal não controlado: ${selector}`); failed=true; }
                   }
-                  if (await page.locator('#list .provenance-line').count() < 1) { console.error('Responsável visível ausente nos cards'); failed=true; }
+                  if (await page.locator('#list .provenance-line').count() < 1) { console.error('Proveniência informada ausente nos cards'); failed=true; }
+                  const provenanceLabels = await page.locator('#list .provenance-line strong').allTextContents();
+                  if (provenanceLabels.some(label => !['Responsabilidade informada:','Identidade oficial:'].includes(label.trim()))) { console.error('Card de fonte atribui papel de responsabilidade sem distinção semântica'); failed=true; }
                   if (await page.locator('#list .card-details, #list .detail-group, #list .status-grid').count()) { console.error('Ficha técnica redundante ainda presente nos cards'); failed=true; }
                   const recordActions = page.locator('#list .record-detail-actions .action-primary');
                   if (await recordActions.count() !== 12) { console.error(`Cada card inicial deve priorizar o registro completo: ${await recordActions.count()}`); failed=true; }
