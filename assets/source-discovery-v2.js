@@ -233,7 +233,7 @@
       facts.className = "discovery-facts";
       [
         ["O que oferece", resource.data_product_types || "Não informado"],
-        ["Território", resource.geographic_coverage || "Não informado"],
+        ["Cobertura geográfica", resource.geographic_coverage || "Não informado"],
         ["Como acessar", decorateAccess(card, resource)]
       ].forEach(([label, value]) => {
         const item = document.createElement("div");
