@@ -5,7 +5,7 @@
 **Unidade persistente:** Registro da Vitrine (`DR####`)  
 **Rota:** `/registros/<resource_id em minúsculas>/`
 
-O contrato v1 continua publicado em JSON para compatibilidade e comparação durante a migração. Desde a ativação do renderer v2, as páginas `/registros/dr####/` não são mais geradas diretamente deste contrato. A documentação corrente da migração está em `docs/PUBLIC_RECORD_V2_MIGRATION.md`.
+O contrato v1 continua publicado em JSON para compatibilidade e comparação durante a migração. Desde a ativação do renderer v2, as páginas `/registros/dr####/` não são mais geradas diretamente deste contrato. A documentação corrente da migração está em `docs/architecture/migrations/PUBLIC_RECORD_V2_MIGRATION.md`.
 
 ## 1. O que está implementado
 
@@ -163,4 +163,4 @@ Devem permanecer invariantes:
 
 O contrato v2 deverá preservar essas propriedades.
 
-Plano de evolução: `docs/WEB_API_EVOLUTION_PLAN.md`.
+Plano de evolução: `docs/architecture/web/WEB_API_EVOLUTION_PLAN.md`.
