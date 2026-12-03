@@ -16,6 +16,14 @@
 - **Etapa corrente da entrega:** revisão dos ativos radiais e validação final do percurso científico em produção, incluindo navegação por teclado e leitor de tela.
 - A tarefa recorrente horária permanece ativa até que o novo site completo, funcional e validado esteja publicado; deve ser desativada somente após comprovação de todos os critérios de aceite.
 
+## Prioridade corrente registrada em 03/12/2026
+
+O plano ativo de evolução da experiência pública está em `docs/roadmap/CATALOG_STANDARDIZATION_AND_SCIENTIFIC_EXPERIENCE_PLAN_2026-12-03.md`. A fase corrente é **Fase 1 — Padronização do Catálogo Científico**. A auditoria inicial e o contrato de apresentação estão em `docs/audits/CATALOG_STANDARDIZATION_AUDIT_2026-12-03.md` e `docs/architecture/contracts/PUBLIC_CATALOG_PRESENTATION_CONTRACT_V1.md`.
+
+A relação entre fenômenos e pessoas deve aparecer na abertura de cada investigação, com afirmações proporcionais às evidências. A sequência editorial de quatro etapas está registrada em `docs/governance/INVESTIGATION_EDITORIAL_STANDARD.md`.
+
+Este plano não altera o modelo físico, o read model v2, as URLs públicas nem a decisão de manter a arquitetura estática. A auditoria inicial é estrutural; revisão factual externa e revisão manual dos 110 objetos continuam pendentes.
+
 ## 1. Autoridade e estado material
 
 O repositório `Ian-loc/vitrineciencia` é a autoridade canônica. A branch `main` representa o estado público corrente. Drive, planilhas, worktrees, handoffs e conversas são auxiliares ou espelhos e não substituem o que está materializado e validado no GitHub.
