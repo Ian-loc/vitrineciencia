@@ -15,7 +15,7 @@
       "brazil_scope_class": "fonte_brasileira",
       "display_label": "Fonte brasileira",
       "inclusion_role": "núcleo",
-      "description": "Núcleo do catálogo: fontes mantidas por instituições, programas ou redes brasileiras e com dados sobre o Brasil.",
+      "description": "Núcleo do catálogo: fontes mantidas por instituições, programas ou redes brasileiras e com dados sobre o Brasil. Cinco fontes adicionais foram incorporadas após revisão oficial em dezembro de 2026.",
       "resource_ids": [
         "DR0001",
         "DR0002",
@@ -34,7 +34,12 @@
         "DR0016",
         "DR0017",
         "DR0018",
-        "DR0136"
+        "DR0136",
+        "DR0144",
+        "DR0145",
+        "DR0146",
+        "DR0147",
+        "DR0148"
       ]
     },
     {
