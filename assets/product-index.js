@@ -11,7 +11,7 @@
   const https = value => /^https:\/\//i.test(String(value || ""));
   const kindLabels = {
     dataset:"Conjunto de dados", dataset_series:"Série de conjuntos de dados",
-    data_service:"Serviço de dados", catalog:"Catálogo", federated_catalog:"Catálogo",
+    data_service:"Serviço de dados", catalog:"Catálogo", federated_catalog:"Catálogo federado",
     indicator_family:"Família de indicadores", map_layer_collection:"Coleção de camadas cartográficas",
     software_output:"Saída de software"
   };
@@ -34,7 +34,7 @@
     }).join("");
     list.setAttribute("aria-busy", "false");
     empty.hidden = shown.length !== 0;
-    count.textContent = term ? `${shown.length} de ${products.length} itens` : `${products.length} itens disponíveis`;
+    count.textContent = term ? `${shown.length} de ${products.length} produtos` : `${products.length} produtos disponíveis`;
   }
 
   Promise.all([fetch("data/data_products.json"), fetch("data/product_distribution_roles.json")])
