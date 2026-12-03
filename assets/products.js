@@ -395,6 +395,13 @@ function areaChips(product) {
   const shown = areas.slice(0,2).map(area => `<span class="chip">${esc(area)}</span>`).join("");
   return shown + (areas.length > 2 ? `<span class="chip chip-more">+${areas.length - 2}</span>` : "");
 }
+function displayMetadata(field, value) {
+  const labeler = window.VitrinePTBR?.labelMetadataValue;
+  const translated = labeler ? labeler(field, value) : String(value || "").trim();
+  if (!translated) return "Não informado";
+  return translated.charAt(0).toLocaleUpperCase("pt-BR") + translated.slice(1);
+}
+
 function spatialSupportLabel(product) {
   if (["catalog", "federated_catalog"].includes(product.product_kind)) return "Estrutura do catálogo";
   if (product.product_kind === "data_service") return "Estrutura do serviço";
@@ -421,11 +428,11 @@ function productCard(product) {
     <p class="description product-description" id="${descriptionId}">${esc(product.product_description)}</p>
     <div class="chips product-area-chips" aria-label="Áreas de pesquisa">${areaChips(product)}</div>
     <dl class="triage-strip" aria-label="Cobertura, período, suporte ou estrutura espacial, resoluções e acesso">
-      <div><dt>Cobertura geográfica</dt><dd>${esc(product.geographic_coverage || "Não informado")}</dd></div>
-      <div><dt>Período coberto</dt><dd>${esc(product.temporal_coverage || "Não informado")}</dd></div>
-      <div><dt>${esc(spatialSupportLabel(product))}</dt><dd>${esc(product.spatial_support || "Não informado")}</dd></div>
-      <div><dt>Resolução espacial</dt><dd>${esc(product.spatial_resolution || "Não informado")}</dd></div>
-      <div><dt>Resolução temporal</dt><dd>${esc(product.temporal_resolution || "Não informado")}</dd></div>
+      <div><dt>Cobertura geográfica</dt><dd>${esc(displayMetadata("geographic_coverage", product.geographic_coverage))}</dd></div>
+      <div><dt>Período coberto</dt><dd>${esc(displayMetadata("temporal_coverage", product.temporal_coverage))}</dd></div>
+      <div><dt>${esc(spatialSupportLabel(product))}</dt><dd>${esc(displayMetadata("spatial_support", product.spatial_support))}</dd></div>
+      <div><dt>Resolução espacial</dt><dd>${esc(displayMetadata("spatial_resolution", product.spatial_resolution))}</dd></div>
+      <div><dt>Resolução temporal</dt><dd>${esc(displayMetadata("temporal_resolution", product.temporal_resolution))}</dd></div>
       <div><dt>Acesso</dt><dd>${esc(displayAccess(product))}</dd></div>
     </dl>
     <div class="product-card-bottom">${limitation}</div>
