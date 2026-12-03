@@ -11,9 +11,10 @@ Repositório canônico: https://github.com/Ian-loc/vitrineciencia
 
 UFLA · Programa de Pós-Graduação em Ecologia Aplicada da UFLA · FAPEMIG.
 
-Aplicação dos logos: [identidade institucional](docs/governance/INSTITUTIONAL_IDENTITY.md).
+Aplicação dos logos: [identidade institucional](docs/governance/INSTITUTIONAL_IDENTITY.md).  
+Arquitetura do novo site: [SITE_ARCHITECTURE.md](docs/architecture/SITE_ARCHITECTURE.md).
 
-## Estado público atual — 16 de novembro de 2026
+## Estado público atual — 3 de dezembro de 2026
 
 A autoridade canônica é o repositório `Ian-loc/vitrineciencia`; a branch `main` representa o estado público corrente. Planilhas, Drive, worktrees, documentos externos e conversas são auxiliares ou espelhos e não substituem o estado materializado no GitHub.
 
