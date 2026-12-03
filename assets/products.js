@@ -382,11 +382,6 @@ function displayAccess(product) {
     .map(value => value === "arquivo" && downloadStatus(product) === "sim" ? "Download gratuito de dados" : ACCESS_LABELS[value])
     .join(" · ") || "Consulte a fonte";
 }
-function displayScale(product) {
-  const spatial = product.spatial_resolution && !/desconhe/i.test(product.spatial_resolution) ? product.spatial_resolution : product.spatial_support;
-  const temporal = product.temporal_resolution && !/desconhe/i.test(product.temporal_resolution) ? product.temporal_resolution : "";
-  return [spatial, temporal].filter(Boolean).join(" · ") || "não informado";
-}
 function areaChips(product) {
   const areas = split(product.research_areas).map(labelArea);
   const shown = areas.slice(0,2).map(area => `<span class="chip">${esc(area)}</span>`).join("");
@@ -409,10 +404,12 @@ function productCard(product) {
     <p class="description product-description" id="${descriptionId}">${esc(product.product_description)}</p>
     <div class="chips product-area-chips" aria-label="Áreas de pesquisa">${areaChips(product)}</div>
     <dl class="triage-strip" aria-label="Cobertura, período, escala e acesso">
-      <div><dt>Onde?</dt><dd>${esc(product.geographic_coverage || "Não informado")}</dd></div>
-      <div><dt>Quando?</dt><dd>${esc(product.temporal_coverage || "Não informado")}</dd></div>
-      <div><dt>Escala?</dt><dd>${esc(displayScale(product))}</dd></div>
-      <div><dt>Acesso?</dt><dd>${esc(displayAccess(product))}</dd></div>
+      <div><dt>Cobertura geográfica</dt><dd>${esc(product.geographic_coverage || "Não informado")}</dd></div>
+      <div><dt>Período coberto</dt><dd>${esc(product.temporal_coverage || "Não informado")}</dd></div>
+      <div><dt>Suporte espacial</dt><dd>${esc(product.spatial_support || "Não informado")}</dd></div>
+      <div><dt>Resolução espacial</dt><dd>${esc(product.spatial_resolution || "Não informado")}</dd></div>
+      <div><dt>Resolução temporal</dt><dd>${esc(product.temporal_resolution || "Não informado")}</dd></div>
+      <div><dt>Acesso</dt><dd>${esc(displayAccess(product))}</dd></div>
     </dl>
     <div class="product-card-bottom">${limitation}</div>
     <div class="card-actions compact-actions">
@@ -538,8 +535,8 @@ function render() {
   els.list.setAttribute("aria-busy", "false");
   els.empty.hidden = filtered.length > 0;
   els.count.textContent = filtered.length < all.length
-    ? `${filtered.length} de ${all.length} ${all.length === 1 ? "item" : "itens"}`
-    : `${filtered.length} ${filtered.length === 1 ? "item encontrado" : "itens encontrados"}`;
+    ? `${filtered.length} de ${all.length} ${all.length === 1 ? "produto" : "produtos"}`
+    : `${filtered.length} ${filtered.length === 1 ? "produto encontrado" : "produtos encontrados"}`;
   const hasMore = shown.length < filtered.length;
   els.resultsMore.hidden = !hasMore;
   els.shownCount.textContent = hasMore ? `${shown.length} de ${filtered.length} exibidos` : `${shown.length} exibidos`;
@@ -729,7 +726,7 @@ async function init() {
     bind();
     const sources = new Set(all.map(product => product.resource_id)).size;
     if (all.length) {
-      els.scope.textContent = `${all.length} ${all.length === 1 ? "item" : "itens"} de ${sources} ${sources === 1 ? "fonte" : "fontes"}.`;
+      els.scope.textContent = `${all.length} ${all.length === 1 ? "produto" : "produtos"} de ${sources} ${sources === 1 ? "fonte" : "fontes"}.`;
     }
     filter(false);
   } catch (error) {
