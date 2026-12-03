@@ -9,9 +9,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 READINESS_PATH = ROOT / "release" / "doi_readiness.json"
-OBJECTIVES_PATH = ROOT / "FINAL_OBJECTIVES_AND_DOI_GATES.md"
+OBJECTIVES_PATH = ROOT / "docs" / "milestones" / "FINAL_OBJECTIVES_AND_DOI_GATES.md"
 CITATION_PATH = ROOT / "CITATION.cff"
-PROJECT_STATE_PATH = ROOT / "docs" / "PROJECT_STATE.md"
+PROJECT_STATE_PATH = ROOT / "docs" / "project" / "PROJECT_STATE.md"
 FROZEN = ROOT / "data" / "quarantine" / "v1.0.0-expanded"
 
 EXPECTED_GATES = [f"G{i}" for i in range(1, 10)]
