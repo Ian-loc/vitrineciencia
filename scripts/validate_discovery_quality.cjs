@@ -50,6 +50,7 @@ const distributionRoles = json('data/product_distribution_roles.json').routes;
 const productLink = context.window.VitrineProductDataLink;
 assert.equal(productLink(products.find(p => p.product_id === 'DP000864'), distributionRoles).access_url, 'https://portal.inmet.gov.br/dadoshistoricos');
 assert.equal(productLink(products.find(p => p.product_id === 'DP000867'), distributionRoles).access_url, 'https://data.carbonmapper.org/');
+assert.equal(productLink(products.find(p => p.product_id === 'DP000868'), distributionRoles).access_url, 'https://earthexplorer.usgs.gov/');
 assert.equal(productLink(products.find(p => p.product_id === 'DP000862'), distributionRoles), undefined);
 for (const product of products) {
   const [path, anchor] = context.window.VitrineProductRecordLink(product).split('#');
