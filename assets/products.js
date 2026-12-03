@@ -395,6 +395,12 @@ function areaChips(product) {
   const shown = areas.slice(0,2).map(area => `<span class="chip">${esc(area)}</span>`).join("");
   return shown + (areas.length > 2 ? `<span class="chip chip-more">+${areas.length - 2}</span>` : "");
 }
+function spatialSupportLabel(product) {
+  if (["catalog", "federated_catalog"].includes(product.product_kind)) return "Estrutura do catálogo";
+  if (product.product_kind === "data_service") return "Estrutura do serviço";
+  return "Suporte espacial";
+}
+
 function productCard(product) {
   const cardId = `product-${domId(product.product_id)}`;
   const descriptionId = `${cardId}-description`;
