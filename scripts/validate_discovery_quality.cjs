@@ -58,7 +58,7 @@ for (const product of products) {
   for (const distribution of product.distributions) assert(distributionRoles[distribution.distribution_name]);
 }
 
-const labels = {'sources.html':'Explorar dados','products.html':'Dados detalhados','about.html':'Sobre a Vitrine','analytics.html':'Sobre o acervo'};
+const labels = {'sources.html':'Catálogo científico','products.html':'Produtos de dados','about.html':'Sobre a Vitrine','analytics.html':'Sobre o acervo'};
 for (const filename of ['index.html','sources.html','products.html','products-list.html','analytics.html','analytics-products.html','about.html']) {
   const nav = read(filename).match(/id="site-nav-links">([\s\S]*?)<\/nav>/)[1];
   for (const [href,label] of Object.entries(labels)) assert(new RegExp(`href="${href}"[^>]*>${label}</a>`).test(nav), `${filename}: ${label}`);
