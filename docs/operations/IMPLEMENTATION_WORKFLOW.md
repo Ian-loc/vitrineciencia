@@ -11,7 +11,7 @@ O objetivo imediato **não** é implantar harvesting ou backend. É tornar o mod
 
 ## Baseline
 
-A baseline de execução está em `docs/PROJECT_STATE.md` e `WORKFLOW_STATUS.md`.
+A baseline de execução está em `docs/project/PROJECT_STATE.md` e `docs/project/WORKFLOW_STATUS.md`.
 
 O estado público corrente possui 58 registros, páginas individuais e read models JSON. O checkpoint histórico 51 continua como evidência do núcleo, não como descrição integral do runtime.
 
@@ -72,13 +72,13 @@ O estado público corrente possui 58 registros, páginas individuais e read mode
 
 ## Autoridade documental
 
-- estado: `docs/PROJECT_STATE.md`;
-- workflow: `WORKFLOW_STATUS.md`;
-- direção científica: `docs/PROJECT_SCIENTIFIC_DIRECTION.md`;
-- arquitetura WEB/API: `docs/WEB_API_EVOLUTION_PLAN.md`;
-- contrato público atual: `docs/PUBLIC_RECORD_PAGES_V1.md`.
+- estado: `docs/project/PROJECT_STATE.md`;
+- workflow: `docs/project/WORKFLOW_STATUS.md`;
+- direção científica: `docs/project/PROJECT_SCIENTIFIC_DIRECTION.md`;
+- arquitetura WEB/API: `docs/architecture/web/WEB_API_EVOLUTION_PLAN.md`;
+- contrato público atual: `docs/architecture/contracts/PUBLIC_RECORD_PAGES_V1.md`.
 
-Se houver conflito, `docs/PROJECT_STATE.md` + `WORKFLOW_STATUS.md` governam o milestone ativo.
+Se houver conflito, `docs/project/PROJECT_STATE.md` + `docs/project/WORKFLOW_STATUS.md` governam o milestone ativo.
 
 ## Próximo marco
 
