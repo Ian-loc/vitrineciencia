@@ -552,7 +552,7 @@ function renderActiveFilters(f) {
     activeItem("coverage","Território",f.coverage,els.coverage),
     f.yearStart ? {key:"yearStart",label:`De: ${f.yearStart}`} : null,
     f.yearEnd ? {key:"yearEnd",label:`Até: ${f.yearEnd}`} : null,
-    activeItem("temporal","Resolução temporal",f.temporal,els.temporal), activeItem("support","Suporte",f.support,els.support),
+    activeItem("temporal","Resolução temporal",f.temporal,els.temporal), activeItem("support","Suporte espacial",f.support,els.support),
     activeItem("spatial","Resolução",f.spatial,els.spatial), activeItem("access","Acesso",f.access,els.access),
     activeItem("format","Formato ou exportação",f.format,els.format), activeItem("free","Download gratuito de dados",f.free,els.free), activeItem("license","Licença",f.license,els.license),
     activeItem("area","Área",f.area,els.area), activeItem("source","Fonte",f.source,els.source), activeItem("kind","Tipo",f.kind,els.kind),
