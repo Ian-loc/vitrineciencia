@@ -185,4 +185,4 @@ O próximo marco é `VITRINE_PUBLIC_MODEL_V2`.
 
 Depois dele, a execução passa para Integration Registry e pilotos de conectores.
 
-Detalhamento: `docs/WEB_API_EVOLUTION_PLAN.md`.
+Detalhamento: `docs/architecture/web/WEB_API_EVOLUTION_PLAN.md`.
