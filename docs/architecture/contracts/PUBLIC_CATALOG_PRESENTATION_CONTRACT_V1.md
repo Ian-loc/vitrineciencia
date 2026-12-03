@@ -63,7 +63,8 @@ Período, resolução, licença, limitações, documentação e detalhes de prod
 | Resolução espacial | `spatial_resolution` | Granularidade/escala; não inferir pelo zoom. |
 | Resolução temporal | `temporal_resolution` | Granularidade temporal. |
 | Acesso | distribuições/rotas | Rotas e condições verificadas. |
-| Versão/coleção declarada (quando útil para triagem) | `version_or_collection` | Preservar o texto canônico; não apresentar como versão formalmente normalizada se não houver objeto em `offering_versions.json`. |\n| Limitação crítica | `limitations` | Exibir quando altera uso/interpretação. |
+| Versão/coleção declarada (quando útil para triagem) | `version_or_collection` | Preservar o texto canônico; não apresentar como versão formalmente normalizada se não houver objeto em `offering_versions.json`. |
+| Limitação crítica | `limitations` | Exibir quando altera uso/interpretação. |
 
 **Regra:** suporte espacial, resolução espacial, cobertura temporal, resolução temporal e frequência de atualização são dimensões diferentes. Não as comprimir em “escala”. A expressão textual `version_or_collection` não equivale, por si só, a uma entidade de versão; quando houver registro correspondente em `offering_versions.json`, a ficha pode expor seu identificador e evidência.
 
