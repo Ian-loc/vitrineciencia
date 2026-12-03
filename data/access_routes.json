@@ -4653,7 +4653,7 @@
       "tool": "USGS EarthExplorer",
       "free_download": "sim",
       "authentication_required": "sim",
-      "access_conditions": "Download sem custo; conta EROS Registration System necessária para obter dados do arquivo USGS; cadastro gratuito.",
+      "access_conditions": "Conta EROS Registration System necessária para download pelo EarthExplorer.",
       "license": "Política USGS de dados abertos sem custo; atribuir e citar USGS EROS.",
       "attribution_required": "sim",
       "subset_support": "Busca por área e período; seleção de cenas e bandas.",
