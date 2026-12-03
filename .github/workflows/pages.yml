@@ -39,6 +39,7 @@ jobs:
       - name: Validar interface e fronteira da Vitrine
         run: |
           python3 scripts/validate_vitrine.py
+          python3 scripts/validate_investigacoes.py
           node --check assets/app.js
           node --check assets/ptbr.js
           node --check assets/products.js
@@ -47,6 +48,7 @@ jobs:
           node --check assets/product-label-fix.js
           node --check assets/product-distribution-roles.js
           node --check assets/navigation.js
+          node --check assets/investigacoes.js
           node --check assets/public-access.js
           node --check assets/home.js
           node --check assets/source-discovery-v2.js
@@ -64,7 +66,7 @@ jobs:
 
       - name: Construir artefato público isolado
         run: |
-          python3 -m py_compile scripts/build_site_artifact.py scripts/build_record_pages.py scripts/build_public_records_v2.py scripts/build_record_pages_v2.py scripts/validate_access_routes.py scripts/validate_version_provenance.py scripts/validate_record_pages.py scripts/validate_public_records_v2.py
+          python3 -m py_compile scripts/validate_investigacoes.py scripts/build_site_artifact.py scripts/build_record_pages.py scripts/build_public_records_v2.py scripts/build_record_pages_v2.py scripts/validate_access_routes.py scripts/validate_version_provenance.py scripts/validate_record_pages.py scripts/validate_public_records_v2.py
           python3 scripts/build_site_artifact.py
           python3 scripts/validate_record_pages.py
           python3 scripts/validate_public_records_v2.py
@@ -73,6 +75,14 @@ jobs:
       - name: Confirmar fronteira pública
         run: |
           test -s _site/index.html
+          test -s _site/investigacoes.html
+          test -s _site/investigacoes/dinamica-termica.html
+          test -s _site/investigacoes/ilhas-de-calor.html
+          test -s _site/investigacoes/sensoriamento-remoto.html
+          test -s _site/investigacoes/estudo-de-caso-lavras.html
+          test -s _site/assets/investigacoes/figura-contexto-termico.png
+          test -s _site/assets/investigacoes/figura-composicao-paisagem.png
+          test -s _site/assets/investigacoes/figura-perfil-radial-lst.png
           test -s _site/products.html
           test -s _site/sources.html
           test -s _site/analytics.html

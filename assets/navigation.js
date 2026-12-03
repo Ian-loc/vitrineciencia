@@ -22,6 +22,12 @@
 
   const button = document.querySelector(".nav-toggle");
   const links = document.querySelector("#site-nav-links");
+  if (links && !links.querySelector('a[href$="investigacoes.html"]')) {
+    const investigationsLink = document.createElement("a");
+    investigationsLink.href = assetUrl("../investigacoes.html");
+    investigationsLink.textContent = "Investigações";
+    links.insertBefore(investigationsLink, links.querySelector(".nav-about") || null);
+  }
   if (!button || !links) return;
 
   const close = () => {

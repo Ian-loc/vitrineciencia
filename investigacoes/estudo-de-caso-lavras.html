@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Estudo de caso de dinâmica térmica em Lavras: integração de literatura científica, dados orbitais, drones e plataformas de dados."><link rel="canonical" href="https://ian-loc.github.io/vitrineciencia/investigacoes/estudo-de-caso-lavras.html"><meta property="og:type" content="article"><meta property="og:site_name" content="Vitrine Ciência"><meta property="og:title" content="Estudo de caso: dinâmica térmica em Lavras"><meta property="og:description" content="Integração de literatura científica, dados orbitais, drones e plataformas de dados."><meta property="og:url" content="https://ian-loc.github.io/vitrineciencia/investigacoes/estudo-de-caso-lavras.html"><meta name="twitter:card" content="summary"><meta name="theme-color" content="#173f32">
+<title>Estudo de caso: dinâmica térmica em Lavras · Vitrine Ciência</title>
+<style>
+:root {
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --ink: #17324d;
+  --muted: #53657a;
+  --line: #d8e2ef;
+  --accent: #1b4f8c;
+  --accent2: #0f7f7b;
+  --accent3: #f2a93b;
+  --good: #1f7a4d;
+  --warn: #b96a00;
+  --bad: #b53232;
+  --shadow: 0 10px 30px rgba(20,40,70,.08);
+  --radius: 20px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(180deg, #eef3f9 0%, var(--bg) 180px, var(--bg) 100%);
+  color: var(--ink);
+  line-height: 1.55;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrapper { width: min(1220px, calc(100% - 32px)); margin: 0 auto; }
+.hero {
+  padding: 42px 0 26px;
+}
+.badge {
+  display: inline-flex; gap: 10px; align-items: center;
+  background: rgba(27,79,140,.08);
+  color: var(--accent);
+  border: 1px solid rgba(27,79,140,.12);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.08;
+  margin: 18px 0 14px;
+  letter-spacing: -.03em;
+}
+.subtitle {
+  max-width: 950px;
+  font-size: 18px;
+  color: var(--muted);
+}
+.topgrid {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 22px;
+  margin-top: 24px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card.pad { padding: 24px; }
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.kpi {
+  padding: 18px;
+  background: linear-gradient(180deg, #fff, #f9fbfe);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.kpi .n {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: var(--accent);
+}
+.kpi .t {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.kpi .d {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.side-note {
+  background: linear-gradient(135deg, rgba(15,127,123,.08), rgba(27,79,140,.06));
+  border: 1px solid rgba(15,127,123,.16);
+  padding: 22px;
+  border-radius: 20px;
+}
+.side-note h3 { margin: 0 0 10px; font-size: 20px; }
+.side-note p { margin: 0 0 10px; color: var(--muted); }
+.nav {
+  position: sticky; top: 0; z-index: 5;
+  backdrop-filter: blur(10px);
+  background: rgba(246,248,251,.86);
+  border-bottom: 1px solid rgba(216,226,239,.9);
+}
+.navinner {
+  display:flex; gap:10px; flex-wrap:wrap; padding: 12px 0;
+}
+.nav a {
+  font-size: 13px; font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background:#fff; border:1px solid var(--line);
+}
+section { padding: 22px 0; }
+h2 {
+  font-size: 30px;
+  margin: 0 0 10px;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+.lead {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 950px;
+}
+.grid-2 {
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 20px;
+}
+.grid-3 {
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 18px;
+}
+.grid-4 {
+  display:grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 16px;
+}
+.pill {
+  display:inline-block;
+  background:#eef5ff;
+  border:1px solid #d7e6fd;
+  color:#2c5d98;
+  border-radius:999px;
+  padding:5px 10px;
+  margin:4px 6px 0 0;
+  font-size:12px;
+  font-weight:700;
+}
+.small {
+  font-size: 14px;
+  color: var(--muted);
+}
+ul.clean {
+  padding-left: 18px; margin: 10px 0 0;
+}
+ul.clean li { margin: 8px 0; }
+.road {
+  display:grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+.step {
+  position:relative;
+  padding: 18px 16px;
+  background: linear-gradient(180deg, #fff, #f9fbfe);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  min-height: 190px;
+}
+.step .num {
+  width:32px; height:32px; border-radius:50%;
+  display:grid; place-items:center;
+  background: var(--accent); color:#fff; font-weight:800; font-size:15px;
+  margin-bottom: 10px;
+}
+.step h4 {
+  margin:0 0 6px; font-size:17px; line-height:1.2;
+}
+.step p {
+  margin:0; font-size:14px; color:var(--muted);
+}
+.flowbox {
+  margin-top: 18px;
+  overflow-x:auto;
+}
+.flow {
+  min-width: 960px;
+  display:grid; gap: 16px;
+  grid-template-columns: 1.1fr .3fr 1.1fr .3fr 1.1fr;
+  align-items:center;
+}
+.node {
+  background: linear-gradient(180deg, #fff, #f9fbfe);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+}
+.node h4 { margin:0 0 6px; font-size:18px; }
+.node p { margin:0; color:var(--muted); font-size:14px; }
+.arrow {
+  text-align:center; font-size:34px; color:#86a0bf; font-weight:800;
+}
+.tablewrap {
+  overflow-x:auto; margin-top: 16px;
+}
+table {
+  width:100%; border-collapse: collapse; min-width: 920px;
+  background:#fff; border-radius:18px; overflow:hidden;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  vertical-align: top;
+  text-align:left;
+}
+th {
+  background: #1b4f8c;
+  color:#fff; font-size:13px; text-transform: uppercase; letter-spacing:.05em;
+}
+td { font-size: 14px; }
+.callout {
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1px solid transparent;
+}
+.callout strong { display:block; margin-bottom:6px; }
+.callout.warn {
+  background:#fff8ea; border-color:#f2d48e;
+}
+.callout.good {
+  background:#eef9f2; border-color:#bfe4cb;
+}
+.callout.bad {
+  background:#fff1f1; border-color:#f0c1c1;
+}
+.figure-card {
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius: 22px;
+  overflow:hidden;
+  box-shadow: var(--shadow);
+}
+.figure-card img {
+  width:100%; display:block; background:#fbfcfe;
+}
+.figure-card .cap {
+  padding: 16px 18px 18px;
+}
+.figure-card .cap h4 { margin:0 0 6px; font-size:18px; }
+.figure-card .cap p { margin:0; font-size:14px; color:var(--muted); }
+.product {
+  display:flex; flex-direction:column; gap:12px;
+  padding:20px;
+  background: linear-gradient(180deg, #fff, #f9fbfe);
+  border:1px solid var(--line);
+  border-radius:20px;
+  height:100%;
+}
+.product h3 { margin:0; font-size:20px; }
+.product p { margin:0; color:var(--muted); font-size:14px; }
+.links a {
+  display:block; margin:6px 0;
+  font-size:14px; font-weight:600;
+}
+.mapa {
+  display:grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-top: 18px;
+}
+.mapa .center {
+  padding:18px;
+  border-radius:20px;
+  text-align:center;
+  border:1px solid #d7e6fd;
+  background:linear-gradient(180deg, #f6fbff, #eef5ff);
+}
+.mini {
+  padding:14px 16px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:#fff;
+}
+.mini h4 { margin:0 0 8px; font-size:16px; }
+.mini p { margin:0; font-size:14px; color:var(--muted); }
+.footer {
+  padding: 34px 0 46px;
+  color: var(--muted);
+  font-size: 14px;
+}
+hr.sep {
+  border:0; border-top:1px solid var(--line); margin: 10px 0 0;
+}
+@media (max-width: 1050px) {
+  .topgrid, .grid-2, .grid-3, .grid-4, .mapa, .road { grid-template-columns:1fr; }
+  .flow { min-width: 0; grid-template-columns:1fr; }
+  .arrow { transform: rotate(90deg); }
+  table { min-width: 760px; }
+}
+@media (max-width: 760px) {
+  .kpis { grid-template-columns:1fr; }
+  .wrapper { width:min(100% - 18px, 1220px); }
+  .hero { padding-top: 26px; }
+}
+</style>
+<link rel="stylesheet" href="../assets/institutional-support.css"><link rel="stylesheet" href="../assets/investigacoes.css"></head>
+<body class="case-page"><a class="skip" href="#conteudo">Ir ao conteúdo</a><nav class="site-nav" aria-label="Navegação principal"><div class="wrap nav-inner"><a class="brand" href="../index.html"><span>Vitrine Ciência</span><small>dados científicos sobre o Brasil</small></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links"><span aria-hidden="true">☰</span><span>Menu</span></button><div class="nav-links" id="site-nav-links"><a href="../sources.html">Explorar dados</a><a href="../products.html">Dados detalhados</a><a href="../investigacoes.html">Investigações</a><span class="nav-about"><a href="../about.html">Sobre a Vitrine</a><a href="../analytics.html">Sobre o acervo</a></span></div></div></nav><div class="case-layout"><main class="case-main" id="conteudo"><section class="case-intro"><p class="eyebrow">Investigações científicas · Capítulo 4 de 4</p><p><strong>Estudo de caso: Lavras (MG).</strong> Este capítulo reaproveita o guia visual já produzido no projeto e o conecta à pergunta: como a estrutura da paisagem organiza a temperatura de superfície em diferentes escalas?</p><p>O estudo considera 12 áreas amostrais de 1 ha e seus contextos espaciais. As figuras reproduzem produtos de trabalho do projeto, acompanhados por notas de proveniência e interpretação.</p></section>
+<div class="nav">
+  <div class="wrapper navinner">
+    <a href="#visao">Visão geral</a>
+    <a href="#logica">Lógica da dissertação</a>
+    <a href="#fluxo">Fluxograma</a>
+    <a href="#produtos">Produtos disponíveis</a>
+    <a href="#integracao">Integração drone–satélite</a>
+    <a href="#figuras">Figuras úteis</a>
+    <a href="#prioridades">Prioridades</a>
+  </div>
+</div>
+
+<header class="hero wrapper" id="visao">
+  <span class="badge">GUIA VISUAL • versão em HTML • mais didática e mais apresentável</span>
+  <h1>Como os dados já disponíveis podem fortalecer a dissertação sobre ilhas de calor em Lavras</h1>
+  <p class="subtitle">
+    Este documento foi refeito em <strong>HTML</strong> para permitir uma apresentação mais limpa, mais visual e
+    mais parecida com a qualidade gráfica de uma boa página web. O foco aqui não é apenas listar arquivos:
+    é mostrar <strong>como cada produto entra no raciocínio da dissertação</strong> e onde ele pode melhorar
+    a análise das 12 áreas monitoradas com drones.
+  </p>
+
+  <div class="topgrid">
+    <div class="card pad">
+      <div class="kpis">
+        <div class="kpi">
+          <div class="t">12 áreas</div>
+          <div class="n">4 classes</div>
+          <div class="d">0, 25, 50 e 100; três áreas por classe de urbanização.</div>
+        </div>
+        <div class="kpi">
+          <div class="t">2 escalas</div>
+          <div class="n">Drone + satélite</div>
+          <div class="d">Drones explicam o detalhe; satélites explicam o contexto da paisagem.</div>
+        </div>
+        <div class="kpi">
+          <div class="t">ganho principal</div>
+          <div class="n">Integração</div>
+          <div class="d">Entender se o entorno ajuda a explicar a regulação térmica local.</div>
+        </div>
+      </div>
+      <hr class="sep"/>
+      <p class="small" style="margin-top:14px;">
+        <span class="pill">Landsat LST</span>
+        <span class="pill">Sentinel-2 índices</span>
+        <span class="pill">MapBiomas</span>
+        <span class="pill">EMC-BUILT</span>
+        <span class="pill">GHSL</span>
+        <span class="pill">Ortomosaicos M3M/M3T</span>
+        <span class="pill">Estatísticas zonais</span>
+        <span class="pill">Perfis radiais</span>
+      </p>
+    </div>
+
+    <div class="side-note">
+      <h3>Leitura rápida: a ideia central</h3>
+      <p><strong>1.</strong> O satélite mostra <strong>o contexto térmico e estrutural</strong> do município e do entorno de cada área.</p>
+      <p><strong>2.</strong> O drone mostra <strong>o padrão fino</strong> dentro de cada hectare: heterogeneidade térmica, contraste entre superfícies e relação entre vegetação e aquecimento.</p>
+      <p><strong>3.</strong> A dissertação fica mais forte quando deixa de olhar apenas para a área em si e passa a perguntar:
+      <em>“como a paisagem ao redor ajuda a explicar o que estou vendo dentro da área?”</em></p>
+    </div>
+  </div>
+</header>
+
+<section class="wrapper" id="logica">
+  <h2>Lógica da dissertação, em linguagem simples</h2>
+  <p class="lead">
+    A estrutura atual da dissertação sugere cinco blocos: problema, amostragem, monitoramento, análise e interpretação.
+    O mapa mental abaixo reorganiza esses blocos de forma mais explícita, já conectando os materiais que já existem na pasta.
+  </p>
+
+  <div class="card pad">
+    <div class="mapa">
+      <div>
+        <div class="mini">
+          <h4>1. Pergunta central</h4>
+          <p>A urbanização e a estrutura do entorno alteram a temperatura da superfície e a capacidade de regulação térmica?</p>
+        </div>
+        <div class="mini" style="margin-top:12px;">
+          <h4>2. Desenho amostral</h4>
+          <p>12 áreas em quatro classes de urbanização, permitindo comparar rural, transição, média densidade e urbano denso.</p>
+        </div>
+      </div>
+
+      <div class="center">
+        <div class="pill">núcleo analítico</div>
+        <h3 style="margin:8px 0 6px; font-size:28px;">Integração multiescalar</h3>
+        <p class="small" style="margin:0;">
+          <strong>Drone</strong> = detalhe dentro da área<br/>
+          <strong>Satélite</strong> = contexto do entorno e do município<br/>
+          <strong>Resultado</strong> = explicação mais robusta dos padrões térmicos
+        </p>
+      </div>
+
+      <div>
+        <div class="mini">
+          <h4>3. Dados principais</h4>
+          <p>Ortomosaicos térmicos e multiespectrais, LST Landsat, índices Sentinel-2, cobertura da terra, superfície construída e relevo.</p>
+        </div>
+        <div class="mini" style="margin-top:12px;">
+          <h4>4. Resposta esperada</h4>
+          <p>Mostrar não só <strong>quais áreas são mais quentes</strong>, mas <strong>por que</strong> elas são mais quentes e qual o papel do entorno nisso.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrapper" id="fluxo">
+  <h2>Fluxograma operacional: do dado bruto ao capítulo de resultados</h2>
+  <p class="lead">
+    Aqui está o encadeamento mais didático do trabalho. Isso pode ser usado quase como um roteiro prático de execução.
+  </p>
+
+  <div class="road">
+    <div class="step"><div class="num">1</div><h4>Reprocessar os drones</h4><p>Gerar ortomosaicos verdadeiramente georreferenciados e quantitativos, com máscara de pixels válidos, NoData e metadados físicos.</p></div>
+    <div class="step"><div class="num">2</div><h4>Conferir qualidade</h4><p>Revisar extremos, datas, horário, parâmetros térmicos, alinhamento espacial e consistência entre campanhas.</p></div>
+    <div class="step"><div class="num">3</div><h4>Extrair métricas internas</h4><p>Média, mediana, percentis, desvio-padrão, IQR, P90–P10 e cobertura válida por área e por tipo de superfície.</p></div>
+    <div class="step"><div class="num">4</div><h4>Caracterizar o entorno</h4><p>Usar MapBiomas, GHSL, EMC-BUILT, relevo e Landsat/Sentinel para descrever buffers e anéis radiais.</p></div>
+    <div class="step"><div class="num">5</div><h4>Integrar escalas</h4><p>Relacionar o que ocorre dentro do hectare com o que existe ao redor: vegetação, área construída, cobertura da terra e contexto térmico.</p></div>
+    <div class="step"><div class="num">6</div><h4>Interpretar</h4><p>Responder se a urbanização e o entorno alteram a LST média, a heterogeneidade térmica e a relação entre vegetação e resfriamento.</p></div>
+  </div>
+
+  <div class="flowbox">
+    <div class="flow">
+      <div class="node">
+        <h4>Entrada 1 — drones</h4>
+        <p>M3T (térmico) + M3M (multiespectral) + dados meteorológicos + identificação das 12 áreas.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="node">
+        <h4>Entrada 2 — produtos orbitais</h4>
+        <p>Landsat LST, Sentinel-2, MapBiomas, GHSL, EMC-BUILT, topografia e tabelas já derivadas.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="node">
+        <h4>Saída analítica</h4>
+        <p>Modelo interpretativo: condições locais + entorno + gradiente de urbanização = padrão térmico observado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrapper" id="produtos">
+  <h2>Quais produtos já existem — e como cada tipo ajuda</h2>
+  <p class="lead">
+    Em vez de uma lista longa e cansativa, a tabela abaixo organiza os materiais por função analítica.
+  </p>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Bloco</th>
+          <th>O que já existe</th>
+          <th>Escala / resolução</th>
+          <th>Para que serve na dissertação</th>
+          <th>Limite principal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>LST por satélite</strong></td>
+          <td>Landsat 8/9, LST sazonal (mediana abril–julho/2026), QA e NOBS</td>
+          <td>100 m (grade exportada)</td>
+          <td>Contexto térmico municipal e entorno das áreas; comparação ampla entre parcelas</td>
+          <td>Não descreve bem a variação interna de um hectare; a mediana sazonal não é ideal para comparação absoluta com um voo específico</td>
+        </tr>
+        <tr>
+          <td><strong>Vegetação e índices espectrais</strong></td>
+          <td>Sentinel-2 com NDVI, GNDVI, EVI2, SAVI e outros índices zonais</td>
+          <td>10–20 m</td>
+          <td>Caracterizar vegetação, condição espectral do entorno e comparar com NDVI derivado do drone</td>
+          <td>Diferenças de data e horário precisam ser controladas</td>
+        </tr>
+        <tr>
+          <td><strong>Cobertura da terra</strong></td>
+          <td>MapBiomas (30 m e 10 m beta), composição por área e por entorno</td>
+          <td>10–30 m</td>
+          <td>Descrever quanto do entorno é floresta, pastagem, agricultura, área urbana etc.</td>
+          <td>É uma classificação temática; não substitui observação detalhada de superfície</td>
+        </tr>
+        <tr>
+          <td><strong>Superfície construída</strong></td>
+          <td>GHSL e EMC-BUILT com estatísticas zonais</td>
+          <td>10 m</td>
+          <td>Caracterizar intensidade de ocupação construída e apoiar o gradiente de urbanização</td>
+          <td>Não equivale perfeitamente a toda impermeabilização ou tipologia urbana fina</td>
+        </tr>
+        <tr>
+          <td><strong>Drones — base atual</strong></td>
+          <td>Planilha com NDVI, temperatura e percentual construído; figuras e resumos por área</td>
+          <td>Detalhe local</td>
+          <td>Permite análise exploratória inicial da relação NDVI × temperatura</td>
+          <td>Faltam as coordenadas de pixel e o uso dos ortomosaicos georreferenciados como base analítica principal</td>
+        </tr>
+        <tr>
+          <td><strong>Resultados derivados</strong></td>
+          <td>Perfis radiais, composição por entorno, comparação parcela × município</td>
+          <td>Área + entorno</td>
+          <td>São as peças mais promissoras para discutir o “efeito de entorno”</td>
+          <td>A integração ainda está incompleta porque a rotina municipal está sem o manifesto preenchido de voos dos drones</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid-4" style="margin-top:18px;">
+    <div class="product">
+      <h3>Rasters</h3>
+      <p>Mapas com valor por pixel. São a base para sobreposição, cálculo de estatísticas zonais e visualização espacial.</p>
+      <div class="links">
+        <a href="../registros/dr0019/">Consultar catálogo e processamento no Earth Engine</a>
+        <a href="../registros/dr0019/">Consultar dados e processamento no Earth Engine</a>
+        <a href="../registros/dr0010/">Consultar MapBiomas na Vitrine</a>
+        <a href="../registros/dr0019/">Consultar catálogo Earth Engine na Vitrine</a>
+      </div>
+    </div>
+
+    <div class="product">
+      <h3>Tabelas analíticas</h3>
+      <p>Transformam os rasters em variáveis comparáveis por área, buffer, anel radial e município.</p>
+      <div class="links">
+        <a href="../registros/dr0019/">Consultar catálogo e processamento no Earth Engine</a>
+        <a href="../registros/dr0019/">Consultar catálogo e processamento no Earth Engine</a>
+        <a href="../registros/dr0019/">Consultar catálogo Earth Engine na Vitrine</a>
+        <a href="../registros/dr0010/">Consultar MapBiomas na Vitrine</a>
+      </div>
+    </div>
+
+    <div class="product">
+      <h3>Drones</h3>
+      <p>Devem se tornar o eixo central da análise local, mas precisam entrar como ortomosaicos quantitativos reprocessados.</p>
+      <div class="links">
+        <a href="https://docs.google.com/spreadsheets/d/18QCE0x1A83ywYFPYAIfZyvD2hsUZYq9T/edit">Planilha NDVI–temperatura–construção</a>
+        <span class="project-private-label">Caracterização por área — material interno do projeto, com acesso restrito</span>
+        <span class="project-private-label">Caracterização rural/urbana — material interno do projeto, com acesso restrito</span>
+        <span class="project-private-label">Pasta de resultados dos drones — material interno do projeto, com acesso restrito</span>
+      </div>
+    </div>
+
+    <div class="product">
+      <h3>Execução municipal recente</h3>
+      <p>Já gera um bom esqueleto da integração multiescalar, mas ainda está sem a camada alimentada pelos drones.</p>
+      <div class="links">
+        <span class="project-private-label">Pasta de outputs da execução — material interno do projeto, com acesso restrito</span>
+        <span class="project-private-label">Manifesto de drones (vazio) — material interno do projeto, com acesso restrito</span>
+        <span class="project-private-label">Auditoria térmica das parcelas — material interno do projeto, com acesso restrito</span>
+        <span class="project-private-label">Resumo radial da cobertura — material interno do projeto, com acesso restrito</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrapper" id="integracao">
+  <h2>Como integrar, de fato, os dados de drone e satélite</h2>
+  <p class="lead">
+    Este é o ponto mais importante. A melhor forma de usar os produtos disponíveis não é jogar tudo na mesma análise,
+    mas montar uma integração com papéis bem definidos para cada escala.
+  </p>
+
+  <div class="grid-2">
+    <div class="card pad">
+      <h3 style="margin-top:0;">Papel do drone</h3>
+      <ul class="clean">
+        <li><strong>Explicar a área por dentro</strong>: onde estão as superfícies mais quentes e frias, e como isso se relaciona com vegetação, solo exposto e construções.</li>
+        <li><strong>Quantificar heterogeneidade térmica</strong>: IQR, P90–P10 e contraste espacial são tão importantes quanto a média.</li>
+        <li><strong>Avaliar a relação NDVI × temperatura</strong> na mesma escala espacial e na mesma data de voo.</li>
+        <li><strong>Revelar microclima de superfície</strong> com detalhe suficiente para interpretar os mecanismos locais.</li>
+      </ul>
+    </div>
+
+    <div class="card pad">
+      <h3 style="margin-top:0;">Papel do satélite</h3>
+      <ul class="clean">
+        <li><strong>Explicar o contexto</strong>: como é o entorno de cada área e como essa área se posiciona no município.</li>
+        <li><strong>Descrever a paisagem ao redor</strong>: cobertura da terra, área construída, estrutura espacial e temperatura de entorno.</li>
+        <li><strong>Permitir comparação entre áreas</strong> dentro do gradiente de urbanização, mesmo quando os drones foram voados em dias diferentes.</li>
+        <li><strong>Mostrar escala de influência</strong>: por exemplo, se o entorno até 300 m, 500 m ou 1.000 m é mais importante.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-top:18px;">
+    <div class="callout good">
+      <strong>Boa integração</strong>
+      Drone para a <strong>resposta térmica local</strong>; satélite para o <strong>ambiente explicativo do entorno</strong>.
+    </div>
+    <div class="callout warn">
+      <strong>Cuidado</strong>
+      Não comparar diretamente um pixel Landsat de 100 m com um pixel do ortomosaico do drone como se fossem equivalentes.
+    </div>
+    <div class="callout bad">
+      <strong>Evitar</strong>
+      Usar a mediana sazonal do Landsat como se fosse a temperatura exata do dia do voo. Ela é mais adequada como <strong>contexto geral</strong>.
+    </div>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Pergunta analítica</th>
+          <th>Produto principal</th>
+          <th>Produto complementar</th>
+          <th>Saída recomendada</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>As áreas mais urbanizadas são mais quentes?</td>
+          <td>Ortomosaico térmico do drone</td>
+          <td>Landsat por campanha + GHSL/EMC-BUILT</td>
+          <td>Gráfico por área e por classe, com média e heterogeneidade térmica</td>
+        </tr>
+        <tr>
+          <td>A vegetação está associada ao resfriamento local?</td>
+          <td>NDVI do M3M + temperatura do M3T</td>
+          <td>Sentinel-2 NDVI/EVI2/GNDVI</td>
+          <td>Relação NDVI × temperatura, por área e entre classes</td>
+        </tr>
+        <tr>
+          <td>O entorno altera a temperatura local?</td>
+          <td>Tabelas radiais de cobertura e superfície construída</td>
+          <td>LST Landsat + MapBiomas + EMC-BUILT</td>
+          <td>Modelos relacionando contexto do entorno com temperatura e heterogeneidade internas</td>
+        </tr>
+        <tr>
+          <td>Qual escala do entorno parece mais importante?</td>
+          <td>Anéis radiais 0–100, 100–200 ... 900–1000 m</td>
+          <td>Perfis radiais e composição da paisagem</td>
+          <td>Comparação da força de associação por distância</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="wrapper" id="figuras">
+  <h2>Três figuras que ajudam muito na interpretação</h2>
+  <p class="lead">
+    Estas figuras já existentes são valiosas porque traduzem visualmente a ideia de “contexto” e “entorno”.
+    Elas podem inclusive ajudar a orientar a redação do capítulo de resultados.
+  </p>
+
+  <div class="grid-3">
+    <div class="figure-card">
+      <img src="../assets/investigacoes/figura-contexto-termico.png" alt="Contexto térmico parcela versus município"/>
+      <div class="cap">
+        <h4>Parcela × município: contexto térmico</h4>
+        <p>Ajuda a mostrar se cada área está em uma posição mais fria, intermediária ou mais quente dentro da distribuição térmica municipal.</p>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <img src="../assets/investigacoes/figura-composicao-paisagem.png" alt="Cobertura da terra parcela versus município"/>
+      <div class="cap">
+        <h4>Parcela × município: composição da paisagem</h4>
+        <p>É útil para mostrar que algumas parcelas não representam a paisagem média do município — o que é importante para interpretar o microclima local.</p>
+      </div>
+    </div>
+
+    <div class="figure-card">
+      <img src="../assets/investigacoes/figura-perfil-radial-lst.png" alt="Perfil radial de LST"/>
+      <div class="cap">
+        <h4>Perfil radial do entorno</h4>
+        <p>É uma figura-chave para discutir efeito de entorno e escala de influência. Deve ser interpretada como tendência ampla, não como detalhe interno da área.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrapper" id="prioridades">
+  <h2>Prioridades imediatas, em ordem lógica</h2>
+  <p class="lead">
+    Se a ideia é avançar o trabalho de forma objetiva, esta é a sequência que mais faz sentido.
+  </p>
+
+  <div class="grid-2">
+    <div class="card pad">
+      <h3 style="margin-top:0;">O que fazer primeiro</h3>
+      <ol style="padding-left: 20px; margin: 8px 0 0;">
+        <li>Reprocessar os dados brutos do M3T e do M3M e gerar <strong>GeoTIFFs quantitativos</strong>.</li>
+        <li>Construir uma <strong>tabela de auditoria por voo</strong> com datas, horário, sensor, parâmetros térmicos, cobertura válida e eventuais extremos.</li>
+        <li>Extrair métricas internas por área: média, mediana, IQR, P90–P10, desvios e proporção de pixels válidos.</li>
+        <li>Selecionar, para comparação com os drones, <strong>cenas orbitais próximas às datas dos voos</strong>.</li>
+        <li>Relacionar o padrão local com as variáveis do entorno: vegetação, cobertura da terra, construção e topografia.</li>
+      </ol>
+    </div>
+
+    <div class="card pad">
+      <h3 style="margin-top:0;">O que provavelmente renderá mais resultado</h3>
+      <ul class="clean">
+        <li><strong>Heterogeneidade térmica</strong> como resposta central, e não apenas temperatura média.</li>
+        <li><strong>Relação NDVI × temperatura</strong> dentro de cada área, com comparação entre classes de urbanização.</li>
+        <li><strong>Efeito de entorno</strong> usando anéis radiais e métricas de construção/cobertura da terra.</li>
+        <li><strong>Discussão multiescalar</strong>: o local pode ser resfriado por vegetação interna, mas ainda assim estar inserido em um entorno aquecido.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-top:18px;">
+    <div class="callout warn">
+      <strong>Ponto metodológico crítico</strong>
+      Mais pixels no ortomosaico não significam automaticamente mais réplicas independentes. Eles melhoram a descrição interna da área, mas a unidade independente continua sendo a área amostral.
+    </div>
+    <div class="callout warn">
+      <strong>Outro cuidado importante</strong>
+      As datas dos voos não estão balanceadas entre todas as classes. Parte do contraste térmico pode refletir o dia/condição meteorológica, não só urbanização.
+    </div>
+    <div class="callout warn">
+      <strong>Sobre CO₂</strong>
+      Os produtos orbitais e os ortomosaicos térmicos/multiespectrais não medem CO₂ atmosférico. Esse objetivo só se sustenta com dados próprios e protocolo de medição bem documentado.
+    </div>
+  </div>
+</section>
+
+<section class="wrapper">
+  <h2>Conclusão curta</h2>
+  <p class="lead">
+    O melhor uso dos materiais já existentes não é tratá-los como anexos ilustrativos, mas como peças de um raciocínio:
+    <strong>o drone explica a área por dentro; o satélite explica o contexto; a integração entre os dois explica melhor a ilha de calor</strong>.
+    O passo decisivo agora é transformar os dados dos drones em uma base espacial quantitativa, georreferenciada e auditável.
+  </p>
+</section>
+
+
+<section class="case-context"><p class="section-kicker">Conectar linhas de evidência</p><h2>Como a literatura e os dados de Lavras se complementam</h2><p>Silva et al. (2026), em <em>Urban Intensities and Green Spaces Shape Carbon Storage</em>, contribui com evidências sobre intensidade urbana, espaços verdes e armazenamento de carbono na vegetação urbana tropical. Essa literatura ajuda a compreender a dimensão ecológica da estrutura verde nas cidades.</p><p>O estudo de Lavras acrescenta outra linha de investigação: a distribuição espacial da temperatura de superfície, examinada com produtos orbitais e dados de drones. As duas dimensões se relacionam pelo contexto da paisagem, mas não são a mesma variável e não devem ser tratadas como se uma medisse diretamente a outra.</p><div class="case-evidence-grid"><article class="case-evidence"><h3>Estrutura verde e carbono</h3><p>A literatura de Silva et al. (2026) informa a discussão sobre vegetação urbana e armazenamento de carbono. Não constitui, por si só, medição de LST nas parcelas de Lavras.</p></article><article class="case-evidence"><h3>Temperatura de superfície</h3><p>Produtos orbitais e de drones permitem examinar padrões térmicos em escalas diferentes. A interpretação depende do sensor, data, resolução e qualidade.</p></article><article class="case-evidence"><h3>Contexto da paisagem</h3><p>Mapas de cobertura, vegetação, impermeabilização e forma urbana ajudam a formular mecanismos plausíveis e selecionar variáveis explicativas.</p></article><article class="case-evidence"><h3>Condições atmosféricas</h3><p>Dados meteorológicos contextualizam a aquisição e ajudam a distinguir temperatura do ar da temperatura da superfície.</p></article></div><div class="case-private-note"><strong>Limite de inferência:</strong> a associação entre vegetação, carbono e temperatura precisa ser testada com dados compatíveis em escala, período e suporte espacial. Não se deve inferir causalidade a partir de mapas ou correlações isoladas.</div></section><section class="case-context"><p class="section-kicker">Da investigação às fontes</p><h2>Onde encontrar dados relacionados na Vitrine Ciência</h2><p>A Vitrine não substitui os provedores nem hospeda todas as imagens. Ela organiza a descoberta e encaminha o visitante aos registros e pontos de acesso documentados.</p><div class="case-data-links"><a href="../registros/dr0007/">UrbVerde — indicadores urbanos, vegetação e temperatura de superfície</a><a href="../registros/dr0010/">MapBiomas — uso e cobertura da terra</a><a href="../registros/dr0018/">INMET — observações meteorológicas de superfície</a><a href="../registros/dr0019/">Google Earth Engine — catálogo e processamento geoespacial</a><a href="../registros/dr0020/">NASA AppEEARS — extração de dados espaciais e temporais</a></div><p>Um catálogo de imagens não é uma medição local; uma estação meteorológica não produz um mapa contínuo; um mapa de cobertura não mede diretamente fluxo de calor. A escolha do dado deve decorrer da pergunta e do mecanismo investigado.</p></section></main><aside class="learning-sidebar" aria-label="Percurso de aprendizagem"><h2>Trilha de aprendizagem</h2><p class="sidebar-subtitle">Da compreensão do fenômeno à investigação com dados</p><div class="learning-progress"><div class="learning-progress-number">4/4</div><div class="learning-progress-copy"><strong>Capítulo 4 de 4</strong><span>Estudo de caso: Lavras</span><div class="progress-track"><span style="width:100%"></span></div></div></div><nav><a href="./dinamica-termica.html"><span class="step-number">1</span><span>Dinâmica térmica</span></a><a href="./ilhas-de-calor.html"><span class="step-number">2</span><span>Ilhas de calor</span></a><a href="./sensoriamento-remoto.html"><span class="step-number">3</span><span>Sensoriamento remoto</span></a><a href="./estudo-de-caso-lavras.html" aria-current="step"><span class="step-number">4</span><span>Estudo de caso: Lavras</span></a></nav><div class="sidebar-note">Literatura, observações orbitais, drones e fontes públicas são linhas de evidência complementares.</div></aside></div><footer class="site-footer"><div class="site-footer-inner"><div class="footer-links"><a href="../investigacoes.html">Início da investigação</a><a href="../sources.html">Explorar dados</a><a href="../products.html">Dados detalhados</a><a href="../about.html">Sobre a Vitrine</a></div><p><strong>Vitrine Ciência</strong> · Metadados CC BY 4.0 · Código MIT</p><div class="institutional-support" aria-label="Instituições vinculadas ao projeto"><p class="institutional-support-label">Instituições vinculadas ao projeto</p><div class="institutional-logos"><img src="../assets/institutions/ufla.png" alt="Universidade Federal de Lavras" width="229" height="103"><img src="../assets/institutions/ppg-ecologia-aplicada-ufla.png" alt="Programa de Pós-Graduação em Ecologia Aplicada da UFLA" width="121" height="118"><img src="../assets/institutions/fapemig.png" alt="FAPEMIG" width="140" height="117"></div></div></div></footer><script src="../assets/investigacoes.js" defer></script></body></html>

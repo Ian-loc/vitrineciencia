@@ -100,6 +100,10 @@ A impressão das fichas preserva destinos de acesso, documentação e referênci
 
 Os cards de resultados funcionam como instrumentos de descoberta e triagem. A ficha técnica foi removida deles; a página individual concentra interpretação, produtos, limitações e acesso.
 
+## Investigações científicas e aprendizagem
+
+A interface pública inclui uma seção educativa multipágina integrada à navegação e ao catálogo. A trilha-piloto percorre quatro capítulos: dinâmica térmica na paisagem, ilhas de calor, sensoriamento remoto e estudo de caso em Lavras (MG). O material reutiliza figuras científicas do projeto com proveniência explícita, atividades interativas sem dependências externas e links para registros de dados relacionados na Vitrine. A seção educativa não substitui nem altera a autoridade do catálogo.
+
 ## Evolução planejada: modelo público v2 e API
 
 O modelo público v2 e o renderer das páginas individuais já estão implementados. A estrutura lógica corrente é:

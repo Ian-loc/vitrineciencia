@@ -17,8 +17,11 @@ OUTPUT = ROOT / "_site"
 
 REQUIRED_FILES = (
     "index.html", "products.html", "products-list.html", "sources.html", "analytics.html", "analytics-products.html", "about.html",
+    "investigacoes.html", "investigacoes/dinamica-termica.html", "investigacoes/ilhas-de-calor.html",
+    "investigacoes/sensoriamento-remoto.html", "investigacoes/estudo-de-caso-lavras.html",
     "LICENSE", "LICENSE-DATA.md", "robots.txt", "sitemap.xml",
-    "assets/institutional-support.css",
+    "assets/institutional-support.css", "assets/investigacoes.css", "assets/investigacoes.js",
+    "assets/investigacoes/figura-contexto-termico.png", "assets/investigacoes/figura-composicao-paisagem.png", "assets/investigacoes/figura-perfil-radial-lst.png",
     "assets/institutions/ufla.png", "assets/institutions/ppg-ecologia-aplicada-ufla.png", "assets/institutions/fapemig.png",
     "assets/style.css", "assets/accessibility.css", "assets/brazil-scope.css", "assets/products.css",
     "assets/visual-refinement.css", "assets/export-selective.css", "assets/ux-v2.css", "assets/ux-v3.css", "assets/ux-simple.css",
