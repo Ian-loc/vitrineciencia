@@ -44,7 +44,7 @@ assert.equal(sourceAccess.destination(routesBySource.get('DR0011'), 'B').url, 'h
 assert.equal(resources.filter(resource => modes(resource.resource_id).includes('C')).length, 6);
 counts['home-access'] = resources.filter(resource => modes(resource.resource_id).some(mode => ['A','B'].includes(mode))).length;
 for (const [id,value] of Object.entries(counts)) assert(home.includes(`id="${id}">${value}<`), `Contador ${id}`);
-assert.equal(counts['home-access'], 42);
+assert.equal(counts['home-access'], 43);
 const products = json('data/data_products.json');
 const distributionRoles = json('data/product_distribution_roles.json').routes;
 const productLink = context.window.VitrineProductDataLink;
