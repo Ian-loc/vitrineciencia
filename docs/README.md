@@ -7,7 +7,7 @@ Este diretório reúne a documentação mantida do projeto. O índice separa est
 | Área | Conteúdo |
 |---|---|
 | project/ | Estado canônico, direção científica e estado do workflow |
-| architecture/ | Arquitetura do repositório, site, dados e contratos |
+| architecture/ | Arquitetura do repositório, novo site, dados e contratos; começar por SITE_ARCHITECTURE.md |
 | governance/ | Fronteira institucional, responsabilidades e modelo operacional |
 | operations/ | Procedimentos de desenvolvimento, QA, auditoria e publicação |
 | policies/ | Políticas vigentes |
