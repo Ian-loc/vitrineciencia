@@ -1,0 +1,193 @@
+{
+  "schema_version": "public-interface-vocabulary-v1",
+  "status": "proposed_for_curatorial_validation",
+  "date": "2026-12-03",
+  "purpose": "Vocabulário público de apresentação do Catálogo Científico. Não altera os valores canônicos; mapeia códigos e descrições internas para rótulos compreensíveis.",
+  "principles": [
+    "Preservar sempre o valor canônico e sua proveniência.",
+    "Não inferir valor ausente a partir de nomes, URLs ou palavras-chave.",
+    "Não confundir desconhecido, não confirmado, não informado e não se aplica.",
+    "Não expor códigos internos como substitutos de explicações públicas.",
+    "Classificações derivadas por heurística são sugestões até validação por identificador estável."
+  ],
+  "entities": {
+    "DR": {
+      "public_label": "Fonte ou recurso",
+      "description": "Iniciativa, plataforma, catálogo, base, rede, infraestrutura ou referência catalogada.",
+      "public_role": "Proveniência e ponto de entrada para os produtos associados."
+    },
+    "DP": {
+      "public_label": "Produto ou oferta de dados",
+      "description": "Conjunto, série, serviço, catálogo, coleção ou outro produto científico descrito.",
+      "public_role": "Unidade preferencial de descoberta de informação utilizável."
+    },
+    "DD": {
+      "public_label": "Forma de acesso",
+      "description": "Distribuição, serviço, visualizador, catálogo, página ou documentação vinculada a um produto.",
+      "public_role": "Ação subordinada ao produto; não é produto científico independente."
+    }
+  },
+  "product_kind": {
+    "dataset_series": "Série de conjuntos de dados",
+    "dataset": "Conjunto de dados",
+    "data_service": "Serviço de dados",
+    "catalog": "Catálogo de dados",
+    "federated_catalog": "Catálogo federado",
+    "indicator_family": "Família de indicadores",
+    "map_layer_collection": "Coleção de camadas",
+    "software_output": "Resultado de software"
+  },
+  "product_status": {
+    "ativo": "Ativo",
+    "experimental": "Experimental",
+    "descontinuado": "Descontinuado",
+    "arquivado": "Arquivado",
+    "desconhecido": "Status não confirmado"
+  },
+  "enumeration_scope": {
+    "status": "definitions_provisional",
+    "public_field_label": "Escopo do inventário catalogado",
+    "caution": "Não equivale à completude espacial, temporal ou metodológica do dado.",
+    "values": {
+      "complete": "Completo no escopo declarado",
+      "family_level": "Família de produtos; itens ou edições podem variar",
+      "external_index": "Índice externo; a enumeração permanece no catálogo de origem",
+      "representative_sample": "Amostra representativa; não exaustiva"
+    },
+    "validation_required": "Confirmar o significado operacional de cada valor com a curadoria antes de exibi-lo como classificação estável."
+  },
+  "primary_or_derived": {
+    "primário": "Dado primário",
+    "derivado": "Dado derivado",
+    "agregador": "Agregador de dados",
+    "serviço": "Serviço de dados",
+    "misto": "Conteúdo misto",
+    "desconhecido": "Natureza não confirmada"
+  },
+  "research_areas": [
+    "Ecologia, Biodiversidade e Meio Ambiente",
+    "Clima, Água e Atmosfera",
+    "Geociências e Solos",
+    "Agricultura, Florestas e Uso da Terra",
+    "Território, Sociedade e Políticas Públicas",
+    "Geoinformação, Sensoriamento e Ciência de Dados"
+  ],
+  "spatial_support": {
+    "ponto": "Ponto",
+    "estação ou local": "Estação ou local",
+    "unidade amostral": "Unidade amostral",
+    "célula raster": "Célula raster",
+    "grade": "Grade",
+    "linha ou transecto": "Linha ou transecto",
+    "polígono ou feição": "Polígono ou feição",
+    "unidade administrativa": "Unidade administrativa",
+    "região ou zona": "Região ou zona",
+    "bacia ou corpo d'água": "Bacia ou corpo d'água",
+    "registro tabular sem geometria": "Registro tabular sem geometria",
+    "variável por produto": "Varia conforme o produto",
+    "não se aplica": "Não se aplica",
+    "desconhecido": "Não confirmado"
+  },
+  "update_frequency": {
+    "tempo real": "Tempo real",
+    "quase em tempo real": "Quase em tempo real",
+    "contínua": "Contínua",
+    "horária": "Horária",
+    "diária": "Diária",
+    "semanal": "Semanal",
+    "mensal": "Mensal",
+    "trimestral": "Trimestral",
+    "semestral": "Semestral",
+    "anual": "Anual",
+    "plurianual": "Plurianual",
+    "por edição ou evento": "Por edição ou evento",
+    "sob demanda": "Sob demanda",
+    "irregular": "Irregular",
+    "periódica não especificada": "Periódica; intervalo não especificado",
+    "sem atualização prevista": "Sem atualização prevista",
+    "múltipla": "Varia entre os conjuntos",
+    "não se aplica": "Não se aplica",
+    "desconhecida": "Não confirmada"
+  },
+  "access_route_type": {
+    "direct_data": "Baixar ou obter dados",
+    "data_page": "Página específica para obter dados",
+    "data_service": "Consultar serviço/API de dados",
+    "viewer": "Visualizar ou explorar",
+    "unconfirmed_access": "Acesso em revisão",
+    "official_site": "Site oficial",
+    "access_documentation": "Documentação de acesso",
+    "distribution": "Forma de distribuição"
+  },
+  "resource_access_assessment": {
+    "A": "Dados disponíveis por acesso direto",
+    "B": "Página específica de dados com obtenção documentada",
+    "C": "Serviço de dados ou API",
+    "D": "Visualizador, consulta ou documentação; não equivale a download confirmado",
+    "E": "Acesso não confirmado, restrito ou não aplicável"
+  },
+  "distribution_function": {
+    "DISTRIBUTION": "Arquivo ou pacote de dados",
+    "DATA_PAGE": "Página para obter dados",
+    "DATASERVICE": "Serviço/API de dados",
+    "VIEWER_SERVICE": "Serviço de visualização",
+    "VIEWER_PORTAL": "Portal de visualização",
+    "CATALOG": "Catálogo ou índice",
+    "METADATA_SERVICE": "Serviço de metadados",
+    "DOCUMENTATION_METADATA": "Metadados ou documentação",
+    "SOFTWARE_DOCUMENTATION": "Software, modelo ou notebook"
+  },
+  "access_states": {
+    "sim": "Sim",
+    "parcial": "Parcial",
+    "não": "Não",
+    "desconhecido": "Não confirmado",
+    "não se aplica": "Não se aplica"
+  },
+  "information_type_categories": {
+    "status": "candidate_vocabulary_requires_record_level_review",
+    "values": [
+      "Mapas e camadas geoespaciais",
+      "Imagens e observações remotas",
+      "Séries e medições",
+      "Indicadores e estatísticas",
+      "Inventários e registros",
+      "Alertas e detecções",
+      "Modelos e projeções",
+      "Catálogos e metadados",
+      "Relatórios e documentação",
+      "Painéis e consultas",
+      "Tabelas e dados tabulares",
+      "Software e modelos computacionais",
+      "Outros conteúdos identificados"
+    ],
+    "rule": "Cada classificação deve ser vinculada ao DR/DP correspondente e sustentada por metadado ou documentação. Não usar regex sobre rótulos como autoridade final."
+  },
+  "temporal_labels": {
+    "temporal_coverage": "Período coberto",
+    "temporal_resolution": "Resolução temporal",
+    "update_frequency": "Frequência de atualização",
+    "last_verified": "Verificado pela Vitrine em",
+    "provider_last_updated": "Última atualização informada pelo provedor"
+  },
+  "spatial_labels": {
+    "spatial_support": "Suporte espacial",
+    "spatial_resolution": "Resolução espacial",
+    "cartographic_scale": "Escala cartográfica",
+    "delivered_grid": "Grade de entrega",
+    "effective_sensor_support": "Suporte efetivo do sensor",
+    "analysis_grid": "Grade de análise"
+  },
+  "provenance_labels": {
+    "resolved_producer": "Produtor",
+    "resolved_maintainer": "Mantenedor",
+    "resolved_distributor": "Distribuidor",
+    "unresolved_statement": "Vínculo institucional informado; papel não individualizado"
+  },
+  "cautions": [
+    "A classificação A–E no nível do recurso não deve ser confundida com o papel funcional de uma DD.",
+    "Licença e atribuição devem ser apresentadas no nível mais específico confirmado.",
+    "A palavra 'global' na cobertura não substitui a descrição de disponibilidade territorial do produto.",
+    "O campo institucional_status atual mistura naturezas jurídicas, arranjos e tipos de organização; não é filtro controlado."
+  ]
+}
