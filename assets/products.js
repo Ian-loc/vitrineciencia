@@ -3,6 +3,7 @@ const $ = selector => document.querySelector(selector);
 const els = {
   q: $("#product-q"),
   theme: $("#product-theme"),
+  technology: $("#product-technology"),
   coverage: $("#product-coverage"),
   yearStart: $("#product-year-start"),
   yearEnd: $("#product-year-end"),
@@ -77,27 +78,11 @@ const COVERAGE_GROUPS = [
   ["mata atlantica", "Mata Atlântica"], ["caatinga", "Caatinga"], ["pantanal", "Pantanal"],
   ["pampa", "Pampa"], ["global", "Global"], ["variavel", "Variável conforme conjunto ou camada"]
 ];
-const TECHNICAL_FILTERS = ["area", "auth", "status", "origin", "brazil"];
-const ADDITIONAL_FILTERS = ["source", "format", "free", "yearStart", "yearEnd", "temporal", "support", "spatial", "license", ...TECHNICAL_FILTERS];
+const TECHNICAL_FILTERS = ["area", "auth", "status", "origin", "brazil", "technology"];
+const ADDITIONAL_FILTERS = ["source", "kind", "format", "free", "support", "license", ...TECHNICAL_FILTERS];
 
-const THEME_GROUPS = [
-  {key:"carbono", label:"Carbono", terms:["carbono","carbon","carbon stock","carbon cycle","emission","emissions","co2"]},
-  {key:"biomassa", label:"Biomassa", terms:["biomassa","biomass","agb","aboveground biomass"]},
-  {key:"solo", label:"Solos", terms:["solo","soil","soils","pedologia","pedology"]},
-  {key:"agua", label:"Água e hidrologia", terms:["água","agua","water","hydrology","hidrologia","river","rio","streamflow","vazão","vazao"]},
-  {key:"clima", label:"Clima e atmosfera", terms:["clima","climate","precipitation","precipitação","precipitacao","rainfall","chuva","temperature","temperatura","atmosphere","atmosfera"]},
-  {key:"uso_terra", label:"Uso e cobertura da terra", terms:["uso da terra","land use","land-use","cobertura do solo","land cover","lulc"]},
-  {key:"desmatamento", label:"Desmatamento e degradação", terms:["desmatamento","deforestation","forest loss","degradação","degradacao","degradation"]},
-  {key:"fogo", label:"Fogo e queimadas", terms:["fogo","fire","wildfire","burned area","área queimada","area queimada","hotspot"]},
-  {key:"biodiversidade", label:"Biodiversidade e espécies", terms:["biodiversidade","biodiversity","species","espécies","especies","occurrence","ocorrência","ocorrencia"]},
-  {key:"vegetacao", label:"Vegetação e florestas", terms:["vegetação","vegetacao","vegetation","forest","floresta","forestry","native vegetation","vegetação nativa"]},
-  {key:"restauracao", label:"Restauração e regeneração", terms:["restauração","restauracao","restoration","regeneração","regeneracao","regrowth","secondary vegetation"]},
-  {key:"agro", label:"Agricultura e pecuária", terms:["agriculture","agricultura","livestock","pecuária","pecuaria","pasture","pastagem","crop","cultura agrícola"]},
-  {key:"territorio", label:"Território e sociedade", terms:["population","população","populacao","demography","demografia","socioeconomic","socioeconom","território","territorio","governance","governança","governanca"]},
-  {key:"geociencias", label:"Geociências e relevo", terms:["geology","geologia","geomorphology","geomorfologia","topography","topografia","elevation","elevação","elevacao","terrain","relevo"]},
-  {key:"sensoriamento", label:"Sensoriamento e geoinformação", terms:["remote sensing","sensoriamento remoto","satellite","satélite","satelite","geospatial","geoespacial","earth observation"]},
-  {key:"saude", label:"Saúde", terms:["health","saúde","saude","epidemiology","epidemiologia"]}
-];
+const THEME_GROUPS = window.VitrineDiscoveryVocabulary?.phenomena || [];
+const TECHNOLOGY_GROUPS = window.VitrineDiscoveryVocabulary?.technologies || [];
 
 const BIOME_GROUPS = [
   {key:"amazonia", label:"Amazônia", terms:["amazonia","amazon","amazônia"]},
@@ -147,9 +132,25 @@ function productSearchBase(product) {
   ].join(" "));
 }
 
+function termMatches(text, term) {
+  const haystack = ` ${norm(text).replace(/[^a-z0-9]+/g, " ").trim()} `;
+  const needle = ` ${norm(term).replace(/[^a-z0-9]+/g, " ").trim()} `;
+  return needle.length > 2 && haystack.includes(needle);
+}
 function themeMatches(product, key) {
   const group = THEME_GROUPS.find(item => item.key === key);
-  return group ? group.terms.some(term => product._search.includes(norm(term))) : true;
+  return group ? group.terms.some(term => termMatches(product._search, term)) : true;
+}
+function productTechnologyText(product) {
+  return [
+    product.product_name, product.product_acronym, product.product_description, product.keywords,
+    product.spatial_support, product.spatial_resolution,
+    ...(product.distributions || []).flatMap(d => [d.distribution_name,d.format,d.access_protocol,d.access_tool,d.access_conditions])
+  ].join(" ");
+}
+function technologyMatches(product, key) {
+  const group = TECHNOLOGY_GROUPS.find(item => item.key === key);
+  return group ? group.terms.some(term => termMatches(product._technologySearch || productTechnologyText(product), term)) : true;
 }
 function biomeMatches(product, key) {
   const group = BIOME_GROUPS.find(item => item.key === key);
@@ -402,21 +403,22 @@ function productCard(product) {
     ? `<details class="product-limitation"><summary class="limitation-flag">Ver limitação</summary><p>${esc(product.limitations)}</p></details>` : "";
   return `<article class="card product-card" data-product-id="${esc(product.product_id)}" role="listitem" aria-labelledby="${cardId}" aria-describedby="${descriptionId}">
     <header class="product-card-head">
-      <p class="product-source">${product.source?.resource_id ? `<a href="registros/${esc(String(product.source.resource_id).toLowerCase())}/">${esc(product.source?.resource_name || "Fonte não informada")}</a>` : esc(product.source?.resource_name || "Fonte não informada")}</p>
-      <h3 id="${cardId}">${recordLink ? `<a href="${esc(recordLink)}">${title}</a>` : title}</h3>
+      <p class="product-source"><span>Fonte responsável:</span> ${product.source?.resource_id ? `<a href="registros/${esc(String(product.source.resource_id).toLowerCase())}/">${esc(product.source?.resource_name || "Fonte não informada")}</a>` : esc(product.source?.resource_name || "Fonte não informada")}</p>
+      <h3 id="${cardId}">${title}</h3>
+      ${recordLink ? `<p class="product-record-detail"><a href="${esc(recordLink)}">Ficha do produto e proveniência na Vitrine</a></p>` : ""}
       <p class="identity">${esc(product.product_family || KIND_LABELS[product.product_kind] || "Produto de dados")}</p>
     </header>
     <p class="description product-description" id="${descriptionId}">${esc(product.product_description)}</p>
     <div class="chips product-area-chips" aria-label="Áreas de pesquisa">${areaChips(product)}</div>
-    <dl class="triage-strip" aria-label="Cobertura, período, escala e acesso">
-      <div><dt>Onde?</dt><dd>${esc(product.geographic_coverage || "Não informado")}</dd></div>
-      <div><dt>Quando?</dt><dd>${esc(product.temporal_coverage || "Não informado")}</dd></div>
-      <div><dt>Escala?</dt><dd>${esc(displayScale(product))}</dd></div>
-      <div><dt>Acesso?</dt><dd>${esc(displayAccess(product))}</dd></div>
+    <dl class="triage-strip" aria-label="Cobertura, período, escala e formas de acesso do produto">
+      <div><dt>Cobertura</dt><dd>${esc(product.geographic_coverage || "Não informado")}</dd></div>
+      <div><dt>Período</dt><dd>${esc(product.temporal_coverage || "Não informado")}</dd></div>
+      <div><dt>Resolução</dt><dd>${esc(displayScale(product))}</dd></div>
+      <div><dt>Acesso</dt><dd>${esc(displayAccess(product))}</dd></div>
     </dl>
     <div class="product-card-bottom">${limitation}</div>
     <div class="card-actions compact-actions">
-      ${actionLink("Abrir", product.product_page_url, "action-primary")}
+      ${actionLink("Consultar página do produto", product.product_page_url, "action-primary")}
       <label class="compare-toggle compact-compare"><input type="checkbox" data-compare="${esc(product.product_id)}"${checked}><span>Comparar</span></label>
     </div>
   </article>`;
@@ -439,7 +441,9 @@ function sortedEntries(map, labeler = value => value) {
 
 function populateFilters() {
   const themeCounts = new Map(THEME_GROUPS.map(group => [group.key, all.filter(p => themeMatches(p, group.key)).length]));
-  populateSelect(els.theme, THEME_GROUPS.map(group => [group.key, group.label, themeCounts.get(group.key)]).filter(x => x[2] > 0), "Todos os temas");
+  populateSelect(els.theme, THEME_GROUPS.map(group => [group.key, group.label, themeCounts.get(group.key)]).filter(x => x[2] > 0), "Todos os fenômenos e processos");
+  const technologyCounts = new Map(TECHNOLOGY_GROUPS.map(group => [group.key, all.filter(p => technologyMatches(p, group.key)).length]));
+  populateSelect(els.technology, TECHNOLOGY_GROUPS.map(group => [group.key, group.label, technologyCounts.get(group.key)]).filter(x => x[2] > 0), "Qualquer tecnologia ou infraestrutura");
 
   const coverageEntries = COVERAGE_GROUPS.map(([value, label]) => [
     value, label, all.filter(product => norm(product.geographic_coverage).includes(value)).length
@@ -459,8 +463,15 @@ function populateFilters() {
   const licenseLabels = {aberta:"Licença aberta identificada",outros_termos:"Outros termos declarados",nao_informada:"Licença não informada"};
   populateSelect(els.license, sortedEntries(countBy(all.map(productLicenseCategory)), value => licenseLabels[value] || value), "Qualquer licença");
 
-  populateSelect(els.area, sortedEntries(countBy(all.flatMap(p => split(p.research_areas))), labelArea), "Todas as áreas de pesquisa");
-  populateSelect(els.source, sortedEntries(countBy(all.map(p => p.source?.resource_name))), "Todas as fontes");
+  populateSelect(els.area, sortedEntries(countBy(all.flatMap(p => split(p.research_areas))), labelArea), "Todas as áreas científicas");
+  const sourceOptions = new Map();
+  all.forEach(product => {
+    const id = product.resource_id || product.source?.resource_id;
+    if (!id) return;
+    const current = sourceOptions.get(id) || {label:product.source?.resource_name || id,count:0};
+    current.count += 1; sourceOptions.set(id,current);
+  });
+  populateSelect(els.source, [...sourceOptions.entries()].sort((a,b) => a[1].label.localeCompare(b[1].label,"pt-BR")).map(([id,item]) => [id,item.label,item.count]), "Todas as fontes responsáveis");
   populateSelect(els.kind, sortedEntries(countBy(all.map(p => p.product_kind)), value => KIND_LABELS[value] || value), "Todos os tipos de produto");
   populateSelect(els.auth, sortedEntries(countBy(all.flatMap(p => (p.distributions || []).map(d => d.authentication_required))), value => ENUM_LABELS[value] || value), "Qualquer autenticação");
   populateSelect(els.status, sortedEntries(countBy(all.map(p => p.product_status))), "Todos os estados");
@@ -475,12 +486,13 @@ function currentFilters() {
     support: els.support?.value || "", spatial: els.spatial?.value || "", access: els.access?.value || "",
     format: els.format?.value || "", free: els.free?.value || "", license: els.license?.value || "",
     area: els.area?.value || "", source: els.source?.value || "", kind: els.kind?.value || "",
-    auth: els.auth?.value || "", status: els.status?.value || "", origin: els.origin?.value || "", brazil: els.brazil?.value || ""
+    auth: els.auth?.value || "", status: els.status?.value || "", origin: els.origin?.value || "", brazil: els.brazil?.value || "", technology: els.technology?.value || ""
   };
 }
 function productMatches(product, f) {
   return interpretedQueryMatches(product, f.parsed) &&
     (!f.theme || themeMatches(product, f.theme)) &&
+    (!f.technology || technologyMatches(product, f.technology)) &&
     (!f.coverage || norm(product.geographic_coverage).includes(f.coverage)) &&
     coversRequestedPeriod(product, f.yearStart, f.yearEnd) &&
     (!f.temporal || temporalBucket(product) === f.temporal) &&
@@ -491,7 +503,7 @@ function productMatches(product, f) {
     (!f.free || downloadStatus(product) === f.free) &&
     (!f.license || productLicenseCategory(product) === f.license) &&
     (!f.area || split(product.research_areas).includes(f.area)) &&
-    (!f.source || product.source?.resource_name === f.source) &&
+    (!f.source || product.resource_id === f.source || product.source?.resource_id === f.source || product.source?.resource_name === f.source) &&
     (!f.kind || product.product_kind === f.kind) &&
     (!f.auth || (product.distributions || []).some(d => d.authentication_required === f.auth)) &&
     (!f.status || product.product_status === f.status) &&
@@ -551,15 +563,16 @@ function renderActiveFilters(f) {
   const items = [];
   if (f.parsed.raw) items.push({key:"q",label:`Busca: ${els.q.value.trim()}`});
   [
-    activeItem("theme","Tema",f.theme,els.theme),
-    activeItem("coverage","Território",f.coverage,els.coverage),
+    activeItem("theme","Fenômeno ou processo",f.theme,els.theme),
+    activeItem("technology","Tecnologia/infraestrutura",f.technology,els.technology),
+    activeItem("coverage","Cobertura do produto",f.coverage,els.coverage),
     f.yearStart ? {key:"yearStart",label:`De: ${f.yearStart}`} : null,
     f.yearEnd ? {key:"yearEnd",label:`Até: ${f.yearEnd}`} : null,
-    activeItem("temporal","Resolução temporal",f.temporal,els.temporal), activeItem("support","Suporte",f.support,els.support),
-    activeItem("spatial","Resolução",f.spatial,els.spatial), activeItem("access","Acesso",f.access,els.access),
-    activeItem("format","Formato ou exportação",f.format,els.format), activeItem("free","Download gratuito de dados",f.free,els.free), activeItem("license","Licença",f.license,els.license),
-    activeItem("area","Área",f.area,els.area), activeItem("source","Fonte",f.source,els.source), activeItem("kind","Tipo",f.kind,els.kind),
-    activeItem("auth","Autenticação",f.auth,els.auth), activeItem("status","Estado",f.status,els.status), activeItem("origin","Origem",f.origin,els.origin), activeItem("brazil","Brasil",f.brazil,els.brazil)
+    activeItem("temporal","Resolução temporal",f.temporal,els.temporal), activeItem("support","Suporte espacial",f.support,els.support),
+    activeItem("spatial","Resolução espacial",f.spatial,els.spatial), activeItem("access","Forma de acesso",f.access,els.access),
+    activeItem("format","Formato de distribuição",f.format,els.format), activeItem("free","Download deste produto",f.free,els.free), activeItem("license","Licença",f.license,els.license),
+    activeItem("area","Área científica",f.area,els.area), activeItem("source","Fonte responsável",f.source,els.source), activeItem("kind","Tipo de produto",f.kind,els.kind),
+    activeItem("auth","Autenticação",f.auth,els.auth), activeItem("status","Estado",f.status,els.status), activeItem("origin","Natureza do produto",f.origin,els.origin), activeItem("brazil","Disponibilidade deste produto no Brasil",f.brazil,els.brazil)
   ].filter(Boolean).forEach(item => items.push(item));
   const advancedActive = items.filter(item => ADDITIONAL_FILTERS.includes(item.key)).length;
   els.advancedCount.textContent = advancedActive ? `(${advancedActive} ${advancedActive === 1 ? "ativo" : "ativos"})` : "";
@@ -568,7 +581,7 @@ function renderActiveFilters(f) {
   els.activeFilters.innerHTML = items.length ? `<span>Filtros ativos:</span>${items.map(item => `<button type="button" data-remove="${item.key}">${esc(item.label)} <b aria-hidden="true">×</b></button>`).join("")}` : "";
   els.activeFilters.querySelectorAll("[data-remove]").forEach(button => button.addEventListener("click", () => {
     const key = button.dataset.remove;
-    const target = {q:els.q, theme:els.theme, coverage:els.coverage, yearStart:els.yearStart, yearEnd:els.yearEnd, temporal:els.temporal, support:els.support, spatial:els.spatial, access:els.access, format:els.format, free:els.free, license:els.license, area:els.area, source:els.source, kind:els.kind, auth:els.auth, status:els.status, origin:els.origin, brazil:els.brazil}[key];
+    const target = {q:els.q, theme:els.theme, technology:els.technology, coverage:els.coverage, yearStart:els.yearStart, yearEnd:els.yearEnd, temporal:els.temporal, support:els.support, spatial:els.spatial, access:els.access, format:els.format, free:els.free, license:els.license, area:els.area, source:els.source, kind:els.kind, auth:els.auth, status:els.status, origin:els.origin, brazil:els.brazil}[key];
     if (target) {
       if (ADDITIONAL_FILTERS.includes(key)) els.advancedFilters.open = true;
       if (TECHNICAL_FILTERS.includes(key)) els.technicalFilters.open = true;
@@ -580,7 +593,7 @@ function renderActiveFilters(f) {
 }
 
 function writeUrl() {
-  const values = {q:els.q.value.trim(),theme:els.theme.value,coverage:els.coverage.value.trim(),from:els.yearStart.value,to:els.yearEnd.value,temporal:els.temporal.value,support:els.support.value,spatial:els.spatial.value,access:els.access.value,format:els.format.value,free:els.free.value,license:els.license.value,area:els.area.value,source:els.source.value,kind:els.kind.value,auth:els.auth.value,status:els.status.value,origin:els.origin.value,brazil:els.brazil.value,sort:els.sort.value === "relevance" ? "" : els.sort.value};
+  const values = {q:els.q.value.trim(),theme:els.theme.value,technology:els.technology.value,coverage:els.coverage.value.trim(),from:els.yearStart.value,to:els.yearEnd.value,temporal:els.temporal.value,support:els.support.value,spatial:els.spatial.value,access:els.access.value,format:els.format.value,free:els.free.value,license:els.license.value,area:els.area.value,source:els.source.value,kind:els.kind.value,auth:els.auth.value,status:els.status.value,origin:els.origin.value,brazil:els.brazil.value,sort:els.sort.value === "relevance" ? "" : els.sort.value};
   const params = new URLSearchParams();
   Object.entries(values).forEach(([key,value]) => { if (value) params.set(key,value); });
   history.replaceState(null,"",`${location.pathname}${params.toString() ? `?${params}` : ""}${location.hash}`);
@@ -599,11 +612,15 @@ function readUrl() {
     const product = all.find(item => norm(item.geographic_coverage) === norm(coverage));
     if (product) els.coverage.add(new Option(product.geographic_coverage, coverage));
   }
-  setFromParam(els.q,p.get("q")); setFromParam(els.theme,p.get("theme")); setFromParam(els.coverage,coverage);
+  setFromParam(els.q,p.get("q")); setFromParam(els.theme,p.get("theme")); setFromParam(els.technology,p.get("technology")); setFromParam(els.coverage,coverage);
   setFromParam(els.yearStart,p.get("from")); setFromParam(els.yearEnd,p.get("to")); setFromParam(els.temporal,p.get("temporal"));
   setFromParam(els.support,p.get("support")); setFromParam(els.spatial,p.get("spatial")); setFromParam(els.access,p.get("access"));
   setFromParam(els.format,p.get("format")); setFromParam(els.free,p.get("free")); setFromParam(els.license,p.get("license"));
-  setFromParam(els.area,p.get("area")); setFromParam(els.source,p.get("source")); setFromParam(els.kind,p.get("kind"));
+  setFromParam(els.area,p.get("area"));
+  const sourceParam = p.get("source");
+  const sourceMatch = all.find(item => item.resource_id === sourceParam || norm(item.source?.resource_name) === norm(sourceParam || ""));
+  setFromParam(els.source,sourceMatch?.resource_id || sourceParam);
+  setFromParam(els.kind,p.get("kind"));
   setFromParam(els.auth,p.get("auth")); setFromParam(els.status,p.get("status")); setFromParam(els.origin,p.get("origin")); setFromParam(els.brazil,p.get("brazil")); setFromParam(els.sort,p.get("sort"));
   els.advancedFilters.open = ADDITIONAL_FILTERS.some(key => els[key].value);
   els.technicalFilters.open = TECHNICAL_FILTERS.some(key => els[key].value);
@@ -690,7 +707,7 @@ function closeComparison(reset=true) {
 }
 
 function bind() {
-  const controls = [els.q,els.theme,els.coverage,els.yearStart,els.yearEnd,els.temporal,els.support,els.spatial,els.access,els.format,els.free,els.license,els.area,els.source,els.kind,els.auth,els.status,els.origin,els.brazil,els.sort].filter(Boolean);
+  const controls = [els.q,els.theme,els.technology,els.coverage,els.yearStart,els.yearEnd,els.temporal,els.support,els.spatial,els.access,els.format,els.free,els.license,els.area,els.source,els.kind,els.auth,els.status,els.origin,els.brazil,els.sort].filter(Boolean);
   controls.forEach(element => element.addEventListener(element === els.q || element === els.coverage || element === els.yearStart || element === els.yearEnd ? "input" : "change", () => filter()));
   els.searchForm.addEventListener("submit", event => { event.preventDefault(); filter(); goToCatalog(); });
   els.showMore.addEventListener("click", () => { visibleCount = Math.min(filtered.length,visibleCount + PAGE_SIZE); render(); });
@@ -713,15 +730,18 @@ function bind() {
 
 async function init() {
   try {
-    const [response, rolesResponse] = await Promise.all([
+    const [response, rolesResponse, resourcesResponse] = await Promise.all([
       fetch("data/data_products.json"),
-      fetch("data/product_distribution_roles.json")
+      fetch("data/product_distribution_roles.json"),
+      fetch("data/data_resources.json")
     ]);
-    if (!response.ok || !rolesResponse.ok) throw new Error("Não foi possível carregar os dados e suas formas de acesso.");
+    if (!response.ok || !rolesResponse.ok || !resourcesResponse.ok) throw new Error("Não foi possível carregar os produtos, as fontes e suas formas de acesso.");
     all = await response.json();
+    const resources = await resourcesResponse.json();
     distributionRoles = (await rolesResponse.json()).routes;
     all.forEach(product => {
       product._search = productSearchBase(product);
+      product._technologySearch = productTechnologyText(product);
       product._temporalRange = temporalRange(product);
     });
     populateFilters();
@@ -729,7 +749,7 @@ async function init() {
     bind();
     const sources = new Set(all.map(product => product.resource_id)).size;
     if (all.length) {
-      els.scope.textContent = `${all.length} ${all.length === 1 ? "item" : "itens"} de ${sources} ${sources === 1 ? "fonte" : "fontes"}.`;
+      els.scope.textContent = `${all.length} produtos descritos individualmente, vinculados a ${sources} das ${resources.length} fontes do catálogo. A ausência de ficha individual não significa ausência de dados na fonte; consulte Explorar fontes científicas para conhecer o catálogo completo de fontes.`;
     }
     filter(false);
   } catch (error) {
