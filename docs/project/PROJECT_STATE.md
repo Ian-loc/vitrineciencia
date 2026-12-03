@@ -1,8 +1,18 @@
 # Estado canônico — Vitrine Ciência
 
-**Data de referência:** 16 de novembro de 2026
+**Data de referência:** 3 de dezembro de 2026
 
 **Fuso:** `America/Sao_Paulo`
+
+## Atualização de 03/12/2026 — reestruturação e novo site
+
+- A reorganização física do repositório foi integrada à main pelo PR #291, commit e79f107ddf7e1818b02337b8ddc720bbd64ee164.
+- A documentação foi classificada por função; protótipos e materiais do Simbiotrama foram arquivados. CSVs canônicos, IDs do catálogo e conteúdo público não foram alterados.
+- A arquitetura técnica e informacional do novo site está documentada em docs/architecture/SITE_ARCHITECTURE.md e em revisão na branch docs/site-architecture-2026-12-03.
+- O runtime público permanece o catálogo estático existente (58 registros, 17 produtos e 30 distribuições). Nenhuma página nova de investigação foi publicada ainda.
+- PR #289 permanece em rascunho como material potencialmente reaproveitável; PR #290 foi encerrado por substituição de abordagem.
+- Foi criada execução recorrente horária para concluir a implementação, validação e publicação do novo site.
+
 
 ## 1. Autoridade e estado material
 
