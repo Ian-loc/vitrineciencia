@@ -63,7 +63,7 @@ const KIND_LABELS = {
   federated_catalog: "Catálogo federado", indicator_family: "Família de indicadores",
   map_layer_collection: "Coleção de camadas cartográficas", software_output: "Saída de software"
 };
-const ORIGIN_LABELS = {
+const NATURE_LABELS = {
   primário: "Primário", derivado: "Derivado", agregador: "Agregador",
   serviço: "Serviço", misto: "Misto", desconhecido: "Desconhecido"
 };
@@ -72,6 +72,7 @@ const ACCESS_LABELS = {
   gee:"Google Earth Engine", banco:"Banco de dados", pagina:"Página de dados",
   web:"Catálogo ou visualização na web", outro:"Outra forma de acesso"
 };
+const ENUMERATION_LABELS = { complete:"Portfólio relevante enumerado", family_level:"Detalhamento por família", external_index:"Índice externo", representative_sample:"Amostra representativa (incompleta)" };
 const COVERAGE_GROUPS = [
   ["brasil", "Brasil"], ["amazonia", "Amazônia"], ["cerrado", "Cerrado"],
   ["mata atlantica", "Mata Atlântica"], ["caatinga", "Caatinga"], ["pantanal", "Pantanal"],
@@ -135,7 +136,7 @@ function aggregateEnum(values) {
 function productSearchBase(product) {
   return norm([
     product.product_name, product.product_acronym, product.product_family, product.product_kind,
-    product.product_description, product.research_areas, product.keywords, product.geographic_coverage,
+    product.product_description, product.research_areas, product.keywords, product.geographic_coverage, product.enumeration_scope,
     product.spatial_support, product.spatial_resolution, product.temporal_coverage, product.temporal_resolution,
     product.update_frequency, product.product_status, product.version_or_collection, product.primary_or_derived,
     product.limitations, product.source?.resource_name, product.source?.acronym, product.source?.official_identity,
@@ -244,6 +245,11 @@ function productFormatCategories(product) {
   if (/xlsx|xls|excel/.test(text)) out.push("excel");
   if (/raster/.test(text)) out.push("raster");
   if (/vector|vetor/.test(text)) out.push("vetor");
+  if (/servi[cç]o ogc|\\bogc\\b|\\bwms\\b|\\bwfs\\b|\\bwcs\\b/.test(text)) out.push("servico");
+  if (/mapa interativo|visualiza[cç][aã]o web|visualizador|explorador visual/.test(text)) out.push("visualizacao");
+  if (/metadados web|\\bhtml\\b|ckan|cat[aá]logo web/.test(text)) out.push("metadados");
+  if (/c[oó]digo.?fonte|notebook|tensorflow|modelo/.test(text)) out.push("codigo");
+  if (/imagecollection|cole[cç][aã]o de imagens|cole[cç][aã]o raster/.test(text)) out.push("colecao");
   return unique(out.length ? out : ["outro"]);
 }
 
@@ -393,6 +399,8 @@ function productCard(product) {
   const checked = selected.has(product.product_id) ? " checked" : "";
   const recordLink = window.VitrineProductRecordLink(product);
   const title = esc(product.product_name);
+  const enumerationLabel = ENUMERATION_LABELS[product.enumeration_scope] || "Escopo não informado";
+  const natureLabel = NATURE_LABELS[product.primary_or_derived] || "Natureza não informada";
   const limitation = product.limitations && !/desconhe|nao inform|não inform/i.test(product.limitations)
     ? `<details class="product-limitation"><summary class="limitation-flag">Ver limitação</summary><p>${esc(product.limitations)}</p></details>` : "";
   return `<article class="card product-card" data-product-id="${esc(product.product_id)}" role="listitem" aria-labelledby="${cardId}" aria-describedby="${descriptionId}">
@@ -400,6 +408,7 @@ function productCard(product) {
       <p class="product-source">${product.source?.resource_id ? `<a href="registros/${esc(String(product.source.resource_id).toLowerCase())}/">${esc(product.source?.resource_name || "Fonte não informada")}</a>` : esc(product.source?.resource_name || "Fonte não informada")}</p>
       <h3 id="${cardId}">${recordLink ? `<a href="${esc(recordLink)}">${title}</a>` : title}</h3>
       <p class="identity">${esc(product.product_family || KIND_LABELS[product.product_kind] || "Produto de dados")}</p>
+      <div class="product-meta-tags" aria-label="Natureza do produto e escopo do catálogo"><span>Natureza: ${esc(natureLabel)}</span><span>Escopo: ${esc(enumerationLabel)}</span></div>
     </header>
     <p class="description product-description" id="${descriptionId}">${esc(product.product_description)}</p>
     <div class="chips product-area-chips" aria-label="Áreas de pesquisa">${areaChips(product)}</div>
@@ -450,8 +459,8 @@ function populateFilters() {
   const spatialLabels = {ate10m:"≤ 10 m", "10a30m":"> 10–30 m", "30a100m":"> 30–100 m", "100m1km":"> 100 m–1 km", "1a10km":"> 1–10 km", mais10km:"> 10 km", administrativa:"Administrativa / agregada", variavel:"Variável", outra:"Outra", desconhecida:"Não informada"};
   populateSelect(els.spatial, sortedEntries(countBy(all.map(spatialBucket)), value => spatialLabels[value] || value), "Qualquer resolução espacial");
   populateSelect(els.access, sortedEntries(countBy(all.flatMap(productAccessCategories)), value => ACCESS_LABELS[value]), "Qualquer forma de acesso");
-  const formatLabels = {geotiff:"GeoTIFF/TIFF",csv:"CSV",shapefile:"Shapefile",geojson:"GeoJSON",netcdf:"NetCDF",parquet:"Parquet",json:"JSON",kml:"KML/KMZ",excel:"Excel",raster:"Raster",vetor:"Vetor",outro:"Outro / não padronizado"};
-  populateSelect(els.format, sortedEntries(countBy(all.flatMap(productFormatCategories)), value => formatLabels[value] || value), "Qualquer formato");
+  const formatLabels = {geotiff:"GeoTIFF/TIFF",csv:"CSV",shapefile:"Shapefile",geojson:"GeoJSON",netcdf:"NetCDF",parquet:"Parquet",json:"JSON",kml:"KML/KMZ",excel:"Excel",raster:"Raster",vetor:"Vetor",outro:"Outra representação",servico:"Serviço geoespacial",visualizacao:"Visualização web",metadados:"Metadados ou catálogo",codigo:"Código, modelo ou notebook",colecao:"Coleção de dados geoespaciais"};
+  populateSelect(els.format, sortedEntries(countBy(all.flatMap(productFormatCategories)), value => formatLabels[value] || value), "Qualquer representação");
   populateSelect(els.free, sortedEntries(countBy(all.map(downloadStatus)), value => value === "não se aplica" ? "Sem download de dados listado" : ENUM_LABELS[value] || value), "Qualquer condição");
   const licenseLabels = {aberta:"Licença aberta identificada",outros_termos:"Outros termos declarados",nao_informada:"Licença não informada"};
   populateSelect(els.license, sortedEntries(countBy(all.map(productLicenseCategory)), value => licenseLabels[value] || value), "Qualquer licença");
@@ -461,7 +470,7 @@ function populateFilters() {
   populateSelect(els.kind, sortedEntries(countBy(all.map(p => p.product_kind)), value => KIND_LABELS[value] || value), "Todos os tipos de produto");
   populateSelect(els.auth, sortedEntries(countBy(all.flatMap(p => (p.distributions || []).map(d => d.authentication_required))), value => ENUM_LABELS[value] || value), "Qualquer autenticação");
   populateSelect(els.status, sortedEntries(countBy(all.map(p => p.product_status))), "Todos os estados");
-  populateSelect(els.origin, sortedEntries(countBy(all.map(p => p.primary_or_derived)), value => ORIGIN_LABELS[value] || value), "Qualquer origem");
+  populateSelect(els.origin, sortedEntries(countBy(all.map(p => p.primary_or_derived)), value => NATURE_LABELS[value] || value), "Qualquer natureza");
   populateSelect(els.brazil, sortedEntries(countBy(all.map(p => p.covers_brazil)), value => ENUM_LABELS[value] || value), "Qualquer disponibilidade no Brasil");
 }
 
@@ -554,9 +563,9 @@ function renderActiveFilters(f) {
     f.yearEnd ? {key:"yearEnd",label:`Até: ${f.yearEnd}`} : null,
     activeItem("temporal","Resolução temporal",f.temporal,els.temporal), activeItem("support","Suporte espacial",f.support,els.support),
     activeItem("spatial","Resolução espacial",f.spatial,els.spatial), activeItem("access","Acesso",f.access,els.access),
-    activeItem("format","Formato ou exportação",f.format,els.format), activeItem("free","Download gratuito de dados",f.free,els.free), activeItem("license","Licença",f.license,els.license),
+    activeItem("format","Formato ou representação",f.format,els.format), activeItem("free","Download gratuito de dados",f.free,els.free), activeItem("license","Licença",f.license,els.license),
     activeItem("area","Área",f.area,els.area), activeItem("source","Fonte",f.source,els.source), activeItem("kind","Tipo",f.kind,els.kind),
-    activeItem("auth","Autenticação",f.auth,els.auth), activeItem("status","Estado",f.status,els.status), activeItem("origin","Origem",f.origin,els.origin), activeItem("brazil","Brasil",f.brazil,els.brazil)
+    activeItem("auth","Autenticação",f.auth,els.auth), activeItem("status","Estado",f.status,els.status), activeItem("origin","Natureza do produto",f.origin,els.origin), activeItem("brazil","Brasil",f.brazil,els.brazil)
   ].filter(Boolean).forEach(item => items.push(item));
   const advancedActive = items.filter(item => ADDITIONAL_FILTERS.includes(item.key)).length;
   els.advancedCount.textContent = advancedActive ? `(${advancedActive} ${advancedActive === 1 ? "ativo" : "ativos"})` : "";
@@ -632,6 +641,8 @@ function renderCompareBar() {
 }
 function comparisonValue(product,key) {
   const values = {
+    enumeration:ENUMERATION_LABELS[product.enumeration_scope] || "Não informado",
+    nature:NATURE_LABELS[product.primary_or_derived] || "Não informado",
     where:product.geographic_coverage,
     when:product.temporal_coverage,
     support:product.spatial_support,
@@ -653,9 +664,9 @@ function renderComparison() {
   const products = [...selected].map(id => all.find(product => product.product_id === id)).filter(Boolean);
   if (products.length < 2) return false;
   const rows = [
-    ["Cobertura geográfica","where"],["Período coberto","when"],["Suporte espacial","support"],["Resolução espacial","spatial"],["Resolução temporal","temporal"],
-    ["Frequência de atualização","update"],["Acesso","access"],["Formatos","formats"],["Fonte associada","source"],
-    ["Versão/coleção declarada","version"],["Licença(s)","license"],["Documentação metodológica","methodology"],
+    ["Escopo do catálogo","enumeration"],["Natureza do produto","nature"],["Cobertura geográfica","where"],["Período coberto","when"],["Suporte espacial","support"],["Resolução espacial","spatial"],["Resolução temporal","temporal"],
+    ["Frequência de atualização","update"],["Acesso","access"],["Formatos e representações","formats"],["Fonte associada","source"],
+    ["Versão/coleção declarada","version"],["Licença/termos de uso","license"],["Documentação metodológica","methodology"],
     ["Limitações","limitations"],["Verificação da Vitrine em","verified"]
   ];
   const body = rows.map(([label,key]) => {
