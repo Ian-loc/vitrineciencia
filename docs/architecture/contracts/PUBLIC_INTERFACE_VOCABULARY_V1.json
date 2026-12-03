@@ -28,21 +28,19 @@
     }
   },
   "product_kind": {
-    "dataset_series": "Série de conjuntos de dados",
     "dataset": "Conjunto de dados",
+    "dataset_series": "Série de conjuntos de dados",
     "data_service": "Serviço de dados",
-    "catalog": "Catálogo de dados",
+    "catalog": "Catálogo",
     "federated_catalog": "Catálogo federado",
     "indicator_family": "Família de indicadores",
-    "map_layer_collection": "Coleção de camadas",
-    "software_output": "Resultado de software"
+    "map_layer_collection": "Coleção de camadas cartográficas",
+    "software_output": "Saída de software"
   },
   "product_status": {
     "ativo": "Ativo",
     "experimental": "Experimental",
-    "descontinuado": "Descontinuado",
-    "arquivado": "Arquivado",
-    "desconhecido": "Status não confirmado"
+    "_note": "Estes são os valores observados no catálogo vivo. Outros estados exigem inclusão explícita no schema e validação antes de serem usados."
   },
   "enumeration_scope": {
     "status": "definitions_provisional",
@@ -59,10 +57,10 @@
   "primary_or_derived": {
     "primário": "Dado primário",
     "derivado": "Dado derivado",
-    "agregador": "Agregador de dados",
-    "serviço": "Serviço de dados",
-    "misto": "Conteúdo misto",
-    "desconhecido": "Natureza não confirmada"
+    "agregador": "Agregador",
+    "serviço": "Serviço",
+    "misto": "Misto",
+    "desconhecido": "Não confirmado"
   },
   "research_areas": [
     "Ecologia, Biodiversidade e Meio Ambiente",
@@ -120,11 +118,12 @@
     "distribution": "Forma de distribuição"
   },
   "resource_access_assessment": {
-    "A": "Dados disponíveis por acesso direto",
-    "B": "Página específica de dados com obtenção documentada",
-    "C": "Serviço de dados ou API",
-    "D": "Visualizador, consulta ou documentação; não equivale a download confirmado",
-    "E": "Acesso não confirmado, restrito ou não aplicável"
+    "A": "Dados disponíveis diretamente",
+    "B": "Página específica para obtenção de dados",
+    "C": "Serviço de dados como acesso principal",
+    "D": "Visualização ou página de consulta",
+    "E": "Acesso ainda não confirmado",
+    "scope": "Somente a rota principal do recurso DR. A condição status=not_applicable deve ser apresentada como 'Não se aplica', não como falha ou link quebrado."
   },
   "distribution_function": {
     "DISTRIBUTION": "Arquivo ou pacote de dados",
@@ -168,7 +167,8 @@
     "temporal_resolution": "Resolução temporal",
     "update_frequency": "Frequência de atualização",
     "last_verified": "Verificado pela Vitrine em",
-    "provider_last_updated": "Última atualização informada pelo provedor"
+    "provider_last_updated": "Última atualização informada pelo provedor",
+    "_provider_last_updated_status": "not_present_as_a_separate_field_in_current_catalog"
   },
   "spatial_labels": {
     "spatial_support": "Suporte espacial",
