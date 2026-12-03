@@ -13,7 +13,7 @@ Este diretório reúne a documentação mantida do projeto. O índice separa est
 | policies/ | Políticas vigentes |
 | decisions/ | Decisões técnicas e científicas registradas |
 | milestones/ | Marcos concluídos, critérios de execução e estado |
-| audits/ | Auditorias, evidências e relatórios datados; começar por CATALOG_STANDARDIZATION_AUDIT_2026-12-03.md |
+| audits/ | Auditorias, evidências e relatórios datados; começar por CATALOG_STANDARDIZATION_AUDIT_2026-12-03.md e ACCESS_DOCUMENTATION_CANDIDATES_2026-12-03.md |
 | roadmap/ | Roadmaps e trilhas de implementação; plano ativo: CATALOG_STANDARDIZATION_AND_SCIENTIFIC_EXPERIENCE_PLAN_2026-12-03.md |
 | legacy/ | Documentos e modelos substituídos, preservados para rastreabilidade |
 | releases/ | Notas e registros de versões publicadas |
