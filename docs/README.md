@@ -7,14 +7,14 @@ Este diretório reúne a documentação mantida do projeto. O índice separa est
 | Área | Conteúdo |
 |---|---|
 | project/ | Estado canônico, direção científica e estado do workflow |
-| architecture/ | Arquitetura do repositório, novo site, dados e contratos; começar por SITE_ARCHITECTURE.md |
-| governance/ | Fronteira institucional, responsabilidades, modelo operacional e padrão editorial das investigações |
+| architecture/ | Arquitetura do repositório, novo site, dados e contratos; começar por SITE_ARCHITECTURE.md e PUBLIC_CATALOG_PRESENTATION_CONTRACT_V1.md |
+| governance/ | Fronteira institucional, responsabilidades, modelo operacional, padrão editorial e vocabulário público |
 | operations/ | Procedimentos de desenvolvimento, QA, auditoria e publicação |
 | policies/ | Políticas vigentes |
 | decisions/ | Decisões técnicas e científicas registradas |
 | milestones/ | Marcos concluídos, critérios de execução e estado |
-| audits/ | Auditorias, evidências e relatórios datados |
-| roadmap/ | Roadmaps e trilhas de implementação |
+| audits/ | Auditorias, evidências e relatórios datados; começar por CATALOG_STANDARDIZATION_AUDIT_2026-12-03.md |
+| roadmap/ | Roadmaps e trilhas de implementação; plano ativo: CATALOG_STANDARDIZATION_AND_SCIENTIFIC_EXPERIENCE_PLAN_2026-12-03.md |
 | legacy/ | Documentos e modelos substituídos, preservados para rastreabilidade |
 | releases/ | Notas e registros de versões publicadas |
 | drive/ | Índices e contratos de espelhamento documental |
