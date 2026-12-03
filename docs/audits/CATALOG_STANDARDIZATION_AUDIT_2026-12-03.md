@@ -178,3 +178,8 @@ A leitura das 18 DP e 33 DD encontrou ambiguidades de granularidade que precisam
 O card e o comparador passaram a expor natureza e escopo do catálogo. O filtro de formato foi renomeado para “Formato ou representação”; a comparação distingue escopo, natureza, cobertura geográfica, período, suporte e resoluções.
 
 **Limite:** estes achados não autorizam alterar o CSV, schema ou read model. Primeiro é necessário definir o contrato semântico e confirmar a evidência de cada valor; a revisão das 33 distribuições continua aberta.
+## 10. Reprodutibilidade da matriz
+
+A matriz contém 110 linhas e 52 colunas. A validação manual de relações encontrou 0 divergências em identificadores, pais, versões e rotas. Para impedir dessincronização futura, foi criado `scripts/validate_catalog_audit_matrix.py` e integrado ao workflow `pages.yml`.
+
+O validador confere contagens DR/DP/DD, unicidade dos IDs, integridade dos vínculos DR→DP→DD, IDs de versão, rotas de recurso/oferta, correspondência DD↔rota, uma rota principal por DR e datas de verificação. A etapa do workflow que executa esse validador concluiu com sucesso no PR #305; a validação global e o QA visual continuam em execução.
