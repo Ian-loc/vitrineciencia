@@ -278,3 +278,7 @@ com proveniência, evidência e curadoria transversais.
 Integration Registry e conectores continuam posteriores à estabilização da interface e das rotas canônicas.
 
 Plano: `docs/architecture/web/WEB_API_EVOLUTION_PLAN.md`.
+
+
+### Navegação direta e identidade editorial (03/12/2026)
+A inicial e o índice de investigações passam a oferecer acesso direto aos três capítulos; o hub permanece acessível, mas não é uma etapa obrigatória. O percurso contextual fica antes da introdução e cada capítulo oferece atalhos por âncora. No caso de Lavras, os mapas precedem a ficha detalhada da execução, sem retirar metadados ou alterar URLs. O tema editorial existente (azul-petróleo, terracota, fundos claros) é consolidado nos componentes; as legendas científicas permanecem intactas. O QA verifica atalhos, destinos internos e regressão das páginas.

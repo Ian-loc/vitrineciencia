@@ -242,3 +242,7 @@ Esta ordem descreve exclusivamente a evolução futura da via API/federação; n
 - direção científica: `docs/project/PROJECT_SCIENTIFIC_DIRECTION.md`;
 - seleção: `docs/policies/SELECTION_AND_COVERAGE_POLICY.md`;
 - checkpoint atual: `docs/milestones/checkpoints/CHECKPOINT_PUBLIC_58_2026-10-09.md`.
+
+
+### Navegação direta e identidade editorial (03/12/2026)
+A inicial e o índice de investigações passam a oferecer acesso direto aos três capítulos; o hub permanece acessível, mas não é uma etapa obrigatória. O percurso contextual fica antes da introdução e cada capítulo oferece atalhos por âncora. No caso de Lavras, os mapas precedem a ficha detalhada da execução, sem retirar metadados ou alterar URLs. O tema editorial existente (azul-petróleo, terracota, fundos claros) é consolidado nos componentes; as legendas científicas permanecem intactas. O QA verifica atalhos, destinos internos e regressão das páginas.

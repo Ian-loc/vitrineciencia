@@ -190,6 +190,18 @@ jobs:
                   else { await toggle.click(); if (await page.locator('#site-nav-links a:visible').count() < 5) { console.error(`Navegação responsiva incompleta em ${mode}/${name}`); failed=true; } await toggle.click(); }
                 }
 
+                if (['home','investigations-index'].includes(name)) {
+                  const direct = page.locator('.editorial-direct-links a');
+                  if (await direct.count() !== 3) { console.error('Acesso direto aos três capítulos ausente'); failed=true; }
+                  for (const chapter of ['fenomeno/','dados-orbitais/','caso-lavras/']) {
+                    if (await direct.evaluateAll((links, suffix) => links.filter(a => a.getAttribute('href').endsWith(suffix)).length, chapter) !== 1) { console.error('Atalho de capítulo inválido: '+chapter); failed=true; }
+                  }
+                  if (!await direct.first().isVisible()) { console.error('Atalhos de capítulos invisíveis'); failed=true; }
+                }
+                if (['phenomenon','satellite-data','case-lavras'].includes(name)) {
+                  const anchors = page.locator('.editorial-section-nav a');
+                  if (await anchors.count() < 4 || !await anchors.evaluateAll(links => links.every(a => document.getElementById(a.hash.slice(1))))) { console.error('Índice de seção ausente ou com destino inválido'); failed=true; }
+                }
                 if (name === 'home') {
                   await page.waitForFunction(() => document.querySelector('#home-products')?.textContent.trim() === '18' && document.querySelector('#home-sources')?.textContent.trim() === '59');
                   if (await page.locator('#home-all-sources').innerText() !== '59' || await page.locator('#home-access').innerText() !== '43' || await page.locator('#home-free').innerText() !== '9') { console.error('Contagens da inicial divergentes do catálogo completo'); failed=true; }

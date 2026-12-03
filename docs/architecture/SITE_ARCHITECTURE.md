@@ -381,3 +381,7 @@ A reorganização do repositório foi integrada à main pelo PR #291, commit e79
 A fundação da interface e o primeiro percurso editorial foram publicados pelo PR #296, commit `7abcc5a582118bc31f55952f2718b6570008bd61`: navegação global, índice de investigações e hub de Lavras. O hub apresenta o escopo, os produtos confirmados, os limites de interpretação e o acesso aos capítulos.
 
 O PR #299 publicou os capítulos sobre o fenômeno, os dados orbitais e o estudo de caso. Os PRs #300 e #301 incorporaram os mapas municipais Landsat e MapBiomas ao Caso Lavras. O trabalho editorial segue com a revisão dos ativos radiais e os testes de aceite. O PR #289 foi encerrado sem merge; sua branch permanece apenas como material para reaproveitamento seletivo e não é a arquitetura de referência.
+
+
+### Navegação direta e identidade editorial (03/12/2026)
+A inicial e o índice de investigações passam a oferecer acesso direto aos três capítulos; o hub permanece acessível, mas não é uma etapa obrigatória. O percurso contextual fica antes da introdução e cada capítulo oferece atalhos por âncora. No caso de Lavras, os mapas precedem a ficha detalhada da execução, sem retirar metadados ou alterar URLs. O tema editorial existente (azul-petróleo, terracota, fundos claros) é consolidado nos componentes; as legendas científicas permanecem intactas. O QA verifica atalhos, destinos internos e regressão das páginas.
