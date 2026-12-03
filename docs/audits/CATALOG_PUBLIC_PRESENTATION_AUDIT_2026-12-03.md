@@ -135,11 +135,13 @@ Preenchimento formal não equivale a confirmação factual. Valores como “vari
 
 ### F07 — Categorias de tipo de informação dependem de heurísticas textuais
 
-**Evidência:** `assets/source-discovery-v2.js` classifica `data_product_types` por expressões regulares. Na execução da regra atual, 25 dos 59 recursos recebem ao menos uma categoria residual “Outras informações”; 52 dos 59 recebem mais de uma categoria.
+**Evidência:** `assets/source-discovery-v2.js` classifica `data_product_types` por expressões regulares. Na execução da regra atual, 25 dos 59 recursos recebem ao menos uma categoria residual “Outras informações”; 52 dos 59 recebem mais de uma categoria. `assets/products.js` também deriva categorias de acesso a partir de regex sobre protocolo/ferramenta, classifica formatos e resolução temporal por padrões textuais e agrega licença do produto a partir dos textos das DD.
 
-**Impacto:** tabelas, atributos, gráficos, observações, metadados e outras formas de conteúdo podem cair em “Outros”, ou receber categorias pouco informativas. O filtro deixa de representar com precisão o que a fonte oferece.
+**Exemplo de ambiguidade:** DP000001 é classificado no filtro como “licença aberta” porque uma DD menciona CC BY-SA 4.0, embora outra DD do mesmo produto esteja descrita apenas como “consultar produto”. A categoria agregada não informa que as condições variam entre distribuições.
 
-**Recomendação:** adotar classificações públicas curadas por DR/DP, preservando o texto original. A regra heurística pode continuar como sugestão de triagem, mas não deve ser a autoridade final de classificação.
+**Impacto:** tabelas, atributos, gráficos, observações e metadados podem cair em “Outros”; filtros de acesso/licença podem parecer mais definitivos do que os metadados permitem. A classificação deixa de indicar se descreve o produto inteiro ou ao menos uma de suas rotas.
+
+**Recomendação:** adotar classificações públicas curadas por DR/DP/DD, preservando o texto original. Quando uma categoria for agregada, explicitar a regra (“possui ao menos uma rota com licença aberta”, por exemplo) ou preferir apresentar a condição por DD. A regra heurística pode continuar como sugestão de triagem, mas não deve ser a autoridade final de classificação.
 
 ### F08 — Resumos do recurso e atributos do produto precisam de escopo explícito
 
