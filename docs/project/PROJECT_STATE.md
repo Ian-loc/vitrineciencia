@@ -10,9 +10,10 @@
 - **PR #292 — arquitetura técnica e informacional:** integrado à `main` no commit `d5c78142e1435ff0961775a659f6a5ee6814e535`. Stack, páginas, navegação, modelo de conteúdo e comportamento de busca/filtros definidos.
 - **PR #293 — auditoria orbital de Lavras:** integrado à `main` no commit `07d101b8eee19ee126991814381d5ca54738214b`. Produtos usados, candidatos, limitações espaciais e lacunas de catálogo documentados.
 - O PR #294 foi integrado em `f56edb5eeab3d95bff997d40049d8fedbd7c19ef`; build/deploy e verificação pós-deploy passaram. O `HEAD` corrente deve ser consultado diretamente em `main`.
-- O catálogo público foi atualizado para 59 registros, 18 produtos e 33 distribuições. Nenhuma nova página de investigação foi publicada.
+- O catálogo público foi atualizado para 59 registros, 18 produtos e 33 distribuições no PR #295.
+- Os PRs #296, #298 e #299 publicaram as rotas e o percurso científico de Lavras. Os PRs #300 e #301 incorporaram os mapas municipais de temperatura da superfície e de cobertura e uso da terra.
 - PR #289 foi encerrado sem merge; sua branch foi preservada temporariamente apenas como material para reaproveitamento seletivo. PR #290 foi encerrado e substituído pela arquitetura integrada no PR #292.
-- **Etapa corrente da entrega:** fundação visual e componentes reutilizáveis, após a reconciliação de MapBiomas e Landsat/USGS.
+- **Etapa corrente da entrega:** revisão dos ativos radiais e validação final do percurso científico em produção, incluindo navegação por teclado e leitor de tela.
 - A tarefa recorrente horária permanece ativa até que o novo site completo, funcional e validado esteja publicado; deve ser desativada somente após comprovação de todos os critérios de aceite.
 
 ## 1. Autoridade e estado material
@@ -25,7 +26,7 @@ Toda mudança de interface precisa passar por build/validação, QA visual quand
 
 Não há uma migração de backend em andamento no estado público. O site continua sendo um artefato estático publicado por GitHub Pages.
 
-A **fase ativa de QA/QC e manutenção** continua vigente para o runtime e o catálogo público existentes. A frente de entrega do novo site já concluiu reorganização, arquitetura, auditoria orbital, reconciliação do catálogo e fundação de interface; está agora na produção dos capítulos científicos e validação dos ativos visuais. A expansão automática ou em lote permanece **pausada**; novas entradas só podem ser incorporadas por decisão curatorial e instrução humana explícita.
+A **fase ativa de QA/QC e manutenção** continua vigente para o runtime e o catálogo público existentes. A frente de entrega do novo site já concluiu reorganização, arquitetura, auditoria orbital, reconciliação do catálogo e fundação de interface. Os capítulos científicos e os dois mapas municipais já estão publicados. A revisão dos ativos radiais segue a auditoria visual. A expansão automática ou em lote permanece **pausada**; novas entradas só podem ser incorporadas por decisão curatorial e instrução humana explícita.
 
 ## 2. Catálogo vivo
 
