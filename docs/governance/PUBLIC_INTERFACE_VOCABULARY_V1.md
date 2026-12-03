@@ -3,6 +3,8 @@
 **Status:** baseline inicial para padronização do catálogo · **Data:** 3 de dezembro de 2026  
 **Idioma público:** português do Brasil
 
+Valores descritivos podem ser localizados na interface sem alterar o CSV/JSON canônico. Preservar nomes oficiais de fontes, produtos, versões, formatos e protocolos no idioma adotado pelo provedor.
+
 ## 1. Entidades e superfícies
 
 | Termo público | Significado | Não confundir com |
