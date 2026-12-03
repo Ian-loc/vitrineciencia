@@ -5,21 +5,7 @@
   const select = document.querySelector("#source-theme-shortcut");
   if (!select) return;
 
-  const THEMES = new Map([
-    ["clima", "Clima e mudanças climáticas"],
-    ["hidrologia", "Água e hidrologia"],
-    ["fogo", "Fogo e queimadas"],
-    ["uso da terra", "Uso e cobertura da terra"],
-    ["desmatamento", "Desmatamento e degradação"],
-    ["vegetação", "Vegetação e florestas"],
-    ["restauração", "Restauração e regeneração"],
-    ["biodiversidade", "Biodiversidade e espécies"],
-    ["carbono", "Carbono e emissões"],
-    ["solo", "Solos"],
-    ["agricultura", "Agricultura e pecuária"],
-    ["territorial", "Território e sociedade"],
-    ["geoinformação", "Bases territoriais e geoespaciais"]
-  ]);
+  const THEMES = new Map((window.VitrineDiscoveryVocabulary?.phenomena || []).map(theme => [theme.key,theme.label]));
 
   const params = new URLSearchParams(window.location.search);
   const current = (params.get("q") || "").trim().toLowerCase();
