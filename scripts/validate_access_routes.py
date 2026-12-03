@@ -260,7 +260,7 @@ primary_counts = {
     )
     for cls in ROLE_BY_CLASS
 }
-if primary_counts != {"A": 2, "B": 40, "C": 0, "D": 14, "E": 3}:
+if primary_counts != {"A": 2, "B": 43, "C": 0, "D": 15, "E": 4}:
     fail(f"contagens A–E inesperadas: {primary_counts}")
 
 print(
