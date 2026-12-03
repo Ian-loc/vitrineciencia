@@ -13,6 +13,22 @@
   };
   ensureStylesheet(assetUrl("ux-v3.css?v=20260827-3"));
 
+  // Identify the LEMAG research unit in institutional footers without fabricating a logo.
+  document.querySelectorAll(".institutional-logos").forEach(container => {
+    if (container.querySelector(".institutional-unit")) return;
+    const link = document.createElement("a");
+    link.className = "institutional-unit";
+    link.href = "https://dec.ufla.br/setores-funcionais/65-setores";
+    link.setAttribute("aria-label", "LEMAG — Laboratório de Ecologia de Ecossistemas e Mudanças Ambientais Globais, UFLA");
+    link.title = "LEMAG — Laboratório de Ecologia de Ecossistemas e Mudanças Ambientais Globais";
+    const acronym = document.createElement("strong");
+    acronym.textContent = "LEMAG";
+    const fullName = document.createElement("span");
+    fullName.textContent = "Laboratório de Ecologia de Ecossistemas e Mudanças Ambientais Globais · UFLA";
+    link.append(acronym, fullName);
+    container.appendChild(link);
+  });
+
   if (document.querySelector("#product-catalog") && !document.querySelector('script[src*="product-ui-fixes.js"]')) {
     const script = document.createElement("script");
     script.src = assetUrl("product-ui-fixes.js?v=20260827-1");
