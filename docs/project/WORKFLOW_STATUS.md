@@ -51,6 +51,8 @@ Plano ativo: `docs/roadmap/CATALOG_STANDARDIZATION_AND_SCIENTIFIC_EXPERIENCE_PLA
 
 **Triagem ampliada:** 18 DR sem URL de documentação de acesso; 50 DR, 11 DP e 19 DD com `last_verified` há mais de 90 dias; 12 DP com texto em `version_or_collection`, mas sem entidade normalizada em `offering_versions.json`; 33/33 DD correspondem a rotas de oferta; nenhuma rota de oferta está marcada como `primary` (regra a confirmar). DR0006 e DR0012 compartilham URL de evidência acadêmica, a revisar.
 
+A revisão semântica identificou sobreposição entre escopo de enumeração, versão/coleção, suporte espacial, resolução, formato/representação, protocolo/plataforma e licença/termos. A interface passou a expor o escopo do catálogo e a natureza do produto, e a distinguir formatos/representações de arquivos. Os dados canônicos permanecem inalterados.
+
 **Estado:** inventário e primeira triagem de completude/atualidade registrados; revisão manual semântica e factual externa permanece em andamento. Não iniciar expansão automática nem modificar dados canônicos sem evidência rastreável.
 
 ## Autoridade operacional
