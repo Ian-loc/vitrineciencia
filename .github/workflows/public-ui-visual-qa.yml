@@ -124,11 +124,14 @@ jobs:
                 const url = base + path;
                 const response = await page.goto(url,{waitUntil:'networkidle',timeout:60000});
                 if (!response || !response.ok()) { console.error(`HTTP inválido: ${url}`); failed=true; await page.close(); continue; }
+                if (await page.locator('.nav-catalog a[href*="sources.html"]').count() !== 1 || await page.locator('.nav-catalog a[href*="products.html"]').count() !== 1) { console.error(`Grupo do Catálogo científico ausente ou incompleto em ${name}`); failed=true; }
                 if (name === 'investigations-index') {
                   if (!await page.getByRole('heading', {name:'Investigações científicas'}).count()) { console.error('Título do índice de investigações ausente'); failed=true; }
                   if (await page.locator('a[href="ilhas-de-calor/"]').count() !== 1) { console.error('Entrada para a investigação de Lavras ausente'); failed=true; }
                 }
                 if (name === 'investigation-heat') {
+                  if (!await page.getByRole('heading', {name:/Por que a distribuição do calor nas superfícies importa para a vida cotidiana/}).count()) { console.error('A abertura da investigação deve contextualizar a relevância para as pessoas'); failed=true; }
+                  if (!await page.getByText(/não medem diretamente a temperatura do ar, o conforto térmico ou a exposição individual/i).count()) { console.error('A abertura deve explicitar os limites da evidência humana'); failed=true; }
                   if (!await page.getByRole('heading', {name:/Padrões de temperatura da superfície em Lavras/}).count()) { console.error('Título da investigação de Lavras ausente'); failed=true; }
                   if (await page.locator('a[href="../../registros/dr0143/#dp000868"]').count() !== 1) { console.error('Ligação ao produto Landsat/USGS ausente'); failed=true; }
                   if (await page.locator('a[href="../../registros/dr0010/#dp000862"]').count() !== 1) { console.error('Ligação ao produto MapBiomas ausente'); failed=true; }
@@ -212,6 +215,7 @@ jobs:
                   if (await anchors.count() < 4 || !await anchors.evaluateAll(links => links.every(a => document.getElementById(a.hash.slice(1))))) { console.error('Índice de seção ausente ou com destino inválido'); failed=true; }
                 }
                 if (name === 'home') {
+                  if (!/fenômenos ambientais transformam as paisagens e a vida das pessoas/i.test(await page.locator('h1').innerText())) { console.error('A abertura da Vitrine deve conectar fenômenos ambientais e vida das pessoas'); failed=true; }
                   await page.waitForFunction(() => document.querySelector('#home-products')?.textContent.trim() === '18' && document.querySelector('#home-sources')?.textContent.trim() === '59');
                   if (await page.locator('#home-all-sources').innerText() !== '59' || await page.locator('#home-access').innerText() !== '43' || await page.locator('#home-free').innerText() !== '9') { console.error('Contagens da inicial divergentes do catálogo completo'); failed=true; }
                   const theme = page.locator('#home-theme[name="q"]');
@@ -225,11 +229,16 @@ jobs:
 
                 if (name === 'products') {
                   const cards = page.locator('#product-list .product-card');
-                  if (await cards.count() !== 18) { console.error(`Visão detalhada deve exibir 18 itens: ${await cards.count()}`); failed=true; }
+                  if (await cards.count() !== 18) { console.error(`Visão detalhada deve exibir 18 produtos: ${await cards.count()}`); failed=true; }
+                  const cardLabels = await page.locator('#product-list .triage-strip dt').allTextContents();
+                  for (const label of ['Suporte espacial','Resolução espacial','Resolução temporal']) {
+                    if (!cardLabels.includes(label)) { console.error(`Dimensão científica ausente no card de produto: ${label}`); failed=true; }
+                  }
+                  if (cardLabels.includes('Escala?')) { console.error('Card de produto voltou a misturar suporte e resolução sob Escala'); failed=true; }
                   const count = page.locator('#product-count');
                   const clear = page.locator('#product-clear');
                   const moreFilters = page.locator('#product-advanced-filters');
-                  if (!(await page.locator('#product-scope').innerText()).startsWith('18 itens de 8 fontes') || await count.innerText() !== '18 itens encontrados' || await clear.isVisible()) { console.error('Resumo, contagem ou estado inicial dos filtros incorretos'); failed=true; }
+                  if (!(await page.locator('#product-scope').innerText()).startsWith('18 produtos de 8 fontes') || await count.innerText() !== '18 produtos encontrados' || await clear.isVisible()) { console.error('Resumo, contagem ou estado inicial dos filtros incorretos'); failed=true; }
                   if (await page.locator('.stats, #product-result-insights').count()) { console.error('Indicadores e atalhos substituídos continuam presentes'); failed=true; }
                   for (const selector of ['#product-theme','#product-coverage','#product-kind','#product-access']) {
                     const control = page.locator(selector); if (!await control.count() || await control.evaluate(el => el.tagName) !== 'SELECT') { console.error(`Filtro controlado ausente: ${selector}`); failed=true; }
@@ -247,7 +256,7 @@ jobs:
                   }
                   await moreFilters.locator('summary').first().click();
                   await page.locator('#product-free').selectOption('sim');
-                  if (await cards.count() !== 9 || await count.innerText() !== '9 de 18 itens') { console.error('Download gratuito precisa retornar nove itens com dados para baixar'); failed=true; }
+                  if (await cards.count() !== 9 || await count.innerText() !== '9 de 18 produtos') { console.error('Download gratuito precisa retornar nove itens com dados para baixar'); failed=true; }
                   await page.reload();
                   await page.waitForSelector('#product-list .product-card');
                   if (await page.locator('#product-free').inputValue() !== 'sim' || !await page.locator('#product-free').isVisible() || await cards.count() !== 9) { console.error('Filtro de download gratuito perdeu o estado após recarregar'); failed=true; }
