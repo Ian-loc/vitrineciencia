@@ -4,23 +4,25 @@
 
 ## Atualização de 03/12/2026 — entrega do novo site
 
-**Estado canônico:** `main` em `07d101b8eee19ee126991814381d5ca54738214b`.
+**Estado canônico:** `main` após integração dos PRs #291–#294; consultar o HEAD diretamente no GitHub.
 
 **Concluído nesta sequência:**
 1. Reorganização física do repositório — PR #291 integrado; estrutura documental, arquivo de protótipos e separação de materiais fora do runtime.
 2. Arquitetura técnica e informacional — PR #292 integrado; HTML/CSS/JavaScript, build Python, Playwright, GitHub Actions e GitHub Pages; mapa de páginas, navegação, modelo de conteúdo e contrato de busca/filtros.
 3. Auditoria dos produtos orbitais de Lavras — PR #293 integrado; inventário de produtos efetivamente processados, candidatos, suporte espacial e lacunas de catálogo.
 
-**Etapa corrente:** reconciliação dos produtos com as fontes e entidades DR/DP/DD. A auditoria identificou uma descrição desatualizada em DR0010 (MapBiomas) e ausência de registro específico para o produto Landsat 8/9 Collection 2 Level-2 Surface Temperature e seu produtor USGS. ECOSTRESS continua candidato, não produto comprovadamente usado na execução V3.
+**Etapa concluída:** reconciliação de MapBiomas e Landsat/USGS. DR0010 foi corrigido para a Coleção 11; DR0143, DP000868 e DD000906–DD000908 identificam o produtor USGS, o produto Landsat ST e suas rotas EarthExplorer/Earth Engine. ECOSTRESS continua candidato, não produto comprovadamente usado na execução V3.
 
-**Estado de publicação:** o catálogo atual (58 DR, 17 DP, 30 DD) permanece publicado e operacional. Nenhuma nova página educativa foi publicada. PR #289 foi encerrado sem merge e sua branch permanece apenas como referência de conteúdo/ativos; qualquer reaproveitamento ocorrerá em nova branch baseada em `main`.
+**Próxima etapa:** fundação visual e componentes reutilizáveis.
+
+**Estado de publicação:** o catálogo atual (59 DR, 18 DP, 33 DD) permanece publicado e operacional. Nenhuma nova página educativa foi publicada. PR #289 foi encerrado sem merge e sua branch permanece apenas como referência de conteúdo/ativos; qualquer reaproveitamento ocorrerá em nova branch baseada em `main`.
 
 **Sequência obrigatória da entrega:**
 1. Repositório — **concluído** (PR #291).
 2. Arquitetura técnica e da informação — **concluída** (PR #292).
 3. Auditoria dos produtos orbitais — **concluída** (PR #293).
-4. Reconciliação com o catálogo e fontes oficiais — **em andamento**.
-5. Estrutura visual, componentes e templates.
+4. Reconciliação com o catálogo e fontes oficiais — **concluída** (MapBiomas C11 e Landsat/USGS).
+5. Estrutura visual, componentes e templates — **próxima etapa**.
 6. Conteúdo científico e páginas da investigação, com limites e proveniência.
 7. Interações, busca, filtros e estados acessíveis.
 8. QA funcional, científico, responsivo e de acessibilidade; publicação e smoke pós-deploy.
@@ -35,16 +37,16 @@ Runtime corrente: `HEAD` validado de `main`. O checkpoint público 58 anterior a
 
 ## Estado publicado
 
-- 58 registros `DR`;
-- 17 produtos detalhados `DP`;
-- 30 distribuições `DD`;
-- na terminologia física dos validadores: **58 fontes, 17 produtos e 30 distribuições**;
-- 58 páginas individuais;
+- 59 registros `DR`;
+- 18 produtos detalhados `DP`;
+- 33 distribuições `DD`;
+- na terminologia física dos validadores: **59 fontes, 18 produtos e 33 distribuições**;
+- 59 páginas individuais;
 - read model público agregado e JSON individual por registro;
 - descoberta temática/facetada;
 - expansão histórica 135/843/876 preservada em quarentena.
 
-O marco histórico `VITRINE_STATIC_51_STABLE` continua válido como checkpoint do núcleo 51, mas **não é mais a descrição suficiente do runtime público atual**. O estado público vigente é o catálogo 58 com páginas individuais.
+O marco histórico `VITRINE_STATIC_51_STABLE` continua válido como checkpoint do núcleo 51, mas **não é mais a descrição suficiente do runtime público atual**. O estado público vigente é o catálogo 59 com páginas individuais.
 
 A fase ativa é a **entrega do novo site**, começando pela arquitetura técnica e informacional. QA/QC e manutenção do catálogo publicado permanecem requisitos contínuos. A expansão automática/em lote permanece **pausada**; inclusões pontuais exigem instrução humana explícita e gate curatorial.
 
@@ -90,14 +92,14 @@ Concluído nesta primeira etapa:
 - `schema/public-record-v2.json`;
 - transformação determinística v1→v2;
 - `record` e `resource` separados;
-- 11 produtos migrados para `offerings`;
-- 19 distribuições preservadas como `access_routes`;
-- uma versão promovida (Dynamic World V1) e dez resumos preservados sem promoção automática;
-- 58 declarações de responsabilidade preservadas; agentes ainda não individualizados;
+- 18 produtos migrados para `offerings`;
+- 33 distribuições preservadas como `access_routes`;
+- seis versões promovidas (incluindo Dynamic World V1 e Landsat Collection 2 Level-2) e doze resumos preservados sem promoção automática;
+- 59 declarações de responsabilidade preservadas; agentes ainda não individualizados;
 - validador de compatibilidade v1/v2;
 - publicação paralela dos JSONs v2;
 - renderer HTML baseado no v2;
-- cinco blocos públicos nas 58 páginas;
+- cinco blocos públicos nas 59 páginas;
 - tipo público atribuído explicitamente ao recurso, não ao DR.
 
 Contrato alvo:
@@ -121,7 +123,7 @@ Critérios de aceite:
 - rotas de acesso explicitamente tipadas;
 - versões distinguíveis quando materialmente relevantes;
 - proveniência com papéis;
-- nenhuma regressão nas 58 URLs;
+- nenhuma regressão nas 59 URLs;
 - geração HTML/JSON do mesmo objeto.
 
 ### B2. Rotas de acesso canônicas — CONCLUÍDO
@@ -132,10 +134,10 @@ Contrato: `schema/access-routes-v1.json`.
 
 Estado material:
 
-- 58 recursos com exatamente uma rota principal;
-- A=2/B=39/C=0/D=14/E=3;
-- 140 rotas no nível dos recursos;
-- 30 distribuições identificadas como DD;
+- 59 recursos com exatamente uma rota principal;
+- A=2/B=40/C=0/D=14/E=3;
+- 143 rotas no nível dos recursos;
+- 33 distribuições identificadas como DD;
 - referências/evidências separadas de access routes;
 - read model v2 consome a autoridade sem inferência no renderer.
 

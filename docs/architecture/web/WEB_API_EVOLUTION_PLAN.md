@@ -42,7 +42,7 @@ GitHub Pages
 Principais superfícies:
 
 - Home: orientação temática;
-- `sources.html`: descoberta dos 58 registros;
+- `sources.html`: descoberta dos 59 registros;
 - `products.html`: visão do subconjunto detalhado;
 - `/registros/dr####/`: representação completa de cada registro;
 - páginas de análise/metodologia.
@@ -358,11 +358,11 @@ Ideias reaproveitáveis:
 
 ### M0 — documentação e baseline — CONCLUÍDO
 
-Documentação sincronizada ao runtime 58 e checkpoint factual registrado.
+Documentação sincronizada ao runtime 59; checkpoint factual 58 preservado como histórico.
 
 ### M1 — `public-record-v2` — EM EXECUÇÃO
 
-Concluído: read model v2, separação `record → resource`, crosswalk determinístico, validação de compatibilidade e renderer HTML v2 nas 58 páginas. O v1 permanece temporariamente como referência de regressão.
+Concluído: read model v2, separação `record → resource`, crosswalk determinístico, validação de compatibilidade e renderer HTML v2 nas 59 páginas. O v1 permanece temporariamente como referência de regressão.
 
 ### M2 — cards e página individual — CONCLUÍDO
 

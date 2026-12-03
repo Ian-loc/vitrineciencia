@@ -9,7 +9,7 @@ O contrato v1 continua publicado em JSON para compatibilidade e comparação dur
 
 ## 1. O que está implementado
 
-A Vitrine publica uma página persistente para cada um dos 58 registros vivos.
+A Vitrine publica uma página persistente para cada um dos 59 registros vivos.
 
 O build gera:
 

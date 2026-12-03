@@ -1,8 +1,8 @@
 # Reconciliação do catálogo — investigação orbital de Lavras
 
 **Data:** 3 de dezembro de 2026  
-**Estado:** parcial — correção de DR0010 materializada nesta branch; inclusão Landsat/USGS ainda depende da atualização coordenada das autoridades do catálogo.  
-**Base canônica consultada:** `main` em `07d101b8eee19ee126991814381d5ca54738214b`.  
+**Estado:** concluído — DR0010 corrigido e Landsat/USGS integrado ao catálogo em mudança coordenada.  
+**Base canônica consultada:** `main` após PR #294 e integração da reconciliação de catálogo.  
 **Auditoria de origem:** [ORBITAL_DATA_PRODUCT_AUDIT_LAVRAS_2026-12-03.md](ORBITAL_DATA_PRODUCT_AUDIT_LAVRAS_2026-12-03.md).
 
 ## 1. Escopo e regra de decisão
@@ -20,8 +20,8 @@ Uma plataforma de processamento ou catálogo agregador não substitui o produtor
 
 | Família/produto da execução V3 | Situação no catálogo | Evidência e problema | Tratamento |
 |---|---|---|---|
-| MapBiomas Cobertura e Uso da Terra, Coleção 11, 30 m, 1985–2025 | DR0010, DP000862, DD000895 e DD000896 existentes | DP000862 já descreve a Coleção 11 e o período 1985–2025. DD000895 representa assets no Earth Engine e DD000896 o mapa interativo. DR0010 ainda declarava resolução e período da Coleção 10.1 (30 m; 1985–2024). | **Corrigir DR0010** para não contradizer o produto vigente; manter DP/DD e IDs existentes. Correção incluída nesta branch. |
-| Landsat 8/9 Collection 2 Level-2 Surface Temperature (ST) | Não há DR específico para USGS, DP específico nem DD específico | USGS é o produtor do produto Landsat. DR0019 descreve o Google Earth Engine como catálogo/plataforma; DP000008 é catálogo agregador e DP000010 é serviço de processamento/exportação. Nenhum deles deve ser apresentado como produtor do Landsat ST. | **Criar registro USGS, produto Landsat ST e distribuições próprias**, após fechar metadados e rotas oficiais. Nenhum ID foi reservado nesta etapa. |
+| MapBiomas Cobertura e Uso da Terra, Coleção 11, 30 m, 1985–2025 | DR0010, DP000862, DD000895 e DD000896 existentes | DP000862 já descreve a Coleção 11 e o período 1985–2025. DD000895 representa assets no Earth Engine e DD000896 o mapa interativo. DR0010 ainda declarava resolução e período da Coleção 10.1 (30 m; 1985–2024). | **Corrigido:** DR0010 não contradiz mais DP000862; DP/DD e IDs existentes foram mantidos. |
+| Landsat 8/9 Collection 2 Level-2 Surface Temperature (ST) | Incluídos DR0143, DP000868 e DD000906–DD000908 | USGS é o produtor do produto Landsat. DR0019 descreve o Google Earth Engine como catálogo/plataforma; DP000008 é catálogo agregador e DP000010 é serviço de processamento/exportação. Nenhum deles deve ser apresentado como produtor do Landsat ST. | **Incluído:** DR0143 identifica USGS EROS como produtor; DP000868 identifica Landsat 8/9 Collection 2 Level-2 ST; DD000906–DD000908 documentam EarthExplorer e as coleções Earth Engine. |
 | Landsat ST_QA | Banda incluída no produto Landsat L2 ST | O catálogo Earth Engine descreve ST_QA como incerteza da banda Surface Temperature, em K, com escala 0,01. Não é produto independente. | Descrever como banda de qualidade/incerteza do produto Landsat; não criar DP separado. |
 | Landsat NOBS | Camada auxiliar presente na execução V3 | O inventário de execução a descreve como número de observações válidas. Não é identificada como banda nativa do produto USGS Landsat L2. | Tratar como camada derivada/indicador de suporte do processamento da Vitrine; manter a proveniência do script que a gerou antes de publicá-la. |
 | ECOSTRESS L2T LSTE, L3T JET e L2T STARS V003 | Sem DP/DD específico; não constam como processados na execução V3 auditada | AppEEARS (DR0020) é serviço de extração; ORNL DAAC (DR0050) é um arquivo amplo. Nenhum deles prova uso ou substitui a identificação do produtor/arquivo específico (LP DAAC). | Manter como **candidate**. Não criar registros de produto nem apresentar como usado na investigação V3. |
@@ -73,19 +73,21 @@ O USGS identifica EarthExplorer como via oficial de busca e download dos produto
 
 Antes de materializar DDs, confirmar no fluxo de ingestão a rota efetivamente usada na execução V3, os requisitos de conta/autenticação, as condições de acesso e a licença no nível de cada distribuição. A política de dados Landsat é no-cost/open data e os produtos são de domínio público, com atribuição ao USGS.
 
-## 5. Mudanças necessárias antes de promover Landsat ao catálogo
+## 5. Estrutura efetivamente integrada ao catálogo
 
-A inclusão de um novo DR/DP/DD não é uma alteração isolada nos CSVs. Ela exige atualização coordenada de:
+A inclusão foi feita como mudança coordenada, atualizando:
 
-1. `data/data_resources.csv` — novo registro de fonte USGS;
-2. `data/data_products.csv` — produto Landsat 8/9 C2 L2 ST;
-3. `data/product_distributions.csv` — EarthExplorer e, se confirmado como rota de uso, Earth Engine;
+1. `data/data_resources.csv` — DR0143, fonte USGS;
+2. `data/data_products.csv` — DP000868, produto Landsat 8/9 C2 L2 ST;
+3. `data/product_distributions.csv` — DD000906 EarthExplorer, DD000907 Earth Engine Landsat 8 e DD000908 Earth Engine Landsat 9;
 4. `data/access_routes.json` — rotas de recurso e de oferta correspondentes;
 5. `data/post_core_access_audit.json` — avaliação A–E do novo DR com justificativa e evidência;
 6. validadores que atualmente fixam as contagens 58/17/30, incluindo `scripts/validate_vitrine.py`;
 7. read models v1/v2 e páginas individuais, regenerados pelos builders;
 8. README, estado do projeto e documentação de contagens;
 9. testes de integridade, rotas, renderização e regressão.
+
+Os validadores e read models foram ajustados para 59 DR, 18 DP, 33 DD e 59 páginas; o núcleo histórico de 51 registros e a release v1.0.0 permanecem inalterados.
 
 A nova fonte não deve ser criada como simples cópia de DR0019 (Google Earth Engine). O produtor original é USGS; Earth Engine é ambiente de catálogo/processamento e uma possível distribuição. Também não se deve criar DP separado para ST_QA, que é banda de incerteza integrante do produto ST.
 
@@ -99,6 +101,6 @@ A nova fonte não deve ser criada como simples cópia de DR0019 (Google Earth En
 
 ## 7. Próxima ação
 
-Concluir a ficha curatorial do produtor USGS, do produto Landsat ST e de suas distribuições; decidir a rota principal com base no acesso efetivamente utilizado; depois implementar em uma única mudança coordenada os CSVs, `access_routes.json`, auditoria A–E, validadores e read models. Só então a página de investigação poderá apontar o Landsat ST como produto catalogado pela Vitrine.
+Iniciar a fundação visual do novo site: navegação global e contextual, templates de investigação, componentes de produto/dados, padrões para mapas e gráficos e filtros. A página de Lavras deve apontar para DR0143/DP000868 e manter explícito que a execução V3 usou uma mediana sazonal Landsat, não uma medição instantânea.
 
 Esta reconciliação não promove ECOSTRESS, não inventa IDs, não publica resultados e não altera a release histórica.
