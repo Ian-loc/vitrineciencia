@@ -406,7 +406,7 @@ def render_record_page(record: dict) -> str:
 <nav class="site-nav" aria-label="Navegação principal"><div class="wrap nav-inner">
 <a class="brand" href="../../index.html" aria-label="Vitrine Ciência — página inicial"><span>Vitrine Ciência</span><small>dados científicos sobre o Brasil</small></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links"><span aria-hidden="true">☰</span><span>Menu</span></button>
-<div class="nav-links" id="site-nav-links"><a href="../../investigacoes/">Investigações</a><a href="../../sources.html">Explorar dados</a><a href="../../products.html">Dados detalhados</a><span class="nav-about"><a href="../../about.html">Sobre a Vitrine</a><a class="nav-sub" href="../../analytics.html">Sobre o acervo</a></span></div>
+<div class="nav-links" id="site-nav-links"><a href="../../investigacoes/">Investigações</a><span class="nav-catalog"><a href="../../sources.html">Catálogo científico</a><a class="nav-sub" href="../../products.html">Produtos de dados</a></span><span class="nav-about"><a href="../../about.html">Sobre a Vitrine</a><a class="nav-sub" href="../../analytics.html">Sobre o acervo</a></span></div>
 </div></nav>
 <header class="record-hero"><div class="wrap">
 <p class="record-breadcrumbs"><a href="../../index.html">Vitrine Ciência</a> › <a href="../../sources.html">Explorar dados</a> › {esc(rid)}</p>
