@@ -139,17 +139,18 @@ jobs:
                 }
                 if (name === 'investigation-heat') {
                   if (await page.locator('.story-question-grid article').count() !== 3) { console.error('A visão geral deve apresentar as três perguntas orientadoras'); failed=true; }
-                  if (await page.locator('.story-evidence-grid article').count() !== 2) { console.error('A visão geral deve apresentar as duas fontes de evidência'); failed=true; }
+                  if (await page.locator('.story-evidence-bridge .story-plain-note').count() !== 1) { console.error('A abertura deve resumir as dimensões observadas'); failed=true; }
+                  if (await page.locator('.story-evidence-grid article').count() !== 0) { console.error('A abertura não deve duplicar cartões de fontes; a rastreabilidade fica na etapa 04'); failed=true; }
                 }
                 if (name === 'satellite-data') {
                   if (await page.locator('.story-source-card').count() !== 2) { console.error('A página de fontes deve apresentar Landsat e MapBiomas'); failed=true; }
                 }
                 if (name === 'phenomenon') {
                   if (!await page.getByRole('heading', {name:/Como surgem os padrões de temperatura da superfície/}).count()) { console.error('Capítulo do fenômeno ausente'); failed=true; }
-                  if (await page.locator('.investigation-chapter-nav a[aria-current="page"]').count() !== 1) { console.error('Navegação contextual do capítulo do fenômeno ausente'); failed=true; }
+                  if (await page.locator('.investigation-chapter-nav a[aria-current="step"]').count() !== 1) { console.error('Navegação contextual do capítulo do fenômeno ausente'); failed=true; }
                 }
                 if (name === 'satellite-data') {
-                  if (!await page.getByRole('heading', {name:/Fontes de evidência para investigar a temperatura da superfície/}).count()) { console.error('Capítulo de dados orbitais ausente'); failed=true; }
+                  if (!await page.getByRole('heading', {name:/De onde vêm os dados desta investigação/}).count()) { console.error('Capítulo de rastreabilidade das fontes ausente'); failed=true; }
                   if (!await page.locator('a[href="../../../registros/dr0143/#dp000868"]').count()) { console.error('Referência ao registro Landsat ausente no capítulo de dados'); failed=true; }
                 }
                 if (name === 'case-lavras') {
@@ -170,7 +171,9 @@ jobs:
                   const publicCopy = (await page.locator('body').innerText()).toLowerCase();
                   if (/execução v3|produtos abaixo constam|rasters de drone processados|manifesto de drone/.test(publicCopy)) { console.error('Metadado interno de processamento exposto na interface pública'); failed=true; }
                   if (await page.locator('.investigation-chapter-nav a').count() !== 4) { console.error('Percurso da investigação deve conter quatro etapas'); failed=true; }
-                  if (await page.locator('.investigation-chapter-nav a[aria-current="page"]').count() !== 1) { console.error('Etapa atual do percurso não está identificada'); failed=true; }
+                  if (await page.locator('.investigation-chapter-nav a[aria-current="step"]').count() !== 1) { console.error('Etapa atual do percurso não está identificada'); failed=true; }
+                  const stageLabels = await page.locator('.investigation-chapter-nav .stage-name').allTextContents();
+                  if (stageLabels.join('|') !== 'Na vida real|Como funciona|O que os dados mostram|De onde vêm os dados') { console.error('Ordem ou rótulos das quatro etapas divergentes'); failed=true; }
                 }
                 if (name === 'products') {
                   await page.waitForFunction(() => document.querySelector('#product-list .product-card') || /Falha ao carregar os produtos/i.test(document.querySelector('#product-list')?.textContent || ''), null, {timeout:10000});
@@ -199,13 +202,21 @@ jobs:
                   else { await toggle.click(); if (await page.locator('#site-nav-links a:visible').count() < 5) { console.error(`Navegação responsiva incompleta em ${mode}/${name}`); failed=true; } await toggle.click(); }
                 }
 
-                if (['home','investigations-index'].includes(name)) {
+                if (name === 'home') {
                   const direct = page.locator('.editorial-direct-links a');
-                  if (await direct.count() !== 3) { console.error('Acesso direto aos três capítulos ausente'); failed=true; }
+                  if (await direct.count() !== 3) { console.error('Acesso direto aos três capítulos na Home ausente'); failed=true; }
                   for (const chapter of ['fenomeno/','dados-orbitais/','caso-lavras/']) {
-                    if (await direct.evaluateAll((links, suffix) => links.filter(a => a.getAttribute('href').endsWith(suffix)).length, chapter) !== 1) { console.error('Atalho de capítulo inválido: '+chapter); failed=true; }
+                    if (await direct.evaluateAll((links, suffix) => links.filter(a => a.getAttribute('href').endsWith(suffix)).length, chapter) !== 1) { console.error('Atalho de capítulo inválido na Home: '+chapter); failed=true; }
                   }
-                  if (!await direct.first().isVisible()) { console.error('Atalhos de capítulos invisíveis'); failed=true; }
+                  if (!await direct.first().isVisible()) { console.error('Atalhos de capítulos invisíveis na Home'); failed=true; }
+                }
+                if (name === 'investigations-index') {
+                  const direct = page.locator('.editorial-direct-links a');
+                  if (await direct.count() !== 4) { console.error('O índice deve oferecer acesso direto às quatro etapas'); failed=true; }
+                  for (const stage of ['ilhas-de-calor/','ilhas-de-calor/fenomeno/','ilhas-de-calor/caso-lavras/','ilhas-de-calor/dados-orbitais/']) {
+                    if (await direct.evaluateAll((links, suffix) => links.filter(a => a.getAttribute('href').endsWith(suffix)).length, stage) !== 1) { console.error('Atalho de etapa inválido: '+stage); failed=true; }
+                  }
+                  if (!await direct.first().isVisible()) { console.error('Atalhos das quatro etapas invisíveis'); failed=true; }
                 }
                 if (['phenomenon','satellite-data','case-lavras'].includes(name)) {
                   const anchors = page.locator('.editorial-section-nav a');
