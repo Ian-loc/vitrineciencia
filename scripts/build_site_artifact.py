@@ -28,11 +28,11 @@ REQUIRED_FILES = (
     "assets/public-access.js", "assets/app.js", "assets/ptbr.js", "assets/products.js", "assets/product-filter-ux.js", "assets/product-index.js", "assets/product-ui-fixes.js",
     "assets/product-label-fix.js", "assets/product-distribution-roles.js", "assets/home.js", "assets/navigation.js",
     "assets/analytics.js", "assets/analytics-products.js", "assets/export-selective.js", "assets/source-comparison.js",
-    "assets/discovery-guardrails.js", "assets/static-catalog-51.js", "assets/source-discovery-v2.js",
-    "assets/semantic-roles.js", "assets/applied-priority.js", "assets/public-interface-guardrails.js",
+    "assets/discovery-guardrails.js", "assets/static-catalog-51.js", "assets/source-discovery-v2.js", "assets/discovery-vocabulary.js",
+    "assets/semantic-roles.js", "assets/public-interface-guardrails.js",
     "data/data_resources.json", "data/data_products.json", "data/brazil_scope_priorities.json",
     "data/static_core_51_access_audit.json", "data/static_core_51_progress.json", "data/post_core_access_audit.json",
-    "data/applied_priority_gate.json", "data/product_distribution_roles.json", "data/access_routes.json",
+    "data/product_distribution_roles.json", "data/access_routes.json",
     "data/offering_versions.json", "data/provenance_statements.json",
 )
 
@@ -41,7 +41,7 @@ FORBIDDEN_PUBLIC_PATHS = (
     "data/data_resources.csv", "data/data_products.csv", "data/product_distributions.csv",
     "data/product_distributions.json", "data/build-meta.json", "data/quarantine",
     "assets/product-ux-v2.js", "assets/product-ux-compat.js",
-    "assets/quality-summary.js", "assets/build-meta.js",
+    "assets/quality-summary.js", "assets/build-meta.js", "assets/applied-priority.js", "data/applied_priority_gate.json",
     "migration", "scripts", ".github", "schema", "docs", "config", "release", "archive", "candidates",
 )
 
