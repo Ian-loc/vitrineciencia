@@ -35,6 +35,7 @@ on:
       - "sources.html"
       - "analytics.html"
       - "about.html"
+      - "investigacoes/**"
       - "assets/**"
       - "data/**"
       - "scripts/build_catalog.py"
@@ -131,6 +132,10 @@ jobs:
                   if (!await page.getByRole('heading', {name:/Ilhas de calor superficiais em Lavras/}).count()) { console.error('Título da investigação de Lavras ausente'); failed=true; }
                   if (await page.locator('a[href="../../registros/dr0143/#dp000868"]').count() !== 1) { console.error('Ligação ao produto Landsat/USGS ausente'); failed=true; }
                   if (await page.locator('a[href="../../registros/dr0010/#dp000862"]').count() !== 1) { console.error('Ligação ao produto MapBiomas ausente'); failed=true; }
+                }
+                if (name === 'investigations-index' || name === 'investigation-heat') {
+                  if (await page.locator('.institutional-logos img').count() !== 3) { console.error('Os três logos institucionais devem aparecer nas páginas de investigação'); failed=true; }
+                  if (await page.locator('#site-nav-links a[href*="investigacoes"]').count() !== 1) { console.error('Entrada Investigações ausente na navegação global'); failed=true; }
                 }
                 if (name === 'products') {
                   await page.waitForFunction(() => document.querySelector('#product-list .product-card') || /Falha ao carregar os produtos/i.test(document.querySelector('#product-list')?.textContent || ''), null, {timeout:10000});
