@@ -280,7 +280,11 @@ jobs:
                   if (!(await limitation.locator('p').isVisible()) || !(await limitation.locator('p').innerText()).trim()) { console.error('Limitação não pode ser consultada no card'); failed=true; }
                   await limitation.locator('summary').click();
                   const compareInputs = page.locator('[data-compare]');
-                  for (let i=0;i<3;i++) await compareInputs.nth(i).check();
+                  for (let i=0;i<3;i++) {
+                    const input = compareInputs.nth(i);
+                    await input.evaluate(el => el.scrollIntoView({block:'center',inline:'nearest'}));
+                    await input.check({timeout:8000});
+                  }
                   await page.locator('#compare-open').click();
                   await page.locator('#compare-dialog[open]').waitFor({state:'visible'});
                   if (await page.locator('#compare-content [data-remove-compare]').count() !== 3) { console.error('Comparação não contém 3 produtos'); failed=true; }
