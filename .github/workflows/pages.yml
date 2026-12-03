@@ -50,8 +50,8 @@ jobs:
           node --check assets/public-access.js
           node --check assets/home.js
           node --check assets/source-discovery-v2.js
+          node --check assets/discovery-vocabulary.js
           node --check assets/semantic-roles.js
-          node --check assets/applied-priority.js
           node --check assets/public-interface-guardrails.js
           node --check assets/analytics.js
           node --check assets/analytics-products.js
@@ -88,28 +88,43 @@ jobs:
           test -s _site/assets/discovery-guardrails.js
           test -s _site/assets/discovery-guardrails.css
           test -s _site/assets/static-catalog-51.js
+          test -s _site/assets/discovery-vocabulary.js
           test -s _site/assets/public-interface-guardrails.js
           test -s _site/assets/record-page.css
           test -s _site/data/public_records.json
           test -s _site/data/v2/public_records.json
           test -s _site/data/offering_versions.json
           test -s _site/data/provenance_statements.json
-          test "$(find _site/data/v2/registros -maxdepth 1 -name "dr*.json" | wc -l)" -eq 59
-          test "$(find _site/registros -mindepth 2 -maxdepth 2 -name index.html | wc -l)" -eq 59
-          test "$(find _site/data/registros -maxdepth 1 -name "dr*.json" | wc -l)" -eq 59
+          test "$(find _site/data/v2/registros -maxdepth 1 -name "dr*.json" | wc -l)" -eq 64
+          test "$(find _site/registros -mindepth 2 -maxdepth 2 -name index.html | wc -l)" -eq 64
+          test "$(find _site/data/registros -maxdepth 1 -name "dr*.json" | wc -l)" -eq 64
           test -s _site/registros/dr0010/index.html
           test -s _site/registros/dr0139/index.html
           test -s _site/registros/dr0143/index.html
+          test -s _site/registros/dr0144/index.html
+          test -s _site/registros/dr0145/index.html
+          test -s _site/registros/dr0146/index.html
+          test -s _site/registros/dr0147/index.html
+          test -s _site/registros/dr0148/index.html
           grep -q 'data-public-record-schema="public-record-v2"' _site/registros/dr0010/index.html
           grep -q 'Dados e produtos disponíveis' _site/registros/dr0011/index.html
           test -s _site/data/v2/registros/dr0143.json
+          test -s _site/data/v2/registros/dr0144.json
+          test -s _site/data/v2/registros/dr0145.json
+          test -s _site/data/v2/registros/dr0146.json
+          test -s _site/data/v2/registros/dr0147.json
+          test -s _site/data/v2/registros/dr0148.json
           test -s _site/data/registros/dr0143.json
           test -s _site/data/data_resources.json
           test -s _site/data/data_products.json
+          test -s _site/data/access_routes.json
+          test -s _site/data/product_distribution_roles.json
           test -s _site/data/brazil_scope_priorities.json
           test ! -e _site/data/data_resources.csv
           test ! -e _site/data/data_products.csv
           test ! -e _site/data/product_distributions.csv
+          test ! -e _site/data/applied_priority_gate.json
+          test ! -e _site/assets/applied-priority.js
           test ! -e _site/data/quarantine
           test ! -e _site/explorer.html
           test ! -e _site/abordagens.html
