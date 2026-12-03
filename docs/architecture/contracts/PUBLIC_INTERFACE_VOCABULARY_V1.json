@@ -189,5 +189,35 @@
     "Licença e atribuição devem ser apresentadas no nível mais específico confirmado.",
     "A palavra 'global' na cobertura não substitui a descrição de disponibilidade territorial do produto.",
     "O campo institucional_status atual mistura naturezas jurídicas, arranjos e tipos de organização; não é filtro controlado."
-  ]
+  ],
+  "resource_type": {
+    "initiative_program": "Iniciativa ou programa de dados",
+    "platform_system": "Plataforma ou sistema de informação",
+    "catalog_repository": "Catálogo ou repositório de dados",
+    "infrastructure_service": "Infraestrutura ou serviço de dados",
+    "database_collection": "Base ou coleção de dados",
+    "network_observatory": "Rede ou observatório",
+    "register_reference": "Registro, guia ou referência"
+  },
+  "access_route_role": {
+    "direct_data": "Dados diretos",
+    "data_page": "Página de dados",
+    "data_service": "Serviço de dados",
+    "viewer": "Visualizador ou consulta",
+    "unconfirmed_access": "Acesso não confirmado",
+    "official_site": "Site oficial",
+    "access_documentation": "Documentação de acesso",
+    "scientific_reference": "Referência científica ou técnica",
+    "verification_source": "Fonte de verificação",
+    "distribution": "Distribuição vinculada ao produto"
+  },
+  "agent_role": {
+    "producer": "Produtor",
+    "maintainer": "Mantenedor",
+    "publisher": "Publicador",
+    "host": "Hospedeiro da plataforma",
+    "distributor": "Distribuidor",
+    "methodological_responsibility": "Responsável metodológico",
+    "other_curated_role": "Outro papel curado"
+  }
 }
