@@ -173,7 +173,7 @@ A implementação inicial gera, em paralelo:
 
 O HTML consome o v2 e organiza a ficha em cinco blocos públicos. O v1 continua disponível em JSON durante a transição.
 
-O crosswalk e seus invariantes estão em `docs/PUBLIC_RECORD_V2_MIGRATION.md`.
+O crosswalk e seus invariantes estão em `docs/architecture/migrations/PUBLIC_RECORD_V2_MIGRATION.md`.
 
 ## 6. Interface após o v2
 
