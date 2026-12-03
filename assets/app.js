@@ -8,6 +8,9 @@ const els = {
   download: $("#download"),
   programmatic: $("#programmatic"),
   coverage: $("#coverage"),
+  information: $("#information"),
+  accessRole: $("#access-role"),
+  technology: $("#technology"),
   format: $("#format"),
   evidence: $("#evidence"),
   sort: $("#sort"),
@@ -219,19 +222,22 @@ function renderActiveFilters() {
   if (els.q.value.trim()) items.push({key: "q", label: `Busca: ${els.q.value.trim()}`});
 
   [
-    ["scope", "Cobertura", els.scope],
-    ["area", "Área", els.area],
-    ["brazil", "Brasil", els.brazil],
-    ["download", "Download", els.download],
-    ["programmatic", "API", els.programmatic],
-    ["coverage", "Geografia", els.coverage],
-    ["format", "Formato", els.format],
-    ["evidence", "Documentação", els.evidence]
+    ["scope", "Tipo de fonte", els.scope],
+    ["area", "Área científica", els.area],
+    ["brazil", "Disponibilidade da fonte no Brasil", els.brazil],
+    ["download", "Download oferecido pela fonte", els.download],
+    ["programmatic", "Acesso programático da fonte", els.programmatic],
+    ["coverage", "Abrangência territorial da fonte", els.coverage],
+    ["information", "Tipo de informação oferecida", els.information],
+    ["access", "Modalidade de acesso oferecida", els.accessRole],
+    ["technology", "Tecnologia ou infraestrutura", els.technology],
+    ["format", "Formatos oferecidos pela fonte", els.format],
+    ["evidence", "Documentação da fonte", els.evidence]
   ].forEach(([key, label, element]) => {
     if (element.value) items.push({key, label: `${label}: ${optionLabel(element)}`});
   });
 
-  const advancedActive = [els.coverage, els.format, els.evidence].filter(element => element.value).length;
+  const advancedActive = [els.coverage, els.format, els.evidence, els.technology].filter(element => element.value).length;
   els.advancedCount.textContent = advancedActive ? `(${advancedActive} ${advancedActive === 1 ? "ativo" : "ativos"})` : "";
   if (advancedActive) els.advancedFilters.open = true;
 
@@ -250,7 +256,8 @@ function renderActiveFilters() {
   els.activeFilters.innerHTML = items.length ? `<span>Filtros ativos:</span>${items.map(item => `<button type="button" data-remove="${item.key}" aria-label="Remover ${esc(item.label)}">${esc(item.label)} <b aria-hidden="true">×</b></button>`).join("")}` : "";
   els.activeFilters.querySelectorAll("[data-remove]").forEach(button => button.addEventListener("click", () => {
     const key = button.dataset.remove;
-    const target = key === "q" ? els.q : els[key];
+    const target = key === "q" ? els.q : ({information:els.information,access:els.accessRole,technology:els.technology}[key] || els[key]);
+    if (!target) return;
     target.value = "";
     filter();
     target.focus();
@@ -269,6 +276,9 @@ function writeUrl() {
     coverage: els.coverage.value,
     format: els.format.value,
     evidence: els.evidence.value,
+    information: els.information.value,
+    access: els.accessRole.value,
+    technology: els.technology.value,
     sort: els.sort.value === "brazil" ? "" : els.sort.value
   };
   Object.entries(values).forEach(([key, value]) => { if (value) params.set(key, value); });
@@ -293,19 +303,27 @@ function readUrl() {
   setSelectFromParam(els.coverage, params.get("coverage"));
   setSelectFromParam(els.format, params.get("format"));
   setSelectFromParam(els.evidence, params.get("evidence"));
+  setSelectFromParam(els.information, params.get("information"));
+  setSelectFromParam(els.accessRole, params.get("access"));
+  setSelectFromParam(els.technology, params.get("technology"));
   setSelectFromParam(els.sort, params.get("sort"));
 }
 
 function filter(syncUrl = true) {
-  const query = norm(els.q.value.trim());
+  const rawQuery = els.q.value.trim();
+  const query = norm(rawQuery);
+  const facets = window.VitrineSourceFacets;
   filtered = all.filter(resource =>
-    (!query || searchText(resource).includes(query)) &&
+    (facets?.queryMatches ? facets.queryMatches(resource,rawQuery) : (!query || searchText(resource).includes(query))) &&
     (!els.scope.value || resource._scope.brazil_scope_class === els.scope.value) &&
     (!els.area.value || split(resource.research_areas).includes(els.area.value)) &&
     (!els.brazil.value || resource.covers_brazil === els.brazil.value) &&
     (!els.download.value || resource.free_download === els.download.value) &&
     (!els.programmatic.value || resource.programmatic_access === els.programmatic.value) &&
-    (window.VitrineSourceFacets ? window.VitrineSourceFacets.coverageMatches(resource, els.coverage.value) : (!els.coverage.value || resource.geographic_coverage === els.coverage.value)) &&
+    (facets ? facets.coverageMatches(resource,els.coverage.value) : (!els.coverage.value || resource.geographic_coverage === els.coverage.value)) &&
+    (!els.information.value || facets?.informationMatches?.(resource,els.information.value)) &&
+    (!els.accessRole.value || facets?.accessMatches?.(resource,els.accessRole.value)) &&
+    (!els.technology.value || facets?.technologyMatches?.(resource,els.technology.value)) &&
     (!els.format.value || formats(resource).includes(els.format.value)) &&
     (!els.evidence.value || resource.academic_evidence_type === els.evidence.value)
   );
@@ -313,6 +331,7 @@ function filter(syncUrl = true) {
   visibleCount = PAGE_SIZE;
   render();
   renderActiveFilters();
+  document.dispatchEvent(new Event("vitrine:sources-filtered"));
   if (syncUrl) writeUrl();
 }
 
