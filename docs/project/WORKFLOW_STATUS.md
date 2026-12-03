@@ -244,5 +244,16 @@ Esta ordem descreve exclusivamente a evolução futura da via API/federação; n
 - checkpoint atual: `docs/milestones/checkpoints/CHECKPOINT_PUBLIC_58_2026-10-09.md`.
 
 
-### Navegação direta e identidade editorial (03/12/2026)
-A inicial e o índice de investigações passam a oferecer acesso direto aos três capítulos; o hub permanece acessível, mas não é uma etapa obrigatória. O percurso contextual fica antes da introdução e cada capítulo oferece atalhos por âncora. No caso de Lavras, os mapas precedem a ficha detalhada da execução, sem retirar metadados ou alterar URLs. O tema editorial existente (azul-petróleo, terracota, fundos claros) é consolidado nos componentes; as legendas científicas permanecem intactas. O QA verifica atalhos, destinos internos e regressão das páginas.
+### Fase 2 — modelo editorial e experiência narrativa (03/12/2026)
+
+**Entregue nesta unidade:**
+1. Padrão editorial v1.1 com quatro etapas narrativas e camada transversal de aprofundamento.
+2. Limites de extensão e profundidade por etapa.
+3. Regras para fotografias, diagramas, gráficos, mapas e legendas.
+4. Regras de interatividade permitida, acessibilidade e rastreabilidade das fontes/produtos.
+5. Template editorial reutilizável.
+6. Protótipo funcional de navegação com quatro etapas aplicado às páginas publicadas da investigação de Lavras.
+
+**Sequência pública do piloto:** Na vida real → Como funciona → O que os dados mostram → De onde vêm os dados. A navegação global e as URLs existentes foram preservadas; a ordem interna foi corrigida para que a demonstração venha antes da rastreabilidade.
+
+**Pendente para a etapa seguinte:** aplicar os limites de extensão ao texto integral dos capítulos, revisar cada figura/legenda contra o padrão e realizar teste de compreensão com usuários que não participaram da produção. Esta entrega não declara a revisão integral do conteúdo científico concluída.

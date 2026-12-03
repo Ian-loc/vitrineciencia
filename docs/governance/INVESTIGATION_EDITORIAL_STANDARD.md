@@ -1,90 +1,283 @@
 # Padrão editorial das investigações científicas
 
-**Versão:** 1.0  
+**Versão:** 1.1  
 **Data:** 3 de dezembro de 2026  
-**Escopo:** páginas públicas em `/investigacoes/` e materiais editoriais associados.
+**Estado:** baseline editorial da Fase 2  
+**Escopo:** páginas públicas em `/investigacoes/`, navegação e materiais editoriais associados.
 
-## 1. Finalidade
+## 1. Finalidade e regra central
 
-As investigações da Vitrine Ciência devem ajudar o público a compreender fenômenos ambientais e ecológicos por meio de evidências científicas. A página não deve funcionar como diário de processamento, inventário de arquivos ou documentação de desenvolvimento.
+As investigações da Vitrine Ciência ajudam o público a compreender fenômenos ambientais e ecológicos por meio de explicações acessíveis e evidências científicas rastreáveis.
 
-A pergunta editorial é: **o que o visitante precisa compreender sobre o fenômeno e o que as evidências permitem afirmar?**
+A pergunta editorial que governa cada página é:
 
-## 2. Sequência narrativa
+> O que o visitante precisa compreender sobre o fenômeno e o que as evidências efetivamente permitem afirmar?
 
-Organizar cada investigação, sempre que o escopo permitir, nesta sequência:
+A investigação não é diário de processamento, inventário de arquivos, documentação de desenvolvimento ou tutorial de scripts. Métodos, sensores e produtos entram na narrativa quando ajudam a explicar a observação, a validade ou o alcance de uma evidência.
 
-1. **Fenômeno:** o que está acontecendo e por que merece investigação.
-2. **Mecanismos:** quais processos físicos, ecológicos ou socioambientais podem produzir o fenômeno.
-3. **Evidências:** quais variáveis são observadas, quais fontes as fornecem e o que cada uma representa.
-4. **Demonstração:** o que mapas, gráficos, tabelas e comparações mostram nos dados disponíveis.
-5. **Interpretação:** quais conclusões são sustentadas, quais permanecem incertas e quais dados adicionais seriam necessários.
+**A ordem editorial é determinada pelo fenômeno e pela pergunta científica, não pela ordem em que os dados foram processados.**
 
-A sequência é conceitual, não uma exigência de cinco páginas. A arquitetura pode variar quando a pergunta científica justificar, mas a narrativa deve continuar orientada à compreensão do fenômeno.
+## 2. Arquitetura narrativa: quatro etapas
 
-## 3. Conteúdo apropriado à interface pública
+Cada investigação deve oferecer quatro funções narrativas. Elas podem corresponder a páginas separadas ou a seções de uma mesma página; a divisão em quatro URLs não é obrigatória. A navegação deve permitir acesso direto às etapas publicadas, sem impor leitura linear.
 
-Priorizar perguntas científicas compreensíveis, mecanismos físicos/ecológicos, variáveis observadas e seu significado, fontes e papéis, períodos e suportes espaciais relevantes, resultados efetivamente calculados, incertezas, lacunas, limitações, referências e acesso às fichas das fontes.
+| Etapa | Título público | Pergunta orientadora | Conteúdo principal |
+|---|---|---|---|
+| 01 | **Na vida real** | Onde esse fenômeno aparece e por que importa? | Situação reconhecível, contexto ambiental ou territorial, pergunta científica e relevância. |
+| 02 | **Como funciona** | Quais processos produzem ou modificam o fenômeno? | Mecanismos físicos, biológicos, ecológicos ou socioambientais e relações entre eles. |
+| 03 | **O que os dados mostram** | O que foi observado e o que podemos interpretar? | Evidências, mapas, gráficos, comparações calculadas, interpretação, incertezas e limites. |
+| 04 | **De onde vêm os dados** | Quais fontes e produtos sustentam a investigação? | Recursos efetivamente utilizados, papel de cada fonte, período, suporte, características relevantes e acesso. |
 
-Detalhes técnicos podem aparecer quando forem necessários para interpretar a evidência. Devem ser explicados em linguagem orientada ao significado, não como uma lista de operações.
+### 2.1. Relação entre as etapas
 
-## 4. Conteúdo que não deve ocupar a narrativa pública
+- A etapa 01 aproxima a pergunta científica da experiência e da paisagem, sem antecipar conclusões.
+- A etapa 02 explica mecanismos; não deve ser uma lista de métodos de análise.
+- A etapa 03 reúne evidência, demonstração e interpretação. Resultados e interpretação devem aparecer articulados, com limites junto às afirmações correspondentes.
+- A etapa 04 assegura rastreabilidade. Não é um inventário de tudo o que existe no catálogo, mas a identificação dos recursos que sustentam aquela investigação.
 
-Não apresentar como conteúdo editorial:
-- nomes de scripts, notebooks, pastas de execução ou arquivos intermediários;
-- identificadores de versões internas de processamento (por exemplo, V2/V3);
-- estados de execução, logs, checklists ou manifestos de pipeline;
-- contagem de rasters processados ou tarefas executadas;
-- nomes de variáveis internas e artefatos de controle sem significado para o fenômeno;
-- detalhes de implementação que não alterem a interpretação científica.
+**Aprofunde** é uma camada transversal, não uma quinta etapa. Pode conter definições, equações, métodos necessários à interpretação, critérios de qualidade, referências e documentação técnica. Informações essenciais para interpretar um resultado — sobretudo limitações e incertezas — não podem ficar escondidas nessa camada.
 
-Esses elementos pertencem a documentação de desenvolvimento, auditorias, registros de proveniência ou fichas técnicas. Retirá-los da narrativa pública não significa apagar a rastreabilidade: significa apresentá-la na camada documental apropriada.
+### 2.2. Mapeamento do piloto de Lavras
 
-## 5. Regras para evidências e afirmações
+As URLs existentes são preservadas. A sequência editorial do piloto fica:
 
-- Distinguir observação, variável derivada, indicador, associação e inferência causal.
-- Não chamar temperatura da superfície de temperatura do ar.
-- Não apresentar mapas de distribuição espacial como estimativas de intensidade de ilha de calor sem contraste e referência definidos.
-- Não inferir causalidade a partir de coincidência espacial.
-- Não transformar ausência de observação em zero, valor baixo ou dado interpolado sem método explícito e justificado.
-- Não apresentar comparações como resultados quando ainda não foram calculadas e avaliadas.
-- Informar períodos e suportes espaciais quando diferenças entre fontes possam alterar a comparação.
-- Preservar incertezas e limitações junto ao resultado a que se referem.
+1. `investigacoes/ilhas-de-calor/` — Na vida real;
+2. `investigacoes/ilhas-de-calor/fenomeno/` — Como funciona;
+3. `investigacoes/ilhas-de-calor/caso-lavras/` — O que os dados mostram;
+4. `investigacoes/ilhas-de-calor/dados-orbitais/` — De onde vêm os dados.
 
-## 6. Arquitetura de página recomendada
+A rota não deve ser renomeada apenas para adequar o rótulo editorial. O texto e a navegação apresentam o significado ao visitante, preservando links publicados.
 
-**Visão geral:** pergunta científica, relevância, síntese dos mecanismos e evidências, limites atuais e percurso para conteúdos aprofundados.
+## 3. Extensão e profundidade
 
-**Fenômeno:** conceitos essenciais, mecanismos físicos/ecológicos, escalas, fatores de controle e referências.
+Os limites abaixo são metas editoriais para a leitura principal, não cotas que autorizem retirar informação necessária à compreensão ou à integridade científica.
 
-**Fontes de evidência:** o que cada fonte observa, papel de cada variável, período, unidade e suporte relevantes, complementaridade, qualidade, lacunas e acesso às fichas técnicas.
+| Etapa | Extensão-alvo |
+|---|---:|
+| 01. Na vida real | 100–180 palavras |
+| 02. Como funciona | 250–450 palavras |
+| 03. O que os dados mostram | 250–450 palavras |
+| 04. De onde vêm os dados | 150–300 palavras |
+| **Total desejável** | **750–1.400 palavras** |
 
-**Caso aplicado:** pergunta territorial, mapas e gráficos, observações sustentadas, comparações integradas somente quando calculadas, limites e próxima evidência necessária.
+A contagem exclui títulos, legendas, referências, metadados e rótulos de interface. As descrições de fontes devem ser concisas; metadados completos continuam nas fichas do catálogo.
 
-## 7. Princípios visuais e de interação
+Regras de composição:
+- Uma pergunta científica principal por investigação.
+- Uma ideia central por seção; em geral, 3–5 seções principais por etapa.
+- Preferir parágrafos de 2–4 frases, aproximadamente 40–90 palavras.
+- Apresentar a resposta essencial antes dos detalhes.
+- Definir termos técnicos no primeiro uso; evitar siglas sem expansão.
+- Não repetir a mesma informação no título, texto, cartão, gráfico e legenda.
+- Usar aprofundamento opcional para detalhes que não sejam necessários à primeira leitura.
+- Manter visíveis no texto principal as limitações que mudam o sentido de um resultado.
+- Se a complexidade científica exigir mais texto, justificar a extensão pela necessidade explicativa, não pela quantidade de métodos disponíveis.
 
-- Usar diagramas para explicar relações e mecanismos, não para decorar páginas.
-- Dar prioridade a mapas e gráficos que respondam diretamente à pergunta científica.
-- Não usar cartões de inventário de produto como substitutos de resultados.
-- Evitar repetir a mesma informação em hero, cartões, tabelas e legendas.
-- Manter legendas, unidades, períodos, fontes e ausência de dados visíveis.
-- Usar títulos que descrevam o fenômeno ou a pergunta, não o nome de um script.
-- Preservar navegação previsível, hierarquia tipográfica, responsividade, contraste e acesso por teclado.
+### 3.1. Camadas de leitura
 
-## 8. Critérios de aceite editorial
+1. **Leitura imediata:** título informativo, pergunta, síntese e imagem ou figura principal.
+2. **Leitura narrativa:** explicação dos mecanismos e interpretação das evidências.
+3. **Aprofundamento:** definições, equações, métodos, incertezas adicionais, referências e documentação.
 
-Uma página só está pronta quando:
-1. sua pergunta e seu objeto científico estão claros no primeiro bloco;
-2. cada seção contribui para explicar o fenômeno ou interpretar evidências;
-3. cada fonte tem papel explícito e não é confundida com outra variável;
-4. resultados não realizados não são apresentados como achados;
-5. limitações relevantes aparecem junto à interpretação;
-6. não há metadados internos de execução na interface;
-7. links, âncoras, imagens, legendas e navegação funcionam em desktop e mobile;
-8. testes automatizados protegem a narrativa e os limites científicos contra regressões.
+A camada técnica complementa a narrativa; não deve ser requisito para entender a conclusão principal.
 
-## 9. Aplicação inicial: temperatura da superfície em Lavras
+## 4. Linguagem e voz editorial
 
-A investigação de Lavras adota a sequência: diferenças na resposta térmica das superfícies; balanço de energia, evapotranspiração, albedo, armazenamento e geometria; temperatura da superfície Landsat e cobertura da terra MapBiomas; mapas municipais atualmente disponíveis; interpretação condicionada por 74,23% de cobertura térmica válida, suporte térmico efetivo de 100 m e limites para estimar SUHII, comparar classes e inferir causalidade.
+- Escrever em português claro, preciso e direto.
+- Preferir termos concretos a jargões; quando um termo técnico for necessário, explicá-lo pelo significado.
+- Formular títulos como perguntas ou afirmações sobre o fenômeno, não como nomes de scripts, sensores ou arquivos.
+- Distinguir o que foi observado, calculado, inferido e apenas proposto.
+- Evitar tom alarmista, sensacionalista, promocional ou de falsa certeza.
+- Não atribuir ao público uma obrigação de agir nem inserir chamadas de mobilização genéricas. O objetivo da Vitrine é compreensão científica, interpretação e descoberta de dados.
+- Não antropomorfizar processos naturais nem transformar correlação em explicação causal.
 
-A comparação estatística da temperatura entre classes de cobertura permanece uma pergunta a investigar, não um resultado já demonstrado.
+O *Guia Prático para Comunicar Futuros* oferece princípios úteis: imagens reconhecíveis e contextualizadas, correspondência entre imagem e mensagem, linguagem acessível e teste de compreensão (especialmente páginas 19 e 24–31). Esses princípios são adaptados à comunicação científica da Vitrine; sua lógica de mobilização não é transferida automaticamente.
+
+## 5. Sistema visual
+
+### 5.1. Direção de arte
+
+A referência principal é a apresentação **Dinâmica Térmica Multiescala**. Aplicar:
+- fundo branco ou neutro muito claro;
+- tipografia de alto contraste em grafite;
+- azul e azul-acinzentado como cores estruturais;
+- terracota/laranja como acento pontual;
+- linhas finas, divisões discretas e bastante espaço em branco;
+- hierarquia tipográfica nítida e títulos curtos;
+- figuras científicas limpas, com legendas e rótulos legíveis.
+
+Anéis concêntricos, gradientes térmicos e metáforas de escala só devem ser usados quando representarem uma relação científica real. Não transformar a identidade visual em ornamento repetido. Cores de mapas e gráficos que codificam dados não devem ser recoloridas para atender ao tema do site.
+
+### 5.2. Fotografias
+
+- Priorizar fotografias próprias, documentais ou de fontes identificadas, contextualizadas no território e no fenômeno.
+- Evitar bancos de imagens genéricos, cenas encenadas e pessoas ou paisagens que não representem o contexto descrito.
+- Não usar imagem gerada por IA como se fosse registro fotográfico de uma localidade, evento ou observação real.
+- Imagem ilustrativa deve ser identificada como tal e não pode ser apresentada como evidência.
+- Informar autoria/fonte, local e data quando conhecidos, licença ou condição de uso e texto alternativo.
+- A legenda deve dizer o que observar e por que a imagem está ali; não apenas repetir o título.
+
+### 5.3. Diagramas e esquemas
+
+- Usar para explicar mecanismos, fluxos físicos, relações ecológicas, escalas ou estruturas conceituais.
+- Cada diagrama deve responder a uma pergunta explicativa.
+- Setas, cores, formas e distâncias precisam ter significado definido.
+- Distinguir esquema conceitual de representação quantitativa ou espacial.
+- Não apresentar fluxogramas de scripts, pipelines, etapas de processamento ou arquitetura computacional como explicação do fenômeno.
+- Incluir legenda, rótulos, unidade quando aplicável e texto alternativo ou descrição equivalente.
+
+### 5.4. Gráficos
+
+- Usar apenas resultados efetivamente calculados e revisados.
+- O título deve antecipar a pergunta ou o padrão demonstrado, sem exagerar a conclusão.
+- Identificar variáveis, eixos, unidades, período, grupos, amostra e incerteza quando pertinentes.
+- Explicar barras de erro, intervalos, linhas de tendência e suavizações.
+- Não usar eixo truncado, escala inconsistente, dupla escala ou paleta que induza interpretação indevida.
+- Não ocultar valores ausentes, tamanho amostral ou baixa cobertura.
+- Garantir legibilidade em celular; se necessário, simplificar o gráfico ou oferecer versão ampliada acessível.
+
+### 5.5. Mapas
+
+- Informar variável mapeada, território, período, unidade, fonte, legenda e referência espacial.
+- Indicar escala, resolução ou suporte espacial quando relevantes para a interpretação.
+- Identificar explicitamente NoData/áreas sem observação; ausência de dado não é zero nem valor baixo.
+- Usar cores com significado consistente e contraste suficiente.
+- Não sugerir causalidade ou precisão maior do que a fonte e o suporte permitem.
+- Mapas devem responder à pergunta da investigação; não criar mapas apenas para preencher a página.
+
+### 5.6. Quantidade e hierarquia
+
+- Uma figura principal por seção é preferível.
+- Na etapa 03, priorizar 2–4 figuras centrais; usar até 5 quando cada uma acrescentar evidência independente.
+- Evitar fotografias decorativas, galerias extensas e repetição da mesma figura em diferentes tamanhos.
+- Legendas e fontes fazem parte da figura e não podem ser removidas em layouts responsivos ou de impressão.
+
+## 6. Interações visuais permitidas
+
+Interação só deve ser implementada quando aumentar compreensão, comparação ou descoberta. O conteúdo essencial deve permanecer disponível sem interação.
+
+### Permitidas
+- Navegação persistente entre as quatro etapas, com etapa atual claramente identificada.
+- Navegação por âncoras para seções longas.
+- Acordeões ou elementos `details/summary` para aprofundamento técnico secundário.
+- Comparação antes/depois ou imagem convencional/térmica quando as imagens forem da mesma cena, com registro espacial/temporal compatível e identificação explícita.
+- Alternância entre séries, classes ou camadas quando a comparação mantiver escalas, unidades e legendas coerentes.
+- Tooltips apenas para definições complementares; informação essencial não pode depender de hover.
+- Links diretos para fichas do catálogo e fontes originais.
+
+### Não incorporar como padrão
+- reprodução automática de vídeo, áudio ou animação;
+- carrossel automático ou conteúdo essencial escondido em carrossel;
+- parallax, scroll-jacking, animação decorativa ou transições que atrasem o acesso;
+- interações dependentes exclusivamente de hover;
+- quizzes, pontuação, gamificação ou atividades escolares recorrentes;
+- pop-ups intrusivos ou modais para conteúdo necessário;
+- geovisualizador ou ferramenta cartográfica independente como destino principal;
+- filtros complexos que desviem a atenção da pergunta científica.
+
+Toda interação deve funcionar por teclado, ter foco visível, rótulos acessíveis, alternativa textual e comportamento responsivo. Respeitar `prefers-reduced-motion`. Nenhuma interação pode esconder limitações, unidades, fontes ou resultados essenciais.
+
+## 7. Fontes, produtos e proveniência
+
+A etapa 04 apresenta os recursos efetivamente utilizados. Não deve reproduzir o catálogo inteiro nem duplicar a ficha técnica.
+
+Para cada fonte/produto, informar, conforme disponível e relevante:
+1. nome reconhecível e produtor/responsável;
+2. papel na investigação (observação principal, contexto, validação ou dado auxiliar);
+3. variável ou informação fornecida;
+4. período de referência e período efetivamente utilizado;
+5. abrangência territorial e suporte/resolução espacial ou temporal;
+6. identificador da ficha da Vitrine (DR e, quando aplicável, DP);
+7. link para a ficha completa e link para a fonte/provedor original;
+8. limitações que afetem a interpretação.
+
+Regras:
+- Diferenciar fonte/provedor, produto, distribuição e rota de acesso.
+- Mostrar primeiro o nome e a função científica; IDs são identificadores auxiliares, não o título principal.
+- Distinguir claramente produto utilizado, fonte contextual e recurso apenas candidato ou recomendado.
+- Não apresentar candidato como dado utilizado.
+- Não criar identificador, período, unidade, resolução, licença ou rota que não esteja confirmado.
+- Se não houver ficha catalográfica, ligar à fonte oficial disponível e registrar a lacuna; não inventar DR/DP.
+- A legenda de cada figura deve identificar a fonte dos dados e o período. Quando a figura for derivada, descrever em linguagem pública a operação relevante (por exemplo, composição sazonal ou agregação espacial), sem expor nomes de scripts ou arquivos internos.
+- Metadados completos, versões, distribuições, condições de acesso e proveniência detalhada permanecem nas fichas do catálogo.
+
+## 8. Integridade científica
+
+Toda investigação deve:
+- distinguir observação, dado derivado, indicador, associação e inferência causal;
+- informar o que a variável mede e o que não mede;
+- respeitar unidade, período, resolução, suporte espacial e desenho amostral;
+- manter incertezas, lacunas e limitações junto à afirmação afetada;
+- não converter ausência de observação em zero, valor baixo ou dado interpolado sem método explícito;
+- não apresentar como resultado uma comparação ainda não calculada e validada;
+- não generalizar além do território, período, amostra ou desenho de estudo;
+- distinguir evidência publicada de análise exploratória da própria Vitrine.
+
+No piloto térmico, por exemplo, temperatura da superfície não equivale a temperatura do ar ou conforto térmico; um mapa de LST não demonstra sozinho intensidade de ilha de calor superficial; coincidência espacial não comprova causalidade.
+
+## 9. Estrutura editorial reutilizável
+
+### Etapa 01 — Na vida real
+- título específico do fenômeno;
+- pergunta principal em linguagem direta;
+- cena, situação ou observação que ajude a reconhecer o fenômeno;
+- explicação breve da relevância;
+- indicação do território/escala, quando pertinente;
+- convite para explorar as demais etapas.
+
+### Etapa 02 — Como funciona
+- resposta curta à pergunta sobre o mecanismo;
+- conceitos indispensáveis;
+- sequência ou diagrama dos processos;
+- fatores que modificam o fenômeno;
+- escalas temporal e espacial relevantes;
+- distinções necessárias para evitar confusão entre variáveis.
+
+### Etapa 03 — O que os dados mostram
+- pergunta empírica e território/período analisados;
+- síntese do que foi efetivamente observado;
+- 2–4 figuras centrais, preferencialmente;
+- interpretação de cada figura;
+- o que os dados sustentam;
+- o que não sustentam e qual evidência adicional seria necessária.
+
+### Etapa 04 — De onde vêm os dados
+- lista curta das fontes e produtos efetivamente utilizados;
+- papel de cada recurso;
+- características necessárias para interpretar a evidência;
+- limitações e complementaridade;
+- acesso às fichas DR/DP e às fontes originais.
+
+### Camada transversal — Aprofunde
+- métodos e critérios que alterem a interpretação;
+- equações e definições;
+- incerteza e qualidade;
+- referências científicas;
+- documentação técnica e proveniência adicional.
+
+## 10. Critérios de aceite editorial e funcional
+
+Uma investigação só está pronta quando:
+1. a pergunta científica e o fenômeno ficam claros no primeiro bloco;
+2. as quatro funções narrativas estão presentes ou justificadamente combinadas;
+3. a navegação permite acessar diretamente cada etapa publicada;
+4. cada seção contribui para compreender o fenômeno ou interpretar evidências;
+5. métodos e ferramentas não substituem a explicação científica;
+6. cada figura tem função, legenda, fonte e alternativa textual;
+7. mapas e gráficos informam unidades, período, suporte e ausência de dados quando pertinentes;
+8. cada fonte tem papel explícito e ligação correta à ficha e ao provedor;
+9. resultados não realizados não aparecem como achados;
+10. limitações importantes permanecem visíveis junto à interpretação;
+11. não há metadados internos de execução na interface pública;
+12. navegação, âncoras, links, teclado, responsividade e impressão funcionam;
+13. a página é compreensível sem depender de tooltips, animações ou interação;
+14. o teste editorial é feito também por alguém que não participou da produção.
+
+## 11. Referências de direção
+
+- **Dinâmica Térmica Multiescala** — referência visual para hierarquia, espaço, tipografia, paleta e esquemas de escala.
+- **O Fim do Mês Chega Antes do Fim do Mundo — Guia Prático para Comunicar Futuros** — referência de comunicação acessível, autenticidade visual e teste de compreensão; adaptar os princípios ao propósito científico da Vitrine.
+- **Narrative Visualization: Telling Stories with Data** — referência conceitual para equilibrar narrativa editorial e exploração pelo leitor.
+- **WCAG 2.2** — referência de acessibilidade para navegação, conteúdo visual e interações.
+
+Este padrão deve ser versionado quando houver mudança de regra editorial. Ajustes de conteúdo de uma investigação não alteram o padrão por si só.

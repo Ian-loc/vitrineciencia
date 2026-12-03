@@ -167,13 +167,23 @@
 .investigation-action:hover,
 .investigation-record-link:hover { background: var(--editorial-blue); }
 
-.investigation-chapter-nav a[aria-current="page"] {
+.investigation-chapter-nav a[aria-current="step"] {
   border-color: var(--editorial-blue);
   background: #e8f1f7;
   color: var(--editorial-navy);
+  box-shadow: inset 0 3px 0 var(--editorial-rust);
 }
 
-.investigation-chapter-nav a span { color: var(--editorial-blue); }
+.investigation-chapter-nav .stage-number {
+  color: var(--editorial-blue);
+  border-color: var(--editorial-line);
+}
+
+.investigation-chapter-nav a[aria-current="step"] .stage-number {
+  color: #fff;
+  border-color: var(--editorial-rust);
+  background: var(--editorial-rust);
+}
 .investigation-caution,
 .investigation-source-note {
   border-left-color: var(--editorial-rust);
@@ -186,6 +196,10 @@
     padding-right: clamp(12rem, 24vw, 18rem);
     background: url("investigacoes/ilustracao-termica-multiescala.webp") right center / clamp(11rem, 22vw, 15rem) no-repeat;
   }
+}
+
+@media (max-width: 900px) {
+  .editorial-direct-links { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 
 @media (max-width: 760px) {
@@ -210,9 +224,10 @@
 .eyebrow, .investigation-product-kicker { color: var(--editorial-rust) !important; }
 .hero:not(.home-hero) .eyebrow { color: #d1e7f4 !important; }
 .editorial-direct-title { margin: 1.15rem 0 .45rem; font-size: .8rem; font-weight: 750; color: var(--editorial-rust); }
-.editorial-direct-links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; margin: 0 0 1rem; }
+.editorial-direct-links { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .5rem; margin: 0 0 1rem; }
 .editorial-direct-links a { display: flex; flex-direction: column; justify-content: center; min-height: 58px; padding: .55rem .65rem; border: 1px solid var(--editorial-line); border-top: 3px solid var(--editorial-blue); border-radius: 6px; background: #f1f6f9; text-decoration: none; color: var(--editorial-navy); line-height: 1.25; }
-.editorial-direct-links a:last-child { border-top-color: var(--editorial-rust); background: var(--editorial-ochre); }
+.editorial-direct-links a:nth-child(3) { border-top-color: var(--editorial-rust); background: var(--editorial-ochre); }
+.editorial-direct-links a:last-child { border-top-color: var(--editorial-blue); background: #f1f6f9; }
 .editorial-direct-links a:hover, .editorial-section-nav a:hover { border-color: var(--editorial-blue); text-decoration: underline; text-underline-offset: .2em; }
 .editorial-link-label { font-size: .68rem; color: var(--muted); }
 .editorial-direct-links strong { font-size: .85rem; margin-top: .25rem; overflow-wrap: anywhere; }

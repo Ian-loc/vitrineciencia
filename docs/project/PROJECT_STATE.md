@@ -280,5 +280,15 @@ Integration Registry e conectores continuam posteriores à estabilização da in
 Plano: `docs/architecture/web/WEB_API_EVOLUTION_PLAN.md`.
 
 
-### Navegação direta e identidade editorial (03/12/2026)
-A inicial e o índice de investigações passam a oferecer acesso direto aos três capítulos; o hub permanece acessível, mas não é uma etapa obrigatória. O percurso contextual fica antes da introdução e cada capítulo oferece atalhos por âncora. No caso de Lavras, os mapas precedem a ficha detalhada da execução, sem retirar metadados ou alterar URLs. O tema editorial existente (azul-petróleo, terracota, fundos claros) é consolidado nos componentes; as legendas científicas permanecem intactas. O QA verifica atalhos, destinos internos e regressão das páginas.
+### Fase 2 — modelo editorial e experiência narrativa (03/12/2026)
+
+O padrão editorial v1.1 define quatro etapas reutilizáveis: **Na vida real → Como funciona → O que os dados mostram → De onde vêm os dados**. A demonstração e a interpretação foram consolidadas na terceira etapa; **Aprofunde** é uma camada transversal, não uma quinta etapa.
+
+Entregas versionadas:
+- `docs/governance/INVESTIGATION_EDITORIAL_STANDARD.md`: regras editoriais, limites de extensão/profundidade, padrões visuais, interações permitidas, proveniência e critérios de aceite;
+- `docs/governance/INVESTIGATION_EDITORIAL_TEMPLATE.md`: roteiro copiável para planejar e produzir novas investigações;
+- protótipo funcional de navegação em quatro etapas aplicado ao piloto de Lavras, preservando as URLs existentes.
+
+Mapeamento do piloto: hub = etapa 01; fenômeno = etapa 02; caso Lavras = etapa 03; dados orbitais = etapa 04. A navegação permite acesso direto a cada etapa e mantém o catálogo como camada de rastreabilidade.
+
+A aplicação integral dos limites de extensão ao conteúdo de todos os capítulos e a revisão editorial final do piloto permanecem trabalho de implementação/curadoria posterior; esta entrega estabelece o padrão e o protótipo, sem declarar o conteúdo integral já revisado.
