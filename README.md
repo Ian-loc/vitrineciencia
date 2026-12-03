@@ -11,7 +11,7 @@ Repositório canônico: https://github.com/Ian-loc/vitrineciencia
 
 UFLA · Programa de Pós-Graduação em Ecologia Aplicada da UFLA · FAPEMIG.
 
-Aplicação dos logos: [identidade institucional](docs/INSTITUTIONAL_IDENTITY.md).
+Aplicação dos logos: [identidade institucional](docs/governance/INSTITUTIONAL_IDENTITY.md).
 
 ## Estado público atual — 16 de novembro de 2026
 
@@ -30,7 +30,7 @@ Esse estado contém:
 - descoberta pública por fenômeno/processo, território, tipo de informação e forma de acesso;
 - build estático, QA visual e smoke pós-deploy automatizados.
 
-Mudanças públicas são aceitas somente após build/validação, QA visual quando aplicável e smoke pós-deploy. O checkpoint anterior ao modelo v2 está em `docs/CHECKPOINT_PUBLIC_58_2026-10-09.md`.
+Mudanças públicas são aceitas somente após build/validação, QA visual quando aplicável e smoke pós-deploy. O checkpoint anterior ao modelo v2 está em `docs/milestones/checkpoints/CHECKPOINT_PUBLIC_58_2026-10-09.md`.
 
 O núcleo histórico `DR0001–DR0051` permanece preservado e semanticamente auditado. As sete entradas pós-core atuais são `DR0136–DR0142`. A expansão histórica **135/843/876** continua preservada em `data/quarantine/v1.0.0-expanded/` e não retorna automaticamente à superfície pública.
 
@@ -125,7 +125,7 @@ Um endpoint futuro conceitual é `GET /api/v1/records/{resource_id}`. Ele **não
 
 Também não estão implementados em `main`: Integration Registry executável, harvesting automático, conectores STAC/CKAN/OGC/REST/GraphQL, fila de refresh, `HarvestRun`, `AccessCheck`, `CurationDecision`, backend serverless ou PostgreSQL.
 
-O planejamento corrente está consolidado em `docs/WEB_API_EVOLUTION_PLAN.md`.
+O planejamento corrente está consolidado em `docs/architecture/web/WEB_API_EVOLUTION_PLAN.md`.
 
 ## Release científica v1.0.0
 
@@ -138,18 +138,23 @@ A release histórica permanece imutável e reproduzível:
 
 A release histórica não representa automaticamente o catálogo vivo atual.
 
+## Documentação e organização do repositório
+
+- [Índice da documentação](docs/README.md);
+- [Arquitetura do repositório](docs/architecture/REPOSITORY_STRUCTURE_2026-12-03.md);
+
 ## Documentação canônica
 
-- estado material: `docs/PROJECT_STATE.md`;
-- execução e próximos gates: `WORKFLOW_STATUS.md`;
-- modelo operacional: `docs/VITRINE_OPERATING_MODEL.md`;
-- direção científica: `docs/PROJECT_SCIENTIFIC_DIRECTION.md`;
-- política de seleção: `SELECTION_AND_COVERAGE_POLICY.md`;
-- páginas públicas v1: `docs/PUBLIC_RECORD_PAGES_V1.md`;
-- evolução WEB/API: `docs/WEB_API_EVOLUTION_PLAN.md`;
-- checkpoint público atual: `docs/CHECKPOINT_PUBLIC_58_2026-10-09.md`;
-- dicionário de dados: `CODEBOOK.md`.
-- espelho documental no Drive: `DRIVE_MIRROR_CONTRACT.md`;
+- estado material: `docs/project/PROJECT_STATE.md`;
+- execução e próximos gates: `docs/project/WORKFLOW_STATUS.md`;
+- modelo operacional: `docs/governance/VITRINE_OPERATING_MODEL.md`;
+- direção científica: `docs/project/PROJECT_SCIENTIFIC_DIRECTION.md`;
+- política de seleção: `docs/policies/SELECTION_AND_COVERAGE_POLICY.md`;
+- páginas públicas v1: `docs/architecture/contracts/PUBLIC_RECORD_PAGES_V1.md`;
+- evolução WEB/API: `docs/architecture/web/WEB_API_EVOLUTION_PLAN.md`;
+- checkpoint público atual: `docs/milestones/checkpoints/CHECKPOINT_PUBLIC_58_2026-10-09.md`;
+- dicionário de dados legado: `docs/legacy/CODEBOOK.md`.
+- espelho documental no Drive: `docs/operations/DRIVE_MIRROR_CONTRACT.md`;
 - última comparação integral do Drive: `docs/audits/DRIVE_SYNC_2026-10-12.md`.
 
 Código: MIT. Metadados e curadoria original: CC BY 4.0.
