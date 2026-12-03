@@ -13,8 +13,11 @@
 | Produto de dados | Oferta científica DP com identidade e conteúdo próprios | Arquivo, formato, endpoint, viewer ou distribuição |
 | Forma de acesso | Caminho concreto para obter, consultar ou processar um produto | Produto científico |
 | Distribuição | Entidade técnica DD######; preferir “forma de acesso” na interface | Fonte ou produto |
-| Versão ou coleção | Edição/estado explicitamente promovido e rastreável | Texto livre de atualização |
+| Versão/coleção declarada | Texto descritivo do campo `version_or_collection`; pode ser uma edição, coleção, estado ou nota de atualização | Objeto de versão normalizado ou prova de versão atual. |
+| Versão/coleção normalizada | Registro com ID próprio em `offering_versions.json`, ligado a um produto DP e com evidência | Texto livre sem entidade correspondente. |
 | Proveniência | Declarações e relações de responsabilidade preservadas | Papel institucional resolvido automaticamente |
+
+A presença de texto em `version_or_collection` não significa que exista um objeto formal em `offering_versions.json`. A interface deve preservar essa distinção e não fabricar IDs ou datas.
 
 ## 2. Cobertura e escala
 
