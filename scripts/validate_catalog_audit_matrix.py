@@ -106,6 +106,12 @@ for route in routes:
     else:
         fail(f"tipo de alvo de rota não reconhecido: {route.get('target_type')}")
 
+offering_route_ids = {
+    route["route_id"] for route in routes if route["target_type"] == "offering"
+}
+if offering_route_ids != set(distribution_by_id):
+    fail("IDs de rotas de oferta e distribuições DD não correspondem exatamente")
+
 def expect_ids(row: dict[str, str], field: str, expected: set[str], label: str) -> None:
     actual = ids(row.get(field))
     if actual != expected:
@@ -148,6 +154,9 @@ for resource_id, source in source_by_id.items():
         for item in versions_by_product[product["product_id"]]
     ]
     source_routes = routes_by_source[resource_id]
+    primary_for_source = [item for item in source_routes if item.get("primary")]
+    if len(primary_for_source) != 1:
+        fail(f"{label}: deveria possuir exatamente uma rota principal; encontrado {len(primary_for_source)}")
     expect_ids(row, "linked_product_ids", linked_product_ids, label)
     expect_ids(row, "linked_distribution_ids", {item["distribution_id"] for item in linked_distributions}, label)
     expect_ids(row, "linked_version_ids", {item["version_id"] for item in linked_versions}, label)
