@@ -130,8 +130,7 @@ jobs:
                 }
                 if (name === 'investigation-heat') {
                   if (!await page.getByRole('heading', {name:/Padrões de temperatura da superfície em Lavras/}).count()) { console.error('Título da investigação de Lavras ausente'); failed=true; }
-                  if (await page.locator('a[href="../../registros/dr0143/#dp000868"]').count() !== 1) { console.error('Ligação ao produto Landsat/USGS ausente'); failed=true; }
-                  if (await page.locator('a[href="../../registros/dr0010/#dp000862"]').count() !== 1) { console.error('Ligação ao produto MapBiomas ausente'); failed=true; }
+                  if (!await page.locator('.story-evidence-bridge').count()) { console.error('Síntese do que será observado ausente na abertura'); failed=true; }
                 }
                 if (['investigations-index','investigation-heat','phenomenon','satellite-data','case-lavras'].includes(name)) {
                   if (await page.locator('.institutional-logos img').count() !== 3) { console.error('Os três logos institucionais devem aparecer nas páginas de investigação'); failed=true; }
@@ -151,7 +150,8 @@ jobs:
                 }
                 if (name === 'satellite-data') {
                   if (!await page.getByRole('heading', {name:/De onde vêm os dados desta investigação/}).count()) { console.error('Capítulo de rastreabilidade das fontes ausente'); failed=true; }
-                  if (!await page.locator('a[href="../../../registros/dr0143/#dp000868"]').count()) { console.error('Referência ao registro Landsat ausente no capítulo de dados'); failed=true; }
+                  if (await page.locator('a[href="../../../registros/dr0143/#dp000868"]').count() !== 1) { console.error('Referência ao registro Landsat ausente no capítulo de dados'); failed=true; }
+                  if (await page.locator('a[href="../../../registros/dr0010/#dp000862"]').count() !== 1) { console.error('Referência ao registro MapBiomas ausente no capítulo de dados'); failed=true; }
                 }
                 if (name === 'case-lavras') {
                   if (!await page.getByRole('heading', {name:/O que os dados mostram em Lavras/}).count()) { console.error('Capítulo do caso Lavras ausente'); failed=true; }
