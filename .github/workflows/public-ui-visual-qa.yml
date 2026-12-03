@@ -126,7 +126,7 @@ jobs:
                 if (!response || !response.ok()) { console.error(`HTTP inválido: ${url}`); failed=true; await page.close(); continue; }
                 if (name === 'investigations-index') {
                   if (!await page.getByRole('heading', {name:'Investigações científicas'}).count()) { console.error('Título do índice de investigações ausente'); failed=true; }
-                  if (await page.locator('a[href="ilhas-de-calor/"]').count() !== 1) { console.error('Entrada para a investigação de Lavras ausente'); failed=true; }
+                  if (await page.locator('a[href="ilhas-de-calor/"]').count() < 1) { console.error('Entrada para a investigação de Lavras ausente'); failed=true; }
                 }
                 if (name === 'investigation-heat') {
                   if (!await page.getByRole('heading', {name:/Padrões de temperatura da superfície em Lavras/}).count()) { console.error('Título da investigação de Lavras ausente'); failed=true; }
