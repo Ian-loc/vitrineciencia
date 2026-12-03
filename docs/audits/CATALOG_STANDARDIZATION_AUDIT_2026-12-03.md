@@ -182,7 +182,7 @@ O card e o comparador passaram a expor natureza e escopo do catálogo. O filtro 
 
 A matriz contém 110 linhas e 52 colunas. A validação manual de relações encontrou 0 divergências em identificadores, pais, versões e rotas. Para impedir dessincronização futura, foi criado `scripts/validate_catalog_audit_matrix.py` e integrado ao workflow `pages.yml`.
 
-O validador confere contagens DR/DP/DD, unicidade dos IDs, integridade dos vínculos DR→DP→DD, IDs de versão, rotas de recurso/oferta, correspondência DD↔rota, uma rota principal por DR e datas de verificação. A etapa do workflow que executa esse validador concluiu com sucesso no PR #305; a validação global e o QA visual continuam em execução.
+O validador confere contagens DR/DP/DD, unicidade dos IDs, integridade dos vínculos DR→DP→DD, IDs de versão, rotas de recurso/oferta, correspondência DD↔rota, uma rota principal por DR e datas de verificação. A validação estrutural concluiu com sucesso no PR #305.
 ### Cobertura das categorias de representação na interface
 
 A categorização de apresentação foi testada contra as 33 DD: todas recebem pelo menos uma categoria pública; nenhuma permanece no agrupamento genérico. As categorias derivadas incluem arquivo raster/vetorial, serviço geoespacial, visualização web, metadados/catálogo, tabela, código/modelo/notebook, coleção geoespacial e formato variável/não especificado.
@@ -197,4 +197,10 @@ Nenhum candidato foi promovido ao CSV canônico. O campo deve representar docume
 
 Os valores canônicos permanecem no CSV. A camada PT-BR agora localiza os valores livres em que o idioma inglês era inadequado à interface (por exemplo, cobertura geográfica global, suporte de células raster e termos temporais), além de aplicar capitalização editorial consistente. Nomes oficiais de produtos, versões, formatos e protocolos permanecem como definidos pelos provedores.
 
-A tradução é aplicada somente à apresentação e também à tabela comparativa. Os valores originais não são sobrescritos. A QA visual passou a testar exemplos de Dynamic World, SoilGrids e Landsat para evitar regressões.
+A tradução é aplicada somente à apresentação e também à tabela comparativa. Os valores originais não são sobrescritos. O QA visual passou a testar exemplos de Dynamic World, SoilGrids e Landsat para evitar regressões.
+
+## 12. Consistência entre cards, filtros e fichas
+
+Na ficha do Google Earth Engine (DR0019), os produtos DP000008 e DP000009 agora exibem **Estrutura do catálogo** e o DP000010 exibe **Estrutura do serviço**. O Dynamic World (DP000011), uma série de conjuntos de dados, exibe **Suporte espacial**. A ficha segue o mesmo vocabulário dos cards e apresenta o valor original do campo.
+
+O [QA do PR #305](https://github.com/Ian-loc/vitrineciencia/actions/runs/47175542715) expôs duas verificações dependentes da apresentação. A primeira lia o texto após a transformação visual para maiúsculas. A segunda lia o rótulo do filtro dentro de um painel fechado. A suíte agora verifica os termos de cada card e ficha e abre os painéis para conferir a visibilidade e o nome acessível dos filtros. A revisão manual das condições de acesso das 33 distribuições segue em aberto.

@@ -33,6 +33,12 @@ PRIMARY_OR_DERIVED_LABELS = {
     "desconhecido": "Não confirmado",
 }
 
+OFFERING_STRUCTURE_LABELS = {
+    "catalog": "Estrutura do catálogo",
+    "federated_catalog": "Estrutura do catálogo",
+    "data_service": "Estrutura do serviço",
+}
+
 ACCESS_GROUPS = (
     ("acesso-dados", "Obter dados", ("direct_data", "data_page")),
     ("acesso-visualizacao", "Visualizar e consultar", ("viewer",)),
@@ -231,10 +237,11 @@ def offering_html(record: dict, offering: dict) -> str:
         meta.append(f"<span>Versão ou coleção: {esc(offering['version_or_collection_summary'])}</span>")
 
     coverage = offering.get("coverage") or {}
+    support_label = OFFERING_STRUCTURE_LABELS.get(type_info.get("id"), "Suporte espacial")
     facts = "".join(
         [
             fact("Cobertura geográfica", coverage.get("geographic")),
-            fact("Suporte espacial", coverage.get("spatial_support")),
+            fact(support_label, coverage.get("spatial_support")),
             fact("Resolução espacial", coverage.get("spatial_resolution")),
             fact("Período coberto", coverage.get("temporal_coverage")),
             fact("Resolução temporal", coverage.get("temporal_resolution")),
