@@ -13,7 +13,7 @@
 - O catálogo público foi atualizado para 59 registros, 18 produtos e 33 distribuições no PR #295.
 - Os PRs #296, #298 e #299 publicaram as rotas e o percurso científico de Lavras. Os PRs #300 e #301 incorporaram os mapas municipais de temperatura da superfície e de cobertura e uso da terra.
 - PR #289 foi encerrado sem merge; sua branch foi preservada temporariamente apenas como material para reaproveitamento seletivo. PR #290 foi encerrado e substituído pela arquitetura integrada no PR #292.
-- **Etapa corrente da entrega:** revisão dos ativos radiais e validação final do percurso científico em produção, incluindo navegação por teclado e leitor de tela.
+- **Estado da entrega inicial:** base do site, catálogo e percurso de Lavras publicados; QA dos ativos radiais permanece como pendência de manutenção, enquanto a próxima frente de implementação segue a Fase 1 do plano de padronização.
 - A tarefa recorrente horária permanece ativa até que o novo site completo, funcional e validado esteja publicado; deve ser desativada somente após comprovação de todos os critérios de aceite.
 
 ## Prioridade corrente registrada em 03/12/2026
