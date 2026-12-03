@@ -193,3 +193,8 @@ Quatro descrições antes agrupadas como “outra representação” foram class
 Foi criada a triagem `docs/audits/ACCESS_DOCUMENTATION_CANDIDATES_2026-12-03.md` para os 18 DR sem `access_documentation_url`. Foram identificados sete candidatos oficiais fortes/plausíveis (CEMADEN, INMET, GBIF IPT, TRY, FLUXNET, DEIMS-SDR e REDEMET), seis referências de escopo limitado e cinco fontes sem documentação técnica separada localizada nesta busca.
 
 Nenhum candidato foi promovido ao CSV canônico. O campo deve representar documentação técnica de acesso (API, protocolo, autenticação, credenciais ou fluxo de solicitação), e cada promoção exige criação da rota `access_documentation` correspondente. O resultado evita preencher os campos vazios com homepage ou página de acesso apenas para aumentar a completude aparente.
+### Localização e padronização de valores apresentados
+
+Os valores canônicos permanecem no CSV. A camada PT-BR agora localiza os valores livres em que o idioma inglês era inadequado à interface (por exemplo, cobertura geográfica global, suporte de células raster e termos temporais), além de aplicar capitalização editorial consistente. Nomes oficiais de produtos, versões, formatos e protocolos permanecem como definidos pelos provedores.
+
+A tradução é aplicada somente à apresentação e também à tabela comparativa. Os valores originais não são sobrescritos. A QA visual passou a testar exemplos de Dynamic World, SoilGrids e Landsat para evitar regressões.
