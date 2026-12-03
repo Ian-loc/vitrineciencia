@@ -236,6 +236,11 @@ jobs:
                   }
                   if (cardLabels.includes('Escala?')) { console.error('Card de produto voltou a misturar suporte e resolução sob Escala'); failed=true; }
                   if (!(await page.locator('#product-list [data-product-id="DP000008"] .triage-strip').innerText()).includes('Estrutura do catálogo') || !(await page.locator('#product-list [data-product-id="DP000010"] .triage-strip').innerText()).includes('Estrutura do serviço')) { console.error('Catálogos e serviços não devem ser rotulados como suporte espacial de um dataset'); failed=true; }
+                  const dynamicWorldText = await page.locator('#product-list [data-product-id="DP000011"] .triage-strip').innerText();
+                  const landsatText = await page.locator('#product-list [data-product-id="DP000868"] .triage-strip').innerText();
+                  const soilGridsText = await page.locator('#product-list [data-product-id="DP000865"] .triage-strip').innerText();
+                  if (!dynamicWorldText.includes('2015-06-27–presente') || !dynamicWorldText.includes('Célula raster')) { console.error('Metadados temporais/espaciais não estão localizados em PT-BR'); failed=true; }
+                  if (!landsatText.includes('Global; cobertura por cenas, incluindo o Brasil e Lavras') || !soilGridsText.includes('Global, incluindo o Brasil')) { console.error('Cobertura geográfica não está localizada em PT-BR'); failed=true; }
                   const representative = page.locator('#product-list [data-product-id="DP000011"] .product-meta-tags');
                   if (!(await representative.innerText()).includes('Amostra representativa (incompleta)') || !(await representative.innerText()).includes('Natureza: Dado derivado')) { console.error('Card não explicita escopo representativo e natureza do produto'); failed=true; }
                   const formatLabel = await page.locator('#product-format').evaluate(el => el.closest('label')?.textContent || '');
