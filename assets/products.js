@@ -64,8 +64,8 @@ const KIND_LABELS = {
   map_layer_collection: "Coleção de camadas cartográficas", software_output: "Saída de software"
 };
 const NATURE_LABELS = {
-  primário: "Primário", derivado: "Derivado", agregador: "Agregador",
-  serviço: "Serviço", misto: "Misto", desconhecido: "Desconhecido"
+  primário: "Dado primário", derivado: "Dado derivado", agregador: "Agregador",
+  serviço: "Serviço", misto: "Misto", desconhecido: "Não confirmado"
 };
 const ACCESS_LABELS = {
   arquivo:"Download de dados", api:"API ou acesso programático", ogc:"Serviços WMS, WFS ou OGC",
