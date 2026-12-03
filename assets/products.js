@@ -398,6 +398,9 @@ function productCard(product) {
   const descriptionId = `${cardId}-description`;
   const checked = selected.has(product.product_id) ? " checked" : "";
   const recordLink = window.VitrineProductRecordLink(product);
+  const distribution = window.VitrineProductDataLink(product,distributionRoles);
+  const externalUrl = distribution?.access_url || product.product_page_url;
+  const externalAction = distribution?.action || "Consultar página do produto";
   const title = esc(product.product_name);
   const limitation = product.limitations && !/desconhe|nao inform|não inform/i.test(product.limitations)
     ? `<details class="product-limitation"><summary class="limitation-flag">Ver limitação</summary><p>${esc(product.limitations)}</p></details>` : "";
@@ -418,7 +421,7 @@ function productCard(product) {
     </dl>
     <div class="product-card-bottom">${limitation}</div>
     <div class="card-actions compact-actions">
-      ${actionLink("Consultar página do produto", product.product_page_url, "action-primary")}
+      ${actionLink(externalAction, externalUrl, "action-primary")}
       <label class="compare-toggle compact-compare"><input type="checkbox" data-compare="${esc(product.product_id)}"${checked}><span>Comparar</span></label>
     </div>
   </article>`;
