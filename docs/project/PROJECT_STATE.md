@@ -24,7 +24,7 @@ Toda mudança de interface precisa passar por build/validação, QA visual quand
 
 Não há uma migração de backend em andamento no estado público. O site continua sendo um artefato estático publicado por GitHub Pages.
 
-A **fase ativa de QA/QC e manutenção** continua vigente para o runtime 58, em paralelo ao desenho do modelo público v2. A expansão automática ou em lote permanece **pausada**; novas entradas só podem ser incorporadas por decisão curatorial e instrução humana explícita.
+A **fase ativa é a entrega do novo site**, iniciada pela reorganização do repositório e seguida pela arquitetura técnica, arquitetura da informação, auditoria de dados, implementação e publicação. QA/QC e manutenção continuam sendo requisitos do catálogo público existente. A expansão automática ou em lote permanece **pausada**; novas entradas só podem ser incorporadas por decisão curatorial e instrução humana explícita.
 
 ## 2. Catálogo vivo
 
