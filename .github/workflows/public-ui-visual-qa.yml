@@ -240,6 +240,8 @@ jobs:
                   const formatLabel = await page.locator('#product-format').evaluate(el => el.closest('label')?.innerText || '');
                   const natureFilterLabel = await page.locator('#product-origin').evaluate(el => el.closest('label')?.innerText || '');
                   if (!formatLabel.includes('Formato ou representação') || !natureFilterLabel.includes('Natureza do produto')) { console.error('Filtros de produto não seguem o vocabulário controlado'); failed=true; }
+                  const formatOptions = await page.locator('#product-format option').allTextContents();
+                  for (const label of ['Serviço geoespacial','Visualização web','Metadados ou catálogo','Tabela de dados','Formato variável/não especificado']) { if (!formatOptions.includes(label)) { console.error(`Categoria de representação ausente: ${label}`); failed=true; } }
                   const count = page.locator('#product-count');
                   const clear = page.locator('#product-clear');
                   const moreFilters = page.locator('#product-advanced-filters');
