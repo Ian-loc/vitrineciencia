@@ -237,7 +237,9 @@ jobs:
                   if (cardLabels.includes('Escala?')) { console.error('Card de produto voltou a misturar suporte e resolução sob Escala'); failed=true; }
                   const representative = page.locator('#product-list [data-product-id="DP000011"] .product-meta-tags');
                   if (!(await representative.innerText()).includes('Amostra representativa (incompleta)') || !(await representative.innerText()).includes('Natureza: Derivado')) { console.error('Card não explicita escopo representativo e natureza do produto'); failed=true; }
-                  if (!(await page.locator('label[for="product-format"]').innerText()).includes('Formato ou representação') || !(await page.locator('label[for="product-origin"]').innerText()).includes('Natureza do produto')) { console.error('Filtros de produto não seguem o vocabulário controlado'); failed=true; }
+                  const formatLabel = await page.locator('#product-format').evaluate(el => el.closest('label')?.innerText || '');
+                  const natureFilterLabel = await page.locator('#product-origin').evaluate(el => el.closest('label')?.innerText || '');
+                  if (!formatLabel.includes('Formato ou representação') || !natureFilterLabel.includes('Natureza do produto')) { console.error('Filtros de produto não seguem o vocabulário controlado'); failed=true; }
                   const count = page.locator('#product-count');
                   const clear = page.locator('#product-clear');
                   const moreFilters = page.locator('#product-advanced-filters');
