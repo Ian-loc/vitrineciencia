@@ -11,7 +11,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 SITE_URL = "https://ian-loc.github.io/vitrineciencia/"
 REPO_URL = "https://github.com/Ian-loc/vitrineciencia"
-PUBLIC_PAGES = ("index.html", "investigacoes/index.html", "solucoes/index.html", "investigacoes/ilhas-de-calor/index.html", "investigacoes/ilhas-de-calor/fenomeno/index.html", "investigacoes/ilhas-de-calor/dados-orbitais/index.html", "investigacoes/ilhas-de-calor/caso-lavras/index.html", "products.html", "sources.html", "analytics.html", "analytics-products.html", "about.html")
+PUBLIC_PAGES = ("index.html", "investigacoes/index.html", "solucoes/index.html", "investigacoes/ilhas-de-calor/index.html", "investigacoes/ilhas-de-calor/fenomeno/index.html", "investigacoes/ilhas-de-calor/impactos/index.html", "investigacoes/ilhas-de-calor/dados-orbitais/index.html", "investigacoes/ilhas-de-calor/caso-lavras/index.html", "products.html", "sources.html", "analytics.html", "analytics-products.html", "about.html")
 INTERACTIVE_PAGES = {"products.html", "sources.html", "analytics.html", "analytics-products.html", "solucoes/index.html"}
 ACCESS_ROLES = {"A", "B", "C", "D", "E"}
 CANONICAL_URLS = {
@@ -20,6 +20,7 @@ CANONICAL_URLS = {
     "solucoes/index.html": SITE_URL + "solucoes/",
     "investigacoes/ilhas-de-calor/index.html": SITE_URL + "investigacoes/ilhas-de-calor/",
     "investigacoes/ilhas-de-calor/fenomeno/index.html": SITE_URL + "investigacoes/ilhas-de-calor/fenomeno/",
+    "investigacoes/ilhas-de-calor/impactos/index.html": SITE_URL + "investigacoes/ilhas-de-calor/impactos/",
     "investigacoes/ilhas-de-calor/dados-orbitais/index.html": SITE_URL + "investigacoes/ilhas-de-calor/dados-orbitais/",
     "investigacoes/ilhas-de-calor/caso-lavras/index.html": SITE_URL + "investigacoes/ilhas-de-calor/caso-lavras/",
     "products.html": SITE_URL + "products.html",
@@ -29,11 +30,12 @@ CANONICAL_URLS = {
     "about.html": SITE_URL + "about.html",
 }
 REQUIRED_IDS = {
-    "index.html": {"conteudo", "home-theme", "home-products", "home-sources", "home-access", "home-product-areas", "home-all-sources"},
+    "index.html": {"conteudo", "home-q", "home-products", "home-sources", "home-access", "home-all-sources"},
     "investigacoes/index.html": {"investigacoes-main", "investigacao-ilhas-calor"},
     "solucoes/index.html": {"solucoes-main", "solucoes-filtros", "solucoes-casos", "solucoes-referencias"},
     "investigacoes/ilhas-de-calor/index.html": {"ilhas-calor-main", "produtos-confirmados", "limites-interpretacao"},
     "investigacoes/ilhas-de-calor/fenomeno/index.html": {"fenomeno-main", "conceitos-chave", "balanco-energia", "referencias-fenomeno"},
+    "investigacoes/ilhas-de-calor/impactos/index.html": {"impactos-main", "impactos-pessoas", "impactos-fauna", "impactos-decisoes"},
     "investigacoes/ilhas-de-calor/dados-orbitais/index.html": {"dados-orbitais-main", "produtos-orbitais", "qualidade-no-data", "referencias-dados"},
     "investigacoes/ilhas-de-calor/caso-lavras/index.html": {"caso-lavras-main", "ficha-execucao", "limites-caso", "afirmacoes-suportadas"},
     "products.html": {
