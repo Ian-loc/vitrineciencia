@@ -98,7 +98,7 @@ jobs:
           test -s _site/data/product_distribution_roles.json
           test "$(find _site/data/v2/registros -maxdepth 1 -name "dr*.json" | wc -l)" -eq 64
           test "$(find _site/registros -mindepth 2 -maxdepth 2 -name index.html | wc -l)" -eq 64
-          test "$(find _site/data/registros -maxdepth 1 -name "dr*.json" | wc -l)" -eq 59
+          test "$(find _site/data/registros -maxdepth 1 -name "dr*.json" | wc -l)" -eq 64
           test -s _site/registros/dr0010/index.html
           test -s _site/registros/dr0139/index.html
           test -s _site/registros/dr0143/index.html
