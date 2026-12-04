@@ -7,8 +7,13 @@
     const primary = ["A", "B"].includes(item.access_role) && url === item.access_url;
     return {url, primary, label: primary ? "Acessar dados" : "Acessar site"};
   };
-  window.VitrineIsDataDownload = (distribution, roles) =>
-    https(distribution.access_url) && roles[distribution.distribution_name]?.access_class === "A";
+  window.VitrineDistributionRole = (distribution, roles) =>
+    distribution?.distribution_id ? (roles?.[distribution.distribution_id] || null) : null;
+
+  window.VitrineIsDataDownload = (distribution, roles) => {
+    const role = window.VitrineDistributionRole(distribution, roles);
+    return https(distribution?.access_url) && role?.access_class === "A" && role?.role === "DISTRIBUTION";
+  };
 
   window.VitrineProductRecordLink = product => product.resource_id && product.product_id
     ? `registros/${encodeURIComponent(product.resource_id.toLowerCase())}/#${encodeURIComponent(product.product_id.toLowerCase())}`
@@ -21,8 +26,8 @@
         [distribution.access_url, distribution.distribution_name, distribution.access_protocol, distribution.access_tool].join(" ")
       )
     );
-    return candidates.find(distribution => roles[distribution.distribution_name]?.access_class === "A")
-      || candidates.find(distribution => roles[distribution.distribution_name]?.access_class === "B");
+    return candidates.find(distribution => window.VitrineDistributionRole(distribution, roles)?.access_class === "A")
+      || candidates.find(distribution => window.VitrineDistributionRole(distribution, roles)?.access_class === "B");
   };
 
   const sourceRoles = {A: "direct_data", B: "data_page", C: "data_service", D: "viewer"};
