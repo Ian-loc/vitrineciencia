@@ -12,7 +12,7 @@ A reconstrução foi organizada em quatro entregas sequenciais: (1) contratos e 
 - **Branch de integração:** `reconcile/catalog-discovery-editorial-2026-12-04`, criada a partir desse HEAD, sem alteração direta da `main`.
 - **Baseline candidata da Entrega 1:** 64 DR, 25 DP, 43 DD, 132 entidades e 199 rotas.
 - **Preservação:** núcleo histórico 51/11/19 e quarentena 135/843/876 mantidos; 13 fontes pós-core cobertas pela auditoria.
-- **Contratos:** classificação de DD migrada para IDs estáveis; papéis, classe, ação, evidência e verificação associados à distribuição.
+- **Contratos:** classificação de DD migrada para IDs estáveis; papéis, classe, ação, evidência e verificação associados à distribuição; áreas científicas DR/DP harmonizadas em um vocabulário controlado comum.
 - **Correções:** integridade referencial das dez novas rotas DD; semântica de `covers_brazil`; dicionário SICAR classificado como documentação D, não download A.
 - **Estado do gate:** alterações e matrizes versionadas; validação automatizada completa ainda pendente. A Entrega 2 não começou.
 
