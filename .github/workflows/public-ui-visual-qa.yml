@@ -132,7 +132,7 @@ jobs:
                 }
                 if (name === 'investigation-heat') {
                   if (!await page.getByRole('heading', {name:/Por que alguns lugares ficam mais quentes do que outros/}).count()) { console.error('Pergunta central da investigação ausente'); failed=true; }
-                  if (!await page.locator('#produtos-confirmados').count()) { console.error('Contexto territorial da investigação ausente'); failed=true; }
+                  if (!await page.locator('#contexto-lavras').count()) { console.error('Contexto territorial da investigação ausente'); failed=true; }
                 }
                 if (['investigations-index','investigation-heat','phenomenon','impacts','satellite-data','case-lavras'].includes(name)) {
                   if (await page.locator('.institutional-logos img').count() !== 3) { console.error('Os três logos institucionais devem aparecer nas páginas de investigação'); failed=true; }
