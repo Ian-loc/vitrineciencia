@@ -1,6 +1,6 @@
 # Vitrine Ciência
 
-**Catálogo científico curado para descobrir, compreender e acessar dados relevantes aos socioecossistemas brasileiros.**
+**Conhecimento científico para compreender as mudanças ambientais e orientar melhores decisões.**
 
 Site público: https://ian-loc.github.io/vitrineciencia/  
 Repositório canônico: https://github.com/Ian-loc/vitrineciencia
@@ -41,17 +41,21 @@ O núcleo histórico `DR0001–DR0051` permanece preservado e semanticamente aud
 
 ## O que a Vitrine é hoje
 
-A Vitrine é uma **camada de descoberta, curadoria e encaminhamento**. Ela não pretende copiar integralmente os catálogos externos nem hospedar todos os arquivos científicos.
+A Vitrine Ciência é uma **plataforma de conhecimento científico diante da policrise planetária**. Seu objetivo é estimular a compreensão das mudanças ambientais e demonstrar como evidências científicas podem apoiar decisões de adaptação, mitigação, conservação e restauração. Ela não pretende copiar integralmente os catálogos externos nem hospedar todos os arquivos científicos.
 
-A experiência pública segue, em termos funcionais:
+A experiência pública se organiza em três habitats conectados:
 
-**pergunta científica → fenômeno/processo/território/tipo de informação → registro da Vitrine → dados/produtos descritos quando existentes → forma de acesso → provedor/proveniência → documentação**
+1. **Investigações científicas — compreender:** percursos que explicam fenômenos ambientais, processos ecológicos e impactos sobre pessoas, outros animais e ecossistemas.
+2. **Catálogo científico — investigar:** fontes, produtos, proveniência, cobertura, limitações e possibilidades de acesso que sustentam as perguntas das investigações.
+3. **Soluções e adaptação — agir:** experiências brasileiras e soluções baseadas na natureza que conectam conhecimento a respostas concretas.
+
+A trajetória é **aprendizagem → evidências → decisões → transformação**. Quem já conhece a fonte que procura pode entrar diretamente no catálogo.
 
 A unidade pública persistente é o **Registro da Vitrine** (`DR####`). Cada registro agrega as informações que a Vitrine conhece sobre um recurso externo, seus produtos, coleções, versões, distribuições, serviços, visualizadores e documentos, sem criar automaticamente uma nova página para cada item técnico.
 
 O contrato público corrente é `schema/public-record-v2.json`. Ele separa explicitamente o **Registro da Vitrine** do **Recurso catalogado** descrito por esse registro. O v1 permanece temporariamente publicado como camada de compatibilidade e regressão.
 
-A experiência pública combina duas rotas: **descobrir dados** no catálogo e **compreender investigações** que relacionam perguntas, fenômenos, evidências e limitações. O índice de investigações (`/investigacoes/`) e o primeiro hub científico (`/investigacoes/ilhas-de-calor/`) já estão publicados. A investigação de Lavras reúne capítulos sobre o fenômeno, os dados orbitais e o estudo de caso. O [capítulo Caso Lavras](https://ian-loc.github.io/vitrineciencia/investigacoes/ilhas-de-calor/caso-lavras/) inclui os mapas municipais Landsat e MapBiomas, com fontes e limites de interpretação.
+A landing page explica por que a Vitrine existe e como navegar pelos três habitats. O índice de investigações apresenta o percurso de aprendizagem; o estudo de caso do calor em Lavras percorre o fenômeno, sua explicação ecológica, os efeitos sobre pessoas e outros animais e as evidências disponíveis. A documentação das fontes e dos dados permanece como conteúdo complementar, não como uma aula de processamento ou sensoriamento remoto. A página [Soluções e adaptação](https://ian-loc.github.io/vitrineciencia/solucoes/) conecta o conhecimento a experiências brasileiras implementadas e documentadas.
 
 ## Dados e autoridades materiais
 
@@ -79,7 +83,7 @@ As principais autoridades materiais são:
 - `data/provenance_statements.json` — declarações de responsabilidade preservadas sem parsing automático;
 - scripts de build e validação.
 
-No conjunto vivo de 59 registros, a classificação da rota principal é atualmente **A=2, B=40, C=0, D=14, E=3**. Isso não mede qualidade científica; descreve o tipo de acesso principal verificado. Serviços programáticos secundários podem existir mesmo quando a rota principal é B ou D. Em Explorar dados, cada fonte é encontrada por todas as formas de acesso documentadas em suas rotas de recurso ativas. A contagem da página inicial considera fontes únicas com arquivos ou página de dados.
+No conjunto vivo de 59 registros, a classificação da rota principal é atualmente **A=2, B=40, C=0, D=14, E=3**. Isso não mede qualidade científica; descreve o tipo de acesso principal verificado. Serviços programáticos secundários podem existir mesmo quando a rota principal é B ou D. No Catálogo científico, cada fonte pode ser encontrada por todas as formas de acesso documentadas em suas rotas de recurso ativas. A página inicial informa quantas fontes possuem uma rota ativa de dados identificada; esse número não representa download gratuito.
 
 A prioridade territorial corrente é **P0=18, P1=25, P2=14, P3=2**.
 
@@ -97,9 +101,11 @@ O cliente público é deliberadamente simples:
 
 As superfícies principais são:
 
-- `index.html` — entrada e orientação temática;
-- `investigacoes/` — índice de investigações e hub científico de Lavras;
-- `sources.html` — descoberta dos 59 registros;
+- `index.html` — landing page que apresenta o propósito e os três habitats;
+- `investigacoes/` — investigações científicas e percursos de aprendizagem;
+- `sources.html` — catálogo científico com descoberta dos 59 registros;
+- `solucoes/` — experiências brasileiras e soluções baseadas na natureza;
+- `about.html` — propósito, princípios e autoria;
 - `products.html` — subconjunto de 18 itens detalhados e 33 distribuições;
 - `/registros/dr####/` — página persistente de cada registro;
 - `analytics.html` e páginas auxiliares — composição e método do acervo.
@@ -170,5 +176,5 @@ Código: MIT. Metadados e curadoria original: CC BY 4.0.
 > CLEMENTE, Ian. *Vitrine Ciência: catálogo de fontes de dados científicos sobre o Brasil para pesquisa, ensino e extensão*. Version 1.0.0. Zenodo, 2026. https://doi.org/10.5281/zenodo.22130831
 
 
-### Navegação direta e identidade editorial (03/12/2026)
-A inicial e o índice de investigações passam a oferecer acesso direto aos três capítulos; o hub permanece acessível, mas não é uma etapa obrigatória. O percurso contextual fica antes da introdução e cada capítulo oferece atalhos por âncora. No caso de Lavras, os mapas precedem a ficha detalhada da execução, sem retirar metadados ou alterar URLs. O tema editorial existente (azul-petróleo, terracota, fundos claros) é consolidado nos componentes; as legendas científicas permanecem intactas. O QA verifica atalhos, destinos internos e regressão das páginas.
+### Arquitetura de informação e percurso de aprendizagem (04/12/2026)
+A landing page passa a explicar o motivo de existência da Vitrine — a policrise planetária e a necessidade de construir conhecimento para melhores decisões — e apresenta três habitats: Investigações, Catálogo científico e Soluções e adaptação. A navegação global contém apenas esses três habitats e a página institucional. O estudo de caso do calor em Lavras é organizado em quatro etapas: fenômeno, explicação ecológica, impactos sobre a vida e evidências para investigação e decisão. A documentação de fontes permanece como conteúdo complementar. O sistema visual unifica navegação, tipografia, paleta, espaçamento, ilustrações e componentes. O QA verifica os três habitats, a sequência de aprendizagem, acessibilidade, responsividade e integridade dos links.
