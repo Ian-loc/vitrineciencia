@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/Ian-loc/vitrineciencia/main/schema/product-distribution-roles-v2.json",
+  "$id": "https://ian-loc.github.io/vitrineciencia/schema/product-distribution-roles-v2.json",
   "title": "Vitrine Ciência — classificação funcional das distribuições DD",
   "type": "object",
   "additionalProperties": false,
