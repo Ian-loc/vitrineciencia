@@ -139,6 +139,14 @@ Não colapsar:
 
 Não converter desconhecido em “não”, nem ausência de documentação em prova de indisponibilidade.
 
+### 5.4. Cobertura territorial e relação com o Brasil
+
+- `covers_brazil` registra se existe cobertura espacial em território brasileiro; não significa cobertura nacional integral.
+- `geographic_coverage` descreve o recorte efetivo: municipal, estadual, regional, nacional, global ou outro escopo documentado.
+- Origem institucional brasileira, presença de dados no Brasil e extensão nacional da cobertura são dimensões distintas.
+- A prioridade P0 pode ser atribuída a uma fonte brasileira estadual ou municipal. Não se deve exigir cobertura nacional para reconhecer sua origem brasileira.
+- Não inferir a extensão territorial a partir de `covers_brazil` nem substituir a descrição geográfica pelo booleano.
+
 ## 6. Regras de acesso
 
 A interface deve distinguir:
