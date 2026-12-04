@@ -14,7 +14,7 @@ RESOURCES = ROOT / "data" / "data_resources.csv"
 ACCESS_ROUTES = ROOT / "data" / "access_routes.json"
 ROLE_MAP = ROOT / "data" / "product_distribution_roles.json"
 
-DD_ID = re.compile(r"^DD\\d{6}$")
+DD_ID = re.compile(r"^DD\d{6}$")
 ACCESS_CLASSES = {"A", "B", "C", "D", "E"}
 ROLE_CLASS = {
     "DISTRIBUTION": {"A", "B"},
