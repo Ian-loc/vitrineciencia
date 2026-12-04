@@ -701,6 +701,7 @@ def build_sitemap(output: Path, records: list[dict]) -> None:
         SITE_BASE + "solucoes/",
         SITE_BASE + "investigacoes/ilhas-de-calor/",
         SITE_BASE + "investigacoes/ilhas-de-calor/fenomeno/",
+        SITE_BASE + "investigacoes/ilhas-de-calor/impactos/",
         SITE_BASE + "investigacoes/ilhas-de-calor/dados-orbitais/",
         SITE_BASE + "investigacoes/ilhas-de-calor/caso-lavras/",
         SITE_BASE + "products.html",
