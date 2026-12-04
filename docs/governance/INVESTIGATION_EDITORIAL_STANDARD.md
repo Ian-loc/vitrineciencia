@@ -219,43 +219,50 @@ No piloto térmico, por exemplo, temperatura da superfície não equivale a temp
 
 ## 9. Estrutura editorial reutilizável
 
-### Etapa 01 — Na vida real
-- título específico do fenômeno;
-- pergunta principal em linguagem direta;
+### Etapa 01 — O fenômeno
+- título específico e pergunta principal em linguagem direta;
 - cena, situação ou observação que ajude a reconhecer o fenômeno;
-- explicação breve da relevância;
-- indicação do território/escala, quando pertinente;
-- convite para explorar as demais etapas.
+- explicação breve de por que ele importa para os ecossistemas e para a vida;
+- indicação do território e da escala, quando pertinente;
+- orientação clara para continuar a investigação.
 
-### Etapa 02 — Como funciona
-- resposta curta à pergunta sobre o mecanismo;
-- conceitos indispensáveis;
-- sequência ou diagrama dos processos;
-- fatores que modificam o fenômeno;
+### Etapa 02 — Explicação ecológica
+- resposta à pergunta sobre como o fenômeno acontece;
+- relações ecológicas e processos indispensáveis à compreensão;
+- diagrama ou ilustração que explique essas relações;
+- fatores ambientais e territoriais que modificam o fenômeno;
 - escalas temporal e espacial relevantes;
 - distinções necessárias para evitar confusão entre variáveis.
 
-### Etapa 03 — O que os dados mostram
+### Etapa 03 — Quem sente os efeitos
+- efeitos sobre ecossistemas, pessoas e outros animais;
+- consequências para saúde, bem-estar, comportamento e habitats;
+- diferenças de exposição, vulnerabilidade e possibilidade de proteção;
+- evidências científicas e limites do que pode ser generalizado;
+- conexão com respostas e decisões possíveis.
+
+### Etapa 04 — Evidências e decisões
 - pergunta empírica e território/período analisados;
 - síntese do que foi efetivamente observado;
-- 2–4 figuras centrais, preferencialmente;
-- interpretação de cada figura;
-- o que os dados sustentam;
-- o que não sustentam e qual evidência adicional seria necessária.
+- figuras centrais e interpretação de cada uma;
+- o que os dados sustentam e o que não sustentam;
+- como as evidências podem orientar novas perguntas e decisões;
+- quais observações adicionais seriam necessárias;
+- links para as fichas DR/DP e para as fontes originais.
 
-### Etapa 04 — De onde vêm os dados
-- lista curta das fontes e produtos efetivamente utilizados;
-- papel de cada recurso;
-- características necessárias para interpretar a evidência;
-- limitações e complementaridade;
-- acesso às fichas DR/DP e às fontes originais.
+### Conteúdo complementar — Fontes e dados
+- identificação concisa das fontes e produtos efetivamente utilizados;
+- papel de cada recurso, cobertura e limitações;
+- complementaridade entre as fontes;
+- acesso às fichas do catálogo e às fontes originais;
+- detalhes técnicos adicionais apenas quando necessários para interpretar a evidência.
 
 ### Camada transversal — Aprofunde
 - métodos e critérios que alterem a interpretação;
-- equações e definições;
+- equações e definições indispensáveis;
 - incerteza e qualidade;
 - referências científicas;
-- documentação técnica e proveniência adicional.
+- documentação técnica e proveniência adicional, sem converter a investigação em tutorial de ferramentas.
 
 ## 10. Critérios de aceite editorial e funcional
 
