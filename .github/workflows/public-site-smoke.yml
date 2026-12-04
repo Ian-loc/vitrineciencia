@@ -92,7 +92,7 @@ jobs:
           fetch "$SITE/data/registros/dr0139.json?v=$TARGET_SHA" "$tmp/dr0139.json"
           fetch "$SITE/data/registros/dr0143.json?v=$TARGET_SHA" "$tmp/dr0143.json"
 
-          grep -q 'Compreender as mudanças ambientais para construir melhores caminhos' "$tmp/index.html"
+          grep -q 'Compreender as mudanças ambientais para decidir melhor' "$tmp/index.html"
           grep -q 'data-section="investigacoes">Investigações</a>' "$tmp/index.html"
           grep -q 'data-section="catalogo">Catálogo científico</a>' "$tmp/index.html"
           grep -q 'data-section="solucoes">Soluções e adaptação</a>' "$tmp/index.html"

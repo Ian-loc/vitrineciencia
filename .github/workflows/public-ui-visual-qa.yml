@@ -126,6 +126,17 @@ jobs:
                 const url = base + path;
                 const response = await page.goto(url,{waitUntil:'networkidle',timeout:60000});
                 if (!response || !response.ok()) { console.error(`HTTP inválido: ${url}`); failed=true; await page.close(); continue; }
+                if (name === 'home') {
+                  const logos = page.locator('.institutional-logos img');
+                  await logos.evaluateAll(images => Promise.all(images.map(image => image.decode().catch(() => null))));
+                  if (!await logos.evaluateAll(images => images.length === 3 && images.every(image => image.naturalWidth > 0))) { console.error('Logos institucionais ausentes ou não carregados na landing page'); failed=true; }
+                }
+                if (name === 'solutions') {
+                  if (await page.locator('[data-solution-card]').count() !== 4) { console.error('A página de soluções deve apresentar quatro experiências documentadas'); failed=true; }
+                  const columns = await page.locator('.vc-project-grid').evaluate(element => getComputedStyle(element).gridTemplateColumns.split(' ').length);
+                  const expectedColumns = mode === 'mobile' ? 1 : 2;
+                  if (columns !== expectedColumns) { console.error(`Grade de soluções desequilibrada em ${mode}: ${columns} colunas`); failed=true; }
+                }
                 if (name === 'investigations-index') {
                   if (!await page.getByRole('heading', {name:/Investigar um fenômeno/}).count()) { console.error('Título do índice de investigações ausente'); failed=true; }
                   if (await page.locator('a[href="ilhas-de-calor/"]').count() < 1) { console.error('Entrada para a investigação de Lavras ausente'); failed=true; }
