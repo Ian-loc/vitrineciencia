@@ -16,6 +16,9 @@ A automação horária Vitrine Site Delivery foi atualizada para continuar este 
 
 ### Estado material da Entrega 1
 
+**Estado físico da branch candidata (não publicado):** 64 fontes, 25 produtos, 43 distribuições; 199 rotas (156 de recurso e 43 DD), 8 versões promovidas e 64 declarações de proveniência. Validadores de dados e proveniência aprovados no run 47348611151; gate integral ainda pendente. As contagens de 59/18/33 abaixo descrevem a produção anterior à integração, não a branch candidata.
+
+
 - PR #306 já está integrado na `main`; seus documentos 110 entidades/176 rotas são o snapshot de 03/12.
 - PR #305 permanece como doador seletivo de semântica e padrão editorial; não será integrado integralmente.
 - A branch source-product é doadora dos registros promovidos; não será integrada integralmente.

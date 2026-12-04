@@ -226,7 +226,7 @@ function productAccessCategories(product) {
   if (/\bapi\b|rest|graphql|opendap/.test(text)) out.push("api");
   if (/\bwms\b|\bwfs\b|wmts|ogc/.test(text)) out.push("ogc");
   if (/sql|database|banco de dados|bigquery|duckdb/.test(text)) out.push("banco");
-  if (distributions.some(distribution => ["CATALOG", "VIEWER_PORTAL"].includes(distributionRoles[distribution.distribution_name]?.role))) out.push("web");
+  if (distributions.some(distribution => ["CATALOG", "VIEWER_PORTAL"].includes(window.VitrineDistributionRole(distribution, distributionRoles)?.role))) out.push("web");
   return out.length ? out : ["outro"];
 }
 
