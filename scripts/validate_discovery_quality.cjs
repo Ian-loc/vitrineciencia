@@ -52,6 +52,16 @@ assert.equal(productLink(products.find(p => p.product_id === 'DP000864'), distri
 assert.equal(productLink(products.find(p => p.product_id === 'DP000867'), distributionRoles).access_url, 'https://data.carbonmapper.org/');
 assert.equal(productLink(products.find(p => p.product_id === 'DP000868'), distributionRoles).access_url, 'https://earthexplorer.usgs.gov/');
 assert.equal(productLink(products.find(p => p.product_id === 'DP000862'), distributionRoles), undefined);
+const viewerLink = productLink(products.find(p => p.product_id === 'DP000869'), distributionRoles);
+assert.equal(viewerLink.distribution_id, 'DD000909');
+assert.equal(viewerLink.access_class, 'D');
+assert.equal(viewerLink.action, 'Explorar indicadores e mapas do setor Recursos Hídricos');
+const reviewLink = productLink(products.find(p => p.product_id === 'DP000871'), distributionRoles);
+assert.equal(reviewLink.distribution_id, 'DD000911');
+assert.equal(reviewLink.access_class, 'E');
+assert.equal(reviewLink.action, 'Consultar a página da base; confirmar a disponibilidade do download atual');
+const sicarDictionary = products.find(p => p.product_id === 'DP000873').distributions.find(d => d.distribution_id === 'DD000916');
+assert.equal(context.window.VitrineIsDataDownload(sicarDictionary, distributionRoles), false);
 for (const product of products) {
   const [path, anchor] = context.window.VitrineProductRecordLink(product).split('#');
   assert(read(`_site/${path}index.html`).includes(`id="${anchor}"`));
