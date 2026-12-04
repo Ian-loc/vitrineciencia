@@ -7,7 +7,7 @@ Este diretório reúne a documentação mantida do projeto. O índice separa est
 | Área | Conteúdo |
 |---|---|
 | project/ | Estado canônico, direção científica e estado do workflow |
-| architecture/ | Arquitetura do repositório, novo site, dados e contratos; começar por SITE_ARCHITECTURE.md |
+| architecture/ | Arquitetura do repositório, experiência da Vitrine, dados e contratos; começar por SITE_ARCHITECTURE.md e VITRINE_ECOSYSTEM_INFORMATION_ARCHITECTURE_2026-12-04.md |
 | governance/ | Fronteira institucional, responsabilidades, modelo operacional e padrão editorial das investigações |
 | operations/ | Procedimentos de desenvolvimento, QA, auditoria e publicação |
 | policies/ | Políticas vigentes |
@@ -18,6 +18,12 @@ Este diretório reúne a documentação mantida do projeto. O índice separa est
 | legacy/ | Documentos e modelos substituídos, preservados para rastreabilidade |
 | releases/ | Notas e registros de versões publicadas |
 | drive/ | Índices e contratos de espelhamento documental |
+
+## Arquitetura de informação da Vitrine Ciência
+
+- [Arquitetura dos três habitats e percurso de aprendizagem (04/12/2026)](architecture/VITRINE_ECOSYSTEM_INFORMATION_ARCHITECTURE_2026-12-04.md).
+- A landing page apresenta o propósito diante da policrise planetária e orienta a navegação entre Investigações, Catálogo científico e Soluções e adaptação.
+- O padrão editorial das investigações prioriza fenômeno, explicação ecológica, impactos sobre a vida, evidências e decisões; detalhes de ferramentas permanecem complementares.
 
 ## Trabalho corrente — padronização do catálogo
 
