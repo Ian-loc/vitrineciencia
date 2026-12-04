@@ -5,14 +5,15 @@
   const assetBase = new URL(".", script.src);
   const assetUrl = name => new URL(name, assetBase).href;
 
-  const ensureStylesheet = href => {
-    if ([...document.styleSheets].some(sheet => String(sheet.href || "").includes(href))) return;
+  if (!document.querySelector('link[href*="ux-v3.css"]')) {
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = href;
-    document.head.appendChild(link);
-  };
-  ensureStylesheet(assetUrl("ux-v3.css?v=20260827-3"));
+    link.href = assetUrl("ux-v3.css?v=20260827-3");
+    const ecosystemStyles = [...document.querySelectorAll('link[rel="stylesheet"]')]
+      .find(item => String(item.href || "").includes("ecosystem.css"));
+    if (ecosystemStyles) ecosystemStyles.before(link);
+    else document.head.appendChild(link);
+  }
 
   if (document.querySelector("#product-catalog") && !document.querySelector('script[src*="product-ui-fixes.js"]')) {
     const productFixes = document.createElement("script");
