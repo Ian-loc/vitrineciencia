@@ -267,7 +267,11 @@ A **release científica `v1.0.0` publicada**, sua tag, DOI `10.5281/zenodo.22130
 
 O baseline **`VITRINE_PUBLIC_MODEL_V2`** está concluído; a curadoria seletiva de versões e papéis continua incremental.
 
-O read model v2, o renderer, os cards resumidos, as rotas canônicas e a separação conservadora entre versões, resumos e declarações de proveniência estão implementados. O próximo passo é criar o Integration Registry para os primeiros provedores integráveis, sem iniciar harvesting automático.
+O read model v2, o renderer, os cards resumidos, as rotas canônicas e a separação conservadora entre versões, resumos e declarações de proveniência permanecem como fundação implementada.
+
+**Prioridade de integração em 04/12/2026 — padronização do catálogo científico.** A auditoria documental registra 110 entidades (59 DR, 18 DP, 33 DD) e 176 rotas. O relatório, as matrizes, o contrato, o vocabulário e os modelos de apresentação estão reunidos no [índice documental](../README.md). As classificações e propostas ainda requerem validação curatorial; sua integração documental não comprova implementação funcional nem verificação externa dos destinos.
+
+O modelo editorial de quatro etapas e a navegação piloto já foram implantados em `main` (ver seção abaixo). Preservá-los ao reconciliar a PR #305 com o contrato da PR #306. Priorizar a correção das divergências de apresentação sem reconstruir o modelo v2, alterar identificadores ou reabrir o escopo de federação. A revisão dos ativos radiais de Lavras e a validação integral continuam pendentes.
 
 A sequência semântica alvo permanece:
 

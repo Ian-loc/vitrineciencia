@@ -19,6 +19,18 @@ Este diretório reúne a documentação mantida do projeto. O índice separa est
 | releases/ | Notas e registros de versões publicadas |
 | drive/ | Índices e contratos de espelhamento documental |
 
+## Trabalho corrente — padronização do catálogo
+
+- Auditoria factual: [relatório de 03/12/2026](audits/CATALOG_PUBLIC_PRESENTATION_AUDIT_2026-12-03.md).
+- Matriz de entidades: [59 DR + 18 DP + 33 DD](audits/CATALOG_ENTITY_AUDIT_2026-12-03.csv).
+- Matriz de rotas: [176 rotas](audits/CATALOG_ACCESS_ROUTE_AUDIT_2026-12-03.csv).
+- Contrato: [apresentação pública](architecture/contracts/PUBLIC_CATALOG_PRESENTATION_CONTRACT_V1.md).
+- Vocabulário: [vocabulário da interface](architecture/contracts/PUBLIC_INTERFACE_VOCABULARY_V1.json).
+- Componentes: [modelo de cards e fichas](architecture/contracts/PUBLIC_CATALOG_CARD_AND_FICHE_MODEL_V1.md).
+- Navegação: [proposta consolidada](architecture/PUBLIC_CATALOG_NAVIGATION_PROPOSAL_V1.md).
+
+Os contratos e modelos são propostas de apresentação para validação curatorial e implementação posterior. Sua integração documental não altera o runtime ou os dados canônicos.
+
 ## Autoridade e precedência
 
 1. main e os arquivos canônicos do repositório definem o estado material.

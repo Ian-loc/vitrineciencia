@@ -2,6 +2,15 @@
 
 **Atualização:** 3 de dezembro de 2026 (`America/Sao_Paulo`)
 
+## Retomada de 04/12/2026 — integração da padronização do catálogo
+
+Baseline verificado: `1d110fabd315e2e23a38baa24f8c9361b8bd3c9e`. Build/deploy [47184704008](https://github.com/Ian-loc/vitrineciencia/actions/runs/47184704008), QA visual [47184704083](https://github.com/Ian-loc/vitrineciencia/actions/runs/47184704083) e smoke [47184813416](https://github.com/Ian-loc/vitrineciencia/actions/runs/47184813416) concluídos com sucesso.
+
+- PR #306: pacote exclusivamente documental, 110 entidades e 176 rotas, sem alteração das autoridades canônicas. Contratos e vocabulário são propostas de apresentação, não certificação externa nem implementação.
+- PR #305: implementação parcial de apresentação do catálogo, com conflitos em relação ao modelo editorial de quatro etapas já integrado. Reconciliar depois da revisão documental, preservar o runtime atual e submeter novamente a build e QA.
+- Manter os dois mapas municipais publicados, a sequência Na vida real → Como funciona → O que os dados mostram → De onde vêm os dados e o acesso direto aos capítulos. Não publicar figuras radiais sem validação de fonte, suporte e interpretação.
+- Integration Registry, conectores, harvesting e API continuam fora do caminho crítico. Nenhum dado canônico foi alterado neste pacote.
+
 ## Atualização de 03/12/2026 — entrega do novo site
 
 **Estado canônico:** `main` após integração dos PRs #291–#299; consultar o HEAD diretamente no GitHub.
@@ -217,7 +226,7 @@ Esta ordem descreve exclusivamente a evolução futura da via API/federação; n
 4. simplificar cards e eliminar redundância/guardrails desnecessários — **concluído**;
 5. rotas de acesso canônicas — **concluído**;
 6. versões e proveniência estruturadas — **concluído no nível conservador de baseline**;
-7. Integration Registry — **próxima ação**;
+7. Integration Registry — **próximo marco da trilha futura, após a prioridade corrente**;
 8. pilotos de conectores;
 9. pipeline de harvesting;
 10. API de leitura;
