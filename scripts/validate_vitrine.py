@@ -11,12 +11,13 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 SITE_URL = "https://ian-loc.github.io/vitrineciencia/"
 REPO_URL = "https://github.com/Ian-loc/vitrineciencia"
-PUBLIC_PAGES = ("index.html", "investigacoes/index.html", "investigacoes/ilhas-de-calor/index.html", "investigacoes/ilhas-de-calor/fenomeno/index.html", "investigacoes/ilhas-de-calor/dados-orbitais/index.html", "investigacoes/ilhas-de-calor/caso-lavras/index.html", "products.html", "sources.html", "analytics.html", "analytics-products.html", "about.html")
-INTERACTIVE_PAGES = {"products.html", "sources.html", "analytics.html", "analytics-products.html"}
+PUBLIC_PAGES = ("index.html", "investigacoes/index.html", "solucoes/index.html", "investigacoes/ilhas-de-calor/index.html", "investigacoes/ilhas-de-calor/fenomeno/index.html", "investigacoes/ilhas-de-calor/dados-orbitais/index.html", "investigacoes/ilhas-de-calor/caso-lavras/index.html", "products.html", "sources.html", "analytics.html", "analytics-products.html", "about.html")
+INTERACTIVE_PAGES = {"products.html", "sources.html", "analytics.html", "analytics-products.html", "solucoes/index.html"}
 ACCESS_ROLES = {"A", "B", "C", "D", "E"}
 CANONICAL_URLS = {
     "index.html": SITE_URL,
     "investigacoes/index.html": SITE_URL + "investigacoes/",
+    "solucoes/index.html": SITE_URL + "solucoes/",
     "investigacoes/ilhas-de-calor/index.html": SITE_URL + "investigacoes/ilhas-de-calor/",
     "investigacoes/ilhas-de-calor/fenomeno/index.html": SITE_URL + "investigacoes/ilhas-de-calor/fenomeno/",
     "investigacoes/ilhas-de-calor/dados-orbitais/index.html": SITE_URL + "investigacoes/ilhas-de-calor/dados-orbitais/",
@@ -30,6 +31,7 @@ CANONICAL_URLS = {
 REQUIRED_IDS = {
     "index.html": {"conteudo", "home-theme", "home-products", "home-sources", "home-access", "home-product-areas", "home-all-sources"},
     "investigacoes/index.html": {"investigacoes-main", "investigacao-ilhas-calor"},
+    "solucoes/index.html": {"solucoes-main", "solucoes-filtros", "solucoes-casos", "solucoes-referencias"},
     "investigacoes/ilhas-de-calor/index.html": {"ilhas-calor-main", "produtos-confirmados", "limites-interpretacao"},
     "investigacoes/ilhas-de-calor/fenomeno/index.html": {"fenomeno-main", "conceitos-chave", "balanco-energia", "referencias-fenomeno"},
     "investigacoes/ilhas-de-calor/dados-orbitais/index.html": {"dados-orbitais-main", "produtos-orbitais", "qualidade-no-data", "referencias-dados"},
@@ -206,7 +208,7 @@ def validate_page(filename: str) -> None:
     if duplicates: fail(f"{filename}: IDs duplicados: {', '.join(duplicates)}")
     missing = sorted(REQUIRED_IDS[filename].difference(parser.ids))
     if missing: fail(f"{filename}: IDs obrigatórios ausentes: {', '.join(missing)}")
-    if "assets/visual-refinement.css" not in content or "assets/ux-v2.css" not in content or "assets/ux-simple.css" not in content:
+    if "assets/visual-refinement.css" not in content or "assets/ux-v2.css" not in content or "assets/ux-simple.css" not in content or "assets/ecosystem.css" not in content:
         fail(f"{filename}: camadas visuais públicas obrigatórias ausentes")
     expected_url = CANONICAL_URLS[filename]
     if parser.canonical_urls != [expected_url]: fail(f"{filename}: canonical deve ser único e igual a {expected_url}")
@@ -277,11 +279,11 @@ def validate_required_assets() -> None:
         "assets/style.css", "assets/accessibility.css", "assets/brazil-scope.css", "assets/products.css", "assets/investigations.css",
         "assets/visual-refinement.css", "assets/ux-v2.css", "assets/ux-simple.css", "assets/product-card-refinement.css", "assets/record-page.css", "assets/print.css",
         "assets/discovery-guardrails.css", "assets/app.js", "assets/ptbr.js", "assets/products.js", "assets/home.js",
-        "assets/navigation.js", "assets/analytics.js", "assets/analytics-products.js", "assets/export-selective.js",
+        "assets/navigation.js", "assets/ecosystem.css", "assets/ecosystem.js", "assets/analytics.js", "assets/analytics-products.js", "assets/export-selective.js",
         "assets/source-comparison.js", "assets/discovery-guardrails.js", "assets/static-catalog-51.js",
         "assets/source-discovery-v2.js", "assets/applied-priority.js",
         "data/data_resources.csv", "data/data_resources.json", "data/data_products.csv", "data/data_products.json",
-        "investigacoes/index.html", "investigacoes/ilhas-de-calor/index.html", "investigacoes/ilhas-de-calor/fenomeno/index.html", "investigacoes/ilhas-de-calor/dados-orbitais/index.html", "investigacoes/ilhas-de-calor/caso-lavras/index.html",
+        "investigacoes/index.html", "solucoes/index.html", "investigacoes/ilhas-de-calor/index.html", "investigacoes/ilhas-de-calor/fenomeno/index.html", "investigacoes/ilhas-de-calor/dados-orbitais/index.html", "investigacoes/ilhas-de-calor/caso-lavras/index.html",
         "data/product_distributions.csv", "data/brazil_scope_priorities.json", "data/static_core_51_access_audit.json",
         "data/applied_priority_gate.json", "data/access_routes.json", "data/offering_versions.json", "data/provenance_statements.json", "schema/public-record-v1.json", "schema/public-record-v2.json", "schema/access-routes-v1.json", "schema/offering-versions-v1.json", "schema/provenance-v1.json", "scripts/build_record_pages.py", "scripts/validate_record_pages.py", "scripts/build_public_records_v2.py", "scripts/build_record_pages_v2.py", "scripts/validate_access_routes.py", "scripts/validate_version_provenance.py", "scripts/validate_public_records_v2.py",
     )
