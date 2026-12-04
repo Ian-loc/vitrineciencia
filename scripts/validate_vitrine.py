@@ -226,12 +226,13 @@ def validate_page(filename: str) -> None:
         if not target.exists(): fail(f"{filename}: referência local ausente: {ref}")
 
     if filename == "index.html":
-        if '"@type":"DataCatalog"' not in content or '"@context":"https://schema.org"' not in content: fail("index.html: metadados DataCatalog ausentes")
+        if '"@type":"WebSite"' not in content or '"@context":"https://schema.org"' not in content: fail("index.html: metadados WebSite ausentes")
         if "https://orcid.org/0000-0003-1164-9318" not in content: fail("index.html: ORCID ausente")
-        if not any(form.get("action") == "sources.html" for form in parser.forms): fail("index.html: descoberta principal deve abrir o catálogo público")
-        if 'id="home-theme"' not in content or 'name="q"' not in content: fail("index.html: seletor temático controlado ausente")
-        if not any(item.get("type") == "search" and item.get("id") == "home-q" and "hidden" not in item for item in parser.inputs): fail("index.html: campo de busca livre ausente")
-        if "home-all-sources" not in content: fail("index.html: contador de acesso ao catálogo completo ausente")
+        if not any(form.get("action") == "sources.html" for form in parser.forms): fail("index.html: busca secundária deve abrir o catálogo científico")
+        if not any(item.get("type") == "search" and item.get("id") == "home-q" and "hidden" not in item for item in parser.inputs): fail("index.html: busca do catálogo ausente")
+        if "home-all-sources" not in content: fail("index.html: contador de fontes do catálogo ausente")
+        if content.count("vc-habitat-card--") != 3: fail("index.html: os três habitats devem aparecer uma vez cada")
+        if "home-free" in content or "download gratuito de dados" in content.lower(): fail("index.html: métrica de download não deve aparecer na landing page")
     elif filename == "sources.html":
         for asset in ("assets/static-catalog-51.js", "assets/source-discovery-v2.js", "assets/applied-priority.js"):
             if asset not in content: fail(f"sources.html: controlador ausente: {asset}")
