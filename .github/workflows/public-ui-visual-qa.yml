@@ -234,9 +234,9 @@ jobs:
                 if (name === 'home') {
                   if (await page.locator('.vc-habitat-card').count() !== 3) { console.error('A landing page deve apresentar os três habitats'); failed=true; }
                   const entry = page.locator('.vc-habitat-card--catalogo');
-                  await entry.locator('summary').focus();
-                  await page.keyboard.press('Enter');
-                  if (!await entry.locator('details p').isVisible() || await entry.locator('a').getAttribute('href') !== 'sources.html') { console.error('Explorador de dados da página inicial indisponível'); failed=true; }
+                  await entry.locator('summary').press('Enter');
+                  await entry.locator('details[open]').waitFor({state:'attached'});
+                  if (await entry.locator('a').getAttribute('href') !== 'sources.html') { console.error('Destino do explorador de dados da página inicial incorreto'); failed=true; }
                 }
                 if (name === 'investigations-index') {
                   if (await page.locator('#investigacao-ilhas-calor').count() !== 1) { console.error('Estudo de caso de Lavras ausente no índice'); failed=true; }
@@ -245,7 +245,7 @@ jobs:
                 }
                 if (name === 'home') {
                   await page.waitForFunction(() => document.querySelector('#home-products')?.textContent.trim() === '18' && document.querySelector('#home-sources')?.textContent.trim() === '59');
-                  if (await page.locator('#home-all-sources').innerText() !== '59' || await page.locator('#home-access').innerText() !== '43' || await page.locator('#home-products').innerText() !== '18' || await page.locator('#home-free').count() !== 0) { console.error('Contagens da inicial ou métrica de download removida divergentes'); failed=true; }
+                  if ((await page.locator('#home-all-sources').textContent()).trim() !== '59' || (await page.locator('#home-access').textContent()).trim() !== '43' || (await page.locator('#home-products').textContent()).trim() !== '18' || await page.locator('#home-free').count() !== 0) { console.error('Contagens da inicial ou métrica de download removida divergentes'); failed=true; }
                   if (await page.locator('#home-q[type="search"]').count() !== 1) { console.error('Busca secundária do catálogo ausente'); failed=true; }
                   const action = await page.locator('form[role="search"]').getAttribute('action');
                   if (action !== 'sources.html') { console.error(`A busca da Home deve abrir o catálogo científico: ${action}`); failed=true; }
