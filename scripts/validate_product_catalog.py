@@ -133,6 +133,9 @@ for line, row in enumerate(products, start=2):
     methodology_url = row["methodology_url"].strip()
     if methodology_url and not is_https(methodology_url):
         fail(f"linha {line} ({pid}): methodology_url deve ser HTTPS quando informado")
+    research_areas = [item.strip() for item in row["research_areas"].split("|") if item.strip()]
+    if not research_areas or len(research_areas) != len(set(research_areas)) or not set(research_areas).issubset(set(controlled["research_areas"])):
+        fail(f"linha {line} ({pid}): research_areas contém categoria desconhecida ou duplicada")
     if row["product_kind"].strip() not in controlled["product_kind"]:
         fail(f"linha {line} ({pid}): product_kind inválido")
     if row["enumeration_scope"].strip() not in controlled["enumeration_scope"]:
