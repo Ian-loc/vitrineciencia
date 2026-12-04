@@ -96,10 +96,13 @@
 
 /* Scientific chapter navigation and editorial components. */
 .investigation-chapter{max-width:1120px}
-.investigation-chapter-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin:0 0 2.7rem}
-.investigation-chapter-nav a{display:flex;align-items:center;gap:.55rem;min-height:48px;padding:.65rem .75rem;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-size:.78rem;font-weight:750;text-decoration:none}
-.investigation-chapter-nav a[aria-current="page"]{border-color:var(--green);background:#eaf2ed;color:var(--dark)}
-.investigation-chapter-nav a span{color:var(--green);font-size:.68rem;font-weight:900}
+.investigation-chapter-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin:0 0 2rem}
+.investigation-chapter-nav a{display:grid;grid-template-columns:1.9rem minmax(0,1fr);align-items:center;gap:.65rem;min-width:0;min-height:62px;padding:.65rem .75rem;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-size:.78rem;font-weight:750;line-height:1.25;text-decoration:none}
+.investigation-chapter-nav .stage-number{display:grid;place-items:center;width:1.8rem;height:1.8rem;border:1px solid var(--line);border-radius:50%;color:var(--green);font-size:.68rem;font-weight:900}
+.investigation-chapter-nav .stage-name{min-width:0}
+.investigation-chapter-nav a[aria-current="step"]{border-color:var(--green);background:#edf3f6;color:var(--dark);box-shadow:inset 0 3px 0 var(--editorial-rust,#953d28)}
+.investigation-chapter-nav a:hover{border-color:var(--green);background:#f6f9fb;text-decoration:underline;text-underline-offset:.2em}
+.investigation-chapter-nav a:focus-visible{outline:3px solid var(--editorial-rust,#953d28);outline-offset:3px}
 .investigation-concept-grid,.investigation-driver-grid,.investigation-energy-flow,.investigation-claims-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:1.2rem 0 2.2rem}
 .investigation-concept,.investigation-driver-grid article,.investigation-energy-flow article,.investigation-claims-grid article{min-width:0;padding:1.1rem;border:1px solid var(--line);border-radius:11px;background:#fff}
 .investigation-concept-number{display:inline-block;margin-bottom:.7rem;color:var(--green);font-size:.72rem;font-weight:900}

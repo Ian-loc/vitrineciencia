@@ -29,7 +29,7 @@ Este diretório reúne a documentação mantida do projeto. O índice separa est
 - Componentes: [modelo de cards e fichas](architecture/contracts/PUBLIC_CATALOG_CARD_AND_FICHE_MODEL_V1.md).
 - Navegação: [proposta consolidada](architecture/PUBLIC_CATALOG_NAVIGATION_PROPOSAL_V1.md).
 
-Esses materiais são propostas em revisão até serem integrados à `main`; não alteram o runtime ou os dados canônicos.
+Os contratos e modelos são propostas de apresentação para validação curatorial e implementação posterior. Sua integração documental não altera o runtime ou os dados canônicos.
 
 ## Autoridade e precedência
 

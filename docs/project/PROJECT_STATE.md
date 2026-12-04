@@ -267,22 +267,11 @@ A **release científica `v1.0.0` publicada**, sua tag, DOI `10.5281/zenodo.22130
 
 O baseline **`VITRINE_PUBLIC_MODEL_V2`** está concluído; a curadoria seletiva de versões e papéis continua incremental.
 
-**Prioridade operacional definida em 03/12/2026: Fase 1 — Padronização do Catálogo Científico.** Antes de avançar para novas experiências narrativas ou para a federação/API, a Vitrine deve auditar e padronizar a apresentação dos 59 DR, 18 DP e 33 DD, suas relações, metadados, versões e rotas.
+O read model v2, o renderer, os cards resumidos, as rotas canônicas e a separação conservadora entre versões, resumos e declarações de proveniência permanecem como fundação implementada.
 
-A auditoria e os contratos iniciais estão documentados na branch `docs/catalog-public-standardization-2026-12-03`; ainda não foram integrados à `main` e não alteram o runtime. Entregas:
-- `docs/audits/CATALOG_PUBLIC_PRESENTATION_AUDIT_2026-12-03.md`;
-- matrizes de 110 entidades e 176 rotas em `docs/audits/`;
-- `docs/architecture/contracts/PUBLIC_CATALOG_PRESENTATION_CONTRACT_V1.md`;
-- `docs/architecture/contracts/PUBLIC_INTERFACE_VOCABULARY_V1.json`;
-- modelo de cards/fichas e proposta de navegação consolidada.
+**Prioridade de integração em 04/12/2026 — padronização do catálogo científico.** A auditoria documental registra 110 entidades (59 DR, 18 DP, 33 DD) e 176 rotas. O relatório, as matrizes, o contrato, o vocabulário e os modelos de apresentação estão reunidos no [índice documental](../README.md). As classificações e propostas ainda requerem validação curatorial; sua integração documental não comprova implementação funcional nem verificação externa dos destinos.
 
-A sequência operacional passa a ser:
-1. Fase 1 — auditar e padronizar o catálogo;
-2. Fase 2 — estabelecer o modelo editorial e a experiência narrativa;
-3. Fase 3 — aplicar o padrão à investigação de Lavras;
-4. Fase 4 — validar e publicar a experiência.
-
-O read model v2, o renderer, os cards resumidos, as rotas canônicas e a separação conservadora entre versões, resumos e declarações de proveniência permanecem como fundação existente. Não há motivo para reconstruí-los antes da auditoria de apresentação.
+O modelo editorial de quatro etapas e a navegação piloto já foram implantados em `main` (ver seção abaixo). Preservá-los ao reconciliar a PR #305 com o contrato da PR #306. Priorizar a correção das divergências de apresentação sem reconstruir o modelo v2, alterar identificadores ou reabrir o escopo de federação. A revisão dos ativos radiais de Lavras e a validação integral continuam pendentes.
 
 A sequência semântica alvo permanece:
 
@@ -290,10 +279,20 @@ A sequência semântica alvo permanece:
 
 com proveniência, evidência e curadoria transversais.
 
-Integration Registry, conectores, harvesting e API permanecem como evolução futura controlada; não são a próxima atividade imediata.
+Integration Registry e conectores continuam posteriores à estabilização da interface e das rotas canônicas.
 
-Plano de API/federação: `docs/architecture/web/WEB_API_EVOLUTION_PLAN.md`.
+Plano: `docs/architecture/web/WEB_API_EVOLUTION_PLAN.md`.
 
 
-### Navegação direta e identidade editorial (03/12/2026)
-A inicial e o índice de investigações passam a oferecer acesso direto aos três capítulos; o hub permanece acessível, mas não é uma etapa obrigatória. O percurso contextual fica antes da introdução e cada capítulo oferece atalhos por âncora. No caso de Lavras, os mapas precedem a ficha detalhada da execução, sem retirar metadados ou alterar URLs. O tema editorial existente (azul-petróleo, terracota, fundos claros) é consolidado nos componentes; as legendas científicas permanecem intactas. O QA verifica atalhos, destinos internos e regressão das páginas.
+### Fase 2 — modelo editorial e experiência narrativa (03/12/2026)
+
+O padrão editorial v1.1 define quatro etapas reutilizáveis: **Na vida real → Como funciona → O que os dados mostram → De onde vêm os dados**. A demonstração e a interpretação foram consolidadas na terceira etapa; **Aprofunde** é uma camada transversal, não uma quinta etapa.
+
+Entregas versionadas:
+- `docs/governance/INVESTIGATION_EDITORIAL_STANDARD.md`: regras editoriais, limites de extensão/profundidade, padrões visuais, interações permitidas, proveniência e critérios de aceite;
+- `docs/governance/INVESTIGATION_EDITORIAL_TEMPLATE.md`: roteiro copiável para planejar e produzir novas investigações;
+- protótipo funcional de navegação em quatro etapas aplicado ao piloto de Lavras, preservando as URLs existentes.
+
+Mapeamento do piloto: hub = etapa 01; fenômeno = etapa 02; caso Lavras = etapa 03; dados orbitais = etapa 04. A navegação permite acesso direto a cada etapa e mantém o catálogo como camada de rastreabilidade.
+
+A aplicação integral dos limites de extensão ao conteúdo de todos os capítulos e a revisão editorial final do piloto permanecem trabalho de implementação/curadoria posterior; esta entrega estabelece o padrão e o protótipo, sem declarar o conteúdo integral já revisado.

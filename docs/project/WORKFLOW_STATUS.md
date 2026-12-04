@@ -2,21 +2,14 @@
 
 **Atualização:** 3 de dezembro de 2026 (`America/Sao_Paulo`)
 
-## Prioridade operacional definida em 03/12/2026 — Fase 1
+## Retomada de 04/12/2026 — integração da padronização do catálogo
 
-**Prioridade corrente:** Padronização do Catálogo Científico, antes de desenvolver novas experiências narrativas.
+Baseline verificado: `1d110fabd315e2e23a38baa24f8c9361b8bd3c9e`. Build/deploy [47184704008](https://github.com/Ian-loc/vitrineciencia/actions/runs/47184704008), QA visual [47184704083](https://github.com/Ian-loc/vitrineciencia/actions/runs/47184704083) e smoke [47184813416](https://github.com/Ian-loc/vitrineciencia/actions/runs/47184813416) concluídos com sucesso.
 
-A sequência de trabalho definida é:
-1. Fase 1 — inventário e auditoria de 59 DR, 18 DP, 33 DD e 176 rotas; relações, metadados, vocabulário e apresentação pública.
-2. Fase 2 — modelo editorial e experiência narrativa reutilizável.
-3. Fase 3 — aplicação piloto na investigação de Lavras.
-4. Fase 4 — validação e publicação.
-
-**Estado desta retomada:** auditoria documental e contratos preliminares produzidos na branch `docs/catalog-public-standardization-2026-12-03`. O trabalho ainda aguarda revisão e integração; nenhum dado canônico ou arquivo de runtime foi alterado.
-
-**Entregas da auditoria:** `docs/audits/CATALOG_PUBLIC_PRESENTATION_AUDIT_2026-12-03.md`, matrizes de entidades/rotas, contrato de apresentação, vocabulário público, modelo de cards/fichas e proposta de navegação.
-
-**Regra de escopo:** Integration Registry, conectores, harvesting e API continuam no roadmap futuro. Não são pré-requisitos nem a próxima ação enquanto a Fase 1 não estiver concluída.
+- PR #306: pacote exclusivamente documental, 110 entidades e 176 rotas, sem alteração das autoridades canônicas. Contratos e vocabulário são propostas de apresentação, não certificação externa nem implementação.
+- PR #305: implementação parcial de apresentação do catálogo, com conflitos em relação ao modelo editorial de quatro etapas já integrado. Reconciliar depois da revisão documental, preservar o runtime atual e submeter novamente a build e QA.
+- Manter os dois mapas municipais publicados, a sequência Na vida real → Como funciona → O que os dados mostram → De onde vêm os dados e o acesso direto aos capítulos. Não publicar figuras radiais sem validação de fonte, suporte e interpretação.
+- Integration Registry, conectores, harvesting e API continuam fora do caminho crítico. Nenhum dado canônico foi alterado neste pacote.
 
 ## Atualização de 03/12/2026 — entrega do novo site
 
@@ -233,7 +226,7 @@ Esta ordem descreve exclusivamente a evolução futura da via API/federação; n
 4. simplificar cards e eliminar redundância/guardrails desnecessários — **concluído**;
 5. rotas de acesso canônicas — **concluído**;
 6. versões e proveniência estruturadas — **concluído no nível conservador de baseline**;
-7. Integration Registry — **próximo marco dessa trilha futura, após a prioridade corrente**;
+7. Integration Registry — **próximo marco da trilha futura, após a prioridade corrente**;
 8. pilotos de conectores;
 9. pipeline de harvesting;
 10. API de leitura;
@@ -260,5 +253,16 @@ Esta ordem descreve exclusivamente a evolução futura da via API/federação; n
 - checkpoint atual: `docs/milestones/checkpoints/CHECKPOINT_PUBLIC_58_2026-10-09.md`.
 
 
-### Navegação direta e identidade editorial (03/12/2026)
-A inicial e o índice de investigações passam a oferecer acesso direto aos três capítulos; o hub permanece acessível, mas não é uma etapa obrigatória. O percurso contextual fica antes da introdução e cada capítulo oferece atalhos por âncora. No caso de Lavras, os mapas precedem a ficha detalhada da execução, sem retirar metadados ou alterar URLs. O tema editorial existente (azul-petróleo, terracota, fundos claros) é consolidado nos componentes; as legendas científicas permanecem intactas. O QA verifica atalhos, destinos internos e regressão das páginas.
+### Fase 2 — modelo editorial e experiência narrativa (03/12/2026)
+
+**Entregue nesta unidade:**
+1. Padrão editorial v1.1 com quatro etapas narrativas e camada transversal de aprofundamento.
+2. Limites de extensão e profundidade por etapa.
+3. Regras para fotografias, diagramas, gráficos, mapas e legendas.
+4. Regras de interatividade permitida, acessibilidade e rastreabilidade das fontes/produtos.
+5. Template editorial reutilizável.
+6. Protótipo funcional de navegação com quatro etapas aplicado às páginas publicadas da investigação de Lavras.
+
+**Sequência pública do piloto:** Na vida real → Como funciona → O que os dados mostram → De onde vêm os dados. A navegação global e as URLs existentes foram preservadas; a ordem interna foi corrigida para que a demonstração venha antes da rastreabilidade.
+
+**Pendente para a etapa seguinte:** aplicar os limites de extensão ao texto integral dos capítulos, revisar cada figura/legenda contra o padrão e realizar teste de compreensão com usuários que não participaram da produção. Esta entrega não declara a revisão integral do conteúdo científico concluída.
