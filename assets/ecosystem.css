@@ -62,3 +62,26 @@ footer,.site-footer{color:var(--vc-muted);border-top:1px solid var(--vc-line)}
 @media(max-width:900px){.vc-home-hero-grid,.vc-featured{grid-template-columns:1fr}.vc-graphic{max-width:430px}.vc-context-grid,.vc-habitat-grid,.vc-project-grid,.vc-case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vc-challenge-grid,.vc-area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vc-flowline{grid-template-columns:repeat(2,minmax(0,1fr))}.vc-flow-step:nth-child(2)::after{display:none}}
 @media(max-width:620px){.wrap,.investigation-container,.vc-container{width:min(100% - 1.25rem,var(--vc-container))}.vc-home-hero{padding:2.8rem 0 2.5rem}.vc-context-grid,.vc-habitat-grid,.vc-project-grid,.vc-case-grid,.vc-challenge-grid,.vc-area-grid{grid-template-columns:1fr}.vc-flowline{grid-template-columns:1fr}.vc-flow-step{min-height:0}.vc-flow-step::after{display:none!important}.vc-catalog-search form{grid-template-columns:1fr}.vc-featured{padding:1rem}.vc-cycle{padding:.7rem}.vc-page-intro{padding:1.3rem 0 1.5rem}.vc-main{padding-top:1.3rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+
+/* Conteúdo editorial das investigações: primeiro o fenômeno, depois as evidências. */
+.vc-impact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.vc-impact-card{display:flex;flex-direction:column;gap:.65rem;min-width:0;padding:1.25rem;background:#fff;border:1px solid var(--vc-line);border-radius:var(--vc-radius)}
+.vc-impact-card h3{margin:.1rem 0;font-size:1.12rem;line-height:1.25}
+.vc-impact-card p{margin:0;color:var(--vc-muted);font-size:.92rem}
+.vc-impact-card a{margin-top:auto;padding-top:.35rem;font-size:.84rem;font-weight:740;text-decoration:none}
+.vc-illustration-panel{margin-top:1rem;padding:1rem;background:#f1f5f1;border:1px solid var(--vc-line);border-radius:14px}
+.vc-illustration-panel svg{display:block;width:100%;height:auto;max-height:380px}
+.vc-illustration-panel .vc-quiet{margin:.65rem 0 0}
+.vc-investigations .investigation-chapter-nav{margin:0 0 1.5rem;padding:.5rem;background:#fff;border:1px solid var(--vc-line);border-radius:13px}
+.vc-investigations .investigation-chapter-nav a{min-width:0}
+.vc-investigations .investigation-chapter-nav .stage-name{white-space:normal}
+.vc-investigations .story-result-grid{margin-top:1rem}
+.vc-investigations .story-result-grid article{border-radius:12px}
+.vc-investigations .investigation-map{max-width:1120px!important}
+.vc-investigations .investigation-map img{width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;object-fit:contain}
+.vc-investigations .story-source-card{padding:1.2rem;background:#fff;border:1px solid var(--vc-line);border-radius:14px}
+.vc-investigations .story-source-card h2{margin:.2rem 0 .65rem;font-size:1.35rem}
+.vc-investigations .story-source-card p{color:var(--vc-muted)}
+@media(max-width:900px){.vc-impact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.vc-impact-grid{grid-template-columns:1fr}.vc-illustration-panel{padding:.55rem}.vc-investigations .investigation-chapter-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
