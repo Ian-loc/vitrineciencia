@@ -42,6 +42,10 @@ A inspeção encontrou um defeito nos dez novos registros DD000909–DD000918: o
 
 As dez rotas foram corrigidas para usar o `resource_id` do produto associado. O validador `scripts/validate_access_routes.py` continua exigindo que `record_id` seja um DR existente e que `target_id` seja o DP associado.
 
+## 3.2. Vocabulário de áreas científicas
+
+As 64 fontes e 25 produtos usam o mesmo vocabulário controlado de nove áreas científicas definido no schema do catálogo. A camada pública mapeia essas áreas para seis rótulos amplos. A classificação de fenômenos/processos continua sendo uma dimensão distinta e não deve ser confundida com área científica, tipo de informação ou tecnologia.
+
 ## 4. Contrato de classificação das distribuições
 
 O arquivo `data/product_distribution_roles.json` foi migrado para `product-distribution-roles-v2`:
