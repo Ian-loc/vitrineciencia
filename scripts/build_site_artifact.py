@@ -16,14 +16,13 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "_site"
 
 REQUIRED_FILES = (
-    "index.html", "investigacoes/index.html", "investigacoes/ilhas-de-calor/index.html", "investigacoes/ilhas-de-calor/fenomeno/index.html", "investigacoes/ilhas-de-calor/dados-orbitais/index.html", "investigacoes/ilhas-de-calor/caso-lavras/index.html", "products.html", "products-list.html", "sources.html", "analytics.html", "analytics-products.html", "about.html",
+    "index.html", "investigacoes/index.html", "solucoes/index.html", "investigacoes/ilhas-de-calor/index.html", "investigacoes/ilhas-de-calor/fenomeno/index.html", "investigacoes/ilhas-de-calor/impactos/index.html", "investigacoes/ilhas-de-calor/dados-orbitais/index.html", "investigacoes/ilhas-de-calor/caso-lavras/index.html", "products.html", "products-list.html", "sources.html", "analytics.html", "analytics-products.html", "about.html",
     "LICENSE", "LICENSE-DATA.md", "robots.txt", "sitemap.xml",
     "assets/institutional-support.css", "assets/investigations.css", "assets/thermal-editorial.css", "assets/investigation-story.css",
     "assets/lavras-visuais.css",
-    "assets/investigacoes/ilustracao-termica-multiescala.webp",
     "assets/investigacoes/lavras-landsat-lst.webp", "assets/investigacoes/lavras-mapbiomas-c11.webp",
     "assets/institutions/ufla.png", "assets/institutions/ppg-ecologia-aplicada-ufla.png", "assets/institutions/fapemig.png",
-    "assets/style.css", "assets/accessibility.css", "assets/brazil-scope.css", "assets/products.css",
+    "assets/ecosystem.css", "assets/ecosystem.js", "assets/style.css", "assets/accessibility.css", "assets/brazil-scope.css", "assets/products.css",
     "assets/visual-refinement.css", "assets/export-selective.css", "assets/ux-v2.css", "assets/ux-v3.css", "assets/ux-simple.css",
     "assets/product-card-refinement.css", "assets/product-index.css", "assets/discovery-guardrails.css", "assets/record-page.css", "assets/print.css",
     "assets/public-access.js", "assets/app.js", "assets/ptbr.js", "assets/products.js", "assets/product-filter-ux.js", "assets/product-index.js", "assets/product-ui-fixes.js",
@@ -109,7 +108,6 @@ def stamp_home_counts() -> None:
     resources = json.loads((OUTPUT / "data/data_resources.json").read_text())
     products = json.loads((OUTPUT / "data/data_products.json").read_text())
     routes = json.loads((OUTPUT / "data/access_routes.json").read_text())["routes"]
-    distribution_roles = json.loads((OUTPUT / "data/product_distribution_roles.json").read_text())["routes"]
     ids = {item["resource_id"] for item in resources}
     accessible = {
         route["record_id"] for route in routes
@@ -119,18 +117,8 @@ def stamp_home_counts() -> None:
         and {"direct_data", "data_page"}.intersection(route["roles"])
         and route["record_id"] in ids
     }
-    free_downloads = sum(
-        any(
-            distribution.get("free_download") == "sim"
-            and (distribution.get("access_url") or "").lower().startswith("https://")
-            and distribution_roles.get(distribution["distribution_name"], {}).get("access_class") == "A"
-            for distribution in product.get("distributions", [])
-        )
-        for product in products
-    )
     values = {"home-sources": len(resources), "home-all-sources": len(resources),
-              "home-products": len(products), "home-access": len(accessible),
-              "home-free": free_downloads}
+              "home-products": len(products), "home-access": len(accessible)}
     page = OUTPUT / "index.html"
     text = page.read_text(encoding="utf-8")
     for key, value in values.items():

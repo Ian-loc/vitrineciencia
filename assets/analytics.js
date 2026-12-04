@@ -6,7 +6,7 @@ const countValues = values => values.filter(Boolean).reduce((counts, value) => {
   return counts;
 }, {});
 const sorted = counts => Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt-BR"));
-const chartTargets = ["#chart-areas", "#chart-download", "#chart-programmatic", "#chart-brazil", "#chart-evidence", "#chart-formats", "#chart-visualizations"];
+const chartTargets = ["#chart-areas", "#chart-programmatic", "#chart-brazil", "#chart-evidence", "#chart-formats", "#chart-visualizations"];
 const pt = window.VitrinePTBR || {};
 const identity = value => value;
 const labelArea = pt.labelArea || identity;
@@ -34,7 +34,6 @@ async function init() {
     summary.innerHTML = [
       ["Fontes catalogadas", all.length],
       ["Áreas de pesquisa", new Set(all.flatMap(resource => split(resource.research_areas))).size],
-      ["Com download gratuito", all.filter(resource => resource.free_download === "sim").length],
       ["Com API ou acesso automatizado", all.filter(resource => resource.programmatic_access === "sim").length],
       ["Com dados para o Brasil", all.filter(resource => ["sim", "parcial"].includes(resource.covers_brazil)).length],
       ["Com artigo revisado por pares", peerReviewed]
@@ -42,7 +41,6 @@ async function init() {
     summary.setAttribute("aria-busy", "false");
 
     bars("#chart-areas", sorted(countValues(all.flatMap(resource => split(resource.research_areas)))), labelArea);
-    bars("#chart-download", sorted(countValues(all.map(resource => resource.free_download))), labelStatus);
     bars("#chart-programmatic", sorted(countValues(all.map(resource => resource.programmatic_access))), labelStatus);
     bars("#chart-brazil", sorted(countValues(all.map(resource => resource.covers_brazil))), labelStatus);
     bars("#chart-evidence", sorted(countValues(all.map(resource => resource.academic_evidence_type))));

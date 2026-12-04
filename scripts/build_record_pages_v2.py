@@ -400,13 +400,14 @@ def render_record_page(record: dict) -> str:
 <link rel="stylesheet" href="../../assets/print.css" media="print">
 <script type="application/ld+json">{json_ld}</script>
 <link rel="stylesheet" href="../../assets/institutional-support.css?v=20261203"><link rel="stylesheet" href="../../assets/thermal-editorial.css" media="screen">
+<link rel="stylesheet" href="../../assets/ecosystem.css?v=20261204-1">
 </head>
 <body class="record-page" data-public-record-schema="public-record-v2">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <nav class="site-nav" aria-label="Navegação principal"><div class="wrap nav-inner">
-<a class="brand" href="../../index.html" aria-label="Vitrine Ciência — página inicial"><span>Vitrine Ciência</span><small>dados científicos sobre o Brasil</small></a>
+<a class="brand" href="../../index.html" aria-label="Vitrine Ciência — página inicial"><span>Vitrine Ciência</span><small>conhecimento científico sobre as mudanças ambientais</small></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links"><span aria-hidden="true">☰</span><span>Menu</span></button>
-<div class="nav-links" id="site-nav-links"><a href="../../investigacoes/">Investigações</a><a href="../../sources.html">Explorar dados</a><a href="../../products.html">Dados detalhados</a><span class="nav-about"><a href="../../about.html">Sobre a Vitrine</a><a class="nav-sub" href="../../analytics.html">Sobre o acervo</a></span></div>
+<div class="nav-links" id="site-nav-links"><a href="../../investigacoes/" data-section="investigacoes">Investigações</a><a href="../../sources.html" data-section="catalogo">Catálogo científico</a><a href="../../solucoes/" data-section="solucoes">Soluções e adaptação</a><a href="../../about.html" data-section="sobre">Sobre a Vitrine</a></div>
 </div></nav>
 <header class="record-hero"><div class="wrap">
 <p class="record-breadcrumbs"><a href="../../index.html">Vitrine Ciência</a> › <a href="../../sources.html">Explorar dados</a> › {esc(rid)}</p>
@@ -487,7 +488,7 @@ def render_record_page(record: dict) -> str:
 <aside class="record-nav" aria-label="Nesta página"><strong>Nesta página</strong>{nav}</aside>
 </main>
 <footer class="wrap"><p><strong>Vitrine Ciência</strong> · <a href="../../investigacoes/">Investigações</a> · <a href="../../sources.html">Explorar dados</a> · <a href="../../products.html">Dados detalhados</a> · <a href="../../about.html">Sobre a Vitrine</a></p><div class="institutional-support" aria-label="Instituições vinculadas ao projeto"><p class="institutional-support-label">Instituições vinculadas ao projeto</p><div class="institutional-logos"><img src="../../assets/institutions/ufla.png" alt="Universidade Federal de Lavras" width="229" height="103" loading="lazy" decoding="async"><img src="../../assets/institutions/ppg-ecologia-aplicada-ufla.png" alt="Programa de Pós-Graduação em Ecologia Aplicada da UFLA" width="121" height="118" loading="lazy" decoding="async"><img src="../../assets/institutions/fapemig.png" alt="FAPEMIG" width="140" height="117" loading="lazy" decoding="async"></div></div></footer>
-<script src="../../assets/navigation.js?v=20261203" defer></script>
+<script src="../../assets/navigation.js?v=20261204-1" defer></script>
 </body></html>
 '''
 
@@ -496,6 +497,7 @@ def build_sitemap(output: Path, records: list[dict]) -> None:
     base_urls = [
         SITE_BASE,
         SITE_BASE + "investigacoes/",
+        SITE_BASE + "solucoes/",
         SITE_BASE + "investigacoes/ilhas-de-calor/",
         SITE_BASE + "investigacoes/ilhas-de-calor/fenomeno/",
         SITE_BASE + "investigacoes/ilhas-de-calor/dados-orbitais/",

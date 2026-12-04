@@ -1,19 +1,19 @@
 # Padrão editorial das investigações científicas
 
-**Versão:** 1.1  
-**Data:** 3 de dezembro de 2026  
-**Estado:** baseline editorial da Fase 2  
+**Versão:** 1.2  
+**Data:** 4 de dezembro de 2026  
+**Estado:** padrão editorial alinhado aos três habitats da Vitrine  
 **Escopo:** páginas públicas em `/investigacoes/`, navegação e materiais editoriais associados.
 
 ## 1. Finalidade e regra central
 
-As investigações da Vitrine Ciência ajudam o público a compreender fenômenos ambientais e ecológicos por meio de explicações acessíveis e evidências científicas rastreáveis.
+As investigações da Vitrine Ciência conduzem uma trajetória de conhecimento sobre fenômenos ambientais: explicam os processos ecológicos envolvidos, mostram como afetam ecossistemas, pessoas e outros animais e demonstram como evidências científicas disponíveis podem apoiar compreensão e decisões melhores.
 
 A pergunta editorial que governa cada página é:
 
 > O que o visitante precisa compreender sobre o fenômeno e o que as evidências efetivamente permitem afirmar?
 
-A investigação não é diário de processamento, inventário de arquivos, documentação de desenvolvimento ou tutorial de scripts. Métodos, sensores e produtos entram na narrativa quando ajudam a explicar a observação, a validade ou o alcance de uma evidência.
+A investigação não é diário de processamento, inventário de arquivos, documentação de desenvolvimento ou tutorial de scripts. Não deve se transformar em aula técnica de processamento de dados ou de sensoriamento remoto. Métodos, sensores e produtos entram apenas quando forem indispensáveis para interpretar uma evidência, em linguagem proporcional ao público. O centro da narrativa é o fenômeno, sua ecologia, seus efeitos sobre a vida e o significado das evidências.
 
 **A ordem editorial é determinada pelo fenômeno e pela pergunta científica, não pela ordem em que os dados foram processados.**
 
@@ -23,30 +23,31 @@ Cada investigação deve oferecer quatro funções narrativas. Elas podem corres
 
 | Etapa | Título público | Pergunta orientadora | Conteúdo principal |
 |---|---|---|---|
-| 01 | **Na vida real** | Onde esse fenômeno aparece e por que importa? | Situação reconhecível, contexto ambiental ou territorial, pergunta científica e relevância. |
-| 02 | **Como funciona** | Quais processos produzem ou modificam o fenômeno? | Mecanismos físicos, biológicos, ecológicos ou socioambientais e relações entre eles. |
-| 03 | **O que os dados mostram** | O que foi observado e o que podemos interpretar? | Evidências, mapas, gráficos, comparações calculadas, interpretação, incertezas e limites. |
-| 04 | **De onde vêm os dados** | Quais fontes e produtos sustentam a investigação? | Recursos efetivamente utilizados, papel de cada fonte, período, suporte, características relevantes e acesso. |
+| 01 | **O fenômeno** | O que acontece na natureza e por que isso importa? | Situação reconhecível, contexto ambiental ou territorial, pergunta científica e relevância para a vida. |
+| 02 | **Como a paisagem regula o fenômeno** | Quais processos e relações ecológicas o produzem ou modificam? | Mecanismos ecológicos, relações entre vegetação, água, solo, clima e uso do território. |
+| 03 | **Quem sente os efeitos** | Como o fenômeno afeta pessoas, outros animais e ecossistemas? | Consequências para saúde, bem-estar, comportamento, habitats e vulnerabilidades diferenciadas. |
+| 04 | **O que as evidências mostram** | O que os dados permitem compreender e como podem apoiar decisões? | Evidências, mapas e observações; interpretação; incertezas; limites; perguntas adicionais e relação com respostas possíveis. |
 
 ### 2.1. Relação entre as etapas
 
 - A etapa 01 aproxima a pergunta científica da experiência e da paisagem, sem antecipar conclusões.
-- A etapa 02 explica mecanismos; não deve ser uma lista de métodos de análise.
-- A etapa 03 reúne evidência, demonstração e interpretação. Resultados e interpretação devem aparecer articulados, com limites junto às afirmações correspondentes.
-- A etapa 04 assegura rastreabilidade. Não é um inventário de tudo o que existe no catálogo, mas a identificação dos recursos que sustentam aquela investigação.
+- A etapa 02 explica mecanismos ecológicos; não deve ser uma lista de métodos de análise ou de operações de sensores.
+- A etapa 03 torna explícitos os efeitos sobre pessoas, outros animais e ecossistemas, incluindo diferenças de exposição e vulnerabilidade.
+- A etapa 04 reúne evidência, demonstração e interpretação. Resultados e interpretação devem aparecer articulados, com limites junto às afirmações correspondentes, e com indicação de como os dados podem apoiar novas perguntas e decisões.
+- A proveniência e a documentação detalhada das fontes permanecem disponíveis em conteúdo complementar e nas fichas do catálogo; não constituem uma etapa técnica obrigatória.
 
-**Aprofunde** é uma camada transversal, não uma quinta etapa. Pode conter definições, equações, métodos necessários à interpretação, critérios de qualidade, referências e documentação técnica. Informações essenciais para interpretar um resultado — sobretudo limitações e incertezas — não podem ficar escondidas nessa camada.
+**Fontes e dados** é um conteúdo complementar, não uma etapa de aprendizagem nem uma aula de processamento. Pode identificar as fontes utilizadas, o que cada uma representa, sua cobertura e limitações, e encaminhar às fichas do catálogo. Informações essenciais para interpretar uma evidência — sobretudo limitações e incertezas — devem permanecer visíveis na etapa 04. Detalhes técnicos adicionais podem ficar em aprofundamento opcional.
 
 ### 2.2. Mapeamento do piloto de Lavras
 
-As URLs existentes são preservadas. A sequência editorial do piloto fica:
+A sequência principal do estudo de caso fica:
 
-1. `investigacoes/ilhas-de-calor/` — Na vida real;
-2. `investigacoes/ilhas-de-calor/fenomeno/` — Como funciona;
-3. `investigacoes/ilhas-de-calor/caso-lavras/` — O que os dados mostram;
-4. `investigacoes/ilhas-de-calor/dados-orbitais/` — De onde vêm os dados.
+1. `investigacoes/ilhas-de-calor/` — O fenômeno;
+2. `investigacoes/ilhas-de-calor/fenomeno/` — Como a paisagem regula o calor;
+3. `investigacoes/ilhas-de-calor/impactos/` — Quem sente os efeitos;
+4. `investigacoes/ilhas-de-calor/caso-lavras/` — O que as evidências mostram.
 
-A rota não deve ser renomeada apenas para adequar o rótulo editorial. O texto e a navegação apresentam o significado ao visitante, preservando links publicados.
+A rota `investigacoes/ilhas-de-calor/dados-orbitais/` permanece como página complementar de fontes e dados, fora da sequência principal. As URLs publicadas são preservadas.
 
 ## 3. Extensão e profundidade
 
@@ -54,10 +55,10 @@ Os limites abaixo são metas editoriais para a leitura principal, não cotas que
 
 | Etapa | Extensão-alvo |
 |---|---:|
-| 01. Na vida real | 100–180 palavras |
-| 02. Como funciona | 250–450 palavras |
-| 03. O que os dados mostram | 250–450 palavras |
-| 04. De onde vêm os dados | 150–300 palavras |
+| 01. O fenômeno | 100–180 palavras |
+| 02. Explicação ecológica | 250–450 palavras |
+| 03. Impactos sobre a vida | 180–350 palavras |
+| 04. Evidências e decisões | 250–450 palavras |
 | **Total desejável** | **750–1.400 palavras** |
 
 A contagem exclui títulos, legendas, referências, metadados e rótulos de interface. As descrições de fontes devem ser concisas; metadados completos continuam nas fichas do catálogo.
@@ -88,7 +89,7 @@ A camada técnica complementa a narrativa; não deve ser requisito para entender
 - Formular títulos como perguntas ou afirmações sobre o fenômeno, não como nomes de scripts, sensores ou arquivos.
 - Distinguir o que foi observado, calculado, inferido e apenas proposto.
 - Evitar tom alarmista, sensacionalista, promocional ou de falsa certeza.
-- Não atribuir ao público uma obrigação de agir nem inserir chamadas de mobilização genéricas. O objetivo da Vitrine é compreensão científica, interpretação e descoberta de dados.
+- Conectar a compreensão científica a decisões possíveis, adaptação e mitigação, sem transformar a página em campanha ou chamada de mobilização genérica. O objetivo da Vitrine é compreensão científica, interpretação e demonstração de como evidências podem informar decisões.
 - Não antropomorfizar processos naturais nem transformar correlação em explicação causal.
 
 O *Guia Prático para Comunicar Futuros* oferece princípios úteis: imagens reconhecíveis e contextualizadas, correspondência entre imagem e mensagem, linguagem acessível e teste de compreensão (especialmente páginas 19 e 24–31). Esses princípios são adaptados à comunicação científica da Vitrine; sua lógica de mobilização não é transferida automaticamente.
@@ -100,13 +101,14 @@ O *Guia Prático para Comunicar Futuros* oferece princípios úteis: imagens rec
 A referência principal é a apresentação **Dinâmica Térmica Multiescala**. Aplicar:
 - fundo branco ou neutro muito claro;
 - tipografia de alto contraste em grafite;
-- azul e azul-acinzentado como cores estruturais;
-- terracota/laranja como acento pontual;
+- verde como cor principal de ecologia e ação;
+- azul como cor de evidência e informação;
+- ferrugem/terracota como acento pontual;
 - linhas finas, divisões discretas e bastante espaço em branco;
 - hierarquia tipográfica nítida e títulos curtos;
 - figuras científicas limpas, com legendas e rótulos legíveis.
 
-Anéis concêntricos, gradientes térmicos e metáforas de escala só devem ser usados quando representarem uma relação científica real. Não transformar a identidade visual em ornamento repetido. Cores de mapas e gráficos que codificam dados não devem ser recoloridas para atender ao tema do site.
+Anéis concêntricos, gradientes térmicos e metáforas de escala só devem ser usados quando representarem uma relação científica real. Diagramas devem explicar relações ecológicas ou a conexão entre os habitats, não representar pipelines ou rotinas de processamento. Não transformar a identidade visual em ornamento repetido. Cores de mapas e gráficos que codificam dados não devem ser recoloridas para atender ao tema do site.
 
 ### 5.2. Fotografias
 
@@ -217,43 +219,50 @@ No piloto térmico, por exemplo, temperatura da superfície não equivale a temp
 
 ## 9. Estrutura editorial reutilizável
 
-### Etapa 01 — Na vida real
-- título específico do fenômeno;
-- pergunta principal em linguagem direta;
+### Etapa 01 — O fenômeno
+- título específico e pergunta principal em linguagem direta;
 - cena, situação ou observação que ajude a reconhecer o fenômeno;
-- explicação breve da relevância;
-- indicação do território/escala, quando pertinente;
-- convite para explorar as demais etapas.
+- explicação breve de por que ele importa para os ecossistemas e para a vida;
+- indicação do território e da escala, quando pertinente;
+- orientação clara para continuar a investigação.
 
-### Etapa 02 — Como funciona
-- resposta curta à pergunta sobre o mecanismo;
-- conceitos indispensáveis;
-- sequência ou diagrama dos processos;
-- fatores que modificam o fenômeno;
+### Etapa 02 — Explicação ecológica
+- resposta à pergunta sobre como o fenômeno acontece;
+- relações ecológicas e processos indispensáveis à compreensão;
+- diagrama ou ilustração que explique essas relações;
+- fatores ambientais e territoriais que modificam o fenômeno;
 - escalas temporal e espacial relevantes;
 - distinções necessárias para evitar confusão entre variáveis.
 
-### Etapa 03 — O que os dados mostram
+### Etapa 03 — Quem sente os efeitos
+- efeitos sobre ecossistemas, pessoas e outros animais;
+- consequências para saúde, bem-estar, comportamento e habitats;
+- diferenças de exposição, vulnerabilidade e possibilidade de proteção;
+- evidências científicas e limites do que pode ser generalizado;
+- conexão com respostas e decisões possíveis.
+
+### Etapa 04 — Evidências e decisões
 - pergunta empírica e território/período analisados;
 - síntese do que foi efetivamente observado;
-- 2–4 figuras centrais, preferencialmente;
-- interpretação de cada figura;
-- o que os dados sustentam;
-- o que não sustentam e qual evidência adicional seria necessária.
+- figuras centrais e interpretação de cada uma;
+- o que os dados sustentam e o que não sustentam;
+- como as evidências podem orientar novas perguntas e decisões;
+- quais observações adicionais seriam necessárias;
+- links para as fichas DR/DP e para as fontes originais.
 
-### Etapa 04 — De onde vêm os dados
-- lista curta das fontes e produtos efetivamente utilizados;
-- papel de cada recurso;
-- características necessárias para interpretar a evidência;
-- limitações e complementaridade;
-- acesso às fichas DR/DP e às fontes originais.
+### Conteúdo complementar — Fontes e dados
+- identificação concisa das fontes e produtos efetivamente utilizados;
+- papel de cada recurso, cobertura e limitações;
+- complementaridade entre as fontes;
+- acesso às fichas do catálogo e às fontes originais;
+- detalhes técnicos adicionais apenas quando necessários para interpretar a evidência.
 
 ### Camada transversal — Aprofunde
 - métodos e critérios que alterem a interpretação;
-- equações e definições;
+- equações e definições indispensáveis;
 - incerteza e qualidade;
 - referências científicas;
-- documentação técnica e proveniência adicional.
+- documentação técnica e proveniência adicional, sem converter a investigação em tutorial de ferramentas.
 
 ## 10. Critérios de aceite editorial e funcional
 
