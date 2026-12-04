@@ -19,6 +19,13 @@ Este diretório reúne a documentação mantida do projeto. O índice separa est
 | releases/ | Notas e registros de versões publicadas |
 | drive/ | Índices e contratos de espelhamento documental |
 
+## Contratos atuais em reconciliação
+
+- `architecture/contracts/VITRINE_CANONICAL_DATA_CONTRACT.md` — contrato DR/DP/DD e read model público.
+- `architecture/contracts/ACCESS_ROUTES_V1.md` — autoridade estrutural das rotas.
+- `architecture/contracts/PRODUCT_DISTRIBUTION_ROLE_CONTRACT_V2.md` — classificação funcional das distribuições por DD estável.
+- `project/RECONCILIATION_DECISIONS_2026-12-04.md` — decisões e sequência das quatro entregas.
+
 ## Autoridade e precedência
 
 1. main e os arquivos canônicos do repositório definem o estado material.

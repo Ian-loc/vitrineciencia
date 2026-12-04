@@ -18,18 +18,18 @@ O LEMAG é identificado textualmente nas páginas públicas. O repositório não
 
 Aplicação dos logos: [identidade institucional](docs/governance/INSTITUTIONAL_IDENTITY.md).  
 
-## Estado público atual — 3 de dezembro de 2026
+## Estado público e reconciliação — 4 de dezembro de 2026
 
 A autoridade canônica é o repositório `Ian-loc/vitrineciencia`; a branch `main` representa o estado público corrente. Planilhas, Drive, worktrees, documentos externos e conversas são auxiliares ou espelhos e não substituem o estado materializado no GitHub.
 
-O estado público corrente é o `HEAD` validado de `main`. Checkpoints históricos preservam SHAs específicos; o README não fixa o head móvel do projeto.
+O estado publicado em `main` permanece em 59 DR, 18 DP e 33 DD até a integração desta reconciliação. A branch `reconcile/catalog-contracts-2026-12-04` contém a baseline candidata de 64 DR, 25 DP e 43 DD; ela ainda não foi publicada. Checkpoints históricos preservam SHAs específicos; o README não fixa o head móvel do projeto.
 
-Esse estado contém:
+A baseline candidata contém:
 
-- **59 registros públicos `DR####`**;
-- **18 produtos detalhados `DP######`**;
-- **33 distribuições `DD######`**;
-- **59 páginas individuais** em `/registros/dr####/`;
+- **64 registros públicos `DR####`**;
+- **25 produtos detalhados `DP######`**;
+- **43 distribuições `DD######`**;
+- **64 páginas individuais** em `/registros/dr####/`;
 - read model v2 em `/data/v2/public_records.json` e JSON individual por registro;
 - read model v1 mantido temporariamente em `/data/public_records.json` para compatibilidade;
 - descoberta pública por fenômeno/processo, território, tipo de informação e forma de acesso;
@@ -37,7 +37,7 @@ Esse estado contém:
 
 Mudanças públicas são aceitas somente após build/validação, QA visual quando aplicável e smoke pós-deploy. O checkpoint anterior ao modelo v2 está em `docs/milestones/checkpoints/CHECKPOINT_PUBLIC_58_2026-10-09.md`.
 
-O núcleo histórico `DR0001–DR0051` permanece preservado e semanticamente auditado. As oito entradas pós-core atuais são `DR0136–DR0143`. A expansão histórica **135/843/876** continua preservada em `data/quarantine/v1.0.0-expanded/` e não retorna automaticamente à superfície pública.
+O núcleo histórico `DR0001–DR0051` permanece preservado e semanticamente auditado. A baseline candidata contém 13 entradas pós-core, `DR0136–DR0148`; até a integração, `main` continua publicando as oito entradas `DR0136–DR0143`. A expansão histórica **135/843/876** continua preservada em `data/quarantine/v1.0.0-expanded/` e não retorna automaticamente à superfície pública.
 
 ## O que a Vitrine é hoje
 
@@ -74,14 +74,15 @@ As principais autoridades materiais são:
 - `data/post_core_access_audit.json` — acesso A–E das oito entradas pós-core;
 - `data/brazil_scope_priorities.json` — papel territorial;
 - `data/applied_priority_gate.json` — casos aplicados P1–P6;
-- `data/access_routes.json` — autoridade canônica de rotas de acesso e distribuições;
+- `data/access_routes.json` — autoridade canônica de rotas estruturais de acesso;
+- `data/product_distribution_roles.json` — classificação funcional de cada DD, indexada por `distribution_id`;
 - `data/offering_versions.json` — versões/coleções explicitamente promovidas;
 - `data/provenance_statements.json` — declarações de responsabilidade preservadas sem parsing automático;
 - scripts de build e validação.
 
-No conjunto vivo de 59 registros, a classificação da rota principal é atualmente **A=2, B=40, C=0, D=14, E=3**. Isso não mede qualidade científica; descreve o tipo de acesso principal verificado. Serviços programáticos secundários podem existir mesmo quando a rota principal é B ou D. Em Explorar dados, cada fonte é encontrada por todas as formas de acesso documentadas em suas rotas de recurso ativas. A contagem da página inicial considera fontes únicas com arquivos ou página de dados.
+Na baseline candidata de 64 registros, a classificação das rotas principais de recurso é **A=2, B=43, C=0, D=15, E=4**. Isso não mede qualidade científica; descreve o tipo de acesso principal verificado. Serviços programáticos secundários podem existir mesmo quando a rota principal é B ou D. Em Explorar dados, cada fonte é encontrada por todas as formas de acesso documentadas em suas rotas de recurso ativas. A contagem da página inicial considera fontes únicas com arquivos ou página de dados.
 
-A prioridade territorial corrente é **P0=18, P1=25, P2=14, P3=2**.
+A prioridade territorial da baseline candidata é **P0=23, P1=25, P2=14, P3=2**.
 
 ## Cliente web atual
 
@@ -99,8 +100,8 @@ As superfícies principais são:
 
 - `index.html` — entrada e orientação temática;
 - `investigacoes/` — índice de investigações e hub científico de Lavras;
-- `sources.html` — descoberta dos 59 registros;
-- `products.html` — subconjunto de 18 itens detalhados e 33 distribuições;
+- `sources.html` — descoberta dos 64 registros da baseline candidata;
+- `products.html` — subconjunto de 25 itens detalhados e 43 distribuições;
 - `/registros/dr####/` — página persistente de cada registro;
 - `analytics.html` e páginas auxiliares — composição e método do acervo.
 
@@ -164,6 +165,8 @@ A release histórica não representa automaticamente o catálogo vivo atual.
 - dicionário de dados legado: `docs/legacy/CODEBOOK.md`.
 - espelho documental no Drive: `docs/operations/DRIVE_MIRROR_CONTRACT.md`;
 - última comparação integral do Drive: `docs/audits/DRIVE_SYNC_2026-10-12.md`.
+
+Contrato de papéis DD: `docs/architecture/contracts/PRODUCT_DISTRIBUTION_ROLE_CONTRACT_V2.md`. Plano e decisões da reconciliação: `docs/project/RECONCILIATION_DECISIONS_2026-12-04.md`.
 
 Código: MIT. Metadados e curadoria original: CC BY 4.0.
 

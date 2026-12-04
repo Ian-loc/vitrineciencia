@@ -1,7 +1,7 @@
 # Política de seleção e cobertura — Vitrine Ciência
 
 **Status:** vigente  
-**Atualização:** 12 de outubro de 2026
+**Atualização:** 4 de dezembro de 2026
 
 ## 1. Escopo
 
@@ -11,9 +11,9 @@ Origem brasileira ou internacional não é uma nota de qualidade.
 
 ## 2. Estado do catálogo
 
-O catálogo vivo possui 58 registros.
+A produção em main permanece com 59 registros até a integração da reconciliação. A baseline candidata desta branch contém 64 registros, 25 produtos e 43 distribuições.
 
-O núcleo histórico `DR0001–DR0051` permanece preservado. As sete entradas `DR0136–DR0142` foram incorporadas por decisões curatoriais explícitas.
+O núcleo histórico `DR0001–DR0051` permanece preservado. A produção anterior contém oito entradas pós-core (`DR0136–DR0143`); a baseline candidata acrescenta DR0144–DR0148 e passa a conter 13 entradas pós-core (`DR0136–DR0148`), por decisões curatoriais explícitas.
 
 A expansão histórica 135/843/876 permanece em quarentena.
 
@@ -76,13 +76,27 @@ A classificação corrente usa:
 - **P2** — cobertura parcial ou indireta;
 - **P3** — referência comparativa.
 
-Estado atual: P0=18, P1=24, P2=14, P3=2.
+Baseline candidata: P0=23, P1=25, P2=14, P3=2. A produção anterior em main permanece em P0=18 até a integração.
 
 A classificação territorial orienta descoberta e prioridade de curadoria; não mede qualidade científica.
+
+### Semântica de `covers_brazil`
+
+`covers_brazil=sim` significa que existe cobertura de dados em alguma parte do território brasileiro, inclusive estadual ou municipal. Não significa cobertura nacional integral. `geographic_coverage` descreve a abrangência efetiva; origem institucional e cobertura geográfica são dimensões distintas. Assim, registros de dados limitados a Minas Gerais devem ser marcados `sim`, não `não`.
 
 ## 6. Acesso
 
 Distinguir sempre:
+
+- download direto (A);
+- página específica com obtenção/exportação explícita (B);
+- serviço/API de dados (C);
+- visualizador, catálogo genérico, metadados, documentação ou software (D);
+- acesso informado, mas não confirmado (E).
+
+A classificação funcional de cada DD é indexada por `distribution_id` em `data/product_distribution_roles.json`; não usar o nome textual como chave. Catálogo genérico e documentação não são downloads de dados.
+
+Distinguir também:
 
 - download direto;
 - página específica de dados;

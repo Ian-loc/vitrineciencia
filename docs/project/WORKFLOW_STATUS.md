@@ -1,4 +1,27 @@
-# Estado do workflow — Vitrine Ciência
+## 04/12/2026 — plano sequencial de rec
+## 04/12/2026 — plano sequencial de reconciliação e entrega
+
+**Branch operacional única:** `reconcile/catalog-contracts-2026-12-04`, derivada da `main`. Nenhuma alteração foi feita diretamente na produção.
+
+**Estado inicial preservado:** main publicada com 59 DR / 18 DP / 33 DD. A linha de reconciliação prepara 64 DR / 25 DP / 43 DD, 156 rotas de recurso e 43 rotas de distribuição (199 no total). Os 51 registros históricos e a quarentena 135/843/876 permanecem preservados.
+
+### Sequência obrigatória — não avançar etapa sem evidência
+
+| Entrega | Escopo | Gate de conclusão |
+|---|---|---|
+| 1. Contratos e dados | Reconciliação DR/DP/DD, rotas, papéis DD por ID, cobertura Brasil, proveniência, versões, schemas e validadores | CSV/JSON coerentes; 64/25/43; 199 rotas; CI verde; regressões de cobertura e de papéis aprovadas |
+| 2. Interface e catálogo | Navegação, fontes/produtos, filtros, cards, comparação, links e vocabulário compartilhado | Build e testes de interação/descoberta aprovados |
+| 3. Narrativa científica | Padrão editorial, conteúdo das investigações, diagramas, mapas, gráficos e rastreabilidade | Revisão científica/editorial e limites das inferências aprovados |
+| 4. QA e publicação | Acessibilidade, responsividade, QA visual, smoke pós-deploy e atualização documental final | CI, QA visual e smoke pós-publicação verdes |
+
+**Entrega 1:** os dados e contratos foram materializados na branch. A validação automatizada ainda precisa ser executada por GitHub Actions; até isso ocorrer, a entrega não é considerada concluída.
+
+**Entregas 2–4:** bloqueadas até o gate da Entrega 1. O trabalho continuará na mesma branch e no mesmo PR, com commits separados por entrega. Não fazer merge parcial nem publicar snapshots intermediários.
+
+**Fontes de contribuição:** a branch source-product fornece a promoção de sete produtos e cinco fontes; PR #305 fornece contratos e semântica de apresentação; PR #306 fornece matrizes e documentação. Nenhuma dessas linhas será integrada integralmente.
+
+**Automação de continuidade:** a tarefa horária Vitrine Site Delivery deve retomar esta branch e a etapa ativa, executar apenas o próximo bloco verificável e não iniciar a etapa seguinte antes do gate da anterior.
+
 
 **Atualização:** 3 de dezembro de 2026 (`America/Sao_Paulo`)
 

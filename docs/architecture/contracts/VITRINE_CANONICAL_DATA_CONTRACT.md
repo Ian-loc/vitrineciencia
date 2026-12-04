@@ -1,177 +1,105 @@
-# Vitrine Ciência — contrato de dados físico e transição pública
+# Vitrine Ciência — contrato canônico de dados e apresentação pública
 
-**Status:** contrato físico legado ativo; modelo público v1 implementado; v2 planejado  
-**Atualização:** 12 de outubro de 2026
+**Status:** contrato físico DR → DP → DD ativo; read model público v2 ativo; access-routes-v1 canônico; registro funcional de distribuições v2 em reconciliação.  
+**Atualização:** 4 de dezembro de 2026.
 
-## 1. Escopo
+## 1. Escopo e autoridades
 
-Este documento define como interpretar o contrato físico `DR → DP → DD` no estado atual da Vitrine.
+Este documento define a interpretação dos registros físicos, do read model público e das rotas de acesso. Não constitui a ontologia científica final do projeto.
 
-O contrato continua necessário para:
+Autoridades:
+- `data/data_resources.csv`: registros DR e atributos do recurso catalogado;
+- `data/data_products.csv`: produtos/ofertas DP;
+- `data/product_distributions.csv`: distribuições DD;
+- `data/access_routes.json`: rotas estruturais de acesso;
+- `data/product_distribution_roles.json`: classificação funcional de cada DD;
+- `data/brazil_scope_priorities.json`: prioridade territorial das fontes;
+- `data/post_core_access_audit.json` e `data/static_core_51_access_audit.json`: avaliação A–E das rotas principais de recurso;
+- `data/provenance_statements.json`: declarações de responsabilidade/proveniência;
+- `data/offering_versions.json`: versões e coleções explicitamente promovidas;
+- schemas em `schema/` e validadores em `scripts/`.
 
-- preservar IDs;
-- validar o catálogo vivo;
-- reproduzir a release histórica;
-- gerar o site;
-- manter rastreabilidade durante a transição para um modelo público mais expressivo.
+## 2. Baselines e preservação
 
-Ele **não é a ontologia final**.
+A produção em `main`, antes da integração, permanece em 59 DR, 18 DP e 33 DD.
 
-## 2. Estado material atual
+A baseline candidata desta reconciliação contém:
+- 64 DR;
+- 25 DP;
+- 43 DD;
+- 156 rotas no nível do recurso e 43 rotas de distribuição, totalizando 199.
 
-As tabelas canônicas são:
+O núcleo `DR0001–DR0051` permanece preservado. A linha candidata contém 13 registros pós-core, `DR0136–DR0148`. A expansão histórica `v1.0.0` (135/843/876) permanece integralmente em quarentena e não define o catálogo vivo.
 
-- `data/data_resources.csv`;
-- `data/data_products.csv`;
-- `data/product_distributions.csv`.
+## 3. Identidade e granularidade
 
-O catálogo vivo contém:
+- `DR####`: Registro da Vitrine, identidade pública persistente que descreve um recurso externo. Não prova que o recurso seja uma instituição, plataforma, dataset ou serviço.
+- `DP######`: produto/oferta científica descrita individualmente e vinculada a um DR.
+- `DD######`: distribuição ou forma concreta de disponibilização vinculada a um DP.
 
-- 58 registros DR;
-- 11 produtos detalhados DP;
-- 19 distribuições DD.
+Os identificadores são estáveis e não recicláveis. Uma distribuição, arquivo, cena, asset, formato ou endpoint não gera automaticamente um novo produto ou registro.
 
-O núcleo `DR0001–DR0051` permanece preservado. As entradas pós-core são `DR0136–DR0142`.
+## 4. Read model público
 
-A expansão histórica `v1.0.0` com 135/843/876 permanece em quarentena e não define o runtime atual.
+O `schema/public-record-v2.json` separa:
+- `record`: unidade pública e identidade DR;
+- `resource`: recurso externo descrito;
+- `offerings`: produtos DP;
+- `access_routes`: rotas estruturais;
+- `versions`, `provenance`, `references` e `curation`: dimensões próprias.
 
-## 3. Interpretação dos IDs
+O v1 permanece temporariamente disponível para compatibilidade. HTML e JSON públicos são gerados a partir das autoridades canônicas; não devem reconstruir ou inferir relações independentes.
 
-`DR####` é identificador estável de **Registro da Vitrine**.
+## 5. Semântica de cobertura territorial
 
-Não prova que o objeto externo seja:
+`covers_brazil` é um indicador de presença de cobertura de dados em território brasileiro. **Não significa cobertura nacional integral.** Uma fonte ou produto com dados restritos a Minas Gerais, por exemplo, pode e deve ser marcado `sim`.
 
-- provedor;
-- plataforma;
-- dataset;
-- catálogo;
-- programa;
-- serviço.
+- `sim`: existe cobertura confirmada em alguma parte do território brasileiro, inclusive estadual ou municipal;
+- `parcial`: cobertura brasileira parcial, descontínua ou condicionada, conforme a evidência;
+- `não`: não há cobertura de dados no Brasil;
+- `não se aplica`: o campo não é aplicável ao objeto.
 
-`DP######` identifica um produto detalhado no contrato físico atual.
+`geographic_coverage` descreve a abrangência efetiva. Origem institucional (`source_origin`) e cobertura territorial são dimensões distintas. A prioridade P0/P1/P2/P3 é curatorial e não mede qualidade científica.
 
-`DD######` identifica uma distribuição/forma concreta de acesso associada ao produto.
+## 6. Rotas e papéis funcionais
 
-IDs não são reciclados.
+`access_routes.json` é a autoridade para identidade, alvo, URL, protocolo, formato, condições, status e papéis estruturais. Uma rota de offering usa `route_type=distribution` porque aponta para uma distribuição DD.
 
-## 4. Modelo público v1
+A classificação funcional da distribuição é separada e mantida em `product_distribution_roles.json`, indexada exclusivamente pelo `distribution_id` (DD######). O nome textual da distribuição não é chave e não pode ser usado para resolver papéis.
 
-O contrato `schema/public-record-v1.json` é derivado do estado canônico e materializa:
+Classes funcionais:
+- A: download direto;
+- B: página específica com mecanismo explícito de obtenção/exportação;
+- C: serviço/API com consulta ou extração programática;
+- D: visualizador, catálogo, metadados, documentação ou software;
+- E: acesso informado, mas ainda não confirmado.
 
-- uma página por DR;
-- JSON individual;
-- índice público agregado;
-- rotas de acesso derivadas;
-- produtos e distribuições quando existentes.
-
-Esse modelo é estável como representação pública atual.
-
-## 5. Limitação do v1
-
-O v1 ainda comprime duas entidades:
-
-```
-Registro da Vitrine
-Recurso externo descrito
-```
-
-O v2 deverá separar:
-
-```
-record
-  └── describes → resource
-```
-
-Tipos como iniciativa, plataforma, base ou rede pertencem ao `resource`, não ao identificador catalográfico `DR`.
-
-## 6. Estrutura alvo mínima
-
-O contrato lógico alvo deverá comportar:
-
-- `record`;
-- `resource`;
-- `offering/product`;
-- `version/collection`;
-- `distribution`;
-- `data_service`;
-- `access_route`;
-- `agent/provenance role`;
-- `reference/evidence`;
-- `curation`.
-
-Nem toda entidade precisa virar tabela imediatamente.
+A–C indicam acesso a dados confirmado; D não deve ser apresentado como download ou extração; E deve permanecer sinalizado como não confirmado. `free_download` não transforma documentação em distribuição de dados. O contrato detalhado está em `PRODUCT_DISTRIBUTION_ROLE_CONTRACT_V2.md`.
 
 ## 7. Regras permanentes
 
-- identidade e proveniência devem ser preservadas;
-- propriedades específicas não devem ser promovidas indevidamente ao nível do recurso;
-- formato, protocolo e ferramenta são conceitos distintos;
-- API/serviço não é dataset por padrão;
-- viewer e documentação não comprovam distribuição;
-- desconhecido não significa não;
-- licença deve ser registrada no nível mais específico verificado;
-- produto não é sinônimo de arquivo;
-- versão deve ser distinguida quando afeta citação ou reprodutibilidade;
-- CI comprova conformidade estrutural, não verdade externa.
+- API/serviço não é dataset por padrão.
+- Viewer, catálogo genérico e documentação não são equivalentes a distribuição de dados.
+- Produto não é sinônimo de arquivo.
+- Formato, protocolo, ferramenta e suporte são conceitos distintos.
+- Desconhecido não significa não.
+- Não inferir classificação científica exclusivamente por palavras-chave ou domínio de URL.
+- Proveniência institucional não deve atribuir automaticamente os papéis de produtor, mantenedor e distribuidor.
+- Versão/coleção só é promovida quando relevante para citação, comparação ou reprodutibilidade.
+- CI comprova consistência estrutural e semântica declarada, não a verdade externa de um link.
 
-## 8. Rotas de acesso
+## 8. Pipeline e API futura
 
-As rotas são representadas explicitamente em `data/access_routes.json`, sob `schema/access-routes-v1.json`.
+Fluxo atual:
 
-Cada objeto registra, conforme aplicável:
+`CSV + JSON curados → validação → read model v2 → HTML/JSON estáticos`
 
-- alvo;
-- tipo;
-- URL;
-- protocolo;
-- formato;
-- autenticação;
-- condição de acesso;
-- licença;
-- data de verificação;
-- estado operacional.
+Fluxo futuro, ainda não implementado em produção:
 
-A classificação A–E é uma avaliação de acesso e não deve ser confundida com o tipo da rota.
+`API externa → staging → normalização → evidência → curadoria → read model → HTML/JSON/API`
 
-Durante a transição, `homepage_url`, `data_access_url` e as tabelas DD permanecem sincronizados e são usados por QA de compatibilidade. O read model v2, porém, consome `data/access_routes.json` diretamente.
+O Integration Registry e o harvesting automático não fazem parte desta entrega. A API futura deve consumir o mesmo contrato canônico, sem duplicar a autoridade de rotas ou inferir papéis.
 
-Referências científicas e fontes de verificação são excluídas dessa autoridade e representadas em `references`.
+## 9. Release histórica
 
-## 9. Relação com API/federação
-
-O contrato público futuro deve ser independente do mecanismo de ingestão.
-
-Hoje:
-
-`CSV/auditoria → read model → HTML/JSON`
-
-Futuramente:
-
-`API externa → staging → normalização → curadoria → read model → HTML/JSON/API`
-
-A API da Vitrine não está implementada em produção.
-
-## 10. Gate de evolução
-
-`public-record-v2` só deve substituir o v1 quando:
-
-1. record e resource estiverem separados;
-2. houver compatibilidade com os 58 registros;
-3. URLs públicas forem preservadas;
-4. rotas forem semanticamente explícitas;
-5. produtos/versões não forem inflados artificialmente;
-6. validadores cobrarem o novo contrato;
-7. HTML e JSON continuarem derivados do mesmo objeto.
-
-O Integration Registry vem **depois** desse gate.
-
-## 11. Release histórica
-
-A release `v1.0.0`, sua tag, DOI e depósito permanecem imutáveis e reproduzíveis. A transição do modelo corrente não altera retrospectivamente essa release.
-
-Referências:
-
-- `docs/legacy/docs/legacy/CODEBOOK.md`;
-- `docs/project/PROJECT_STATE.md`;
-- `docs/architecture/contracts/PUBLIC_RECORD_PAGES_V1.md`;
-- `docs/architecture/web/WEB_API_EVOLUTION_PLAN.md`.
+A release `v1.0.0`, sua tag, DOI e depósito permanecem imutáveis e reproduzíveis. Nenhuma reconciliação do catálogo vivo altera retrospectivamente essa release.

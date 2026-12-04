@@ -1,4 +1,31 @@
-# Estado canônico — Vitrine Ciência
+## Atualização de 04/12/2026 — recon
+## Atualização de 04/12/2026 — reconciliação controlada do catálogo
+
+**Autoridade de produção:** a branch `main` não foi alterada e continua publicada com 59 DR, 18 DP e 33 DD.
+
+**Linha única de integração:** `reconcile/catalog-contracts-2026-12-04`, criada a partir do HEAD de `main`. A branch concentra a reconciliação; as branches anteriores são fontes de contribuições seletivas, não linhas concorrentes de publicação.
+
+**Baseline candidata após a promoção orientada dos sete exemplos:**
+- 64 registros DR (51 do núcleo + 13 pós-core, DR0136–DR0148);
+- 25 produtos DP;
+- 43 distribuições DD;
+- 156 rotas no nível do recurso + 43 rotas de distribuição = 199 rotas;
+- 14 fontes com produtos individualmente detalhados;
+- prioridade territorial P0=23, P1=25, P2=14, P3=2.
+
+A expansão 135/843/876 continua preservada em quarentena. A promoção dos sete exemplos não reabre ingestão automática nem em lote.
+
+**Decisões de contrato aplicadas nesta linha:**
+1. `covers_brazil=sim` significa que existe cobertura de dados em alguma parte do território brasileiro, inclusive estadual ou municipal; não significa cobertura nacional. `geographic_coverage` registra a abrangência efetiva.
+2. `access_routes.json` mantém a identidade estrutural das rotas. `product_distribution_roles.json` classifica a função de cada distribuição por chave DD estável; nomes textuais não são chaves.
+3. Catálogos genéricos, visualizadores e documentação são classe D; acessos não confirmados permanecem E. A página MapBiomas de estatísticas permanece D até que exportação seja confirmada.
+4. A rota do dicionário SICAR (DD000916) é documentação, não download de dados.
+5. Os novos DR/DP/DD preservam proveniência, versão, relação fonte-produto e rota.
+
+**Estado da execução:** Entrega 1 — reconciliação dos contratos e dados — implementada na branch e aguardando validação automatizada integral. Entregas 2 (interface), 3 (narrativa científica) e 4 (QA/publicação) ainda não foram iniciadas nesta linha. A `main` permanece intacta até a conclusão dos quatro gates.
+
+Os quantitativos das seções históricas abaixo descrevem o estado publicado anterior à reconciliação e não devem ser confundidos com a baseline candidata desta branch.
+
 
 **Data de referência:** 3 de dezembro de 2026
 
