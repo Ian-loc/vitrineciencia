@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+<title id="title">Duas paisagens sob condições meteorológicas semelhantes podem apresentar temperaturas superficiais diferentes</title>
+<desc id="desc">Esquema conceitual que compara uma paisagem mais impermeabilizada, com edifícios e pavimentos, a uma paisagem mais vegetada, com copas, áreas verdes e solo permeável. A radiação, o sombreamento, as propriedades dos materiais, a evapotranspiração e a forma urbana modificam as trocas de energia e podem produzir padrões diferentes de temperatura da superfície.</desc>
+<defs>
+  <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="none" stroke="#1e5878" stroke-width="1.6"/></marker>
+  <marker id="arrow-rust" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="none" stroke="#953d28" stroke-width="1.6"/></marker>
+  <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="none" stroke="#397b5a" stroke-width="1.6"/></marker>
+  <style>
+    .h{font:700 27px system-ui,sans-serif;fill:#183b54}
+    .sub{font:500 18px system-ui,sans-serif;fill:#465561}
+    .tag{font:800 16px system-ui,sans-serif;letter-spacing:1px;fill:#183b54}
+    .cardh{font:800 16px system-ui,sans-serif;fill:#183b54}
+    .cardp{font:500 15px system-ui,sans-serif;fill:#465561}
+    .small{font:600 16px system-ui,sans-serif;fill:#465561}
+    .hot{stroke:#953d28;fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+    .cool{stroke:#397b5a;fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+    .blue{stroke:#1e5878;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+</defs>
+<rect width="1400" height="900" rx="20" fill="#ffffff"/>
+<rect x="34" y="24" width="1332" height="126" rx="18" fill="#edf4f8" stroke="#c8d7e0" stroke-width="2"/>
+<circle cx="112" cy="82" r="27" fill="#f4c46a" stroke="#b77b25" stroke-width="3"/>
+<g stroke="#b77b25" stroke-width="4" stroke-linecap="round">
+ <path d="M112 38 V26 M112 138 V126 M68 82 H56 M168 82 H156 M81 51 L72 42 M152 122 L143 113 M143 51 L152 42 M72 122 L81 113"/>
+</g>
+<path d="M202 92 C224 74 241 77 252 89 C264 69 295 72 302 94 C322 95 329 111 316 121 H211 C194 117 191 102 202 92Z" fill="#ffffff" stroke="#7893a4" stroke-width="3"/>
+<path d="M352 75 H413 M370 96 H430 M345 116 H390" class="blue" stroke-width="3"/>
+<text x="470" y="70" class="h">MESMAS CONDIÇÕES METEOROLÓGICAS</text>
+<text x="470" y="105" class="sub">Horário, radiação incidente, nebulosidade, vento e contexto atmosférico semelhantes</text>
+<path d="M700 151 V174 M700 174 H355 V190 M700 174 H1045 V190" class="blue" stroke-width="3" marker-end="url(#arrow-blue)"/>
+
+<rect x="34" y="195" width="650" height="525" rx="18" fill="#fbf3ef" stroke="#e3c5b9" stroke-width="2"/>
+<rect x="716" y="195" width="650" height="525" rx="18" fill="#f0f6f2" stroke="#c5d9ca" stroke-width="2"/>
+<text x="66" y="237" class="h">A · PAISAGEM MAIS IMPERMEABILIZADA</text>
+<text x="66" y="268" class="sub">Mais edifícios e pavimentos; menor cobertura de copas</text>
+<text x="748" y="237" class="h">B · PAISAGEM MAIS VEGETADA</text>
+<text x="748" y="268" class="sub">Mais copas, áreas verdes e solo permeável</text>
+
+<!-- Paisagem A: edifícios, pavimento e pouca vegetação -->
+<path d="M66 492 H652" stroke="#7e8588" stroke-width="4"/>
+<rect x="70" y="452" width="580" height="40" rx="4" fill="#b8bec1"/>
+<rect x="116" y="337" width="106" height="115" rx="4" fill="#8799a5" stroke="#526977" stroke-width="3"/>
+<rect x="250" y="300" width="142" height="152" rx="4" fill="#6f8797" stroke="#526977" stroke-width="3"/>
+<rect x="418" y="354" width="104" height="98" rx="4" fill="#9aaab3" stroke="#526977" stroke-width="3"/>
+<rect x="535" y="380" width="72" height="72" rx="4" fill="#7f929d" stroke="#526977" stroke-width="3"/>
+<g fill="#f4e4c5">
+ <rect x="132" y="355" width="20" height="22"/><rect x="169" y="355" width="20" height="22"/><rect x="132" y="393" width="20" height="22"/><rect x="169" y="393" width="20" height="22"/>
+ <rect x="270" y="321" width="24" height="24"/><rect x="314" y="321" width="24" height="24"/><rect x="358" y="321" width="18" height="24"/><rect x="270" y="363" width="24" height="24"/><rect x="314" y="363" width="24" height="24"/><rect x="358" y="363" width="18" height="24"/>
+ <rect x="438" y="373" width="20" height="20"/><rect x="478" y="373" width="20" height="20"/><rect x="438" y="410" width="20" height="20"/><rect x="478" y="410" width="20" height="20"/>
+</g>
+<path d="M92 452 V423 M78 423 Q92 393 106 423Z" stroke="#397b5a" stroke-width="4" fill="#75a57d"/>
+<path d="M590 452 V431 M578 431 Q590 407 602 431Z" stroke="#397b5a" stroke-width="4" fill="#75a57d"/>
+<g class="hot">
+ <path d="M190 325 C178 311 202 301 190 286"/>
+ <path d="M336 286 C324 270 348 260 336 245"/>
+ <path d="M470 341 C458 327 482 317 470 302"/>
+</g>
+<path d="M145 286 L145 315 M285 274 L285 296 M535 304 L535 337" stroke="#953d28" stroke-width="3" marker-end="url(#arrow-rust)"/>
+<text x="82" y="520" class="small">Pouca sombra contínua</text>
+
+<!-- Paisagem B: vegetação, parque e construções menos contínuas -->
+<path d="M748 492 H1334" stroke="#397b5a" stroke-width="4"/>
+<rect x="748" y="452" width="586" height="40" rx="4" fill="#9ab58c"/>
+<rect x="1090" y="385" width="108" height="67" rx="4" fill="#9baeb5" stroke="#526977" stroke-width="3"/>
+<rect x="1110" y="402" width="20" height="20" fill="#f4e4c5"/><rect x="1150" y="402" width="20" height="20" fill="#f4e4c5"/>
+<path d="M790 452 V355 M770 365 Q790 312 810 365 Q830 383 808 400 H772 Q752 382 770 365Z" fill="#5d956e" stroke="#397b5a" stroke-width="4"/>
+<path d="M900 452 V338 M872 352 Q900 284 928 352 Q952 377 925 403 H875 Q848 377 872 352Z" fill="#4f8b65" stroke="#397b5a" stroke-width="4"/>
+<path d="M1015 452 V366 M992 374 Q1015 322 1038 374 Q1057 395 1035 414 H995 Q974 395 992 374Z" fill="#75a57d" stroke="#397b5a" stroke-width="4"/>
+<path d="M1225 452 V347 M1197 359 Q1225 292 1253 359 Q1277 383 1250 407 H1200 Q1174 383 1197 359Z" fill="#5d956e" stroke="#397b5a" stroke-width="4"/>
+<path d="M838 446 Q885 418 952 442" stroke="#397b5a" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M780 300 L780 335 M920 280 L920 313 M1255 293 L1255 326" stroke="#397b5a" stroke-width="3" marker-end="url(#arrow-green)"/>
+<g class="cool">
+ <path d="M830 326 C818 310 842 300 830 285"/>
+ <path d="M955 318 C943 302 967 292 955 277"/>
+ <path d="M1280 342 C1268 326 1292 316 1280 301"/>
+</g>
+<path d="M850 420 Q930 398 1000 420" stroke="#397b5a" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+<text x="760" y="520" class="small">Sombra e cobertura vegetal</text>
+
+<!-- Mechanism cards A -->
+<rect x="62" y="548" width="184" height="142" rx="12" fill="#fff" stroke="#e3c5b9"/>
+<rect x="257" y="548" width="184" height="142" rx="12" fill="#fff" stroke="#e3c5b9"/>
+<rect x="452" y="548" width="204" height="142" rx="12" fill="#fff" stroke="#e3c5b9"/>
+<text x="78" y="579" class="cardh">SOMBRA</text><text x="78" y="608" class="cardp">Menor cobertura</text><text x="78" y="630" class="cardp">de copas em ruas</text><text x="78" y="652" class="cardp">e superfícies</text>
+<text x="273" y="579" class="cardh">MATERIAIS</text><text x="273" y="608" class="cardp">Pavimentos e</text><text x="273" y="630" class="cardp">edifícios podem</text><text x="273" y="652" class="cardp">armazenar energia</text>
+<text x="468" y="579" class="cardh">FORMA URBANA</text><text x="468" y="608" class="cardp">Geometria altera</text><text x="468" y="630" class="cardp">radiação e</text><text x="468" y="652" class="cardp">ventilação local</text>
+
+<!-- Mechanism cards B -->
+<rect x="744" y="548" width="184" height="142" rx="12" fill="#fff" stroke="#c5d9ca"/>
+<rect x="939" y="548" width="184" height="142" rx="12" fill="#fff" stroke="#c5d9ca"/>
+<rect x="1134" y="548" width="204" height="142" rx="12" fill="#fff" stroke="#c5d9ca"/>
+<text x="760" y="579" class="cardh">COPAS E SOMBRA</text><text x="760" y="608" class="cardp">Interceptam parte</text><text x="760" y="630" class="cardp">da radiação e</text><text x="760" y="652" class="cardp">sombreiam o solo</text>
+<text x="955" y="579" class="cardh">EVAPOTRANSPIRAÇÃO</text><text x="955" y="608" class="cardp">A vegetação usa</text><text x="955" y="630" class="cardp">energia nas trocas</text><text x="955" y="652" class="cardp">com a atmosfera</text>
+<text x="1150" y="579" class="cardh">SOLO E COBERTURA</text><text x="1150" y="608" class="cardp">Permeabilidade e</text><text x="1150" y="630" class="cardp">mosaico de usos</text><text x="1150" y="652" class="cardp">mudam as trocas</text>
+
+<rect x="34" y="744" width="1332" height="126" rx="18" fill="#edf4f8" stroke="#c8d7e0" stroke-width="2"/>
+<text x="70" y="790" class="h">PADRÕES DE TEMPERATURA DA SUPERFÍCIE PODEM SER DIFERENTES</text>
+<text x="70" y="824" class="sub">A resposta depende da combinação entre cobertura, materiais, geometria, horário e condições locais.</text>
+<text x="70" y="850" class="sub">A diferença observada não identifica, sozinha, qual mecanismo a causou.</text>
+</svg>
