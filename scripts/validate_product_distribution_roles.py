@@ -13,6 +13,7 @@ PRODUCTS = ROOT / "data" / "data_products.csv"
 RESOURCES = ROOT / "data" / "data_resources.csv"
 ACCESS_ROUTES = ROOT / "data" / "access_routes.json"
 ROLE_MAP = ROOT / "data" / "product_distribution_roles.json"
+ROLE_SCHEMA = ROOT / "schema" / "product-distribution-roles-v2.json"
 
 DD_ID = re.compile(r"^DD\d{6}$")
 ACCESS_CLASSES = {"A", "B", "C", "D", "E"}
@@ -63,6 +64,12 @@ route_payload = read_json(ACCESS_ROUTES)
 route_by_id = {route.get("route_id"): route for route in route_payload.get("routes") or []}
 if len(route_by_id) != len(route_payload.get("routes") or []):
     fail("route_id duplicado em access_routes.json")
+
+schema = read_json(ROLE_SCHEMA)
+if schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
+    fail("schema auxiliar deve usar JSON Schema 2020-12")
+if schema.get("properties", {}).get("routes", {}).get("propertyNames", {}).get("pattern") != r"^DD[0-9]{6}$":
+    fail("schema auxiliar deve exigir chaves DD estáveis")
 
 payload = read_json(ROLE_MAP)
 if payload.get("schema_version") != "product-distribution-roles-v2":
