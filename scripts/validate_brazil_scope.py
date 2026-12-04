@@ -43,6 +43,7 @@ REQUIRED_RULES = {
     "ausência_de_cobertura_brasileira_não_autoriza_exclusão_automática",
     "prioridade_de_escopo_não_certifica_qualidade_científica_do_produto",
     "classificação_é_curatorial_e_não_deve_ser_inferida_apenas_pelo_domínio_da_url",
+    "covers_brazil_indicates_any_spatial_overlap_with_brazil_not_national_coverage",
 }
 
 
