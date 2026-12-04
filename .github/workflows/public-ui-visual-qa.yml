@@ -152,8 +152,16 @@ jobs:
                   if (await page.locator('.story-source-card').count() !== 2) { console.error('A página de fontes deve apresentar Landsat e MapBiomas'); failed=true; }
                 }
                 if (name === 'phenomenon') {
-                  if (!await page.getByRole('heading', {name:/Como surgem os padrões de temperatura da superfície/}).count()) { console.error('Capítulo do fenômeno ausente'); failed=true; }
+                  if (!await page.getByRole('heading', {name:/Como a urbanização modifica a temperatura da superfície/}).count()) { console.error('Título do capítulo sobre urbanização e temperatura da superfície ausente'); failed=true; }
                   if (await page.locator('.investigation-chapter-nav a[aria-current="step"]').count() !== 1) { console.error('Navegação contextual do capítulo do fenômeno ausente'); failed=true; }
+                  if (await page.locator('.card-illustration').count() < 18) { console.error('Ilustrações explicativas ausentes em boxes do capítulo'); failed=true; }
+                  for (const selector of ['#landscape-contrast-figure img', '#thermal-risk-framework img']) {
+                    const figure = page.locator(selector);
+                    if (await figure.count() !== 1) { console.error(`Infográfico ausente: ${selector}`); failed=true; continue; }
+                    try { await figure.evaluate(img => img.decode()); } catch { console.error(`Infográfico não carregou: ${selector}`); failed=true; }
+                    if (!(await figure.evaluate(img => img.naturalWidth > 0))) { console.error(`Infográfico sem dimensão natural: ${selector}`); failed=true; }
+                  }
+                  if (await page.locator('#aplicacao-lavras').count() !== 1) { console.error('Box Aplicação em Lavras ausente'); failed=true; }
                 }
                 if (name === 'satellite-data') {
                   if (!await page.getByRole('heading', {name:/De onde vêm os dados desta investigação/}).count()) { console.error('Capítulo de rastreabilidade das fontes ausente'); failed=true; }
