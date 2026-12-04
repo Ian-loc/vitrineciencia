@@ -43,14 +43,19 @@ jobs:
 
           ready=0
           for attempt in {1..20}; do
-            if fetch "$SITE/?v=$TARGET_SHA-$attempt" "$tmp/index.html" && grep -q 'id="home-products">18<' "$tmp/index.html"; then
+            if fetch "$SITE/?v=$TARGET_SHA-$attempt" "$tmp/index.html" \
+              && grep -q 'id="home-products">18<' "$tmp/index.html" \
+              && grep -q 'Compreender as mudanças ambientais para decidir melhor' "$tmp/index.html" \
+              && grep -q 'Três habitats. Uma trajetória de conhecimento.' "$tmp/index.html"; then
               ready=1
               break
             fi
             sleep 3
           done
           if [ "$ready" -ne 1 ]; then
-            echo "ERRO: publicação ainda não expõe a versão esperada da interface"
+            echo "ERRO: a landing page publicada ainda não corresponde à versão esperada."
+            grep -o '<title>[^<]*</title>' "$tmp/index.html" || true
+            grep -o 'Compreender as mudanças ambientais[^<]*' "$tmp/index.html" | head -1 || true
             exit 1
           fi
 
