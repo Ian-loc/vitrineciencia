@@ -106,3 +106,8 @@ body>header.hero .collection-tabs a{color:var(--vc-muted)}
 body>header.hero .collection-tabs a[aria-current="page"]{color:var(--vc-green-deep);border-color:var(--vc-green)}
 @media(max-width:900px){body>header.hero .hero-grid,body>header.hero .discovery-hero-inner{grid-template-columns:1fr}}
 @media(max-width:620px){body>header.hero,body>header.record-hero{padding:1.2rem 0 1.35rem!important}body>header.hero .wrap,body>header.record-hero .wrap{width:min(100% - 1.25rem,var(--vc-container))}}
+
+.vc-card-illustration{height:145px;overflow:hidden;background:linear-gradient(135deg,#edf3ed 0%,#f4f1e8 100%)}
+.vc-card-illustration svg{display:block;width:100%;height:100%;max-width:300px;margin-inline:auto}
+.vc-solution-card .vc-card-illustration{border:1px solid #e3e9e2}
+.vc-solution-card h3{margin-top:.15rem}
