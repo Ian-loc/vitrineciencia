@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700" role="img" aria-labelledby="title desc">
+<title id="title">Esquema conceitual de formação do risco térmico em paisagens urbanas</title>
+<desc id="desc">A paisagem urbana e suas características influenciam as condições térmicas ambientais. O risco térmico depende da interação dessas condições com a exposição das pessoas e sua vulnerabilidade, enquanto a capacidade de resposta pode reduzir os impactos. A temperatura da superfície é apenas uma parte da evidência ambiental.</desc>
+<defs>
+ <marker id="risk-arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="none" stroke="#1e5878" stroke-width="1.8"/></marker>
+ <style>
+ .h{font:800 25px system-ui,sans-serif;fill:#183b54}
+ .sh{font:800 19px system-ui,sans-serif;fill:#183b54}
+ .p{font:500 17px system-ui,sans-serif;fill:#465561}
+ .s{font:600 15px system-ui,sans-serif;fill:#465561}
+ .line{stroke:#1e5878;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+ </style>
+</defs>
+<rect width="1400" height="700" rx="20" fill="#fff"/>
+<rect x="34" y="25" width="1332" height="120" rx="16" fill="#edf4f8" stroke="#c8d7e0" stroke-width="2"/>
+<text x="68" y="66" class="h">PAISAGEM URBANA E USO E COBERTURA DA TERRA</text>
+<text x="68" y="103" class="p">Vegetação e áreas verdes · impermeabilização · materiais · edifícios · forma e densidade urbana</text>
+<path d="M700 146 V174" class="line" marker-end="url(#risk-arrow)"/>
+
+<rect x="34" y="185" width="320" height="255" rx="16" fill="#fbf3ef" stroke="#e3c5b9" stroke-width="2"/>
+<rect x="380" y="185" width="290" height="255" rx="16" fill="#f1f6f9" stroke="#c8d7e0" stroke-width="2"/>
+<rect x="696" y="185" width="290" height="255" rx="16" fill="#f8f3e9" stroke="#e6d8b6" stroke-width="2"/>
+<rect x="1012" y="185" width="354" height="255" rx="16" fill="#f0f6f2" stroke="#c5d9ca" stroke-width="2"/>
+
+<!-- Conditions -->
+<circle cx="100" cy="250" r="22" fill="#f4c46a" stroke="#b77b25" stroke-width="3"/>
+<path d="M100 218 V207 M100 293 V282 M68 250 H57 M143 250 H132 M77 227 L69 219 M131 281 L123 273" stroke="#b77b25" stroke-width="3" stroke-linecap="round"/>
+<path d="M170 250 C185 231 210 235 218 251 C236 250 245 265 233 277 H174 C159 273 158 258 170 250Z" fill="#fff" stroke="#7893a4" stroke-width="3"/>
+<text x="60" y="323" class="sh">CONDIÇÕES TÉRMICAS</text>
+<text x="60" y="356" class="p">Temperatura do ar,</text><text x="60" y="380" class="p">umidade, radiação,</text><text x="60" y="404" class="p">vento e duração do calor</text>
+<text x="60" y="427" class="s">LST descreve a superfície; não é dose humana.</text>
+
+<!-- Exposure -->
+<circle cx="430" cy="245" r="16" fill="#dce8ef" stroke="#1e5878" stroke-width="3"/>
+<path d="M430 264 V310 M430 278 L407 294 M430 278 L453 294 M430 310 L412 333 M430 310 L448 333" class="line"/>
+<circle cx="500" cy="245" r="16" fill="#dce8ef" stroke="#1e5878" stroke-width="3"/>
+<path d="M500 264 V310 M500 278 L477 294 M500 278 L523 294 M500 310 L482 333 M500 310 L518 333" class="line"/>
+<text x="405" y="356" class="sh">EXPOSIÇÃO</text>
+<text x="405" y="386" class="p">Quem está onde,</text><text x="405" y="410" class="p">por quanto tempo e</text><text x="405" y="434" class="p">em qual atividade</text>
+
+<!-- Vulnerability -->
+<path d="M755 245 H825 M790 210 V280 M755 245 L770 230 M825 245 L810 260" stroke="#953d28" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="790" cy="245" r="30" fill="none" stroke="#953d28" stroke-width="3"/>
+<text x="720" y="323" class="sh">VULNERABILIDADE</text>
+<text x="720" y="356" class="p">Sensibilidade individual,</text><text x="720" y="380" class="p">condições de moradia e</text><text x="720" y="404" class="p">trabalho, recursos e</text><text x="720" y="428" class="p">desigualdades</text>
+
+<!-- Adaptive capacity -->
+<path d="M1070 274 Q1110 210 1150 274 Q1190 210 1230 274" stroke="#397b5a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M1150 274 V310 M1128 310 H1172" stroke="#397b5a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<text x="1040" y="323" class="sh">CAPACIDADE DE RESPOSTA</text>
+<text x="1040" y="356" class="p">Sombra e arborização,</text><text x="1040" y="380" class="p">locais frescos, serviços,</text><text x="1040" y="404" class="p">alertas e apoio comunitário</text>
+
+<!-- Relationship -->
+<path d="M194 442 V478 H700 V500 M525 442 V478 M841 442 V478 M1188 442 V478 H700" class="line" marker-end="url(#risk-arrow)"/>
+<rect x="220" y="505" width="960" height="130" rx="18" fill="#183b54"/>
+<text x="700" y="550" text-anchor="middle" style="font:800 29px system-ui,sans-serif;fill:#fff">RISCO TÉRMICO</text>
+<text x="700" y="585" text-anchor="middle" style="font:500 18px system-ui,sans-serif;fill:#e8f1f7">Surge da interação entre condições térmicas, exposição e vulnerabilidade.</text>
+<text x="700" y="612" text-anchor="middle" style="font:500 16px system-ui,sans-serif;fill:#e8f1f7">A capacidade de resposta pode reduzir a probabilidade e a gravidade dos impactos.</text>
+<text x="700" y="672" text-anchor="middle" class="s">LST ajuda a localizar padrões de superfície, mas não mede sozinha exposição, estresse térmico ou risco à saúde.</text>
+</svg>
