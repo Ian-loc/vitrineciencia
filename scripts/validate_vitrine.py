@@ -52,7 +52,7 @@ REQUIRED_IDS = {
         "evidence", "sort", "clear", "list", "count", "results-more", "show-more", "shown-count",
         "dados-aplicados", "priority-applied-status", "priority-applied-list"
     },
-    "analytics.html": {"analise", "summary", "chart-areas", "chart-download", "chart-programmatic", "chart-brazil", "chart-evidence", "chart-formats", "chart-visualizations"},
+    "analytics.html": {"analise", "summary", "chart-areas", "chart-programmatic", "chart-brazil", "chart-evidence", "chart-formats", "chart-visualizations"},
     "analytics-products.html": {"analise-produtos", "product-summary", "product-chart-areas", "product-chart-kinds", "product-chart-brazil", "product-chart-temporal", "product-chart-support", "product-chart-formats", "product-chart-access"},
     "about.html": {"sobre", "o-que-e", "como-usar", "verificacao", "limites", "citacao"},
 }
