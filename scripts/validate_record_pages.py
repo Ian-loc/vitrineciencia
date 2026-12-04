@@ -221,6 +221,19 @@ for count, filename in (
         fail(f"{filename}: {count} registros nas páginas; esperado {expected}")
 
 sitemap = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+required_static_urls = (
+    "https://ian-loc.github.io/vitrineciencia/",
+    "https://ian-loc.github.io/vitrineciencia/investigacoes/",
+    "https://ian-loc.github.io/vitrineciencia/solucoes/",
+    "https://ian-loc.github.io/vitrineciencia/investigacoes/ilhas-de-calor/",
+    "https://ian-loc.github.io/vitrineciencia/investigacoes/ilhas-de-calor/fenomeno/",
+    "https://ian-loc.github.io/vitrineciencia/investigacoes/ilhas-de-calor/impactos/",
+    "https://ian-loc.github.io/vitrineciencia/investigacoes/ilhas-de-calor/dados-orbitais/",
+    "https://ian-loc.github.io/vitrineciencia/investigacoes/ilhas-de-calor/caso-lavras/",
+)
+for url in required_static_urls:
+    if f"<loc>{url}</loc>" not in sitemap:
+        fail(f"rota pública ausente do sitemap: {url}")
 for item in records:
     if f"<loc>{item['record']['public_url']}</loc>" not in sitemap:
         fail(f"{item['record']['id']}: URL ausente do sitemap")
