@@ -26,7 +26,7 @@
 <circle cx="100" cy="250" r="22" fill="#f4c46a" stroke="#b77b25" stroke-width="3"/>
 <path d="M100 218 V207 M100 293 V282 M68 250 H57 M143 250 H132 M77 227 L69 219 M131 281 L123 273" stroke="#b77b25" stroke-width="3" stroke-linecap="round"/>
 <path d="M170 250 C185 231 210 235 218 251 C236 250 245 265 233 277 H174 C159 273 158 258 170 250Z" fill="#fff" stroke="#7893a4" stroke-width="3"/>
-<text x="60" y="323" class="sh">CONDIÇÕES TÉRMICAS</text>
+<text x="60" y="323" class="sh">PERIGO TÉRMICO</text>
 <text x="60" y="356" class="p">Temperatura do ar,</text><text x="60" y="380" class="p">umidade, radiação,</text><text x="60" y="404" class="p">vento e duração do calor</text>
 <text x="60" y="427" class="s">LST não mede a dose térmica humana.</text>
 
@@ -54,7 +54,7 @@
 <path d="M194 442 V478 H700 V500 M525 442 V478 M841 442 V478 M1188 442 V478 H700" class="line" marker-end="url(#risk-arrow)"/>
 <rect x="220" y="505" width="960" height="130" rx="18" fill="#183b54"/>
 <text x="700" y="550" text-anchor="middle" style="font:800 29px system-ui,sans-serif;fill:#fff">RISCO TÉRMICO</text>
-<text x="700" y="585" text-anchor="middle" style="font:500 18px system-ui,sans-serif;fill:#e8f1f7">Surge da interação entre condições térmicas, exposição e vulnerabilidade.</text>
+<text x="700" y="585" text-anchor="middle" style="font:500 18px system-ui,sans-serif;fill:#e8f1f7">Surge da interação entre perigo térmico, exposição e vulnerabilidade.</text>
 <text x="700" y="612" text-anchor="middle" style="font:500 16px system-ui,sans-serif;fill:#e8f1f7">A capacidade de resposta pode reduzir a probabilidade e a gravidade dos impactos.</text>
 <text x="700" y="672" text-anchor="middle" class="s">LST ajuda a localizar padrões de superfície, mas não mede sozinha exposição, estresse térmico ou risco à saúde.</text>
 </svg>
