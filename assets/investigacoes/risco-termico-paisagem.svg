@@ -28,7 +28,7 @@
 <path d="M170 250 C185 231 210 235 218 251 C236 250 245 265 233 277 H174 C159 273 158 258 170 250Z" fill="#fff" stroke="#7893a4" stroke-width="3"/>
 <text x="60" y="323" class="sh">CONDIÇÕES TÉRMICAS</text>
 <text x="60" y="356" class="p">Temperatura do ar,</text><text x="60" y="380" class="p">umidade, radiação,</text><text x="60" y="404" class="p">vento e duração do calor</text>
-<text x="60" y="427" class="s">LST descreve a superfície; não é dose humana.</text>
+<text x="60" y="427" class="s">LST não mede a dose térmica humana.</text>
 
 <!-- Exposure -->
 <circle cx="430" cy="245" r="16" fill="#dce8ef" stroke="#1e5878" stroke-width="3"/>
