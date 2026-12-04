@@ -11,7 +11,8 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 SITE_URL = "https://ian-loc.github.io/vitrineciencia/"
 REPO_URL = "https://github.com/Ian-loc/vitrineciencia"
-PUBLIC_PAGES = ("index.html", "investigacoes/index.html", "investigacoes/ilhas-de-calor/index.html", "investigacoes/ilhas-de-calor/fenomeno/index.html", "investigacoes/ilhas-de-calor/dados-orbitais/index.html", "investigacoes/ilhas-de-calor/caso-lavras/index.html", "products.html", "sources.html", "analytics.html", "analytics-products.html", "about.html")
+PUBLIC_PAGES = ("index.html", "investigacoes/index.html", "investigacoes/ilhas-de-calor/index.html", "investigacoes/ilhas-de-calor/fenomeno/index.html", "investigacoes/ilhas-de-calor/dados-orbitais/index.html", "investigacoes/ilhas-de-calor/caso-lavras/index.html",
+        "assets/investigacoes/contraste-paisagens-lst.svg", "assets/investigacoes/risco-termico-paisagem.svg", "products.html", "sources.html", "analytics.html", "analytics-products.html", "about.html")
 INTERACTIVE_PAGES = {"products.html", "sources.html", "analytics.html", "analytics-products.html"}
 ACCESS_ROLES = {"A", "B", "C", "D", "E"}
 CANONICAL_URLS = {
@@ -31,7 +32,7 @@ REQUIRED_IDS = {
     "index.html": {"conteudo", "home-theme", "home-products", "home-sources", "home-access", "home-product-areas", "home-all-sources"},
     "investigacoes/index.html": {"investigacoes-main", "investigacao-ilhas-calor"},
     "investigacoes/ilhas-de-calor/index.html": {"ilhas-calor-main", "produtos-confirmados", "limites-interpretacao"},
-    "investigacoes/ilhas-de-calor/fenomeno/index.html": {"fenomeno-main", "conceitos-chave", "balanco-energia", "referencias-fenomeno"},
+    "investigacoes/ilhas-de-calor/fenomeno/index.html": {"fenomeno-main", "conceitos-chave", "balanco-energia", "referencias-fenomeno", "landscape-contrast-figure", "risco-termico", "thermal-risk-framework", "aplicacao-lavras"},
     "investigacoes/ilhas-de-calor/dados-orbitais/index.html": {"dados-orbitais-main", "produtos-orbitais", "qualidade-no-data", "referencias-dados"},
     "investigacoes/ilhas-de-calor/caso-lavras/index.html": {"caso-lavras-main", "ficha-execucao", "limites-caso", "afirmacoes-suportadas"},
     "products.html": {
@@ -221,6 +222,12 @@ def validate_page(filename: str) -> None:
         if ROOT not in target.parents and target != ROOT: fail(f"{filename}: referência fora do repositório: {ref}")
         if not target.exists(): fail(f"{filename}: referência local ausente: {ref}")
 
+    if filename == "investigacoes/ilhas-de-calor/fenomeno/index.html":
+        for token in ("Critério de evidência", "suhii-heading", "Por que a água muda o aquecimento da paisagem?", "Quando a água limita a evapotranspiração?"):
+            if token in content: fail(f"fenomeno/index.html: conteúdo aposentado ainda presente: {token}")
+        if content.count('class="card-illustration"') < 18: fail("fenomeno/index.html: cada box explicativo deve conter ilustração")
+        if "contraste-paisagens-lst.svg" not in content or "risco-termico-paisagem.svg" not in content:
+            fail("fenomeno/index.html: infográficos de paisagem e risco térmico ausentes")
     if filename == "index.html":
         if '"@type":"DataCatalog"' not in content or '"@context":"https://schema.org"' not in content: fail("index.html: metadados DataCatalog ausentes")
         if "https://orcid.org/0000-0003-1164-9318" not in content: fail("index.html: ORCID ausente")
