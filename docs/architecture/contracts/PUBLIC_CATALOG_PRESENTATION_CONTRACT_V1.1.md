@@ -168,6 +168,16 @@ Quando as licenças diferirem entre DD de um mesmo DP, apresentá-las por distri
 
 As classes A–E são classificações curatoriais de acesso, não tipos de produto. A interface pública deve usar descrições humanas, sem exigir que o visitante conheça os códigos.
 
+| Classe | Significado operacional |
+|---|---|
+| A | Arquivo de dados para download direto |
+| B | Página específica de dados com obtenção/exportação |
+| C | Serviço, API ou catálogo programático |
+| D | Visualizador ou documentação; não equivale a download |
+| E | Acesso quebrado, restrito ou ainda não confirmado |
+
+A classe e a ação são atribuídas a cada DD, nunca inferidas do nome. A seleção de rota deve priorizar A, B, C e D; E só pode aparecer com rótulo explícito de acesso em revisão.
+
 ## 7. Regras de proveniência e responsabilidade
 
 - Não usar “Responsável” quando a declaração não discriminar o papel.
