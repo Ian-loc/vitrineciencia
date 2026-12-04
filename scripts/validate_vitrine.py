@@ -33,7 +33,7 @@ REQUIRED_IDS = {
     "index.html": {"conteudo", "home-q", "home-products", "home-sources", "home-access", "home-all-sources"},
     "investigacoes/index.html": {"investigacoes-main", "investigacao-ilhas-calor"},
     "solucoes/index.html": {"solucoes-main", "solucoes-filtros", "solucoes-casos", "solucoes-referencias"},
-    "investigacoes/ilhas-de-calor/index.html": {"ilhas-calor-main", "produtos-confirmados", "limites-interpretacao"},
+    "investigacoes/ilhas-de-calor/index.html": {"ilhas-calor-main", "contexto-lavras", "limites-interpretacao"},
     "investigacoes/ilhas-de-calor/fenomeno/index.html": {"fenomeno-main", "conceitos-chave", "balanco-energia", "referencias-fenomeno"},
     "investigacoes/ilhas-de-calor/impactos/index.html": {"impactos-main", "impactos-pessoas", "impactos-fauna", "impactos-decisoes"},
     "investigacoes/ilhas-de-calor/dados-orbitais/index.html": {"dados-orbitais-main", "produtos-orbitais", "qualidade-no-data", "referencias-dados"},
