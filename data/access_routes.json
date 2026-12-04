@@ -5004,7 +5004,7 @@
       "roles": [
         "official_site"
       ],
-      "label": "Abrir Portal de Dados Abertos do Serviço Florestal Brasileiro",
+      "label": "Consultar a página oficial do painel no Portal de Dados Abertos do SFB",
       "url": "https://dados.florestal.gov.br/pt_BR/dataset/painel-da-regularizacao-ambiental-rural",
       "primary": false,
       "access_assessment": null,
