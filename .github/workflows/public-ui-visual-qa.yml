@@ -37,6 +37,7 @@ on:
       - "analytics.html"
       - "about.html"
       - "investigacoes/**"
+      - "solucoes/**"
       - "assets/**"
       - "data/**"
       - "scripts/build_catalog.py"
@@ -91,7 +92,7 @@ jobs:
           const { chromium } = require('playwright');
           const fs = require('fs');
           const base = process.env.CANDIDATE_URL;
-          const pages = [['home',''],['investigations-index','investigacoes/'],['solutions','solucoes/'],['investigation-heat','investigacoes/ilhas-de-calor/'],['phenomenon','investigacoes/ilhas-de-calor/fenomeno/'],['satellite-data','investigacoes/ilhas-de-calor/dados-orbitais/'],['case-lavras','investigacoes/ilhas-de-calor/caso-lavras/'],['products','products.html'],['product-index','products-list.html'],['sources','sources.html'],['about','about.html'],['catalog-overview','analytics.html'],['record-mapbiomas','registros/dr0010/'],['record-terrabrasilis','registros/dr0011/'],['record-gee','registros/dr0019/'],['record-carbon-mapper','registros/dr0139/'],['record-planet-carbon','registros/dr0141/'],['record-usgs-landsat','registros/dr0143/']];
+          const pages = [['home',''],['investigations-index','investigacoes/'],['solutions','solucoes/'],['investigation-heat','investigacoes/ilhas-de-calor/'],['phenomenon','investigacoes/ilhas-de-calor/fenomeno/'],['impacts','investigacoes/ilhas-de-calor/impactos/'],['satellite-data','investigacoes/ilhas-de-calor/dados-orbitais/'],['case-lavras','investigacoes/ilhas-de-calor/caso-lavras/'],['products','products.html'],['product-index','products-list.html'],['sources','sources.html'],['about','about.html'],['catalog-overview','analytics.html'],['record-mapbiomas','registros/dr0010/'],['record-terrabrasilis','registros/dr0011/'],['record-gee','registros/dr0019/'],['record-carbon-mapper','registros/dr0139/'],['record-planet-carbon','registros/dr0141/'],['record-usgs-landsat','registros/dr0143/']];
           const viewports = [['desktop',{width:1440,height:1100}],['tablet',{width:820,height:1180}],['mobile',{width:390,height:844}]];
           const allowedActions = new Set(['Acessar site','Acessar dados']);
           const sourceActions = new Set(['Abrir visualização ou consulta', 'Abrir página de dados', 'Ver API ou serviço', 'Abrir site oficial', 'Arquivos para baixar', 'Baixar o arquivo de ecorregiões (ZIP)', 'Abrir o diretório de arquivos SoilGrids', 'Consultar o guia de dados climáticos', 'Consultar a documentação do Planet Forest Carbon']);
@@ -130,32 +131,32 @@ jobs:
                   if (await page.locator('a[href="ilhas-de-calor/"]').count() < 1) { console.error('Entrada para a investigação de Lavras ausente'); failed=true; }
                 }
                 if (name === 'investigation-heat') {
-                  if (!await page.getByRole('heading', {name:/Padrões de temperatura da superfície em Lavras/}).count()) { console.error('Título da investigação de Lavras ausente'); failed=true; }
-                  if (!await page.locator('.story-evidence-bridge').count()) { console.error('Síntese do que será observado ausente na abertura'); failed=true; }
+                  if (!await page.getByRole('heading', {name:/Por que alguns lugares ficam mais quentes do que outros/}).count()) { console.error('Pergunta central da investigação ausente'); failed=true; }
+                  if (!await page.locator('#produtos-confirmados').count()) { console.error('Contexto territorial da investigação ausente'); failed=true; }
                 }
-                if (['investigations-index','investigation-heat','phenomenon','satellite-data','case-lavras'].includes(name)) {
+                if (['investigations-index','investigation-heat','phenomenon','impacts','satellite-data','case-lavras'].includes(name)) {
                   if (await page.locator('.institutional-logos img').count() !== 3) { console.error('Os três logos institucionais devem aparecer nas páginas de investigação'); failed=true; }
                   if (await page.locator('#site-nav-links a').filter({hasText:'Investigações'}).count() !== 1) { console.error('Entrada Investigações ausente na navegação global'); failed=true; }
                 }
                 if (name === 'investigation-heat') {
                   if (await page.locator('.story-question-grid article').count() !== 3) { console.error('A visão geral deve apresentar as três perguntas orientadoras'); failed=true; }
-                  if (await page.locator('.story-evidence-bridge .story-plain-note').count() !== 1) { console.error('A abertura deve resumir as dimensões observadas'); failed=true; }
+                  if (await page.locator('#limites-interpretacao').count() !== 1) { console.error('A abertura deve explicitar o alcance da investigação'); failed=true; }
                   if (await page.locator('.story-evidence-grid article').count() !== 0) { console.error('A abertura não deve duplicar cartões de fontes; a rastreabilidade fica na etapa 04'); failed=true; }
                 }
                 if (name === 'satellite-data') {
                   if (await page.locator('.story-source-card').count() !== 2) { console.error('A página de fontes deve apresentar Landsat e MapBiomas'); failed=true; }
                 }
                 if (name === 'phenomenon') {
-                  if (!await page.getByRole('heading', {name:/Como surgem os padrões de temperatura da superfície/}).count()) { console.error('Capítulo do fenômeno ausente'); failed=true; }
+                  if (!await page.getByRole('heading', {name:/Como a paisagem regula o calor/}).count()) { console.error('Explicação ecológica do fenômeno ausente'); failed=true; }
                   if (await page.locator('.investigation-chapter-nav a[aria-current="step"]').count() !== 1) { console.error('Navegação contextual do capítulo do fenômeno ausente'); failed=true; }
                 }
                 if (name === 'satellite-data') {
-                  if (!await page.getByRole('heading', {name:/De onde vêm os dados desta investigação/}).count()) { console.error('Capítulo de rastreabilidade das fontes ausente'); failed=true; }
+                  if (!await page.getByRole('heading', {name:/De onde vêm as evidências desta investigação/}).count()) { console.error('Página complementar de fontes ausente'); failed=true; }
                   if (await page.locator('a[href="../../../registros/dr0143/#dp000868"]').count() < 1) { console.error('Referência ao registro Landsat ausente no capítulo de dados'); failed=true; }
                   if (await page.locator('a[href="../../../registros/dr0010/#dp000862"]').count() < 1) { console.error('Referência ao registro MapBiomas ausente no capítulo de dados'); failed=true; }
                 }
                 if (name === 'case-lavras') {
-                  if (!await page.getByRole('heading', {name:/O que os dados mostram em Lavras/}).count()) { console.error('Capítulo do caso Lavras ausente'); failed=true; }
+                  if (!await page.getByRole('heading', {name:/O que as evidências mostram em Lavras/}).count()) { console.error('Capítulo de evidências de Lavras ausente'); failed=true; }
                   if (!await page.getByText('74,23%', {exact:true}).count()) { console.error('Cobertura válida não está visível no caso Lavras'); failed=true; }
                   const maps = page.locator('.investigation-map img');
                   if (await maps.count() !== 2) { console.error('A página deve apresentar os dois mapas municipais'); failed=true; }
@@ -168,13 +169,20 @@ jobs:
                     }
                   }
                 }
-                if (['investigation-heat','phenomenon','satellite-data','case-lavras'].includes(name)) {
+                if (['investigation-heat','phenomenon','impacts','case-lavras','satellite-data'].includes(name)) {
                   const publicCopy = (await page.locator('body').innerText()).toLowerCase();
                   if (/execução v3|produtos abaixo constam|rasters de drone processados|manifesto de drone/.test(publicCopy)) { console.error('Metadado interno de processamento exposto na interface pública'); failed=true; }
+                }
+                if (['investigation-heat','phenomenon','impacts','case-lavras'].includes(name)) {
                   if (await page.locator('.investigation-chapter-nav a').count() !== 4) { console.error('Percurso da investigação deve conter quatro etapas'); failed=true; }
                   if (await page.locator('.investigation-chapter-nav a[aria-current="step"]').count() !== 1) { console.error('Etapa atual do percurso não está identificada'); failed=true; }
                   const stageLabels = await page.locator('.investigation-chapter-nav .stage-name').allTextContents();
-                  if (stageLabels.join('|') !== 'Na vida real|Como funciona|O que os dados mostram|De onde vêm os dados') { console.error('Ordem ou rótulos das quatro etapas divergentes'); failed=true; }
+                  if (stageLabels.join('|') !== 'O fenômeno|Como a paisagem regula o calor|Quem sente os efeitos|O que as evidências mostram') { console.error('Ordem ou rótulos das quatro etapas divergentes'); failed=true; }
+                }
+                if (name === 'impacts') {
+                  if (!await page.getByRole('heading', {name:/Quem sente os efeitos do calor/}).count()) { console.error('Capítulo de impactos sobre a vida ausente'); failed=true; }
+                  if (await page.locator('.vc-impact-card').count() !== 3) { console.error('Impactos sobre fauna, animais de companhia e animais de criação ausentes'); failed=true; }
+                  if (!await page.locator('#impactos-pessoas').count() || !await page.locator('#impactos-decisoes').count()) { console.error('Conteúdo de saúde humana ou conexão com decisões ausente'); failed=true; }
                 }
                 if (name === 'products') {
                   await page.waitForFunction(() => document.querySelector('#product-list .product-card') || /Falha ao carregar os produtos/i.test(document.querySelector('#product-list')?.textContent || ''), null, {timeout:10000});
@@ -213,19 +221,13 @@ jobs:
                   if (await page.locator('.vc-flow-step').count() !== 4) { console.error('Percurso de aprendizagem das investigações ausente'); failed=true; }
                   if (await page.locator('a[href="../solucoes/"]').count() !== 1) { console.error('Conexão com o habitat de soluções ausente'); failed=true; }
                 }
-                if (['phenomenon','satellite-data','case-lavras'].includes(name)) {
-                  const anchors = page.locator('.editorial-section-nav a');
-                  if (await anchors.count() < 4 || !await anchors.evaluateAll(links => links.every(a => document.getElementById(a.hash.slice(1))))) { console.error('Índice de seção ausente ou com destino inválido'); failed=true; }
-                }
                 if (name === 'home') {
                   await page.waitForFunction(() => document.querySelector('#home-products')?.textContent.trim() === '18' && document.querySelector('#home-sources')?.textContent.trim() === '59');
-                  if (await page.locator('#home-all-sources').innerText() !== '59' || await page.locator('#home-access').innerText() !== '43' || await page.locator('#home-products').innerText() !== '18' || await page.locator('#home-free').count() !== 0) { console.error('Contagens da inicial ou remoção da métrica inválida divergentes'); failed=true; }
-                  const theme = page.locator('#home-theme[name="theme"]');
-                  if (await theme.count() !== 1 || await theme.evaluate(el => el.tagName) !== 'SELECT') { console.error('Seleção controlada de fenômeno ausente'); failed=true; }
-                  if (await page.locator('#home-product-areas .vc-area-link').count() !== 4) { console.error('Atalhos temáticos ausentes na landing page'); failed=true; }
-                  const action = await page.locator('.vc-catalog-search form').getAttribute('action');
-                  if (action !== 'sources.html') { console.error(`Home deve abrir exploração ampla: ${action}`); failed=true; }
-                  if (await page.locator('#home-product-areas a[href="sources.html"]').count() !== 4) { console.error('Atalhos temáticos não apontam ao catálogo'); failed=true; }
+                  if (await page.locator('#home-all-sources').innerText() !== '59' || await page.locator('#home-access').innerText() !== '43' || await page.locator('#home-products').innerText() !== '18' || await page.locator('#home-free').count() !== 0) { console.error('Contagens da inicial ou métrica de download removida divergentes'); failed=true; }
+                  if (await page.locator('#home-q[type="search"]').count() !== 1) { console.error('Busca secundária do catálogo ausente'); failed=true; }
+                  const action = await page.locator('form[role="search"]').getAttribute('action');
+                  if (action !== 'sources.html') { console.error(`A busca da Home deve abrir o catálogo científico: ${action}`); failed=true; }
+                  if (await page.locator('.vc-habitat-card').count() !== 3 || await page.locator('.vc-cycle svg').count() !== 1 || await page.locator('.vc-flow-step').count() !== 4) { console.error('A landing page deve apresentar os três habitats, a conexão e a orientação de navegação'); failed=true; }
                   if (/autoridade P1|gates P1|núcleo histórico|rota correta|papel A|papéis A|termos controlados|busca textual livre|API\s*\/\s*serviço/i.test(await page.locator('body').innerText())) { console.error('Linguagem interna exposta na Home'); failed=true; }
                 }
 
