@@ -74,6 +74,18 @@ Uma entidade Version só é apresentada como tal quando houver promoção explí
 
 Declarações textuais, agentes e papéis resolvidos são conceitos diferentes. Uma declaração não resolvida deve continuar sendo apresentada como declaração, não como autoria comprovada.
 
+### 3.1. Áreas científicas não são fenômenos nem tecnologias
+
+`research_areas` usa um único vocabulário controlado para DR e DP, definido em `schema/product-catalog-v0.1.json`. Os valores canônicos são preservados nos registros; `schema/public-discovery-v0.1.json` mapeia esses valores para rótulos públicos mais amplos.
+
+Áreas científicas, fenômenos/processos, tipos de informação e tecnologias/infraestruturas são dimensões distintas:
+- área científica: domínio de pesquisa ao qual o recurso/produto contribui;
+- fenômeno/processo: o que pode ser investigado e deve orientar a descoberta;
+- tipo de informação: o que o dado efetivamente contém;
+- tecnologia/infraestrutura: como o dado é produzido, processado, organizado ou acessado.
+
+A classificação temática inferida por correspondência textual pode apoiar sugestões de navegação, mas não é uma atribuição curatorial validada. A autoridade final deve ser uma atribuição explícita, revisável e vinculada ao DR/DP. Tecnologias e infraestruturas não devem ser apresentadas como fenômenos.
+
 ## 4. Hierarquia de descoberta pública
 
 A organização pública recomendada é:
