@@ -122,7 +122,7 @@ def stamp_home_counts() -> None:
         any(
             distribution.get("free_download") == "sim"
             and (distribution.get("access_url") or "").lower().startswith("https://")
-            and distribution_roles.get(distribution["distribution_name"], {}).get("access_class") == "A"
+            and distribution_roles.get(distribution["distribution_id"], {}).get("access_class") == "A"
             for distribution in product.get("distributions", [])
         )
         for product in products
