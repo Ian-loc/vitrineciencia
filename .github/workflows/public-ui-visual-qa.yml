@@ -219,7 +219,7 @@ jobs:
                 if (name === 'investigations-index') {
                   if (await page.locator('#investigacao-ilhas-calor').count() !== 1) { console.error('Estudo de caso de Lavras ausente no índice'); failed=true; }
                   if (await page.locator('.vc-flow-step').count() !== 4) { console.error('Percurso de aprendizagem das investigações ausente'); failed=true; }
-                  if (await page.locator('a[href="../solucoes/"]').count() !== 1) { console.error('Conexão com o habitat de soluções ausente'); failed=true; }
+                  if (await page.locator('.vc-crosslink a[href="../solucoes/"]').count() !== 1) { console.error('Conexão com o habitat de soluções ausente'); failed=true; }
                 }
                 if (name === 'home') {
                   await page.waitForFunction(() => document.querySelector('#home-products')?.textContent.trim() === '18' && document.querySelector('#home-sources')?.textContent.trim() === '59');
