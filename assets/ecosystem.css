@@ -111,3 +111,6 @@ body>header.hero .collection-tabs a[aria-current="page"]{color:var(--vc-green-de
 .vc-card-illustration svg{display:block;width:100%;height:100%;max-width:300px;margin-inline:auto}
 .vc-solution-card .vc-card-illustration{border:1px solid #e3e9e2}
 .vc-solution-card h3{margin-top:.15rem}
+
+.vc-catalog-search form{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:620px){.vc-catalog-search form{grid-template-columns:1fr}}
