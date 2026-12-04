@@ -19,7 +19,17 @@ Este diretório reúne a documentação mantida do projeto. O índice separa est
 | releases/ | Notas e registros de versões publicadas |
 | drive/ | Índices e contratos de espelhamento documental |
 
-## Trabalho corrente — padronização do catálogo
+## Trabalho corrente — reconciliação e reconstrução do catálogo
+
+- Auditoria de reconciliação 04/12/2026: [baseline candidata 64/25/43 e 199 rotas](audits/CATALOG_RECONCILIATION_AUDIT_2026-12-04.md).
+- Matriz de entidades: [132 entidades DR/DP/DD](audits/CATALOG_ENTITY_AUDIT_2026-12-04.csv).
+- Matriz de rotas: [199 rotas](audits/CATALOG_ACCESS_ROUTE_AUDIT_2026-12-04.csv).
+- Contrato reconciliado: [apresentação pública v1.1](architecture/contracts/PUBLIC_CATALOG_PRESENTATION_CONTRACT_V1.1.md).
+- Schema auxiliar: [papéis de distribuição por DD v2](../schema/product-distribution-roles-v2.json).
+
+Os snapshots de 03/12 (110 entidades/176 rotas) permanecem preservados como evidência histórica. A baseline candidata ainda depende de CI e integração; a produção não muda antes da aprovação.
+
+## Histórico — padronização do catálogo
 
 - Auditoria factual: [relatório de 03/12/2026](audits/CATALOG_PUBLIC_PRESENTATION_AUDIT_2026-12-03.md).
 - Matriz de entidades: [59 DR + 18 DP + 33 DD](audits/CATALOG_ENTITY_AUDIT_2026-12-03.csv).

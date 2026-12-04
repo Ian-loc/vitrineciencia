@@ -594,6 +594,61 @@
       "role_resolution_status": "unresolved_legacy_statement",
       "source_field": "owner_or_manager",
       "verified_at": "2026-12-03"
+    },
+    {
+      "provenance_id": "DR0144-P01",
+      "record_id": "DR0144",
+      "responsibility_statement": "Fundação João Pinheiro (FJP) / IEDE-MG",
+      "institutional_status_summary": "Ativo; edição e acesso atual da base precisam de confirmação",
+      "agent_resolution_status": "verified_from_official_source",
+      "role_resolution_status": "verified_from_official_source",
+      "source_field": "owner_or_manager",
+      "evidence_reference": "https://fjp.mg.gov.br/base-da-divisao-territorial-iede/",
+      "verified_at": "2026-12-03"
+    },
+    {
+      "provenance_id": "DR0145-P01",
+      "record_id": "DR0145",
+      "responsibility_statement": "Banco de Desenvolvimento de Minas Gerais S.A. (BDMG)",
+      "institutional_status_summary": "Ativo",
+      "agent_resolution_status": "verified_from_official_source",
+      "role_resolution_status": "verified_from_official_source",
+      "source_field": "owner_or_manager",
+      "evidence_reference": "https://www.bdmg.mg.gov.br/transparencia-documentos/",
+      "verified_at": "2026-12-03"
+    },
+    {
+      "provenance_id": "DR0146-P01",
+      "record_id": "DR0146",
+      "responsibility_statement": "Diretoria de Regularização Ambiental Rural (DRA) do SFB; Coordenação-Geral de Gestão do SICAR (CGSICAR/DRA/SFB)",
+      "institutional_status_summary": "Ativo",
+      "agent_resolution_status": "verified_from_official_source",
+      "role_resolution_status": "verified_from_official_source",
+      "source_field": "owner_or_manager",
+      "evidence_reference": "https://dados.florestal.gov.br/pt_BR/dataset/painel-da-regularizacao-ambiental-rural",
+      "verified_at": "2026-12-03"
+    },
+    {
+      "provenance_id": "DR0147-P01",
+      "record_id": "DR0147",
+      "responsibility_statement": "Instituto Nacional de Colonização e Reforma Agrária (INCRA)",
+      "institutional_status_summary": "Ativo",
+      "agent_resolution_status": "verified_from_official_source",
+      "role_resolution_status": "verified_from_official_source",
+      "source_field": "owner_or_manager",
+      "evidence_reference": "https://www.gov.br/pt-br/servicos/obter-coordenadas-e-baixar-os-arquivos-dos-imoveis-ruras-certificados",
+      "verified_at": "2026-12-03"
+    },
+    {
+      "provenance_id": "DR0148-P01",
+      "record_id": "DR0148",
+      "responsibility_statement": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+      "institutional_status_summary": "Ativo",
+      "agent_resolution_status": "verified_from_official_source",
+      "role_resolution_status": "verified_from_official_source",
+      "source_field": "owner_or_manager",
+      "evidence_reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "verified_at": "2026-12-03"
     }
   ]
 }

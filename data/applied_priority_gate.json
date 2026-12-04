@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "scope": "applied_priority_gate",
   "verified_at": "2026-09-01",
-  "note": "Camada aplicada mínima. Não altera o núcleo histórico DR0001–DR0051 nem as contagens 51/11/19.",
+  "note": "Camada aplicada mínima. Não altera o núcleo histórico DR0001–DR0051 nem as contagens 51/11/19. Os sete exemplos foram promovidos a registros canônicos em data_resources.csv e data_products.csv; este arquivo permanece como histórico do gate editorial, não como fonte de dados da interface pública.",
   "items": [
     {
       "gate": "P1",
@@ -16,7 +16,10 @@
       "access_role": "D",
       "access_url": "https://sistema.adaptabrasil.mcti.gov.br/",
       "documentation_url": "https://adaptabrasil.mcti.gov.br/sobre/lista-de-indicadores",
-      "verification_note": "A lista oficial de indicadores explicita o índice de risco de impacto do estresse hídrico. A rota principal permanece rotulada como visualização, não download."
+      "verification_note": "A lista oficial de indicadores explicita o índice de risco de impacto do estresse hídrico. A rota principal permanece rotulada como visualização, não download.",
+      "resource_id": "DR0003",
+      "product_id": "DP000869",
+      "promotion_status": "registered_in_canonical_catalog"
     },
     {
       "gate": "P2",
@@ -30,7 +33,10 @@
       "access_role": "B",
       "access_url": "https://brasil.mapbiomas.org/downloads/estatisticas/",
       "documentation_url": "https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/cobertura-30m/cobertura/",
-      "verification_note": "Coleção 11, v1 publicada em 12 de agosto de 2026; tabela municipal em hectares. Não se atribui fragmentação a este produto."
+      "verification_note": "Coleção 11, v1 publicada em 12 de agosto de 2026; tabela municipal em hectares. Não se atribui fragmentação a este produto.",
+      "resource_id": "DR0010",
+      "product_id": "DP000870",
+      "promotion_status": "registered_in_canonical_catalog"
     },
     {
       "gate": "P3",
@@ -43,7 +49,10 @@
       "access_role": "E",
       "access_url": "https://fjp.mg.gov.br/servicos-fjp/consultar-pesquisas-e-estudos-de-indices-indicadores-e-estatisticas/estatistica-e-informacoes/informacoes-territoriais/",
       "documentation_url": "https://fjp.mg.gov.br/wp-content/uploads/2021/03/20.04_Inf_CIT_04_2021.pdf",
-      "verification_note": "A FJP continua listando IEDE como infraestrutura institucional e publica informações territoriais em 2026. O informativo oficial documenta downloads Shapefile no catálogo IEDE; o endpoint geoespacial legado não foi confirmado como funcional nesta rodada, portanto E."
+      "verification_note": "A FJP continua listando IEDE como infraestrutura institucional e publica informações territoriais em 2026. O informativo oficial documenta downloads Shapefile no catálogo IEDE; o endpoint geoespacial legado não foi confirmado como funcional nesta rodada, portanto E.",
+      "resource_id": "DR0144",
+      "product_id": "DP000871",
+      "promotion_status": "registered_in_canonical_catalog"
     },
     {
       "gate": "P4",
@@ -56,7 +65,10 @@
       "access_role": "B",
       "access_url": "https://www.bdmg.mg.gov.br/transparencia-documentos/",
       "documentation_url": "https://www.bdmg.mg.gov.br/transparencia-documentos/",
-      "verification_note": "Representa dados públicos verificáveis do BDMG. Não é descrita como plataforma de indicadores socioeconômicos municipais."
+      "verification_note": "Representa dados públicos verificáveis do BDMG. Não é descrita como plataforma de indicadores socioeconômicos municipais.",
+      "resource_id": "DR0145",
+      "product_id": "DP000872",
+      "promotion_status": "registered_in_canonical_catalog"
     },
     {
       "gate": "P5",
@@ -69,7 +81,10 @@
       "access_role": "D",
       "access_url": "https://dados.florestal.gov.br/dataset/painel-da-regularizacao-ambiental-rural",
       "documentation_url": "https://www.gov.br/florestal/pt-br/assuntos/regularizacao-ambiental/painel-regularizacao",
-      "verification_note": "Catálogo do SFB declara dados abertos, cobertura federal, granularidade municipal e atualização mensal. Não se apresenta o painel como download tabular."
+      "verification_note": "Catálogo do SFB declara dados abertos, cobertura federal, granularidade municipal e atualização mensal. Não se apresenta o painel como download tabular.",
+      "resource_id": "DR0146",
+      "product_id": "DP000873",
+      "promotion_status": "registered_in_canonical_catalog"
     },
     {
       "gate": "P5",
@@ -82,7 +97,10 @@
       "access_role": "B",
       "access_url": "https://acervofundiario.incra.gov.br/geodownload/geodados.php",
       "documentation_url": "https://www.gov.br/pt-br/servicos/obter-coordenadas-e-baixar-os-arquivos-dos-imoveis-ruras-certificados",
-      "verification_note": "O serviço oficial informa acesso livre e download de shapefiles de imóveis certificados; consultas diretas no SIGEF podem exigir GOV.BR."
+      "verification_note": "O serviço oficial informa acesso livre e download de shapefiles de imóveis certificados; consultas diretas no SIGEF podem exigir GOV.BR.",
+      "resource_id": "DR0147",
+      "product_id": "DP000874",
+      "promotion_status": "registered_in_canonical_catalog"
     },
     {
       "gate": "P6",
@@ -95,7 +113,10 @@
       "access_role": "B",
       "access_url": "https://www.ibge.gov.br/cidades-e-estados",
       "documentation_url": "https://www.ibge.gov.br/cidades-e-estados",
-      "verification_note": "O serviço corrente expõe seleção geográfica e botões de exportação para os indicadores."
+      "verification_note": "O serviço corrente expõe seleção geográfica e botões de exportação para os indicadores.",
+      "resource_id": "DR0148",
+      "product_id": "DP000875",
+      "promotion_status": "registered_in_canonical_catalog"
     }
   ]
 }

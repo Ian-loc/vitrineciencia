@@ -158,6 +158,17 @@
       "sim",
       "não",
       "desconhecido"
+    ],
+    "research_areas": [
+      "Ciências Ambientais e Ecologia",
+      "Biodiversidade e Conservação",
+      "Clima e Ciências Atmosféricas",
+      "Geociências, Solos e Geografia Física",
+      "Recursos Hídricos e Oceanografia",
+      "Agricultura, Florestas e Uso da Terra",
+      "Sensoriamento Remoto e Geoinformação",
+      "Infraestruturas e Ciência de Dados",
+      "Planejamento Territorial e Políticas Públicas"
     ]
   },
   "rules": [
@@ -175,7 +186,11 @@
     "every_product_must_reference_an_existing_source",
     "license_is_recorded_at_the_lowest_verified_level",
     "last_verified_uses_iso_date",
-    "missing_methodology_is_preserved_when_no_product_level_methodology_exists"
+    "missing_methodology_is_preserved_when_no_product_level_methodology_exists",
+    "covers_brazil_indicates_any_spatial_overlap_not_national_extent",
+    "geographic_coverage_is_authority_for_actual_spatial_extent",
+    "source_origin_is_distinct_from_geographic_coverage",
+    "source_and_product_research_areas_share_one_controlled_vocabulary"
   ],
   "search_index": {
     "recommended_fields": [

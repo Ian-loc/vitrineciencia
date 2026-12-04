@@ -123,10 +123,24 @@ for rid in ids:
 
     summary = resource.get("access_summary") or {}
     v1_access = v1.get("access") or {}
-    for key in (
-        "primary_class", "primary_status", "free_download",
-        "programmatic_access", "authentication_required", "conditions", "protocols",
+    # Route-specific attributes come from the canonical primary route, not
+    # the broader legacy resource summary (which may describe several routes).
+    primary_routes = [
+        route for route in canonical_routes_by_record.get(rid, [])
+        if route.get("target_type") == "resource" and route.get("primary")
+    ]
+    if len(primary_routes) != 1:
+        fail(f"{rid}: autoridade canônica deve ter exatamente uma rota principal")
+    primary = primary_routes[0]
+    for key, route_key in (
+        ("primary_class", "access_assessment"),
+        ("free_download", "free_download"),
+        ("authentication_required", "authentication_required"),
+        ("conditions", "access_conditions"),
     ):
+        if summary.get(key) != primary.get(route_key):
+            fail(f"{rid}: resumo de acesso diverge da rota canônica: {key}")
+    for key in ("primary_status", "programmatic_access", "protocols"):
         if summary.get(key) != v1_access.get(key):
             fail(f"{rid}: resumo de acesso perdeu {key}")
 

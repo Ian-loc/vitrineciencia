@@ -95,6 +95,13 @@ jobs:
           const allowedActions = new Set(['Acessar site','Acessar dados']);
           const sourceActions = new Set(['Abrir visualização ou consulta', 'Abrir página de dados', 'Ver API ou serviço', 'Abrir site oficial', 'Arquivos para baixar', 'Baixar o arquivo de ecorregiões (ZIP)', 'Abrir o diretório de arquivos SoilGrids', 'Consultar o guia de dados climáticos', 'Consultar a documentação do Planet Forest Carbon']);
           const technicalHref = /(?:\/api(?:\/|$)|graphql|opendap|\bwms\b|\bwfs\b|\bwcs\b|wmts|stac|csw|swagger|openapi)/i;
+          const catalog = {sources:64, products:25, productSources:14, dataAccess:46, freeDownloads:9};
+          const products = JSON.parse(fs.readFileSync('_site/data/data_products.json', 'utf8'));
+          const distributionRoles = JSON.parse(fs.readFileSync('_site/data/product_distribution_roles.json', 'utf8')).routes;
+          const indexActions = new Map(products.map(product => [
+            product.product_id,
+            product.distributions.map(dist => ({href:dist.access_url, label:distributionRoles[dist.distribution_id].action}))
+          ]));
 
           async function validatePublicActions(page, selector, label, labels = allowedActions) {
             await page.waitForTimeout(150);
@@ -145,8 +152,16 @@ jobs:
                   if (await page.locator('.story-source-card').count() !== 2) { console.error('A página de fontes deve apresentar Landsat e MapBiomas'); failed=true; }
                 }
                 if (name === 'phenomenon') {
-                  if (!await page.getByRole('heading', {name:/Como surgem os padrões de temperatura da superfície/}).count()) { console.error('Capítulo do fenômeno ausente'); failed=true; }
+                  if (!await page.getByRole('heading', {name:/Como a urbanização modifica a temperatura da superfície/}).count()) { console.error('Título do capítulo sobre urbanização e temperatura da superfície ausente'); failed=true; }
                   if (await page.locator('.investigation-chapter-nav a[aria-current="step"]').count() !== 1) { console.error('Navegação contextual do capítulo do fenômeno ausente'); failed=true; }
+                  if (await page.locator('.card-illustration').count() < 18) { console.error('Ilustrações explicativas ausentes em boxes do capítulo'); failed=true; }
+                  for (const selector of ['#landscape-contrast-figure img', '#thermal-risk-framework img']) {
+                    const figure = page.locator(selector);
+                    if (await figure.count() !== 1) { console.error(`Infográfico ausente: ${selector}`); failed=true; continue; }
+                    try { await figure.evaluate(img => img.decode()); } catch { console.error(`Infográfico não carregou: ${selector}`); failed=true; }
+                    if (!(await figure.evaluate(img => img.naturalWidth > 0))) { console.error(`Infográfico sem dimensão natural: ${selector}`); failed=true; }
+                  }
+                  if (await page.locator('#aplicacao-lavras').count() !== 1) { console.error('Box Aplicação em Lavras ausente'); failed=true; }
                 }
                 if (name === 'satellite-data') {
                   if (!await page.getByRole('heading', {name:/De onde vêm os dados desta investigação/}).count()) { console.error('Capítulo de rastreabilidade das fontes ausente'); failed=true; }
@@ -223,8 +238,9 @@ jobs:
                   if (await anchors.count() < 4 || !await anchors.evaluateAll(links => links.every(a => document.getElementById(a.hash.slice(1))))) { console.error('Índice de seção ausente ou com destino inválido'); failed=true; }
                 }
                 if (name === 'home') {
-                  await page.waitForFunction(() => document.querySelector('#home-products')?.textContent.trim() === '18' && document.querySelector('#home-sources')?.textContent.trim() === '59');
-                  if (await page.locator('#home-all-sources').innerText() !== '59' || await page.locator('#home-access').innerText() !== '43' || await page.locator('#home-free').innerText() !== '9') { console.error('Contagens da inicial divergentes do catálogo completo'); failed=true; }
+                  const totals = await page.locator('#home-sources,#home-products,#home-access,#home-free,#home-all-sources').allTextContents();
+                  const expected = [catalog.sources,catalog.products,catalog.dataAccess,catalog.freeDownloads,catalog.sources].map(String);
+                  if (totals.join(',') !== expected.join(',')) { console.error(`Contagens da inicial divergentes: ${totals}; esperado: ${expected}`); failed=true; }
                   const theme = page.locator('#home-theme[name="q"]');
                   if (await theme.count() !== 1 || await theme.evaluate(el => el.tagName) !== 'SELECT') { console.error('Seleção controlada de fenômeno ausente'); failed=true; }
                   if (await page.locator('#home-product-areas .process-card').count() < 10) { console.error('Atalhos socioecológicos insuficientes'); failed=true; }
@@ -236,11 +252,12 @@ jobs:
 
                 if (name === 'products') {
                   const cards = page.locator('#product-list .product-card');
-                  if (await cards.count() !== 18) { console.error(`Visão detalhada deve exibir 18 itens: ${await cards.count()}`); failed=true; }
+                  if (await cards.count() !== 18) { console.error(`Lote inicial deve exibir 18 itens: ${await cards.count()}`); failed=true; }
                   const count = page.locator('#product-count');
                   const clear = page.locator('#product-clear');
                   const moreFilters = page.locator('#product-advanced-filters');
-                  if (!(await page.locator('#product-scope').innerText()).startsWith('18 itens de 8 fontes') || await count.innerText() !== '18 itens encontrados' || await clear.isVisible()) { console.error('Resumo, contagem ou estado inicial dos filtros incorretos'); failed=true; }
+                  const showMore = page.locator('#product-show-more');
+                  if (await page.locator('#product-scope').innerText() !== `${catalog.products} itens de ${catalog.productSources} fontes.` || await count.innerText() !== `${catalog.products} itens encontrados` || await clear.isVisible()) { console.error('Resumo, contagem ou estado inicial dos filtros incorretos'); failed=true; }
                   if (await page.locator('.stats, #product-result-insights').count()) { console.error('Indicadores e atalhos substituídos continuam presentes'); failed=true; }
                   for (const selector of ['#product-theme','#product-coverage','#product-kind','#product-access']) {
                     const control = page.locator(selector); if (!await control.count() || await control.evaluate(el => el.tagName) !== 'SELECT') { console.error(`Filtro controlado ausente: ${selector}`); failed=true; }
@@ -252,16 +269,16 @@ jobs:
                     await theme.selectOption(value);
                     await page.waitForTimeout(120);
                     const filtered = await cards.count();
-                    if (!(filtered > 0 && filtered <= 17)) { console.error(`Filtro temático não funcionou: ${filtered}`); failed=true; }
+                    if (!(filtered > 0 && filtered < catalog.products)) { console.error(`Filtro temático não funcionou: ${filtered}`); failed=true; }
                     await page.locator('#product-clear').click();
                     await page.waitForTimeout(120);
                   }
                   await moreFilters.locator('summary').first().click();
                   await page.locator('#product-free').selectOption('sim');
-                  if (await cards.count() !== 9 || await count.innerText() !== '9 de 18 itens') { console.error('Download gratuito precisa retornar nove itens com dados para baixar'); failed=true; }
+                  if (await cards.count() !== catalog.freeDownloads || await count.innerText() !== `${catalog.freeDownloads} de ${catalog.products} itens`) { console.error('Contagem de produtos com download gratuito divergente'); failed=true; }
                   await page.reload();
                   await page.waitForSelector('#product-list .product-card');
-                  if (await page.locator('#product-free').inputValue() !== 'sim' || !await page.locator('#product-free').isVisible() || await cards.count() !== 9) { console.error('Filtro de download gratuito perdeu o estado após recarregar'); failed=true; }
+                  if (await page.locator('#product-free').inputValue() !== 'sim' || !await page.locator('#product-free').isVisible() || await cards.count() !== catalog.freeDownloads) { console.error('Filtro de download gratuito perdeu o estado após recarregar'); failed=true; }
                   await clear.click();
                   await moreFilters.locator('summary').first().click();
                   await page.locator('#product-source').selectOption('TerraBrasilis');
@@ -275,7 +292,13 @@ jobs:
                   if (await seriesOption.evaluate(option => option.label) !== 'Série de conjuntos de dados (1)') { console.error('O rótulo visível de tipo de item não acompanhou a contagem'); failed=true; }
                   if (await downloadOption.textContent() !== 'Download de dados (1)') { console.error('Contagem do filtro de acesso não acompanhou a busca livre'); failed=true; }
                   await clear.click();
+                  await showMore.click();
+                  if (await cards.count() !== catalog.products || await showMore.isVisible()) { console.error('Mostrar mais itens não exibiu todos os produtos'); failed=true; }
                   if (!await validatePublicActions(page, '#product-list .card-actions a:visible', 'Dados detalhados')) failed=true;
+                  for (const id of ['DP000869','DP000871','DP000873']) {
+                    const card = cards.and(page.locator(`[data-product-id="${id}"]`));
+                    if (await card.getByRole('link', {name:/^Acessar dados/}).count() || !await card.getByRole('checkbox', {name:'Comparar'}).isVisible()) { console.error(`Acesso ou comparação incorretos para ${id}`); failed=true; }
+                  }
                   if (await page.locator('#product-list .entity-role-badge:visible, #product-list .distribution-semantic-role:visible').count()) { console.error('Rótulo estrutural interno visível nos dados detalhados'); failed=true; }
                   const limitation = page.locator('.product-limitation').first();
                   await limitation.locator('summary').click();
@@ -298,10 +321,18 @@ jobs:
 
                 if (name === 'product-index') {
                   const rows = page.locator('#product-index-list .product-index-row');
-                  if (await rows.count() !== 18) { console.error(`Lista deve conter 18 itens: ${await rows.count()}`); failed=true; }
+                  if (await rows.count() !== catalog.products) { console.error(`Lista deve conter ${catalog.products} itens: ${await rows.count()}`); failed=true; }
                   const inmet = rows.filter({hasText:'INMET — observações horárias'});
                   if (await inmet.locator('.index-actions a').getAttribute('href') !== 'https://portal.inmet.gov.br/dadoshistoricos') { console.error('Arquivo anual do INMET ausente na lista'); failed=true; }
-                  if (!await validatePublicActions(page, '#product-index-list .index-actions a:visible', 'Lista de dados')) failed=true;
+                  for (const [id, options] of indexActions) {
+                    const action = rows.and(page.locator(`[data-product-id="${id}"]`)).locator('.index-actions a:visible');
+                    if (await action.count() !== 1) { console.error(`Lista de dados: ação ausente ou duplicada para ${id}`); failed=true; continue; }
+                    const href = await action.getAttribute('href');
+                    const label = (await action.textContent()).split('↗')[0].trim();
+                    if (!href?.startsWith('https://') || !options.some(option => option.href === href && option.label === label)) { console.error(`Lista de dados: ação fora das distribuições curadas para ${id}: ${label} ${href}`); failed=true; }
+                  }
+                  const unconfirmed = rows.and(page.locator('[data-product-id="DP000871"]')).locator('.index-actions');
+                  if (!(await unconfirmed.innerText()).includes('confirmar a disponibilidade do download atual')) { console.error('IEDE-MG deve informar que a disponibilidade precisa ser confirmada'); failed=true; }
                 }
 
                 if (name.startsWith('record-')) {
@@ -325,7 +356,7 @@ jobs:
                   }
                   if (name === 'record-mapbiomas') {
                     const mapbiomasProducts = await page.locator('.record-product').evaluateAll(items => items.map(item => item.id).sort());
-                    if (mapbiomasProducts.join(',') !== 'dp000862,dp000863') { console.error('Produtos de cobertura e fogo ausentes na ficha MapBiomas'); failed=true; }
+                    if (mapbiomasProducts.join(',') !== 'dp000862,dp000863,dp000870') { console.error('Produtos de cobertura, fogo e estatísticas ausentes na ficha MapBiomas'); failed=true; }
                     const fireRoutes = page.locator('#dp000863 .distribution .route-actions a');
                     if (await fireRoutes.count() !== 2 || !(await fireRoutes.allTextContents()).some(text => text.includes('visualização de área queimada anual'))) { console.error('Caminhos de acesso sem rótulo específico na ficha de fogo'); failed=true; }
                   }
@@ -363,13 +394,14 @@ jobs:
                   if (/Os temas são aplicados aos campos científicos|correspondência sem distinção|listas são derivadas|recalculadas conforme|termos controlados|núcleo de 51 registros|busca textual livre|Detalhes científicos, técnicos|API\s*\/\s*serviço/i.test(sourceText)) { console.error('Explicação de implementação exposta na exploração'); failed=true; }
                   await page.locator('#coverage').selectOption('mg');
                   await page.waitForTimeout(150);
-                  if (await page.locator('#list .card').count() !== 2) { console.error('Filtro Minas Gerais deve retornar 2 fontes'); failed=true; }
+                  const sourceIds = () => page.locator('#list .card').evaluateAll(cards => cards.map(card => card.dataset.resourceId).sort().join(','));
+                  if (await sourceIds() !== 'DR0001,DR0002,DR0144,DR0145') { console.error('Recursos inesperados no filtro Minas Gerais'); failed=true; }
                   await page.locator('#information').selectOption('mapas');
                   await page.waitForTimeout(150);
                   const filteredUrl = page.url();
                   await page.reload();
                   await page.waitForTimeout(300);
-                  if (await page.locator('#coverage').inputValue() !== 'mg' || await page.locator('#information').inputValue() !== 'mapas' || await page.locator('#list .card').count() !== 2) { console.error(`Filtros não sobrevivem à recarga: ${filteredUrl}`); failed=true; }
+                  if (await page.locator('#coverage').inputValue() !== 'mg' || await page.locator('#information').inputValue() !== 'mapas' || await sourceIds() !== 'DR0001,DR0002,DR0144') { console.error(`Filtros não sobrevivem à recarga: ${filteredUrl}`); failed=true; }
                   await page.locator('#clear').click();
                   await page.waitForTimeout(150);
                   if (await page.locator('#list .card').count() !== 12) { console.error('Limpar filtros não restaurou o catálogo'); failed=true; }

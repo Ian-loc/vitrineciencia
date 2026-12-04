@@ -13,7 +13,7 @@ VERSIONS = ROOT / "data" / "offering_versions.json"
 PROVENANCE = ROOT / "data" / "provenance_statements.json"
 
 ALLOWED_VERSION_KINDS = {"version", "collection", "edition", "release"}
-ALLOWED_RESOLUTION_STATUS = {"unresolved_legacy_statement", "partially_resolved", "resolved"}
+ALLOWED_RESOLUTION_STATUS = {"unresolved_legacy_statement", "partially_resolved", "resolved", "verified_from_official_source"}
 
 
 def fail(message: str) -> None:
@@ -140,7 +140,7 @@ for item in statements:
     by_record[rid] = item
 
 if set(by_record) != set(resource_by_id):
-    fail("provenance_statements não cobre exatamente os 58 recursos vivos")
+    fail(f"provenance_statements não cobre exatamente os {len(resource_by_id)} recursos vivos")
 
 print(
     "OK version/provenance: "

@@ -50,7 +50,7 @@
 
   function syncActions(actions, expected, before = null) {
     if (!actions) return;
-    actions.hidden = expected.length === 0;
+    actions.hidden = expected.length === 0 && !before;
     if (actionsMatch(actions, expected)) return;
     actions.querySelectorAll("a[href]").forEach(anchor => anchor.remove());
     expected.forEach(item => {
@@ -76,10 +76,10 @@
           if (!product) return;
           const provenanceLabel = card.querySelector(".provenance-line strong");
           if (provenanceLabel && provenanceLabel.textContent !== "Responsável: ") provenanceLabel.textContent = "Responsável: ";
-          const dataUrl = window.VitrineProductDataLink(product, routeRoles)?.access_url || "";
-          const siteUrl = https(product.product_page_url) && !technicalAccess(product.product_page_url)
-            ? product.product_page_url
-            : (https(product.source?.homepage_url) && !technicalAccess(product.source.homepage_url) ? product.source.homepage_url : "");
+          const route = window.VitrineProductDataLink(product, routeRoles);
+          const dataUrl = ["A", "B"].includes(route?.access_class) ? route.access_url : "";
+          const siteUrl = [product.product_page_url, product.source?.homepage_url]
+            .find(url => https(url) && !technicalAccess(url)) || "";
           const actions = card.querySelector(".card-actions");
           syncActions(actions, expectedActions(dataUrl, siteUrl), actions?.querySelector(".compare-toggle") || null);
           cleanTechnicalDetails(card);

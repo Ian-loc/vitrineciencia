@@ -1,6 +1,6 @@
 {
   "registry_version": "1.0.0",
-  "scope_statement": "O catálogo prioriza fontes brasileiras e fontes que oferecem dados efetivos sobre o Brasil. Recursos sem cobertura brasileira direta são secundários e exigem justificativa estratégica explícita.",
+  "scope_statement": "O catálogo prioriza fontes brasileiras e fontes que oferecem dados com cobertura espacial em território brasileiro. O campo covers_brazil indica presença de cobertura no Brasil, não cobertura nacional integral; a extensão territorial deve ser descrita em geographic_coverage.",
   "reviewed_at": "2026-12-03",
   "tier_order": [
     "P0",
@@ -15,7 +15,7 @@
       "brazil_scope_class": "fonte_brasileira",
       "display_label": "Fonte brasileira",
       "inclusion_role": "núcleo",
-      "description": "Núcleo do catálogo: fontes mantidas por instituições, programas ou redes brasileiras e com dados sobre o Brasil.",
+      "description": "Núcleo do catálogo: fontes mantidas por instituições, programas ou redes brasileiras e com dados sobre o Brasil. Cinco fontes adicionais foram incorporadas após revisão oficial em dezembro de 2026.",
       "resource_ids": [
         "DR0001",
         "DR0002",
@@ -34,7 +34,12 @@
         "DR0016",
         "DR0017",
         "DR0018",
-        "DR0136"
+        "DR0136",
+        "DR0144",
+        "DR0145",
+        "DR0146",
+        "DR0147",
+        "DR0148"
       ]
     },
     {
@@ -114,6 +119,7 @@
     "fontes_internacionais_exigem_cobertura_brasileira_demonstrável_ou_justificativa_estratégica",
     "ausência_de_cobertura_brasileira_não_autoriza_exclusão_automática",
     "prioridade_de_escopo_não_certifica_qualidade_científica_do_produto",
-    "classificação_é_curatorial_e_não_deve_ser_inferida_apenas_pelo_domínio_da_url"
+    "classificação_é_curatorial_e_não_deve_ser_inferida_apenas_pelo_domínio_da_url",
+    "covers_brazil_indicates_any_spatial_overlap_with_brazil_not_national_coverage"
   ]
 }

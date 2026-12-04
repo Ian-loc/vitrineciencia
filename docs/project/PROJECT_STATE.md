@@ -1,8 +1,26 @@
 # Estado canônico — Vitrine Ciência
 
-**Data de referência:** 3 de dezembro de 2026
+**Data de referência:** 4 de dezembro de 2026
 
 **Fuso:** `America/Sao_Paulo`
+
+## Atualização de 04/12/2026 — Entrega 1 em reconciliação
+
+A reconstrução foi organizada em quatro entregas sequenciais: (1) contratos e dados; (2) interface funcional; (3) conteúdo científico/editorial; (4) validação e publicação. Nenhuma etapa posterior deve começar antes do gate da anterior.
+
+- **Produção no início da reconciliação:** `main` em `109ead157544d613ec55b01eda8196d2c80fe586`, ainda com 59 DR, 18 DP e 33 DD.
+- **Branch de integração:** `reconcile/catalog-discovery-editorial-2026-12-04`, criada a partir desse HEAD, sem alteração direta da `main`.
+- **Baseline candidata da Entrega 1:** 64 DR, 25 DP, 43 DD, 132 entidades e 199 rotas.
+
+**Estado físico da branch candidata (não publicado):** 64 fontes, 25 produtos, 43 distribuições; 199 rotas (156 de recurso e 43 DD), 8 versões promovidas e 64 declarações de proveniência. Validadores de dados e proveniência aprovados no run 47348611151; gate integral ainda pendente. As contagens de 59/18/33 abaixo descrevem a produção anterior à integração, não a branch candidata.
+
+- **Preservação:** núcleo histórico 51/11/19 e quarentena 135/843/876 mantidos; 13 fontes pós-core cobertas pela auditoria.
+- **Contratos:** classificação de DD migrada para IDs estáveis; papéis, classe, ação, evidência e verificação associados à distribuição; áreas científicas DR/DP harmonizadas em um vocabulário controlado comum.
+- **Correções:** integridade referencial das dez novas rotas DD; semântica de `covers_brazil`; dicionário SICAR classificado como documentação D, não download A.
+- **Estado do gate:** alterações e matrizes versionadas; validação automatizada completa ainda pendente. A Entrega 2 não começou.
+
+A auditoria detalhada está em `docs/audits/CATALOG_RECONCILIATION_AUDIT_2026-12-04.md`. O estado candidato desta branch não deve ser descrito como publicado até que o PR seja aprovado e integrado.
+
 
 ## Atualização de 03/12/2026 — entrega do novo site
 

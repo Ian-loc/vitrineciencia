@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ian-loc.github.io/vitrineciencia/schema/product-distribution-roles-v2.json",
+  "title": "Vitrine Ciência — classificação funcional das distribuições DD",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "authority",
+    "key_field",
+    "scope",
+    "rule",
+    "access_classes",
+    "routes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "product-distribution-roles-v2"
+    },
+    "status": {
+      "const": "canonical_auxiliary"
+    },
+    "authority": {
+      "const": "data/product_distribution_roles.json"
+    },
+    "key_field": {
+      "const": "distribution_id"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rule": {
+      "type": "string",
+      "minLength": 1
+    },
+    "access_classes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "properties": {
+        "A": {
+          "type": "string",
+          "minLength": 1
+        },
+        "B": {
+          "type": "string",
+          "minLength": 1
+        },
+        "C": {
+          "type": "string",
+          "minLength": 1
+        },
+        "D": {
+          "type": "string",
+          "minLength": 1
+        },
+        "E": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "routes": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^DD[0-9]{6}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "distribution_id",
+          "product_id",
+          "distribution_name",
+          "role",
+          "access_class",
+          "action",
+          "verified_at",
+          "evidence_reference",
+          "route_status"
+        ],
+        "properties": {
+          "distribution_id": {
+            "type": "string",
+            "pattern": "^DD[0-9]{6}$"
+          },
+          "product_id": {
+            "type": "string",
+            "pattern": "^DP[0-9]{6}$"
+          },
+          "distribution_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "DISTRIBUTION",
+              "DATA_PAGE",
+              "CATALOG",
+              "DATASERVICE",
+              "VIEWER_PORTAL",
+              "VIEWER_SERVICE",
+              "METADATA_SERVICE",
+              "DOCUMENTATION_METADATA",
+              "SOFTWARE_DOCUMENTATION",
+              "UNCONFIRMED_ACCESS"
+            ]
+          },
+          "access_class": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "evidence_reference": {
+            "type": "string",
+            "format": "uri"
+          },
+          "route_status": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -44,18 +44,36 @@ assert.equal(sourceAccess.destination(routesBySource.get('DR0011'), 'B').url, 'h
 assert.equal(resources.filter(resource => modes(resource.resource_id).includes('C')).length, 6);
 counts['home-access'] = resources.filter(resource => modes(resource.resource_id).some(mode => ['A','B'].includes(mode))).length;
 for (const [id,value] of Object.entries(counts)) assert(home.includes(`id="${id}">${value}<`), `Contador ${id}`);
-assert.equal(counts['home-access'], 43);
+assert.equal(counts['home-access'], 46);
 const products = json('data/data_products.json');
 const distributionRoles = json('data/product_distribution_roles.json').routes;
 const productLink = context.window.VitrineProductDataLink;
 assert.equal(productLink(products.find(p => p.product_id === 'DP000864'), distributionRoles).access_url, 'https://portal.inmet.gov.br/dadoshistoricos');
 assert.equal(productLink(products.find(p => p.product_id === 'DP000867'), distributionRoles).access_url, 'https://data.carbonmapper.org/');
 assert.equal(productLink(products.find(p => p.product_id === 'DP000868'), distributionRoles).access_url, 'https://earthexplorer.usgs.gov/');
-assert.equal(productLink(products.find(p => p.product_id === 'DP000862'), distributionRoles), undefined);
+const mapbiomasCoverage = productLink(products.find(p => p.product_id === 'DP000862'), distributionRoles);
+assert.equal(mapbiomasCoverage.distribution_id, 'DD000895');
+assert.equal(mapbiomasCoverage.access_class, 'C');
+assert.equal(mapbiomasCoverage.action, 'Usar no Earth Engine');
+const viewerLink = productLink(products.find(p => p.product_id === 'DP000869'), distributionRoles);
+assert.equal(viewerLink.distribution_id, 'DD000909');
+assert.equal(viewerLink.access_class, 'D');
+assert.equal(viewerLink.action, 'Explorar indicadores e mapas do setor Recursos Hídricos');
+const reviewLink = productLink(products.find(p => p.product_id === 'DP000871'), distributionRoles);
+assert.equal(reviewLink.distribution_id, 'DD000911');
+assert.equal(reviewLink.access_class, 'E');
+assert.equal(reviewLink.action, 'Consultar a página da base; confirmar a disponibilidade do download atual');
+const sicarDictionary = products.find(p => p.product_id === 'DP000873').distributions.find(d => d.distribution_id === 'DD000916');
+assert.equal(context.window.VitrineIsDataDownload(sicarDictionary, distributionRoles), false);
 for (const product of products) {
   const [path, anchor] = context.window.VitrineProductRecordLink(product).split('#');
   assert(read(`_site/${path}index.html`).includes(`id="${anchor}"`));
-  for (const distribution of product.distributions) assert(distributionRoles[distribution.distribution_name]);
+  for (const distribution of product.distributions) {
+    const role = distributionRoles[distribution.distribution_id];
+    assert(role, `Papel DD ausente: ${distribution.distribution_id}`);
+    assert.equal(role.product_id, product.product_id);
+    assert.equal(role.distribution_name, distribution.distribution_name);
+  }
 }
 
 const labels = {'sources.html':'Explorar dados','products.html':'Dados detalhados','about.html':'Sobre a Vitrine','analytics.html':'Sobre o acervo'};

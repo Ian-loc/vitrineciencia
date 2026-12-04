@@ -82,6 +82,32 @@
       "source_summary": "Collection 2 Level-2",
       "evidence_source": "https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature",
       "verified_at": "2026-12-03"
+    },
+    {
+      "version_id": "DP000870-C11-V1",
+      "offering_id": "DP000870",
+      "version_label": "Coleção 11, versão 1",
+      "version_kind": "collection",
+      "external_identifier": null,
+      "issued": "2026-08-12",
+      "relation": "version_of",
+      "status": "documented",
+      "source_summary": "Coleção 11, versão 1; estatísticas de área derivadas dos mapas anuais de 1985 a 2025.",
+      "evidence_source": "https://brasil.mapbiomas.org/",
+      "verified_at": "2026-12-03"
+    },
+    {
+      "version_id": "DP000873-V1.0",
+      "offering_id": "DP000873",
+      "version_label": "Versão 1.0",
+      "version_kind": "version",
+      "external_identifier": "1.0",
+      "issued": "2025-12-20",
+      "relation": "version_of",
+      "status": "documented",
+      "source_summary": "Versão 1.0 do Painel da Regularização Ambiental Rural, atualizada em 20/12/2025; metadados do conjunto atualizados em 07/10/2026.",
+      "evidence_source": "https://dados.florestal.gov.br/pt_BR/dataset/painel-da-regularizacao-ambiental-rural",
+      "verified_at": "2026-12-03"
     }
   ],
   "unresolved_legacy_summaries": [
@@ -168,6 +194,41 @@
       "resolution_status": "not_promoted_to_version_entity",
       "reason": "L4A é um nível de processamento. Use a versão associada a cada observação.",
       "verified_at": "2026-11-16"
+    },
+    {
+      "offering_id": "DP000869",
+      "summary": "AdaptaBrasil 2.0 — setor estratégico Recursos Hídricos",
+      "resolution_status": "not_promoted_to_version_entity",
+      "reason": "O resumo preserva a informação disponível sem inventar uma versão única para um serviço ou família de indicadores. A página identifica versão 2.0 para o setor, mas datas e versões dos componentes individuais não foram promovidas a entidades de versão.",
+      "verified_at": "2026-12-03"
+    },
+    {
+      "offering_id": "DP000871",
+      "summary": "Base IEDE documentada em 2021; versão corrente a confirmar.",
+      "resolution_status": "not_promoted_to_version_entity",
+      "reason": "O resumo preserva a informação disponível sem inventar uma versão única para um serviço ou família de indicadores. A documentação técnica localizada para a Base da Divisão Territorial IEDE-MG é de 2021; edição corrente e identificador de versão precisam de confirmação.",
+      "verified_at": "2026-12-03"
+    },
+    {
+      "offering_id": "DP000872",
+      "summary": "Edição corrente do portal; data de referência deve ser lida nos arquivos.",
+      "resolution_status": "not_promoted_to_version_entity",
+      "reason": "O resumo preserva a informação disponível sem inventar uma versão única para um serviço ou família de indicadores. O portal BDMG indica janela móvel dos últimos cinco anos; a data de referência de cada arquivo deve ser lida na edição baixada.",
+      "verified_at": "2026-12-03"
+    },
+    {
+      "offering_id": "DP000874",
+      "summary": "Serviço vigente; registros SIGEF e acervo histórico associado.",
+      "resolution_status": "not_promoted_to_version_entity",
+      "reason": "O resumo preserva a informação disponível sem inventar uma versão única para um serviço ou família de indicadores. O serviço SIGEF/Acervo Fundiário é corrente, mas a página consultada não identifica uma versão ou coleção única do serviço.",
+      "verified_at": "2026-12-03"
+    },
+    {
+      "offering_id": "DP000875",
+      "summary": "Conjunto corrente do portal; cada indicador possui referência temporal própria.",
+      "resolution_status": "not_promoted_to_version_entity",
+      "reason": "O resumo preserva a informação disponível sem inventar uma versão única para um serviço ou família de indicadores. Cidades e Estados agrega indicadores com períodos e versões próprias; não existe uma versão única para toda a família.",
+      "verified_at": "2026-12-03"
     }
   ]
 }

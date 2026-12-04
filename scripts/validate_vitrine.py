@@ -31,7 +31,7 @@ REQUIRED_IDS = {
     "index.html": {"conteudo", "home-theme", "home-products", "home-sources", "home-access", "home-product-areas", "home-all-sources"},
     "investigacoes/index.html": {"investigacoes-main", "investigacao-ilhas-calor"},
     "investigacoes/ilhas-de-calor/index.html": {"ilhas-calor-main", "produtos-confirmados", "limites-interpretacao"},
-    "investigacoes/ilhas-de-calor/fenomeno/index.html": {"fenomeno-main", "conceitos-chave", "balanco-energia", "referencias-fenomeno"},
+    "investigacoes/ilhas-de-calor/fenomeno/index.html": {"fenomeno-main", "conceitos-chave", "balanco-energia", "referencias-fenomeno", "landscape-contrast-figure", "risco-termico", "thermal-risk-framework", "aplicacao-lavras"},
     "investigacoes/ilhas-de-calor/dados-orbitais/index.html": {"dados-orbitais-main", "produtos-orbitais", "qualidade-no-data", "referencias-dados"},
     "investigacoes/ilhas-de-calor/caso-lavras/index.html": {"caso-lavras-main", "ficha-execucao", "limites-caso", "afirmacoes-suportadas"},
     "products.html": {
@@ -124,9 +124,9 @@ def load_json(relative_path: str):
 
 def validate_counts() -> None:
     live = {
-        "data/data_resources.csv": 59,
-        "data/data_products.csv": 18,
-        "data/product_distributions.csv": 33,
+        "data/data_resources.csv": 64,
+        "data/data_products.csv": 25,
+        "data/product_distributions.csv": 43,
     }
     for filename, expected in live.items():
         found = csv_rows(filename)
@@ -147,9 +147,9 @@ def validate_counts() -> None:
 def validate_post_core_access_audit() -> None:
     payload = load_json("data/post_core_access_audit.json")
     records = payload.get("records") or []
-    expected = {"DR0136": "E", "DR0137": "A", "DR0138": "D", "DR0139": "D", "DR0140": "B", "DR0141": "D", "DR0142": "D", "DR0143": "B"}
+    expected = {"DR0136": "E", "DR0137": "A", "DR0138": "D", "DR0139": "D", "DR0140": "B", "DR0141": "D", "DR0142": "D", "DR0143": "B", "DR0144": "E", "DR0145": "B", "DR0146": "D", "DR0147": "B", "DR0148": "B"}
     actual = {item.get("resource_id"): item.get("access_role") for item in records}
-    if len(records) != 8 or actual != expected:
+    if len(records) != 13 or actual != expected:
         fail("post_core_access_audit.json: identificadores e funções A/E/D divergentes")
     if any(not item.get("reason") or not item.get("source_last_verified") for item in records):
         fail("post_core_access_audit.json: ausência de justificativa/data")
@@ -221,6 +221,12 @@ def validate_page(filename: str) -> None:
         if ROOT not in target.parents and target != ROOT: fail(f"{filename}: referência fora do repositório: {ref}")
         if not target.exists(): fail(f"{filename}: referência local ausente: {ref}")
 
+    if filename == "investigacoes/ilhas-de-calor/fenomeno/index.html":
+        for token in ("Critério de evidência", "suhii-heading", "Por que a água muda o aquecimento da paisagem?", "Quando a água limita a evapotranspiração?"):
+            if token in content: fail(f"fenomeno/index.html: conteúdo aposentado ainda presente: {token}")
+        if content.count('class="card-illustration"') < 18: fail("fenomeno/index.html: cada box explicativo deve conter ilustração")
+        if "contraste-paisagens-lst.svg" not in content or "risco-termico-paisagem.svg" not in content:
+            fail("fenomeno/index.html: infográficos de paisagem e risco térmico ausentes")
     if filename == "index.html":
         if '"@type":"DataCatalog"' not in content or '"@context":"https://schema.org"' not in content: fail("index.html: metadados DataCatalog ausentes")
         if "https://orcid.org/0000-0003-1164-9318" not in content: fail("index.html: ORCID ausente")
@@ -256,12 +262,17 @@ def validate_functional_contracts() -> None:
     theme = (ROOT / "assets/static-catalog-51.js").read_text(encoding="utf-8")
     discovery = (ROOT / "assets/source-discovery-v2.js").read_text(encoding="utf-8")
     priority = (ROOT / "assets/applied-priority.js").read_text(encoding="utf-8")
+    public_access = (ROOT / "assets/public-access.js").read_text(encoding="utf-8")
     if "const PAGE_SIZE = 12;" not in app or "filtered.slice(0, visibleCount)" not in app: fail("assets/app.js: divulgação progressiva ausente")
     if "recordUrl" not in app or "Ver ficha da fonte" not in app: fail("assets/app.js: navegação principal para páginas individuais de registro ausente")
     for legacy in ("card-details", "detail-groups", "status-grid"):
         if legacy in app: fail(f"assets/app.js: ficha técnica redundante ainda gerada nos cards: {legacy}")
-    for token in ("const PAGE_SIZE = 18;", "THEME_GROUPS", "productAccessCategories", "parseQuery"):
-        if token not in products: fail(f"assets/products.js: contrato ausente: {token}")
+    for token in ("const PAGE_SIZE = 18;", "THEME_GROUPS", "productAccessCategories", "parseQuery", "VitrineDistributionRole"):
+        if token not in products and token != "VitrineDistributionRole": fail(f"assets/products.js: contrato ausente: {token}")
+    if "distribution.distribution_id" not in public_access or "VitrineDistributionRole" not in public_access:
+        fail("assets/public-access.js: papéis de distribuição devem ser resolvidos por DD estável")
+    if "distributionRoles[distribution.distribution_name]" in products:
+        fail("assets/products.js: não usar nome da distribuição como chave de classificação")
     for token in ("Dados / download", "access-review-note"):
         if token not in guardrails: fail(f"discovery-guardrails.js: semântica de acesso ausente: {token}")
     for token in ("source-theme-shortcut", "URLSearchParams", "sources.html"):
@@ -282,8 +293,9 @@ def validate_required_assets() -> None:
         "assets/source-discovery-v2.js", "assets/applied-priority.js",
         "data/data_resources.csv", "data/data_resources.json", "data/data_products.csv", "data/data_products.json",
         "investigacoes/index.html", "investigacoes/ilhas-de-calor/index.html", "investigacoes/ilhas-de-calor/fenomeno/index.html", "investigacoes/ilhas-de-calor/dados-orbitais/index.html", "investigacoes/ilhas-de-calor/caso-lavras/index.html",
-        "data/product_distributions.csv", "data/brazil_scope_priorities.json", "data/static_core_51_access_audit.json",
-        "data/applied_priority_gate.json", "data/access_routes.json", "data/offering_versions.json", "data/provenance_statements.json", "schema/public-record-v1.json", "schema/public-record-v2.json", "schema/access-routes-v1.json", "schema/offering-versions-v1.json", "schema/provenance-v1.json", "scripts/build_record_pages.py", "scripts/validate_record_pages.py", "scripts/build_public_records_v2.py", "scripts/build_record_pages_v2.py", "scripts/validate_access_routes.py", "scripts/validate_version_provenance.py", "scripts/validate_public_records_v2.py",
+        "assets/investigacoes/contraste-paisagens-lst.svg", "assets/investigacoes/risco-termico-paisagem.svg",
+        "data/product_distributions.csv", "data/product_distribution_roles.json", "data/brazil_scope_priorities.json", "data/static_core_51_access_audit.json",
+        "data/applied_priority_gate.json", "data/access_routes.json", "data/offering_versions.json", "data/provenance_statements.json", "schema/public-record-v1.json", "schema/public-record-v2.json", "schema/product-distribution-roles-v2.json", "schema/access-routes-v1.json", "schema/offering-versions-v1.json", "schema/provenance-v1.json", "scripts/build_record_pages.py", "scripts/validate_record_pages.py", "scripts/build_public_records_v2.py", "scripts/build_record_pages_v2.py", "scripts/validate_access_routes.py", "scripts/validate_product_distribution_roles.py", "scripts/validate_version_provenance.py", "scripts/validate_public_records_v2.py",
     )
     missing = [name for name in required if not (ROOT / name).exists() or (ROOT / name).stat().st_size == 0]
     if missing: fail("artefatos obrigatórios ausentes: " + ", ".join(missing))
@@ -297,4 +309,4 @@ for page in PUBLIC_PAGES: validate_page(page)
 validate_identity()
 validate_functional_contracts()
 validate_required_assets()
-print("OK: Vitrine validada — 59 registros públicos (51 do núcleo preservados + 8 pós-core), 18 produtos, 33 distribuições; A–E 51/51 no núcleo e gate P1–P6")
+print("OK: Vitrine validada — 64 registros públicos (51 do núcleo preservados + 13 pós-core), 25 produtos, 43 distribuições; A–E 51/51 no núcleo e gate P1–P6")
