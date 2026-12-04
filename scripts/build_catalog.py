@@ -44,17 +44,7 @@ ENUM_VALUES = {
         "documentação técnica oficial", "documentação oficial",
     },
 }
-RESEARCH_AREAS = {
-    "Ciências Ambientais e Ecologia",
-    "Biodiversidade e Conservação",
-    "Clima e Ciências Atmosféricas",
-    "Geociências, Solos e Geografia Física",
-    "Recursos Hídricos e Oceanografia",
-    "Agricultura, Florestas e Uso da Terra",
-    "Sensoriamento Remoto e Geoinformação",
-    "Infraestruturas e Ciência de Dados",
-    "Planejamento Territorial e Políticas Públicas",
-}
+RESEARCH_AREAS = set(json.loads((ROOT / "schema" / "product-catalog-v0.1.json").read_text(encoding="utf-8"))["controlled_values"]["research_areas"])
 MULTIVALUE_FIELDS = {
     "research_areas", "keywords", "data_product_types", "data_formats",
     "visualization_types", "data_sources", "access_protocols",
