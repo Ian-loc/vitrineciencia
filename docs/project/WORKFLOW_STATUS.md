@@ -1,6 +1,30 @@
 # Estado do workflow — Vitrine Ciência
 
-**Atualização:** 3 de dezembro de 2026 (`America/Sao_Paulo`)
+**Atualização:** 4 de dezembro de 2026 (`America/Sao_Paulo`)
+
+## Programa contínuo de reconstrução — quatro entregas sequenciais
+
+**Autoridade de produção no início do ciclo:** `main` em `109ead157544d613ec55b01eda8196d2c80fe586`.  
+**Branch única de integração:** `reconcile/catalog-discovery-editorial-2026-12-04`.
+
+1. **Entrega 1 — dados e contratos:** em execução. Reconciliar 64 DR / 25 DP / 43 DD, 199 rotas, matrizes, proveniência, versões, classificação DD e validadores. Não avançar até todos os gates passarem.
+2. **Entrega 2 — interface funcional:** não iniciada. Fontes e produtos permanecem páginas distintas e complementares; navegação agrupada, vínculos bidirecionais, vocabulário único, filtros e comparação.
+3. **Entrega 3 — conteúdo científico/editorial:** não iniciada. Aplicar o padrão editorial, preservar limites científicos e explicar fenômenos por evidências, não por scripts.
+4. **Entrega 4 — QA e publicação:** não iniciada. Build, validadores, QA visual, acessibilidade, smoke, integração e verificação pós-deploy.
+
+A automação horária Vitrine Site Delivery foi atualizada para continuar este mesmo fluxo, sempre na branch indicada e sem abrir branches concorrentes. Se uma entrega não fechar, a próxima execução retoma o mesmo gate. Não alterar `main` diretamente.
+
+### Estado material da Entrega 1
+
+- PR #306 já está integrado na `main`; seus documentos 110 entidades/176 rotas são o snapshot de 03/12.
+- PR #305 permanece como doador seletivo de semântica e padrão editorial; não será integrado integralmente.
+- A branch source-product é doadora dos registros promovidos; não será integrada integralmente.
+- A branch de reconciliação já contém a baseline candidata 64/25/43, 199 rotas, mapa de papéis por DD ID, matrizes 132/199, schema auxiliar e correções dos validadores.
+- A validação completa do workflow ainda está pendente. A Entrega 1 não está concluída; a Entrega 2 não começou.
+- A produção `main` permanece em 59/18/33 até a aprovação e integração do PR da reconciliação.
+
+Detalhes e evidências: `docs/audits/CATALOG_RECONCILIATION_AUDIT_2026-12-04.md`.
+
 
 ## Retomada de 04/12/2026 — integração da padronização do catálogo
 
