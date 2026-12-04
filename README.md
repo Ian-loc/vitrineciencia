@@ -46,7 +46,7 @@ A Vitrine Ciência é uma **plataforma de conhecimento científico diante da pol
 A experiência pública se organiza em três habitats conectados:
 
 1. **Investigações científicas — compreender:** percursos que explicam fenômenos ambientais, processos ecológicos e impactos sobre pessoas, outros animais e ecossistemas.
-2. **Catálogo científico — investigar:** fontes, produtos, proveniência, cobertura, limitações e possibilidades de acesso que sustentam as perguntas das investigações.
+2. **Dados científicos — investigar:** fontes, produtos, proveniência, cobertura, limitações e possibilidades de acesso que sustentam as perguntas das investigações.
 3. **Soluções e adaptação — agir:** experiências brasileiras e soluções baseadas na natureza que conectam conhecimento a respostas concretas.
 
 A trajetória é **aprendizagem → evidências → decisões → transformação**. Quem já conhece a fonte que procura pode entrar diretamente no catálogo.
@@ -83,7 +83,7 @@ As principais autoridades materiais são:
 - `data/provenance_statements.json` — declarações de responsabilidade preservadas sem parsing automático;
 - scripts de build e validação.
 
-No conjunto vivo de 59 registros, a classificação da rota principal é atualmente **A=2, B=40, C=0, D=14, E=3**. Isso não mede qualidade científica; descreve o tipo de acesso principal verificado. Serviços programáticos secundários podem existir mesmo quando a rota principal é B ou D. No Catálogo científico, cada fonte pode ser encontrada por todas as formas de acesso documentadas em suas rotas de recurso ativas. A página inicial informa quantas fontes possuem uma rota ativa de dados identificada; esse número não representa download gratuito.
+No conjunto vivo de 59 registros, a classificação da rota principal é atualmente **A=2, B=40, C=0, D=14, E=3**. Isso não mede qualidade científica; descreve o tipo de acesso principal verificado. Serviços programáticos secundários podem existir mesmo quando a rota principal é B ou D. No catálogo de dados científicos, cada fonte pode ser encontrada por todas as formas de acesso documentadas em suas rotas de recurso ativas. A página inicial informa quantas fontes possuem uma rota ativa de dados identificada; esse número não representa download gratuito.
 
 A prioridade territorial corrente é **P0=18, P1=25, P2=14, P3=2**.
 
@@ -103,7 +103,7 @@ As superfícies principais são:
 
 - `index.html` — landing page que apresenta o propósito e os três habitats;
 - `investigacoes/` — investigações científicas e percursos de aprendizagem;
-- `sources.html` — catálogo científico com descoberta dos 59 registros;
+- `sources.html` — catálogo de dados científicos com descoberta dos 59 registros;
 - `solucoes/` — experiências brasileiras e soluções baseadas na natureza;
 - `about.html` — propósito, princípios e autoria;
 - `products.html` — subconjunto de 18 itens detalhados e 33 distribuições;
@@ -177,4 +177,6 @@ Código: MIT. Metadados e curadoria original: CC BY 4.0.
 
 
 ### Arquitetura de informação e percurso de aprendizagem (04/12/2026)
-A landing page passa a explicar o motivo de existência da Vitrine — a policrise planetária e a necessidade de construir conhecimento para melhores decisões — e apresenta três habitats: Investigações, Catálogo científico e Soluções e adaptação. A navegação global contém apenas esses três habitats e a página institucional. O estudo de caso do calor em Lavras é organizado em quatro etapas: fenômeno, explicação ecológica, impactos sobre a vida e evidências para investigação e decisão. A documentação de fontes permanece como conteúdo complementar. O sistema visual unifica navegação, tipografia, paleta, espaçamento, ilustrações e componentes. O QA verifica os três habitats, a sequência de aprendizagem, acessibilidade, responsividade e integridade dos links.
+A landing page passa a explicar o motivo de existência da Vitrine — a policrise planetária e a necessidade de construir conhecimento para melhores decisões — e apresenta três habitats: Investigações, Dados científicos e Soluções e adaptação. A navegação global contém apenas esses três habitats e a página institucional. O estudo de caso do calor em Lavras é organizado em quatro etapas: fenômeno, explicação ecológica, impactos sobre a vida e evidências para investigação e decisão. A documentação de fontes permanece como conteúdo complementar. O sistema visual unifica navegação, tipografia, paleta, espaçamento, ilustrações e componentes. O QA verifica os três habitats, a sequência de aprendizagem, acessibilidade, responsividade e integridade dos links.
+
+A aplicação da marca e a nomenclatura pública estão no [guia de identidade visual](docs/design/IDENTIDADE_VISUAL.md).

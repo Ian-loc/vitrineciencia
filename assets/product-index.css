@@ -15,7 +15,6 @@
 .product-index-row .index-actions{text-align:right}
 .product-index-row .index-actions a{font-size:.75rem;font-weight:800;text-underline-offset:.2rem}
 .product-index-row:hover{background:#f8faf8}
-@media(min-width:821px){.site-nav .nav-about{gap:.7rem}}
 @media(max-width:720px){
   .product-index-tools{grid-template-columns:1fr}
   .product-index-row{grid-template-columns:1fr;gap:.3rem;padding:.85rem .15rem}

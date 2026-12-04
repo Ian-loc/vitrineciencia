@@ -11,14 +11,6 @@
   --line: var(--editorial-line);
 }
 
-.site-nav {
-  background: #fff;
-  border-color: var(--editorial-line);
-}
-
-.brand span { color: var(--editorial-navy); }
-.nav-links a { color: var(--editorial-navy); }
-
 .hero {
   background: linear-gradient(120deg, #153348, #204d66);
 }

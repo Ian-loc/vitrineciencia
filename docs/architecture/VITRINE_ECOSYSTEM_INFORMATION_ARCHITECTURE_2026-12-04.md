@@ -35,7 +35,7 @@ Para o estudo de caso do calor na paisagem de Lavras, a sequência principal é:
 
 A página de fontes e dados é material complementar, não uma etapa obrigatória de aprendizagem técnica.
 
-### Habitat 02 — Catálogo científico | Investigar
+### Habitat 02 — Dados científicos | Investigar
 
 O catálogo reúne fontes, conjuntos de dados e produtos científicos. Deve permitir localizar evidências, conhecer sua origem, compreender o que representam, reconhecer cobertura e limitações e consultar rotas de acesso.
 
@@ -76,13 +76,13 @@ A landing page não deve ser um painel de produtos, uma lista de downloads, um f
 
 Navegação global única:
 - Investigações;
-- Catálogo científico;
+- Dados científicos;
 - Soluções e adaptação;
 - Sobre a Vitrine.
 
 Rotas principais:
 - /investigacoes/ — habitat de investigações;
-- /sources.html — catálogo científico;
+- /sources.html — catálogo de dados científicos;
 - /solucoes/ — habitat de soluções e adaptação;
 - /about.html — finalidade, princípios, autoria e informações institucionais.
 

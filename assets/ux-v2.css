@@ -1,8 +1,5 @@
 /* Vitrine Ciência — product-first discovery UX, consolidated 2026-08-27 */
 
-.nav-toggle{display:none;min-height:42px;align-items:center;gap:.4rem;padding:.55rem .8rem;border:1px solid #b9ccc2;border-radius:10px;background:#fff;color:var(--dark);font:inherit;font-size:.82rem;font-weight:800;cursor:pointer}
-.nav-about{display:flex;align-items:center;gap:.1rem}
-.nav-about .nav-sub,.nav-subtle{color:var(--muted)!important;font-size:.74rem!important;font-weight:650!important}
 
 .home-hero{padding:0}
 .home-hero-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(420px,1.15fr);gap:3rem;align-items:center;padding:4.3rem 0 4rem}
@@ -115,15 +112,6 @@
 }
 
 @media(max-width:820px){
-  .site-nav .nav-inner{display:flex;min-height:64px;align-items:center;flex-direction:row;flex-wrap:wrap;gap:.6rem;padding:.55rem 0}
-  .site-nav .brand{flex:1;min-width:0}
-  .nav-toggle{display:inline-flex}
-  .site-nav .nav-links{display:none;width:100%;flex-direction:column;align-items:stretch;gap:.18rem;overflow:visible;padding:.45rem 0 .25rem;border-top:1px solid var(--line)}
-  .site-nav .nav-links.is-open{display:flex}
-  .site-nav .nav-links>a,.site-nav .nav-about>a{display:flex!important;width:100%;min-height:44px;align-items:center;padding:.58rem .72rem;border-radius:9px;white-space:normal}
-  .nav-about{display:grid;grid-template-columns:1fr;gap:.12rem}
-  .site-nav .nav-links a[aria-current="page"]{background:#eaf2ed;text-decoration:none}
-  .site-nav .nav-about .nav-sub{padding-left:1.2rem!important;font-size:.76rem!important}
   .home-hero-grid,.discovery-hero .discovery-hero-inner{padding:3rem 0 2.8rem}
   .home-flow{grid-template-columns:1fr}
   .provenance-callout{grid-template-columns:1fr;gap:1rem}

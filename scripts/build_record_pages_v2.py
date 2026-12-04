@@ -391,7 +391,7 @@ def render_record_page(record: dict) -> str:
 <meta name="theme-color" content="#183b54">
 <meta name="color-scheme" content="light">
 <title>{esc(title)} · Vitrine Ciência</title>
-<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" type="image/svg+xml" href="../../assets/marca/mosaico-vivo.svg"><link rel="stylesheet" href="../../assets/style.css?v=20261204-atlas">
 <link rel="stylesheet" href="../../assets/accessibility.css">
 <link rel="stylesheet" href="../../assets/visual-refinement.css">
 <link rel="stylesheet" href="../../assets/ux-v2.css">
@@ -400,17 +400,17 @@ def render_record_page(record: dict) -> str:
 <link rel="stylesheet" href="../../assets/print.css" media="print">
 <script type="application/ld+json">{json_ld}</script>
 <link rel="stylesheet" href="../../assets/institutional-support.css?v=20261203"><link rel="stylesheet" href="../../assets/thermal-editorial.css" media="screen">
-<link rel="stylesheet" href="../../assets/ecosystem.css?v=20261204-1">
+<link rel="stylesheet" href="../../assets/ecosystem.css?v=20261204-atlas">
 </head>
 <body class="record-page" data-public-record-schema="public-record-v2">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <nav class="site-nav" aria-label="Navegação principal"><div class="wrap nav-inner">
-<a class="brand" href="../../index.html" aria-label="Vitrine Ciência — página inicial"><span>Vitrine Ciência</span><small>conhecimento científico sobre as mudanças ambientais</small></a>
+<a class="brand" href="../../index.html" aria-label="Vitrine Ciência — página inicial"><img class="brand-mark" src="../../assets/marca/mosaico-vivo.svg" width="44" height="44" alt=""><span class="brand-name"><strong>Vitrine Ciência</strong><small>Compreender. Investigar. Agir.</small></span></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links"><span aria-hidden="true">☰</span><span>Menu</span></button>
-<div class="nav-links" id="site-nav-links"><a href="../../investigacoes/" data-section="investigacoes">Investigações</a><a href="../../sources.html" data-section="catalogo">Catálogo científico</a><a href="../../solucoes/" data-section="solucoes">Soluções e adaptação</a><a href="../../about.html" data-section="sobre">Sobre a Vitrine</a></div>
+<div class="nav-links" id="site-nav-links"><a href="../../investigacoes/" data-section="investigacoes">Investigações</a><a href="../../sources.html" data-section="catalogo">Dados científicos</a><a href="../../solucoes/" data-section="solucoes">Soluções e adaptação</a><a href="../../about.html" data-section="sobre">Sobre a Vitrine</a></div>
 </div></nav>
 <header class="record-hero"><div class="wrap">
-<p class="record-breadcrumbs"><a href="../../index.html">Vitrine Ciência</a> › <a href="../../sources.html">Explorar dados</a> › {esc(rid)}</p>
+<p class="record-breadcrumbs"><a href="../../index.html">Vitrine Ciência</a> › <a href="../../sources.html">Dados científicos</a> › {esc(rid)}</p>
 <div class="record-kicker"><span class="record-id">{esc(rid)}</span><span class="record-type">{esc(type_info.get("label") or "Recurso catalogado")}</span><span class="record-scope">{esc(scope.get("label") or "Escopo não informado")}</span></div>
 <h1>{esc(title)}</h1>
 <p class="record-identity">{esc(resource.get("official_identity") or "")}</p>
@@ -487,8 +487,8 @@ def render_record_page(record: dict) -> str:
 </div>
 <aside class="record-nav" aria-label="Nesta página"><strong>Nesta página</strong>{nav}</aside>
 </main>
-<footer class="wrap"><p><strong>Vitrine Ciência</strong> · <a href="../../investigacoes/">Investigações</a> · <a href="../../sources.html">Explorar dados</a> · <a href="../../products.html">Dados detalhados</a> · <a href="../../about.html">Sobre a Vitrine</a></p><div class="institutional-support" aria-label="Instituições vinculadas ao projeto"><p class="institutional-support-label">Instituições vinculadas ao projeto</p><div class="institutional-logos"><img src="../../assets/institutions/ufla.png" alt="Universidade Federal de Lavras" width="229" height="103" loading="lazy" decoding="async"><img src="../../assets/institutions/ppg-ecologia-aplicada-ufla.png" alt="Programa de Pós-Graduação em Ecologia Aplicada da UFLA" width="121" height="118" loading="lazy" decoding="async"><img src="../../assets/institutions/fapemig.png" alt="FAPEMIG" width="140" height="117" loading="lazy" decoding="async"></div></div></footer>
-<script src="../../assets/navigation.js?v=20261204-1" defer></script>
+<footer class="wrap"><p><strong>Vitrine Ciência</strong> · <a href="../../investigacoes/">Investigações</a> · <a href="../../sources.html">Dados científicos</a> · <a href="../../products.html">Dados detalhados</a> · <a href="../../about.html">Sobre a Vitrine</a></p><div class="institutional-support" aria-label="Instituições vinculadas ao projeto"><p class="institutional-support-label">Instituições vinculadas ao projeto</p><div class="institutional-logos"><img src="../../assets/institutions/ufla.png" alt="Universidade Federal de Lavras" width="229" height="103" loading="lazy" decoding="async"><img src="../../assets/institutions/ppg-ecologia-aplicada-ufla.png" alt="Programa de Pós-Graduação em Ecologia Aplicada da UFLA" width="121" height="118" loading="lazy" decoding="async"><img src="../../assets/institutions/fapemig.png" alt="FAPEMIG" width="140" height="117" loading="lazy" decoding="async"></div></div></footer>
+<script src="../../assets/navigation.js?v=20261204-atlas" defer></script>
 </body></html>
 '''
 
