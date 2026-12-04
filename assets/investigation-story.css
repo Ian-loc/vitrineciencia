@@ -84,3 +84,64 @@
   .story-next-links { display:none; }
   .story-question-grid article,.story-evidence-card,.story-path-grid a,.story-result-grid article,.story-quality-grid article,.story-interpretation-grid article,.story-source-card,.story-process-list li { break-inside:avoid; box-shadow:none; }
 }
+
+/* Explanatory diagrams for the landscape-first thermal investigation. */
+.card-illustration {
+  display: block;
+  width: min(100%, 15rem);
+  height: 5.6rem;
+  margin: .15rem 0 .85rem;
+  overflow: visible;
+}
+.story-process-list .card-illustration {
+  width: min(100%, 14rem);
+  height: 4.8rem;
+  margin: .1rem 0 .65rem;
+}
+.landscape-intro { max-width: 1120px; }
+.landscape-contrast-figure,
+.thermal-risk-figure {
+  margin: 1.35rem 0 1.7rem;
+  padding: clamp(.65rem, 2vw, 1rem);
+  border: 1px solid var(--editorial-line, #d2dce3);
+  border-radius: 9px;
+  background: #fff;
+}
+.landscape-contrast-figure img,
+.thermal-risk-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.landscape-contrast-figure figcaption,
+.thermal-risk-figure figcaption {
+  margin-top: .8rem;
+  color: #465561;
+  font-size: .84rem;
+  line-height: 1.5;
+}
+.thermal-risk-section { margin: 2.4rem 0 2.7rem; }
+.investigation-concept,
+.investigation-driver-grid article,
+.investigation-energy-flow article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.investigation-concept .card-illustration,
+.investigation-driver-grid .card-illustration,
+.investigation-energy-flow .card-illustration { flex: 0 0 auto; }
+.investigation-concept p,
+.investigation-driver-grid p,
+.investigation-energy-flow p { margin-top: 0; }
+@media(max-width:620px) {
+  .card-illustration { width: min(100%, 13rem); height: 5rem; }
+  .story-process-list .card-illustration { width: min(100%, 13rem); }
+  .landscape-contrast-figure,
+  .thermal-risk-figure { padding: .55rem; }
+}
+@media print {
+  .landscape-contrast-figure,
+  .thermal-risk-figure { break-inside: avoid; }
+  .card-illustration { print-color-adjust: exact; }
+}
