@@ -106,14 +106,12 @@ Os snapshots de auditoria de 03/12 permanecem preservados como evidência histó
 
 ## 9. Validação e pendências
 
-**Verificações estruturais já feitas durante a edição:** contagens 64/25/43; 199 rotas; 43 papéis DD; ausência de DP sem DR, DD sem DP, rotas DD sem distribuição e DR sem declaração de proveniência; classes A–E; preservação da quarentena.
+O build da candidata gerou 64 fichas públicas e 64 registros em cada modelo de leitura (v1 e v2). Os validadores confirmaram as relações entre fontes, produtos e distribuições, os 43 papéis por ID DD, as 8 versões explícitas, as 64 declarações de proveniência, a prioridade territorial e o snapshot congelado da quarentena.
 
-**Ainda pendente antes de concluir a Entrega 1:**
+A conferência das matrizes cruzou os IDs das 132 entidades e 199 rotas com os vínculos, versões, papéis, destinos e condições de acesso das respectivas autoridades. Os resumos de versão de DD000910, DD000915 e DD000916 foram alinhados aos produtos correspondentes. A nova conferência teve zero divergências nos campos comparados.
 
-1. Executar o workflow de validação completo na branch e corrigir todos os erros.
-2. Validar o build do read model v1/v2 e as 64 fichas geradas.
-3. Confirmar a consistência das matrizes 132/199 contra os dados canônicos.
-4. Fazer read-back dos arquivos após os commits e revisar os resultados dos gates.
-5. Registrar a conclusão da Entrega 1 antes de iniciar qualquer alteração da interface (Entrega 2).
+O teste de navegador passou a verificar as contagens da candidata, a paginação dos produtos, a persistência dos filtros territoriais e as ações curadas da lista de produtos. Nos cards, o rótulo “Acessar dados” fica reservado a arquivos e páginas de dados (A/B). O controle de comparação fica disponível mesmo quando o card não oferece link externo.
+
+O smoke foi executado contra o artefato estático da candidata e confirmou os modelos de leitura e as páginas públicas. A execução em produção pertence à Entrega 4. A conclusão da Entrega 1 depende da verificação do commit no PR e do resultado dos workflows do GitHub.
 
 A rota IEDE-MG permanece explicitamente em classe E; a edição e a rota atual de download precisam de recertificação. Nenhum endereço incerto deve ser promovido a download confirmado.
