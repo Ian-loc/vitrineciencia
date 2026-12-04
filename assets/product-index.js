@@ -27,7 +27,7 @@
       const distribution = window.VitrineProductDataLink(product, routeRoles);
       const site = https(product.product_page_url) ? product.product_page_url : (https(product.source?.homepage_url) ? product.source.homepage_url : "");
       const href = distribution?.access_url || site;
-      const action = distribution ? "Acessar dados" : "Acessar site";
+      const action = distribution?.action || (href ? "Consultar página do produto" : "Acesso não informado");
       const recordLink = window.VitrineProductRecordLink(product);
       const title = esc(product.product_name);
       return `<article class="product-index-row" data-product-id="${esc(product.product_id)}" role="listitem"><div><h3>${recordLink ? `<a href="${esc(recordLink)}">${title}</a>` : title}</h3><p class="index-source">${esc(source)}</p></div><div class="index-kind">${esc(kind)}</div><div class="index-actions">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(action)} <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>` : "Link de acesso não informado"}</div></article>`;

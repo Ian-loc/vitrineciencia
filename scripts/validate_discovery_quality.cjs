@@ -44,18 +44,32 @@ assert.equal(sourceAccess.destination(routesBySource.get('DR0011'), 'B').url, 'h
 assert.equal(resources.filter(resource => modes(resource.resource_id).includes('C')).length, 6);
 counts['home-access'] = resources.filter(resource => modes(resource.resource_id).some(mode => ['A','B'].includes(mode))).length;
 for (const [id,value] of Object.entries(counts)) assert(home.includes(`id="${id}">${value}<`), `Contador ${id}`);
-assert.equal(counts['home-access'], 43);
+assert.equal(counts['home-access'], 46);
 const products = json('data/data_products.json');
 const distributionRoles = json('data/product_distribution_roles.json').routes;
 const productLink = context.window.VitrineProductDataLink;
 assert.equal(productLink(products.find(p => p.product_id === 'DP000864'), distributionRoles).access_url, 'https://portal.inmet.gov.br/dadoshistoricos');
 assert.equal(productLink(products.find(p => p.product_id === 'DP000867'), distributionRoles).access_url, 'https://data.carbonmapper.org/');
 assert.equal(productLink(products.find(p => p.product_id === 'DP000868'), distributionRoles).access_url, 'https://earthexplorer.usgs.gov/');
-assert.equal(productLink(products.find(p => p.product_id === 'DP000862'), distributionRoles), undefined);
+assert.equal(productLink(products.find(p => p.product_id === 'DP000862'), distributionRoles).distribution_id, 'DD000895');
+assert.equal(productLink(products.find(p => p.product_id === 'DP000869'), distributionRoles).distribution_id, 'DD000909');
+assert.equal(productLink(products.find(p => p.product_id === 'DP000870'), distributionRoles).distribution_id, 'DD000910');
+assert.equal(productLink(products.find(p => p.product_id === 'DP000871'), distributionRoles).distribution_id, 'DD000911');
+assert.equal(productLink(products.find(p => p.product_id === 'DP000872'), distributionRoles).distribution_id, 'DD000912');
+assert.equal(productLink(products.find(p => p.product_id === 'DP000873'), distributionRoles).distribution_id, 'DD000915');
+assert.equal(distributionRoles.DD000910.access_class, 'D');
+assert.equal(distributionRoles.DD000916.access_class, 'D');
+assert.equal(distributionRoles.DD000012.access_class, 'D');
+assert.equal(distributionRoles.DD000013.access_class, 'D');
+assert.equal(context.window.VitrineIsDataDownload(products.find(p => p.product_id === 'DP000873').distributions.find(d => d.distribution_id === 'DD000916'), distributionRoles), false);
 for (const product of products) {
   const [path, anchor] = context.window.VitrineProductRecordLink(product).split('#');
   assert(read(`_site/${path}index.html`).includes(`id="${anchor}"`));
-  for (const distribution of product.distributions) assert(distributionRoles[distribution.distribution_name]);
+  for (const distribution of product.distributions) assert(distributionRoles[distribution.distribution_id]);
+const distributionIds = products.flatMap(product => product.distributions.map(distribution => distribution.distribution_id)).sort();
+assert.equal(distributionIds.length, 43);
+assert.equal(new Set(distributionIds).size, 43);
+assert.deepEqual(Object.keys(distributionRoles).sort(), distributionIds);
 }
 
 const labels = {'sources.html':'Explorar dados','products.html':'Dados detalhados','about.html':'Sobre a Vitrine','analytics.html':'Sobre o acervo'};

@@ -43,7 +43,7 @@ jobs:
 
           ready=0
           for attempt in {1..20}; do
-            if fetch "$SITE/?v=$TARGET_SHA-$attempt" "$tmp/index.html" && grep -q 'id="home-products">18<' "$tmp/index.html"; then
+            if fetch "$SITE/?v=$TARGET_SHA-$attempt" "$tmp/index.html" && grep -q 'id="home-products">25<' "$tmp/index.html"; then
               ready=1
               break
             fi
@@ -79,8 +79,14 @@ jobs:
           fetch "$SITE/data/v2/public_records.json?v=$TARGET_SHA" "$tmp/public-records-v2.json"
           fetch "$SITE/data/offering_versions.json?v=$TARGET_SHA" "$tmp/product-versions.json"
           fetch "$SITE/data/provenance_statements.json?v=$TARGET_SHA" "$tmp/provenance.json"
+          fetch "$SITE/data/access_routes.json?v=$TARGET_SHA" "$tmp/access-routes.json"
+          fetch "$SITE/data/product_distribution_roles.json?v=$TARGET_SHA" "$tmp/distribution-roles.json"
           fetch "$SITE/data/v2/registros/dr0139.json?v=$TARGET_SHA" "$tmp/dr0139-v2.json"
           fetch "$SITE/data/v2/registros/dr0143.json?v=$TARGET_SHA" "$tmp/dr0143-v2.json"
+          for id in dr0144 dr0145 dr0146 dr0147 dr0148; do
+            fetch "$SITE/data/v2/registros/$id.json?v=$TARGET_SHA" "$tmp/$id-v2.json"
+            fetch "$SITE/registros/$id/?v=$TARGET_SHA" "$tmp/$id.html"
+          done
           fetch "$SITE/registros/dr0010/?v=$TARGET_SHA" "$tmp/dr0010.html"
           fetch "$SITE/registros/dr0011/?v=$TARGET_SHA" "$tmp/dr0011.html"
           fetch "$SITE/registros/dr0139/?v=$TARGET_SHA" "$tmp/dr0139.html"
@@ -126,7 +132,8 @@ jobs:
             test "$(dd if="$tmp/$map.webp" bs=1 skip=8 count=4 status=none)" = WEBP
           done
           grep -q 'action="sources.html"' "$tmp/index.html"
-          grep -q 'id="home-all-sources">59' "$tmp/index.html"
+          grep -q 'id="home-all-sources">64' "$tmp/index.html"
+          grep -q 'id="home-access">46' "$tmp/index.html"
           grep -q 'Como usar a Vitrine' "$tmp/index.html"
           grep -q 'fontes com arquivos ou página de dados' "$tmp/index.html"
           grep -q 'applied_priority_gate.json' "$tmp/home.js"
@@ -188,7 +195,7 @@ jobs:
           ! grep -E -q 'data/quarantine|v1.0.0-expanded' \
             "$tmp/index.html" "$tmp/products.html" "$tmp/sources.html" "$tmp/about.html"
 
-          python3 - "$tmp/resources.json" "$tmp/products.json" "$tmp/applied-priority.json" "$tmp/public-records.json" "$tmp/dr0139.json" "$tmp/public-records-v2.json" "$tmp/dr0139-v2.json" "$tmp/product-versions.json" "$tmp/provenance.json" <<'PY'
+          python3 - "$tmp/resources.json" "$tmp/products.json" "$tmp/applied-priority.json" "$tmp/public-records.json" "$tmp/dr0139.json" "$tmp/public-records-v2.json" "$tmp/dr0139-v2.json" "$tmp/product-versions.json" "$tmp/provenance.json" "$tmp/access-routes.json" "$tmp/distribution-roles.json" <<'PY'
           import json, sys
           resources = json.load(open(sys.argv[1], encoding='utf-8'))
           products = json.load(open(sys.argv[2], encoding='utf-8'))
@@ -199,16 +206,18 @@ jobs:
           carbon_v2 = json.load(open(sys.argv[7], encoding='utf-8'))
           product_versions = json.load(open(sys.argv[8], encoding='utf-8'))
           provenance = json.load(open(sys.argv[9], encoding='utf-8'))
+          access_routes = json.load(open(sys.argv[10], encoding='utf-8'))
+          distribution_roles = json.load(open(sys.argv[11], encoding='utf-8'))
 
-          assert len(resources) == 59, len(resources)
-          assert len(products) == 18, len(products)
-          assert len({p["resource_id"] for p in products}) == 8
-          assert len(public_records) == 59, len(public_records)
+          assert len(resources) == 64, len(resources)
+          assert len(products) == 25, len(products)
+          assert len({p["resource_id"] for p in products}) == 14
+          assert len(public_records) == 64, len(public_records)
           assert {r["resource_id"] for r in public_records} == {r["resource_id"] for r in resources}
           assert all(sum(bool(x.get("primary")) for x in r["access"]["routes"]) == 1 for r in public_records)
           assert carbon["resource_id"] == "DR0139"
           assert carbon["url"].endswith("/registros/dr0139/")
-          assert len(public_records_v2) == 59, len(public_records_v2)
+          assert len(public_records_v2) == 64, len(public_records_v2)
           assert {r["record"]["id"] for r in public_records_v2} == {r["resource_id"] for r in resources}
           assert all(r["record"]["resource_ref"] == r["resource"]["local_id"] for r in public_records_v2)
           assert all(r["record"]["id"] != r["resource"]["local_id"] for r in public_records_v2)
@@ -222,14 +231,23 @@ jobs:
           assert carbon_v2["provenance"]["responsibility_statement"]
           assert carbon_v2["provenance"]["agent_resolution_status"] == "unresolved_legacy_statement"
           assert carbon_v2["agents"] == []
-          assert len(product_versions["versions"]) == 6
-          assert len(product_versions["unresolved_legacy_summaries"]) == 12
-          assert len(provenance["statements"]) == 59
+          assert len(product_versions["versions"]) == 8
+          assert len(product_versions["unresolved_legacy_summaries"]) == 17
+          assert len(provenance["statements"]) == 64
           assert sum(bool(r.get("primary")) for r in carbon_v2["access_routes"] if r.get("target_type") == "resource") == 1
           assert not any({"scientific_reference", "verification_source"} & set(r.get("roles") or []) for r in carbon_v2["access_routes"])
           assert len({p['resource_id'] for p in products}) <= len(resources)
           distributions = sum(len(p.get('distributions', [])) for p in products)
-          assert distributions == 33, distributions
+          assert distributions == 43, distributions
+          assert len(access_routes["routes"]) == 199
+          assert access_routes["migration_baseline"]["resource_routes"] == 156
+          assert access_routes["migration_baseline"]["total_routes"] == 199
+          assert len(distribution_roles["routes"]) == 43
+          assert set(distribution_roles["routes"]) == {d["distribution_id"] for p in products for d in p.get("distributions", [])}
+          assert distribution_roles["routes"]["DD000910"]["access_class"] == "D"
+          assert distribution_roles["routes"]["DD000916"]["access_class"] == "D"
+          assert distribution_roles["routes"]["DD000012"]["access_class"] == "D"
+          assert distribution_roles["routes"]["DD000013"]["access_class"] == "D"
 
           items = priority.get('items') or []
           gates = [str(item.get('gate') or '') for item in items]
@@ -238,5 +256,5 @@ jobs:
           assert all(item.get('access_role') in {'A', 'B', 'C', 'D', 'E'} for item in items)
           assert all(str(item.get('access_url') or '').startswith('https://') for item in items)
 
-          print('OK: Vitrine pública 59 registros + v2 com rotas, versões e proveniência canônicas / 59 páginas / 18 itens / 33 distribuições')
+          print('OK: Vitrine pública 64 registros + v2 com rotas, versões e proveniência canônicas / 64 páginas / 25 itens / 43 distribuições')
           PY

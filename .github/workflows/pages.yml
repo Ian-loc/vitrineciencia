@@ -94,9 +94,9 @@ jobs:
           test -s _site/data/v2/public_records.json
           test -s _site/data/offering_versions.json
           test -s _site/data/provenance_statements.json
-          test "$(find _site/data/v2/registros -maxdepth 1 -name "dr*.json" | wc -l)" -eq 59
-          test "$(find _site/registros -mindepth 2 -maxdepth 2 -name index.html | wc -l)" -eq 59
-          test "$(find _site/data/registros -maxdepth 1 -name "dr*.json" | wc -l)" -eq 59
+          test "$(find _site/data/v2/registros -maxdepth 1 -name "dr*.json" | wc -l)" -eq 64
+          test "$(find _site/registros -mindepth 2 -maxdepth 2 -name index.html | wc -l)" -eq 64
+          test "$(find _site/data/registros -maxdepth 1 -name "dr*.json" | wc -l)" -eq 64
           test -s _site/registros/dr0010/index.html
           test -s _site/registros/dr0139/index.html
           test -s _site/registros/dr0143/index.html
@@ -104,9 +104,16 @@ jobs:
           grep -q 'Dados e produtos disponíveis' _site/registros/dr0011/index.html
           test -s _site/data/v2/registros/dr0143.json
           test -s _site/data/registros/dr0143.json
+          for id in dr0144 dr0145 dr0146 dr0147 dr0148; do
+            test -s "_site/registros/$id/index.html"
+            test -s "_site/data/registros/$id.json"
+            test -s "_site/data/v2/registros/$id.json"
+          done
           test -s _site/data/data_resources.json
           test -s _site/data/data_products.json
           test -s _site/data/brazil_scope_priorities.json
+          test -s _site/data/access_routes.json
+          test -s _site/data/product_distribution_roles.json
           test ! -e _site/data/data_resources.csv
           test ! -e _site/data/data_products.csv
           test ! -e _site/data/product_distributions.csv

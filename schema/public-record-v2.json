@@ -7,7 +7,7 @@
     "public_url_policy": "preserve",
     "record_identity": "DR#### permanece identificador estável do registro catalográfico",
     "migration_rule": "v1 -> v2 deve ser determinística e sem perda material de informação",
-    "html_migration_status": "activated_59_public_pages_rendered_from_v2"
+    "html_migration_status": "activated_64_public_pages_rendered_from_v2"
   },
   "model": {
     "record": {

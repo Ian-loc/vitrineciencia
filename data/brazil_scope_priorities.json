@@ -1,7 +1,7 @@
 {
   "registry_version": "1.0.0",
   "scope_statement": "O catálogo prioriza fontes brasileiras e fontes que oferecem dados efetivos sobre o Brasil. Recursos sem cobertura brasileira direta são secundários e exigem justificativa estratégica explícita.",
-  "reviewed_at": "2026-12-03",
+  "reviewed_at": "2026-12-04",
   "tier_order": [
     "P0",
     "P1",
@@ -15,7 +15,7 @@
       "brazil_scope_class": "fonte_brasileira",
       "display_label": "Fonte brasileira",
       "inclusion_role": "núcleo",
-      "description": "Núcleo do catálogo: fontes mantidas por instituições, programas ou redes brasileiras e com dados sobre o Brasil.",
+      "description": "Núcleo do catálogo: fontes mantidas por instituições, programas ou redes brasileiras e com dados sobre o Brasil. Cinco fontes adicionais foram incorporadas após revisão oficial em dezembro de 2026.",
       "resource_ids": [
         "DR0001",
         "DR0002",
@@ -34,7 +34,12 @@
         "DR0016",
         "DR0017",
         "DR0018",
-        "DR0136"
+        "DR0136",
+        "DR0144",
+        "DR0145",
+        "DR0146",
+        "DR0147",
+        "DR0148"
       ]
     },
     {

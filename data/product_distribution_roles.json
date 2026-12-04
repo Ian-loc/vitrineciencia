@@ -1,172 +1,233 @@
 {
-  "schema_version": "1.0",
-  "scope": "Live product access routes",
-  "rule": "Distribution, DataService, viewer, metadata/documentation and software are distinct roles. Only A-C represent confirmed data access.",
+  "schema_version": "product-distribution-roles-v2",
+  "status": "canonical",
+  "authority": "data/product_distribution_roles.json",
+  "established_at": "2026-12-04",
+  "identity_key": "distribution_id",
+  "scope": "Papéis funcionais das distribuições de produtos catalogados",
+  "rule": "A classificação é atribuída por curadoria a cada DD. A–C representam acesso confirmado a dados por download, página específica ou serviço; D representa visualização, catálogo, metadados, documentação ou software; E representa acesso ainda não confirmado. O papel funcional não substitui route_type=distribution em access-routes-v1.",
+  "class_definitions": {
+    "A": "Download direto de dados ou arquivos de dados.",
+    "B": "Página específica de dados com mecanismo explícito de obtenção ou exportação.",
+    "C": "Serviço ou API que permite consulta ou extração programática de dados.",
+    "D": "Visualizador, catálogo genérico, metadados, documentação ou software; não comprova por si só download ou extração do conjunto.",
+    "E": "Acesso informado cuja disponibilidade ou natureza ainda não foi confirmada."
+  },
   "routes": {
-    "PRODES — arquivos para download": {
+    "DD000001": {
       "role": "DISTRIBUTION",
       "access_class": "A",
       "action": "Baixar dados"
     },
-    "PRODES — metadados": {
+    "DD000002": {
       "role": "DOCUMENTATION_METADATA",
       "access_class": "D",
       "action": "Ver metadados"
     },
-    "DETER Amazônia — downloads": {
+    "DD000003": {
       "role": "DISTRIBUTION",
       "access_class": "A",
       "action": "Baixar dados"
     },
-    "DETER Cerrado — downloads": {
+    "DD000004": {
       "role": "DISTRIBUTION",
       "access_class": "A",
       "action": "Baixar dados"
     },
-    "DETER Pantanal — download experimental": {
+    "DD000005": {
       "role": "DISTRIBUTION",
       "access_class": "A",
       "action": "Baixar dados"
     },
-    "TerraClass 2020 — downloads": {
+    "DD000006": {
       "role": "DISTRIBUTION",
       "access_class": "A",
       "action": "Baixar dados"
     },
-    "Vegetação secundária — downloads por bioma": {
+    "DD000007": {
       "role": "DISTRIBUTION",
       "access_class": "A",
       "action": "Baixar dados"
     },
-    "TerraBrasilis WMS": {
+    "DD000008": {
       "role": "VIEWER_SERVICE",
       "access_class": "D",
       "action": "Explorar visualização"
     },
-    "TerraBrasilis WFS": {
+    "DD000009": {
       "role": "DATASERVICE",
       "access_class": "C",
       "action": "Consultar serviço"
     },
-    "TerraBrasilis WCS": {
+    "DD000010": {
       "role": "DATASERVICE",
       "access_class": "C",
       "action": "Consultar serviço"
     },
-    "TerraBrasilis CSW": {
+    "DD000011": {
       "role": "METADATA_SERVICE",
       "access_class": "D",
       "action": "Consultar metadados"
     },
-    "Earth Engine Data Catalog — catálogo web": {
+    "DD000012": {
       "role": "CATALOG",
-      "access_class": "B",
-      "action": "Ver catálogo"
+      "access_class": "D",
+      "action": "Consultar catálogo de dados do Earth Engine"
     },
-    "Publisher Data Catalogs — índice web": {
+    "DD000013": {
       "role": "CATALOG",
-      "access_class": "B",
-      "action": "Ver catálogo"
+      "access_class": "D",
+      "action": "Consultar índice de catálogos de provedores"
     },
-    "Earth Engine APIs e bibliotecas cliente": {
+    "DD000014": {
       "role": "DATASERVICE",
       "access_class": "C",
       "action": "Consultar API-serviço"
     },
-    "Earth Engine — exportações": {
+    "DD000015": {
       "role": "DATASERVICE",
       "access_class": "C",
       "action": "Consultar exportação"
     },
-    "Dynamic World — ImageCollection no Earth Engine": {
+    "DD000016": {
       "role": "DATASERVICE",
       "access_class": "C",
       "action": "Consultar dataset"
     },
-    "Dynamic World — registro no WRI Data Explorer": {
+    "DD000017": {
       "role": "DOCUMENTATION_METADATA",
       "access_class": "D",
       "action": "Ver registro"
     },
-    "Dynamic World — explorador visual": {
+    "DD000018": {
       "role": "VIEWER_PORTAL",
       "access_class": "D",
       "action": "Explorar viewer"
     },
-    "Dynamic World — modelo e notebook de inferência": {
+    "DD000019": {
       "role": "SOFTWARE_DOCUMENTATION",
       "access_class": "D",
       "action": "Ver código e modelo"
     },
-    "MapBiomas Cobertura 30 m — catálogo de assets da Coleção 11": {
+    "DD000895": {
       "role": "DATASERVICE",
       "access_class": "C",
       "action": "Usar no Earth Engine"
     },
-    "MapBiomas Cobertura 30 m — mapa interativo": {
+    "DD000896": {
       "role": "VIEWER_PORTAL",
       "access_class": "D",
       "action": "Visualizar mapas"
     },
-    "MapBiomas Fogo — visualização de área queimada anual": {
+    "DD000897": {
       "role": "VIEWER_PORTAL",
       "access_class": "D",
       "action": "Visualizar mapas anuais"
     },
-    "MapBiomas Fogo 5.1 — mapas no Earth Engine": {
+    "DD000898": {
       "role": "DATASERVICE",
       "access_class": "C",
       "action": "Usar no Earth Engine"
     },
-    "INMET — arquivos anuais das estações automáticas": {
+    "DD000899": {
       "role": "DISTRIBUTION",
       "access_class": "A",
       "action": "Ver arquivos por ano"
     },
-    "SoilGrids SOC — arquivos por profundidade e estatística": {
+    "DD000900": {
       "role": "DISTRIBUTION",
       "access_class": "A",
       "action": "Ver arquivos SoilGrids"
     },
-    "SoilGrids SOC — serviço de recortes WCS": {
+    "DD000901": {
       "role": "DATASERVICE",
       "access_class": "C",
       "action": "Consultar serviço WCS"
     },
-    "RESOLVE 2017 — arquivo vetorial": {
+    "DD000902": {
       "role": "DISTRIBUTION",
       "access_class": "A",
       "action": "Baixar arquivo ZIP"
     },
-    "RESOLVE 2017 — coleção de feições no Earth Engine": {
+    "DD000903": {
       "role": "DATASERVICE",
       "access_class": "C",
       "action": "Usar no Earth Engine"
     },
-    "Carbon Mapper L4A — consulta e exportação pelo portal": {
+    "DD000904": {
       "role": "DATA_PAGE",
       "access_class": "B",
       "action": "Consultar e obter dados"
     },
-    "Carbon Mapper L4A — documentação da API de plumas": {
+    "DD000905": {
       "role": "DATASERVICE",
       "access_class": "C",
       "action": "Consultar documentação da API"
     },
-    "USGS EarthExplorer — Landsat Collection 2 Level-2": {
+    "DD000906": {
       "role": "DISTRIBUTION",
       "access_class": "B",
       "action": "Buscar e baixar cenas"
     },
-    "Google Earth Engine — Landsat 8 Collection 2 Level-2": {
+    "DD000907": {
       "role": "DATASERVICE",
       "access_class": "C",
       "action": "Consultar dataset Landsat 8"
     },
-    "Google Earth Engine — Landsat 9 Collection 2 Level-2": {
+    "DD000908": {
       "role": "DATASERVICE",
       "access_class": "C",
       "action": "Consultar dataset Landsat 9"
+    },
+    "DD000909": {
+      "role": "VIEWER_PORTAL",
+      "access_class": "D",
+      "action": "Explorar indicadores e mapas do setor Recursos Hídricos"
+    },
+    "DD000910": {
+      "role": "VIEWER_PORTAL",
+      "access_class": "D",
+      "action": "Consultar tabelas de estatísticas"
+    },
+    "DD000911": {
+      "role": "UNCONFIRMED_ACCESS",
+      "access_class": "E",
+      "action": "Consultar a página da base; confirmar a disponibilidade do download atual"
+    },
+    "DD000912": {
+      "role": "DATA_PAGE",
+      "access_class": "B",
+      "action": "Consultar a página de distribuição XLSX"
+    },
+    "DD000913": {
+      "role": "DATA_PAGE",
+      "access_class": "B",
+      "action": "Consultar a página de distribuição CSV"
+    },
+    "DD000914": {
+      "role": "DATA_PAGE",
+      "access_class": "B",
+      "action": "Consultar a página de distribuição PDF"
+    },
+    "DD000915": {
+      "role": "VIEWER_PORTAL",
+      "access_class": "D",
+      "action": "Explorar o painel Power BI"
+    },
+    "DD000916": {
+      "role": "DOCUMENTATION_METADATA",
+      "access_class": "D",
+      "action": "Consultar o dicionário de dados"
+    },
+    "DD000917": {
+      "role": "DATA_PAGE",
+      "access_class": "B",
+      "action": "Consultar o serviço e obter arquivos dos imóveis certificados"
+    },
+    "DD000918": {
+      "role": "DATA_PAGE",
+      "access_class": "B",
+      "action": "Consultar e exportar indicadores por território"
     }
   }
 }

@@ -12,6 +12,7 @@ ROUTES_PATH = ROOT / "data" / "access_routes.json"
 RESOURCES_PATH = ROOT / "data" / "data_resources.csv"
 PRODUCTS_PATH = ROOT / "data" / "data_products.csv"
 DISTRIBUTIONS_PATH = ROOT / "data" / "product_distributions.csv"
+ROLE_REGISTRY_PATH = ROOT / "data" / "product_distribution_roles.json"
 CORE_ACCESS = ROOT / "data" / "static_core_51_access_audit.json"
 POST_ACCESS = ROOT / "data" / "post_core_access_audit.json"
 
@@ -239,6 +240,56 @@ for ddid, source in distribution_by_id.items():
     if route.get("status") != ("active" if https(source["access_url"]) else "unconfirmed"):
         fail(f"{ddid}: status incompatível com access_url")
 
+role_payload = read_json(ROLE_REGISTRY_PATH)
+if role_payload.get("schema_version") != "product-distribution-roles-v2":
+    fail("data/product_distribution_roles.json deve declarar schema_version=product-distribution-roles-v2")
+if role_payload.get("status") != "canonical" or role_payload.get("authority") != "data/product_distribution_roles.json":
+    fail("data/product_distribution_roles.json deve declarar status e autoridade canônicos")
+if role_payload.get("identity_key") != "distribution_id":
+    fail("product_distribution_roles.json deve usar distribution_id como chave de identidade")
+class_definitions = role_payload.get("class_definitions") or {}
+if set(class_definitions) != {"A", "B", "C", "D", "E"} or any(not str(value).strip() for value in class_definitions.values()):
+    fail("product_distribution_roles.json deve definir as classes A–E")
+distribution_role_map = role_payload.get("routes")
+if not isinstance(distribution_role_map, dict):
+    fail("product_distribution_roles.json: routes deve ser objeto indexado por DD")
+if set(distribution_role_map) != set(distribution_by_id):
+    missing = sorted(set(distribution_by_id) - set(distribution_role_map))
+    extra = sorted(set(distribution_role_map) - set(distribution_by_id))
+    fail(f"papéis funcionais devem cobrir exatamente os DD; ausentes={missing}, extras={extra}")
+role_class_constraints = {
+    "DISTRIBUTION": {"A", "B"}, "DATA_PAGE": {"B"}, "DATASERVICE": {"C"},
+    "VIEWER_PORTAL": {"D"}, "VIEWER_SERVICE": {"D"}, "CATALOG": {"D"},
+    "DOCUMENTATION_METADATA": {"D"}, "METADATA_SERVICE": {"D"},
+    "SOFTWARE_DOCUMENTATION": {"D"}, "UNCONFIRMED_ACCESS": {"E"},
+}
+role_class_counts = {key: 0 for key in "ABCDE"}
+for ddid, metadata in distribution_role_map.items():
+    if not ddid.startswith("DD") or len(ddid) != 8 or not ddid[2:].isdigit():
+        fail(f"chave inválida no registro de papéis: {ddid}")
+    if not isinstance(metadata, dict):
+        fail(f"{ddid}: metadados de papel devem ser objeto")
+    role = metadata.get("role")
+    access_class = metadata.get("access_class")
+    action = str(metadata.get("action") or "").strip()
+    if role not in role_class_constraints:
+        fail(f"{ddid}: papel funcional inválido: {role}")
+    if access_class not in role_class_constraints[role]:
+        fail(f"{ddid}: classe {access_class} incompatível com o papel {role}")
+    if not action:
+        fail(f"{ddid}: ação pública deve ser explicitada")
+    if access_class in {"A", "B", "C"} and not https(distribution_by_id[ddid].get("access_url")):
+        fail(f"{ddid}: classe A–C exige destino HTTPS confirmado")
+    role_class_counts[access_class] += 1
+for ddid, expected_role in {
+    "DD000012": ("CATALOG", "D"), "DD000013": ("CATALOG", "D"),
+    "DD000910": ("VIEWER_PORTAL", "D"), "DD000916": ("DOCUMENTATION_METADATA", "D"),
+    "DD000911": ("UNCONFIRMED_ACCESS", "E"),
+}.items():
+    current = distribution_role_map.get(ddid) or {}
+    if (current.get("role"), current.get("access_class")) != expected_role:
+        fail(f"{ddid}: classificação funcional conservadora esperada {expected_role}")
+
 baseline = payload.get("migration_baseline") or {}
 expected_counts = {
     "resources": len(resources),
@@ -260,7 +311,7 @@ primary_counts = {
     )
     for cls in ROLE_BY_CLASS
 }
-if primary_counts != {"A": 2, "B": 40, "C": 0, "D": 14, "E": 3}:
+if primary_counts != {"A": 2, "B": 43, "C": 0, "D": 15, "E": 4}:
     fail(f"contagens A–E inesperadas: {primary_counts}")
 
 print(
@@ -268,5 +319,6 @@ print(
     f"{len(routes)} rotas canônicas; "
     f"{expected_counts['resource_routes']} no nível do recurso; "
     f"{len(distribution_routes)} distribuições; "
-    f"A–E={primary_counts}"
+    f"papéis DD A–E={role_class_counts}; "
+    f"rotas principais A–E={primary_counts}"
 )

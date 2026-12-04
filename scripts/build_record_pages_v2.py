@@ -203,7 +203,7 @@ def distribution_html(route: dict) -> str:
     action = external_link(label, route.get("url"))
     title = f'<div class="route-actions">{action}</div>' if action else f'<strong>{esc(label)}</strong>'
     return (
-        '<div class="distribution">'
+        '<div class="distribution" data-distribution-id="' + esc(route.get("route_id")) + '">'
         f'{title}'
         f'<div class="route-meta">{"".join(facts)}</div>'
         f'{notes}'

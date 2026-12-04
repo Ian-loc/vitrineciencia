@@ -7,28 +7,28 @@
     const primary = ["A", "B"].includes(item.access_role) && url === item.access_url;
     return {url, primary, label: primary ? "Acessar dados" : "Acessar site"};
   };
-  window.VitrineIsDataDownload = (distribution, roles) =>
-    https(distribution.access_url) && roles[distribution.distribution_name]?.access_class === "A";
-
-  window.VitrineProductRecordLink = product => product.resource_id && product.product_id
-    ? `registros/${encodeURIComponent(product.resource_id.toLowerCase())}/#${encodeURIComponent(product.product_id.toLowerCase())}`
-    : "";
-
-  window.VitrineProductDataLink = (product, roles) => {
-    const technical = /(?:\bapi\b|graphql|opendap|\bwms\b|\bwfs\b|\bwcs\b|wmts|stac|csw|swagger|openapi|earth engine|client librar|endpoint|\brest\b)/i;
-    const candidates = (product.distributions || []).filter(distribution =>
-      https(distribution.access_url) && !technical.test(
-        [distribution.access_url, distribution.distribution_name, distribution.access_protocol, distribution.access_tool].join(" ")
-      )
-    );
-    return candidates.find(distribution => roles[distribution.distribution_name]?.access_class === "A")
-      || candidates.find(distribution => roles[distribution.distribution_name]?.access_class === "B");
+  window.VitrineDistributionRole = (distribution, roles) => {
+    const id = String(distribution?.distribution_id || "").trim();
+    return id ? (roles?.[id] || null) : null;
   };
-
+  window.VitrineIsDataDownload = (distribution, roles) => {
+    const metadata = window.VitrineDistributionRole(distribution, roles);
+    return https(distribution?.access_url) && metadata?.role === "DISTRIBUTION" && metadata.access_class === "A";
+  };
+  window.VitrineProductRecordLink = product => product.resource_id && product.product_id
+    ? "registros/" + encodeURIComponent(product.resource_id.toLowerCase()) + "/#" + encodeURIComponent(product.product_id.toLowerCase())
+    : "";
+  window.VitrineProductDataLink = (product, roles) => {
+    const rank = {A: 0, B: 1, C: 2, D: 3, E: 4};
+    const candidates = (product.distributions || []).map(distribution => {
+      const metadata = window.VitrineDistributionRole(distribution, roles);
+      return metadata ? {...distribution, ...metadata} : null;
+    }).filter(distribution => distribution && https(distribution.access_url));
+    candidates.sort((a, b) => (rank[a.access_class] ?? 99) - (rank[b.access_class] ?? 99) || String(a.distribution_id).localeCompare(String(b.distribution_id)));
+    return candidates[0] || null;
+  };
   const sourceRoles = {A: "direct_data", B: "data_page", C: "data_service", D: "viewer"};
-  const supports = (route, mode) =>
-    route.status === "active" && https(route.url) && route.roles.includes(sourceRoles[mode]);
-
+  const supports = (route, mode) => route.status === "active" && https(route.url) && route.roles.includes(sourceRoles[mode]);
   function index(routes) {
     const sources = new Map();
     for (const route of routes) {
@@ -38,19 +38,14 @@
     }
     return sources;
   }
-
   function modes(routes) {
     const available = Object.keys(sourceRoles).filter(mode => routes.some(route => supports(route, mode)));
-    return available.length || !routes.some(route => route.primary && route.access_assessment === "E")
-      ? available : ["E"];
+    return available.length || !routes.some(route => route.primary && route.access_assessment === "E") ? available : ["E"];
   }
-
   function destination(routes, mode) {
     const matches = routes.filter(route => supports(route, mode));
-    // A dedicated data page is more useful than a general portal.
     if (mode === "B") return matches.find(route => !route.roles.includes("official_site")) || matches[0];
     return matches.find(route => route.primary) || matches[0];
   }
-
   window.VitrineSourceAccess = {index, modes, destination};
 })();

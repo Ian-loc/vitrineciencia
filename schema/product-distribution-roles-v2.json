@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ian-loc.github.io/vitrineciencia/schema/product-distribution-roles-v2.json",
+  "title": "Papéis funcionais das distribuições da Vitrine Ciência",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "authority",
+    "established_at",
+    "identity_key",
+    "scope",
+    "rule",
+    "class_definitions",
+    "routes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "product-distribution-roles-v2"
+    },
+    "status": {
+      "const": "canonical"
+    },
+    "authority": {
+      "const": "data/product_distribution_roles.json"
+    },
+    "established_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "identity_key": {
+      "const": "distribution_id"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rule": {
+      "type": "string",
+      "minLength": 1
+    },
+    "class_definitions": {
+      "type": "object",
+      "required": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "A": {
+          "type": "string",
+          "minLength": 1
+        },
+        "B": {
+          "type": "string",
+          "minLength": 1
+        },
+        "C": {
+          "type": "string",
+          "minLength": 1
+        },
+        "D": {
+          "type": "string",
+          "minLength": 1
+        },
+        "E": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "routes": {
+      "type": "object",
+      "minProperties": 1,
+      "patternProperties": {
+        "^DD[0-9]{6}$": {
+          "type": "object",
+          "required": [
+            "role",
+            "access_class",
+            "action"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "role": {
+              "enum": [
+                "DISTRIBUTION",
+                "DATA_PAGE",
+                "DATASERVICE",
+                "VIEWER_PORTAL",
+                "VIEWER_SERVICE",
+                "CATALOG",
+                "DOCUMENTATION_METADATA",
+                "METADATA_SERVICE",
+                "SOFTWARE_DOCUMENTATION",
+                "UNCONFIRMED_ACCESS"
+              ]
+            },
+            "access_class": {
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E"
+              ]
+            },
+            "action": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

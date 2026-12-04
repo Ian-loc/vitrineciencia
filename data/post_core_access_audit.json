@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "scope": "post_core_access_audit",
   "audit_date": "2026-12-03",
-  "notes": "Matriz de acesso específica para adições pós-core DR0136–DR0143; núcleo histórico 51/51 permanece imutável.",
+  "notes": "Matriz de acesso específica para adições pós-core DR0136–DR0148; núcleo histórico 51/51 permanece imutável. Inclui a promoção de sete produtos prioritários.",
   "records": [
     {
       "resource_id": "DR0136",
@@ -59,6 +59,41 @@
       "source_last_verified": "2026-12-03",
       "disposition": "verified_from_official_product_page_and_access_documentation",
       "reason": "Página oficial USGS específica para Landsat Collection 2 Surface Temperature descreve o produto e encaminha às rotas oficiais de obtenção. O download pelo arquivo EROS é sem custo, mas exige conta; EarthExplorer é a rota de distribuição. Classificação B: página específica de dados, não link direto de arquivo."
+    },
+    {
+      "resource_id": "DR0144",
+      "access_role": "E",
+      "source_last_verified": "2026-12-03",
+      "disposition": "conservative_post_core",
+      "reason": "IEDE-MG: página oficial da FJP identifica a base territorial; a nota técnica disponível é de 2021 e não confirma a rota de download atual. Mantida classificação E."
+    },
+    {
+      "resource_id": "DR0145",
+      "access_role": "B",
+      "source_last_verified": "2026-12-03",
+      "disposition": "verified_from_official_transparency_page",
+      "reason": "BDMG disponibiliza páginas oficiais de distribuição de financiamentos ao setor público em XLSX, CSV e PDF, além de dicionário de dados."
+    },
+    {
+      "resource_id": "DR0146",
+      "access_role": "D",
+      "source_last_verified": "2026-12-03",
+      "disposition": "verified_from_official_open_data_portal",
+      "reason": "SFB disponibiliza painel público Power BI e dicionário PDF; não confundir visualização com download de microdados do CAR."
+    },
+    {
+      "resource_id": "DR0147",
+      "access_role": "B",
+      "source_last_verified": "2026-12-03",
+      "disposition": "verified_from_official_service_page",
+      "reason": "Serviço oficial do INCRA permite consultar coordenadas e obter arquivos de imóveis rurais certificados; escopo restrito aos registros certificados do SIGEF/Acervo Fundiário."
+    },
+    {
+      "resource_id": "DR0148",
+      "access_role": "B",
+      "source_last_verified": "2026-12-03",
+      "disposition": "verified_from_official_statistics_portal",
+      "reason": "IBGE Cidades e Estados oferece consulta e exportação de indicadores por Brasil, UF e município; características temporais e conceituais variam por indicador."
     }
   ]
 }

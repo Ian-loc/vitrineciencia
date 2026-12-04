@@ -221,12 +221,12 @@ function productAccessCategories(product) {
   const text = norm(distributions.flatMap(d => [d.access_protocol, d.access_tool]).join(" "));
   const out = [];
   if (dataDownloads(product).length) out.push("arquivo");
-  if (distributions.some(distribution => distributionRoles[distribution.distribution_name]?.role === "DATA_PAGE")) out.push("pagina");
+  if (distributions.some(distribution => window.VitrineDistributionRole(distribution, distributionRoles)?.role === "DATA_PAGE")) out.push("pagina");
   if (/earth engine|\bgee\b/.test(text)) out.push("gee");
   if (/\bapi\b|rest|graphql|opendap/.test(text)) out.push("api");
   if (/\bwms\b|\bwfs\b|wmts|ogc/.test(text)) out.push("ogc");
   if (/sql|database|banco de dados|bigquery|duckdb/.test(text)) out.push("banco");
-  if (distributions.some(distribution => ["CATALOG", "VIEWER_PORTAL"].includes(distributionRoles[distribution.distribution_name]?.role))) out.push("web");
+  if (distributions.some(distribution => ["CATALOG", "VIEWER_PORTAL"].includes(window.VitrineDistributionRole(distribution, distributionRoles)?.role))) out.push("web");
   return out.length ? out : ["outro"];
 }
 
