@@ -12,6 +12,7 @@ on:
       - "analytics.html"
       - "about.html"
       - "investigacoes/**"
+      - "solucoes/**"
       - "assets/**"
       - "data/**"
       - "scripts/build_catalog.py"
@@ -90,7 +91,7 @@ jobs:
           const { chromium } = require('playwright');
           const fs = require('fs');
           const base = process.env.CANDIDATE_URL;
-          const pages = [['home',''],['investigations-index','investigacoes/'],['investigation-heat','investigacoes/ilhas-de-calor/'],['phenomenon','investigacoes/ilhas-de-calor/fenomeno/'],['satellite-data','investigacoes/ilhas-de-calor/dados-orbitais/'],['case-lavras','investigacoes/ilhas-de-calor/caso-lavras/'],['products','products.html'],['product-index','products-list.html'],['sources','sources.html'],['about','about.html'],['catalog-overview','analytics.html'],['record-mapbiomas','registros/dr0010/'],['record-terrabrasilis','registros/dr0011/'],['record-gee','registros/dr0019/'],['record-carbon-mapper','registros/dr0139/'],['record-planet-carbon','registros/dr0141/'],['record-usgs-landsat','registros/dr0143/']];
+          const pages = [['home',''],['investigations-index','investigacoes/'],['solutions','solucoes/'],['investigation-heat','investigacoes/ilhas-de-calor/'],['phenomenon','investigacoes/ilhas-de-calor/fenomeno/'],['satellite-data','investigacoes/ilhas-de-calor/dados-orbitais/'],['case-lavras','investigacoes/ilhas-de-calor/caso-lavras/'],['products','products.html'],['product-index','products-list.html'],['sources','sources.html'],['about','about.html'],['catalog-overview','analytics.html'],['record-mapbiomas','registros/dr0010/'],['record-terrabrasilis','registros/dr0011/'],['record-gee','registros/dr0019/'],['record-carbon-mapper','registros/dr0139/'],['record-planet-carbon','registros/dr0141/'],['record-usgs-landsat','registros/dr0143/']];
           const viewports = [['desktop',{width:1440,height:1100}],['tablet',{width:820,height:1180}],['mobile',{width:390,height:844}]];
           const allowedActions = new Set(['Acessar site','Acessar dados']);
           const sourceActions = new Set(['Abrir visualização ou consulta', 'Abrir página de dados', 'Ver API ou serviço', 'Abrir site oficial', 'Arquivos para baixar', 'Baixar o arquivo de ecorregiões (ZIP)', 'Abrir o diretório de arquivos SoilGrids', 'Consultar o guia de dados climáticos', 'Consultar a documentação do Planet Forest Carbon']);
@@ -125,7 +126,7 @@ jobs:
                 const response = await page.goto(url,{waitUntil:'networkidle',timeout:60000});
                 if (!response || !response.ok()) { console.error(`HTTP inválido: ${url}`); failed=true; await page.close(); continue; }
                 if (name === 'investigations-index') {
-                  if (!await page.getByRole('heading', {name:'Investigações científicas'}).count()) { console.error('Título do índice de investigações ausente'); failed=true; }
+                  if (!await page.getByRole('heading', {name:/Investigar um fenômeno/}).count()) { console.error('Título do índice de investigações ausente'); failed=true; }
                   if (await page.locator('a[href="ilhas-de-calor/"]').count() < 1) { console.error('Entrada para a investigação de Lavras ausente'); failed=true; }
                 }
                 if (name === 'investigation-heat') {
@@ -199,7 +200,7 @@ jobs:
                 if (mode !== 'desktop') {
                   const toggle = page.locator('.nav-toggle');
                   if (!await toggle.isVisible()) { console.error(`Menu responsivo ausente em ${mode}/${name}`); failed=true; }
-                  else { await toggle.click(); if (await page.locator('#site-nav-links a:visible').count() < 5) { console.error(`Navegação responsiva incompleta em ${mode}/${name}`); failed=true; } await toggle.click(); }
+                  else { await toggle.click(); if (await page.locator('#site-nav-links a:visible').count() < 4) { console.error(`Navegação responsiva incompleta em ${mode}/${name}`); failed=true; } await toggle.click(); }
                 }
 
                 if (name === 'home') {
@@ -224,13 +225,13 @@ jobs:
                 }
                 if (name === 'home') {
                   await page.waitForFunction(() => document.querySelector('#home-products')?.textContent.trim() === '18' && document.querySelector('#home-sources')?.textContent.trim() === '59');
-                  if (await page.locator('#home-all-sources').innerText() !== '59' || await page.locator('#home-access').innerText() !== '43' || await page.locator('#home-free').innerText() !== '9') { console.error('Contagens da inicial divergentes do catálogo completo'); failed=true; }
-                  const theme = page.locator('#home-theme[name="q"]');
+                  if (await page.locator('#home-all-sources').innerText() !== '59' || await page.locator('#home-access').innerText() !== '43' || await page.locator('#home-products').innerText() !== '18' || await page.locator('#home-free').count() !== 0) { console.error('Contagens da inicial ou remoção da métrica inválida divergentes'); failed=true; }
+                  const theme = page.locator('#home-theme[name="theme"]');
                   if (await theme.count() !== 1 || await theme.evaluate(el => el.tagName) !== 'SELECT') { console.error('Seleção controlada de fenômeno ausente'); failed=true; }
-                  if (await page.locator('#home-product-areas .process-card').count() < 10) { console.error('Atalhos socioecológicos insuficientes'); failed=true; }
-                  const action = await page.locator('.controlled-search-shell').getAttribute('action');
+                  if (await page.locator('#home-product-areas .vc-area-link').count() !== 4) { console.error('Atalhos temáticos ausentes na landing page'); failed=true; }
+                  const action = await page.locator('.vc-catalog-search form').getAttribute('action');
                   if (action !== 'sources.html') { console.error(`Home deve abrir exploração ampla: ${action}`); failed=true; }
-                  if (await page.locator('#home-product-areas a[href^="sources.html?q="]').count() < 10) { console.error('Atalhos temáticos não apontam à exploração'); failed=true; }
+                  if (await page.locator('#home-product-areas a[href="sources.html"]').count() !== 4) { console.error('Atalhos temáticos não apontam ao catálogo'); failed=true; }
                   if (/autoridade P1|gates P1|núcleo histórico|rota correta|papel A|papéis A|termos controlados|busca textual livre|API\s*\/\s*serviço/i.test(await page.locator('body').innerText())) { console.error('Linguagem interna exposta na Home'); failed=true; }
                 }
 
