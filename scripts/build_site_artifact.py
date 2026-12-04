@@ -21,6 +21,7 @@ REQUIRED_FILES = (
     "assets/institutional-support.css", "assets/investigations.css", "assets/thermal-editorial.css", "assets/investigation-story.css",
     "assets/lavras-visuais.css",
     "assets/investigacoes/ilustracao-termica-multiescala.webp",
+    "assets/investigacoes/contraste-paisagens-lst.svg", "assets/investigacoes/risco-termico-paisagem.svg",
     "assets/investigacoes/lavras-landsat-lst.webp", "assets/investigacoes/lavras-mapbiomas-c11.webp",
     "assets/institutions/ufla.png", "assets/institutions/ppg-ecologia-aplicada-ufla.png", "assets/institutions/fapemig.png",
     "assets/style.css", "assets/accessibility.css", "assets/brazil-scope.css", "assets/products.css",
