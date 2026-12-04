@@ -36,17 +36,11 @@
 @media(min-width:721px) and (max-width:1179px){
   .catalog .compact-product-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .product-primary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .nav-toggle{min-height:46px}
-  .site-nav .nav-links a{min-height:44px}
 }
 
 /* Phones: menu becomes explicit, search/filter controls fill the viewport, no horizontal page overflow. */
 @media(max-width:720px){
   body{overflow-x:hidden}
-  .site-nav{position:sticky;top:0}
-  .site-nav .nav-inner{padding:.5rem 0}
-  .nav-toggle{min-width:92px;justify-content:center}
-  .site-nav .nav-links.is-open{max-height:calc(100vh - 72px);overflow-y:auto;overscroll-behavior:contain}
   .home-main{padding-top:3rem}
   .home-section{margin-bottom:3rem}
   .product-area-grid{display:grid;grid-template-columns:1fr;overflow:visible;margin:0;padding:0}

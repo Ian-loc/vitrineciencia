@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#183b54">
 <meta name="color-scheme" content="light">
 <title>O que as evidências mostram em Lavras · Vitrine Ciência</title>
-<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="icon" type="image/svg+xml" href="../../../assets/marca/rede-da-paisagem.svg"><link rel="stylesheet" href="../../../assets/style.css?v=20261204-rede">
 <link rel="stylesheet" href="../../../assets/accessibility.css">
 <link rel="stylesheet" href="../../../assets/visual-refinement.css">
 <link rel="stylesheet" href="../../../assets/ux-v2.css">
@@ -26,14 +26,14 @@
 <link rel="stylesheet" href="../../../assets/institutional-support.css?v=20261203">
 <link rel="stylesheet" href="../../../assets/thermal-editorial.css" media="screen">
   <link rel="stylesheet" href="../../../assets/investigation-story.css" media="screen">
-<link rel="stylesheet" href="../../../assets/ecosystem.css?v=20261204-2">
+<link rel="stylesheet" href="../../../assets/ecosystem.css?v=20261204-atlas">
 </head>
 <body class="vc-investigations investigations-page">
 <a class="skip" href="#caso-lavras-main">Ir ao conteúdo</a>
 <nav class="site-nav" aria-label="Navegação principal"><div class="wrap nav-inner">
-<a class="brand" href="../../../index.html" aria-label="Vitrine Ciência — página inicial"><span>Vitrine Ciência</span><small>conhecimento científico sobre as mudanças ambientais</small></a>
+<a class="brand" href="../../../index.html" aria-label="Vitrine Ciência — página inicial"><img class="brand-mark" src="../../../assets/marca/rede-da-paisagem.svg" width="44" height="44" alt=""><span class="brand-name"><strong>Vitrine Ciência</strong><small>Compreender. Investigar. Agir.</small></span></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links"><span aria-hidden="true">☰</span><span>Menu</span></button>
-<div class="nav-links" id="site-nav-links"><a href="../../../investigacoes/" data-section="investigacoes">Investigações</a><a href="../../../sources.html" data-section="catalogo">Catálogo científico</a><a href="../../../solucoes/" data-section="solucoes">Soluções e adaptação</a><a href="../../../about.html" data-section="sobre">Sobre a Vitrine</a></div>
+<div class="nav-links" id="site-nav-links"><a href="../../../investigacoes/" data-section="investigacoes">Investigações</a><a href="../../../sources.html" data-section="catalogo">Dados científicos</a><a href="../../../solucoes/" data-section="solucoes">Soluções e adaptação</a><a href="../../../about.html" data-section="sobre">Sobre a Vitrine</a></div>
 </div></nav>
 <header class="vc-page-intro"><div class="vc-container">
 <p class="vc-breadcrumbs"><a href="../../../index.html">Início</a> / <a href="../../../investigacoes/">Investigações</a> / <a href="../">Calor na paisagem</a> / Evidências em Lavras</p>
@@ -62,7 +62,22 @@
     <article><strong>2026 / 2025</strong><h3>Períodos diferentes</h3><p>A temperatura representa abril–julho de 2026; a cobertura da terra tem ano de referência 2025.</p></article>
   </div>
 </section>
-<section id="mapa-temperatura" aria-labelledby="mapa-temperatura-heading">
+<section class="vc-panel" aria-labelledby="urbverde-heading">
+  <h2 id="urbverde-heading">Ilhas de calor na área urbana de Lavras</h2>
+  <p>O mapa da Plataforma UrbVerde (IAU-USP) mostra onde as superfícies da área urbana estavam mais quentes ou mais frias que a temperatura típica do município em 2025. As cores indicam uma diferença em °C em relação à referência da plataforma.</p>
+  <div class="atlas-context"><a href="https://urbverde.iau.usp.br/mapa?code=3138203&amp;viewMode=map&amp;type=city&amp;year=2025&amp;category=climate&amp;layer=heat_island_national&amp;scale=intraurbana">Abrir o mapa de Lavras na UrbVerde</a><a href="https://www.iau.usp.br/institucional/historico-de-noticias-do-instituto/urbverde-lanca-base-nacional-de-dados-sobre-ilhas-de-calor-urbanas/">Conhecer a metodologia da UrbVerde</a></div>
+  <p>O mapa municipal abaixo mostra outra medida, a temperatura de superfície em °C entre abril e julho de 2026. O período, a área e a escala de cores precisam ser considerados ao consultar os dois produtos.</p>
+</section>
+<section id="comparar-mapas" aria-labelledby="comparar-mapas-heading">
+  <h2 id="comparar-mapas-heading">Compare temperatura e cobertura da terra</h2>
+  <p>Localize o mesmo ponto nos dois mapas. Use o contorno municipal e a posição da área urbanizada para se orientar. A ausência de observação térmica precisa ser considerada antes de comparar coberturas.</p>
+  <div class="atlas-controls atlas-map-controls" data-atlas-map-controls role="group" aria-label="Mapas de Lavras" hidden>
+    <button type="button" data-map-choice="ambos" aria-controls="mapa-temperatura mapa-cobertura" aria-pressed="true">Ver ambos</button>
+    <button type="button" data-map-choice="temperatura" aria-controls="mapa-temperatura mapa-cobertura" aria-pressed="false">Temperatura da superfície</button>
+    <button type="button" data-map-choice="cobertura" aria-controls="mapa-temperatura mapa-cobertura" aria-pressed="false">Cobertura da terra</button>
+  </div>
+</section>
+<section id="mapa-temperatura" data-atlas-map="temperatura" aria-labelledby="mapa-temperatura-heading">
   <div class="investigation-section-heading"><div><p class="eyebrow">Evidência térmica</p><h2 id="mapa-temperatura-heading">Onde estão os valores observados de temperatura da superfície?</h2></div></div>
   <figure class="investigation-map story-map">
     <a href="../../../assets/investigacoes/lavras-landsat-lst.webp" aria-label="Abrir mapa municipal de temperatura da superfície em tamanho integral"><img src="../../../assets/investigacoes/lavras-landsat-lst.webp" alt="Mapa de Lavras. Pixels válidos variam em temperatura, de tons escuros a amarelos. Uma extensa área sem observações válidas aparece em cinza no setor sul e sudeste do município." width="1260" height="1314" loading="lazy" decoding="async"></a>
@@ -70,7 +85,7 @@
   </figure>
   <p>O mapa permite localizar a distribuição espacial dos valores válidos e identificar onde a cobertura de observações é incompleta. Essa lacuna precisa ser considerada antes de comparar diferentes partes do município.</p>
 </section>
-<section id="mapa-cobertura" aria-labelledby="mapa-cobertura-heading">
+<section id="mapa-cobertura" data-atlas-map="cobertura" aria-labelledby="mapa-cobertura-heading">
   <div class="investigation-section-heading"><div><p class="eyebrow">Contexto ecológico e territorial</p><h2 id="mapa-cobertura-heading">Quais coberturas compõem a paisagem?</h2></div></div>
   <figure class="investigation-map story-map">
     <a href="../../../assets/investigacoes/lavras-mapbiomas-c11.webp" aria-label="Abrir mapa municipal de cobertura e uso da terra em tamanho integral"><img src="../../../assets/investigacoes/lavras-mapbiomas-c11.webp" alt="Mapa de Lavras com 14 classes do MapBiomas. Pastagens distribuem-se pelo município, a área urbanizada concentra-se no centro-leste e as formações florestais aparecem em manchas dispersas." width="1260" height="1494" loading="lazy" decoding="async"></a>
@@ -105,7 +120,11 @@
 <li>Acompanhar intervenções como arborização, recuperação de áreas verdes e criação de corredores e refúgios climáticos — sempre com indicadores adequados ao benefício que se pretende avaliar.</li>
 </ul>
 <p class="vc-note">A temperatura da superfície é uma evidência ambiental importante, mas não mede diretamente a temperatura do ar, o conforto térmico nem o risco individual à saúde. Decisões sobre bem-estar precisam considerar também as pessoas, os animais e as condições reais de exposição.</p>
-<div class="vc-actions"><a class="vc-button vc-button-blue" href="../../../sources.html">Consultar as fontes no catálogo científico</a><a class="vc-button vc-button-rust" href="../../../solucoes/">Conhecer soluções baseadas na natureza</a></div>
+<nav class="atlas-context" aria-label="Da investigação às evidências e soluções">
+  <a href="../fenomeno/#conceitos-chave">Como a paisagem regula o calor</a>
+  <a href="../dados-orbitais/">Ver dados usados nesta investigação</a>
+  <a href="../../../solucoes/?desafio=heat#solucoes-casos">Ver soluções relacionadas ao calor</a>
+</nav>
 </section>
 <section id="next-evidence" class="story-boundary" aria-labelledby="next-evidence-heading">
   <p class="eyebrow">Pergunta ainda em aberto</p><h2 id="next-evidence-heading">A temperatura varia entre diferentes contextos de cobertura?</h2>
@@ -118,7 +137,7 @@
 <a class="investigation-backlink" href="../">← Voltar à visão geral da investigação</a>
 </main>
 <footer class="wrap">
-  <p><strong>Vitrine Ciência</strong> · <a href="../../../index.html">Início</a> · <a href="../../../investigacoes/">Investigações</a> · <a href="../../../sources.html">Catálogo científico</a> · <a href="../../../products.html">Dados detalhados</a> · <a href="../../../about.html">Sobre a Vitrine</a></p>
+  <p><strong>Vitrine Ciência</strong> · <a href="../../../index.html">Início</a> · <a href="../../../investigacoes/">Investigações</a> · <a href="../../../sources.html">Dados científicos</a> · <a href="../../../products.html">Dados detalhados</a> · <a href="../../../about.html">Sobre a Vitrine</a></p>
   <p>Metadados da Vitrine: CC BY 4.0 · Código: MIT</p>
   <div class="institutional-support" aria-label="Instituições vinculadas ao projeto">
     <p class="institutional-support-label">Instituições vinculadas ao projeto</p>
@@ -129,6 +148,6 @@
     </div>
   </div>
 </footer>
-<script src="../../../assets/navigation.js?v=20261204-2" defer></script>
+<script src="../../../assets/atlas.js" defer></script><script src="../../../assets/navigation.js?v=20261204-atlas" defer></script>
 </body>
 </html>

@@ -25,6 +25,7 @@
   const links = document.querySelector("#site-nav-links");
   const button = document.querySelector(".nav-toggle");
   const path = window.location.pathname.replace(/\/+$/, "/");
+  const compact = window.matchMedia("(max-width: 960px)");
   let activeSection = "";
   if (path.includes("/investigacoes/")) activeSection = "investigacoes";
   else if (path.includes("/solucoes/")) activeSection = "solucoes";
@@ -37,8 +38,10 @@
 
   if (links) {
     links.querySelectorAll("[data-section]").forEach(anchor => {
-      if (anchor.dataset.section === activeSection) anchor.setAttribute("aria-current", "page");
-      else anchor.removeAttribute("aria-current");
+      if (anchor.dataset.section !== activeSection) return;
+      const normalize = url => url.pathname.replace(/index\.html$/, "");
+      const isPage = normalize(new URL(anchor.href)) === normalize(new URL(window.location.href));
+      anchor.setAttribute("aria-current", isPage ? "page" : "true");
     });
   }
 
@@ -60,14 +63,15 @@
   });
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") close();
+    if (event.key !== "Escape" || !links.classList.contains("is-open")) return;
+    close();
+    if (button.closest(".site-nav").contains(document.activeElement)) button.focus();
   });
 
   document.addEventListener("click", event => {
-    if (window.innerWidth <= 960 && links.classList.contains("is-open") && !event.target.closest(".site-nav")) close();
+    if (compact.matches && links.classList.contains("is-open") && !event.target.closest(".site-nav")) close();
   });
 
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 960) close();
-  });
+  compact.addEventListener("change", close);
+  button.closest(".site-nav").dataset.navReady = "";
 })();

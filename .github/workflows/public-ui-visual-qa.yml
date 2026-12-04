@@ -126,6 +126,7 @@ jobs:
                 const url = base + path;
                 const response = await page.goto(url,{waitUntil:'networkidle',timeout:60000});
                 if (!response || !response.ok()) { console.error(`HTTP inválido: ${url}`); failed=true; await page.close(); continue; }
+                if (!await page.locator('.site-nav .brand-mark').evaluate(image => image.decode().then(() => image.naturalWidth > 0, () => false))) { console.error('Marca da Vitrine ausente'); failed=true; }
                 if (name === 'home') {
                   const logos = page.locator('.institutional-logos img');
                   await logos.evaluateAll(images => Promise.all(images.map(image => image.decode().catch(() => null))));
@@ -160,6 +161,10 @@ jobs:
                 if (name === 'phenomenon') {
                   if (!await page.getByRole('heading', {name:/Como a paisagem regula o calor/}).count()) { console.error('Explicação ecológica do fenômeno ausente'); failed=true; }
                   if (await page.locator('.investigation-chapter-nav a[aria-current="step"]').count() !== 1) { console.error('Navegação contextual do capítulo do fenômeno ausente'); failed=true; }
+                  const water = page.getByRole('button', {name:'Água e evapotranspiração', exact:true});
+                  await water.press('Enter');
+                  await page.locator('#paisagem-agua:not([hidden])').waitFor({state:'attached'});
+                  await page.locator('.atlas-hotspot[aria-controls="paisagem-agua"][aria-pressed="true"]').waitFor();
                 }
                 if (name === 'satellite-data') {
                   if (!await page.getByRole('heading', {name:/De onde vêm as evidências desta investigação/}).count()) { console.error('Página complementar de fontes ausente'); failed=true; }
@@ -168,6 +173,10 @@ jobs:
                 }
                 if (name === 'case-lavras') {
                   if (!await page.getByRole('heading', {name:/O que as evidências mostram em Lavras/}).count()) { console.error('Capítulo de evidências de Lavras ausente'); failed=true; }
+                  if (!await page.getByRole('link', {name:'Abrir o mapa de Lavras na UrbVerde'}).count()) { console.error('Mapa original da UrbVerde ausente'); failed=true; }
+                  await page.locator('[data-map-choice="cobertura"]').click();
+                  if (await page.locator('#mapa-temperatura').isVisible() || !await page.locator('#mapa-cobertura').isVisible()) { console.error('Seletor de mapas não alterna as camadas'); failed=true; }
+                  await page.locator('[data-map-choice="ambos"]').click();
                   if (!await page.getByText('74,23%', {exact:true}).count()) { console.error('Cobertura válida não está visível no caso Lavras'); failed=true; }
                   const maps = page.locator('.investigation-map img');
                   if (await maps.count() !== 2) { console.error('A página deve apresentar os dois mapas municipais'); failed=true; }
@@ -224,8 +233,10 @@ jobs:
 
                 if (name === 'home') {
                   if (await page.locator('.vc-habitat-card').count() !== 3) { console.error('A landing page deve apresentar os três habitats'); failed=true; }
-                  if (await page.locator('.vc-cycle svg').count() !== 1) { console.error('Diagrama de conexão dos habitats ausente'); failed=true; }
-                  if (await page.locator('.vc-flow-step').count() !== 4) { console.error('Percurso de navegação da landing page ausente'); failed=true; }
+                  const entry = page.locator('.vc-habitat-card--catalogo');
+                  await entry.locator('summary').press('Enter');
+                  await entry.locator('details[open]').waitFor({state:'attached'});
+                  if (await entry.locator('a').getAttribute('href') !== 'sources.html') { console.error('Destino do explorador de dados da página inicial incorreto'); failed=true; }
                 }
                 if (name === 'investigations-index') {
                   if (await page.locator('#investigacao-ilhas-calor').count() !== 1) { console.error('Estudo de caso de Lavras ausente no índice'); failed=true; }
@@ -234,11 +245,10 @@ jobs:
                 }
                 if (name === 'home') {
                   await page.waitForFunction(() => document.querySelector('#home-products')?.textContent.trim() === '18' && document.querySelector('#home-sources')?.textContent.trim() === '59');
-                  if (await page.locator('#home-all-sources').innerText() !== '59' || await page.locator('#home-access').innerText() !== '43' || await page.locator('#home-products').innerText() !== '18' || await page.locator('#home-free').count() !== 0) { console.error('Contagens da inicial ou métrica de download removida divergentes'); failed=true; }
+                  if ((await page.locator('#home-all-sources').textContent()).trim() !== '59' || (await page.locator('#home-access').textContent()).trim() !== '43' || (await page.locator('#home-products').textContent()).trim() !== '18' || await page.locator('#home-free').count() !== 0) { console.error('Contagens da inicial ou métrica de download removida divergentes'); failed=true; }
                   if (await page.locator('#home-q[type="search"]').count() !== 1) { console.error('Busca secundária do catálogo ausente'); failed=true; }
                   const action = await page.locator('form[role="search"]').getAttribute('action');
                   if (action !== 'sources.html') { console.error(`A busca da Home deve abrir o catálogo científico: ${action}`); failed=true; }
-                  if (await page.locator('.vc-habitat-card').count() !== 3 || await page.locator('.vc-cycle svg').count() !== 1 || await page.locator('.vc-flow-step').count() !== 4) { console.error('A landing page deve apresentar os três habitats, a conexão e a orientação de navegação'); failed=true; }
                   if (/autoridade P1|gates P1|núcleo histórico|rota correta|papel A|papéis A|termos controlados|busca textual livre|API\s*\/\s*serviço/i.test(await page.locator('body').innerText())) { console.error('Linguagem interna exposta na Home'); failed=true; }
                 }
 
