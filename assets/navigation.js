@@ -1,10 +1,11 @@
 (() => {
   "use strict";
 
-  const assetBase = new URL(".", document.currentScript.src);
+  const script = document.currentScript;
+  const assetBase = new URL(".", script.src);
   const assetUrl = name => new URL(name, assetBase).href;
 
-  const ensureStylesheet = (href) => {
+  const ensureStylesheet = href => {
     if ([...document.styleSheets].some(sheet => String(sheet.href || "").includes(href))) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
@@ -13,31 +14,33 @@
   };
   ensureStylesheet(assetUrl("ux-v3.css?v=20260827-3"));
 
-  // Identify the LEMAG research unit in institutional footers without fabricating a logo.
-  document.querySelectorAll(".institutional-logos").forEach(container => {
-    if (container.querySelector(".institutional-unit")) return;
-    const link = document.createElement("a");
-    link.className = "institutional-unit";
-    link.href = "https://dec.ufla.br/setores-funcionais/65-setores";
-    link.setAttribute("aria-label", "LEMAG — Laboratório de Ecologia de Ecossistemas e Mudanças Ambientais Globais, UFLA");
-    link.title = "LEMAG — Laboratório de Ecologia de Ecossistemas e Mudanças Ambientais Globais";
-    const acronym = document.createElement("strong");
-    acronym.textContent = "LEMAG";
-    const fullName = document.createElement("span");
-    fullName.textContent = "Laboratório de Ecologia de Ecossistemas e Mudanças Ambientais Globais · UFLA";
-    link.append(acronym, fullName);
-    container.appendChild(link);
-  });
-
   if (document.querySelector("#product-catalog") && !document.querySelector('script[src*="product-ui-fixes.js"]')) {
-    const script = document.createElement("script");
-    script.src = assetUrl("product-ui-fixes.js?v=20260827-1");
-    script.defer = true;
-    document.body.appendChild(script);
+    const productFixes = document.createElement("script");
+    productFixes.src = assetUrl("product-ui-fixes.js?v=20260827-1");
+    productFixes.defer = true;
+    document.body.appendChild(productFixes);
   }
 
-  const button = document.querySelector(".nav-toggle");
   const links = document.querySelector("#site-nav-links");
+  const button = document.querySelector(".nav-toggle");
+  const path = window.location.pathname.replace(/\/+$/, "/");
+  let activeSection = "";
+  if (path.includes("/investigacoes/")) activeSection = "investigacoes";
+  else if (path.includes("/solucoes/")) activeSection = "solucoes";
+  else if (
+    path.endsWith("/sources.html") || path.endsWith("/products.html") ||
+    path.endsWith("/products-list.html") || path.endsWith("/analytics.html") ||
+    path.endsWith("/analytics-products.html") || path.includes("/registros/")
+  ) activeSection = "catalogo";
+  else if (path.endsWith("/about.html")) activeSection = "sobre";
+
+  if (links) {
+    links.querySelectorAll("[data-section]").forEach(anchor => {
+      if (anchor.dataset.section === activeSection) anchor.setAttribute("aria-current", "page");
+      else anchor.removeAttribute("aria-current");
+    });
+  }
+
   if (!button || !links) return;
 
   const close = () => {
@@ -60,10 +63,10 @@
   });
 
   document.addEventListener("click", event => {
-    if (window.innerWidth <= 820 && links.classList.contains("is-open") && !event.target.closest(".site-nav")) close();
+    if (window.innerWidth <= 960 && links.classList.contains("is-open") && !event.target.closest(".site-nav")) close();
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 820) close();
+    if (window.innerWidth > 960) close();
   });
 })();
