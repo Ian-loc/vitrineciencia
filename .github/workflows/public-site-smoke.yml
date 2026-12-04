@@ -30,6 +30,7 @@ jobs:
           TARGET_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
         run: |
           set -euo pipefail
+          set -x
           tmp="$(mktemp -d)"
           trap 'rm -rf "$tmp"' EXIT
 
