@@ -162,9 +162,8 @@ jobs:
                   if (!await page.getByRole('heading', {name:/Como a paisagem regula o calor/}).count()) { console.error('Explicação ecológica do fenômeno ausente'); failed=true; }
                   if (await page.locator('.investigation-chapter-nav a[aria-current="step"]').count() !== 1) { console.error('Navegação contextual do capítulo do fenômeno ausente'); failed=true; }
                   const water = page.getByRole('button', {name:'Água e evapotranspiração', exact:true});
-                  await water.focus();
-                  await page.keyboard.press('Space');
-                  await page.locator('#paisagem-agua p').waitFor();
+                  await water.press('Enter');
+                  await page.locator('#paisagem-agua:not([hidden])').waitFor({state:'attached'});
                   await page.locator('.atlas-hotspot[aria-controls="paisagem-agua"][aria-pressed="true"]').waitFor();
                 }
                 if (name === 'satellite-data') {
@@ -174,6 +173,7 @@ jobs:
                 }
                 if (name === 'case-lavras') {
                   if (!await page.getByRole('heading', {name:/O que as evidências mostram em Lavras/}).count()) { console.error('Capítulo de evidências de Lavras ausente'); failed=true; }
+                  if (!await page.getByRole('link', {name:'Abrir o mapa de Lavras na UrbVerde'}).count()) { console.error('Mapa original da UrbVerde ausente'); failed=true; }
                   await page.locator('[data-map-choice="cobertura"]').click();
                   if (await page.locator('#mapa-temperatura').isVisible() || !await page.locator('#mapa-cobertura').isVisible()) { console.error('Seletor de mapas não alterna as camadas'); failed=true; }
                   await page.locator('[data-map-choice="ambos"]').click();

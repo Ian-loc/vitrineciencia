@@ -1,25 +1,15 @@
 # Identidade visual da Vitrine Ciência
 
-**Mosaico Vivo** é o símbolo aplicado à Vitrine. Seus módulos representam elementos da paisagem, como vegetação, relevo, água e áreas construídas. A assinatura é **Compreender. Investigar. Agir.** A forma compacta conserva a abertura entre os módulos mesmo em tamanhos pequenos.
+**Rede da Paisagem** é o símbolo aplicado à Vitrine. As curvas evocam o relevo. As conexões e os pontos representam relações ecológicas e a organização da informação. A assinatura é **Compreender. Investigar. Agir.**
 
-![Comparação dos cinco conceitos, com cor, monocromia, 24 px, 16 px e aplicação ao cabeçalho](estudos-de-marca.svg)
-
-| Conceito | O que comunica | Aplicação reduzida |
-| --- | --- | --- |
-| Mosaico Vivo | Diversidade e relações da paisagem | Silhueta compacta e separações visíveis |
-| Janela da Paisagem | Observação do território pela Vitrine | Moldura aberta legível e horizonte simplificado |
-| Atlas em Camadas | Escalas e evidências espaciais | As linhas internas ficam menos distintas a 16 px |
-| Três Percursos | Investigações, evidências e soluções | Silhueta leve, com os três percursos visíveis |
-| Livro-Território | Leitura científica da paisagem | Silhueta legível, com menos definição do horizonte |
-
-O Mosaico Vivo foi escolhido pela aplicação a diferentes fenômenos e territórios e pela leitura em tamanho de favicon. A Janela da Paisagem é a alternativa mais diretamente ligada ao nome.
+![Rede da Paisagem, símbolo da Vitrine Ciência](../../assets/marca/rede-da-paisagem.svg)
 
 ## Marca em uso
 
-- [Símbolo](../../assets/marca/mosaico-vivo.svg) e [favicon](../../assets/marca/mosaico-vivo.svg), a partir de 16 px. No cabeçalho, use 44 px em telas largas e 36 px em telas compactas.
-- [Assinatura horizontal](../../assets/marca/vitrine-ciencia-horizontal.svg), [vertical](../../assets/marca/vitrine-ciencia-vertical.svg), [monocromática](../../assets/marca/vitrine-ciencia-horizontal-mono.svg) e [negativa](../../assets/marca/vitrine-ciencia-horizontal-negativo.svg). A versão negativa foi desenhada para fundo escuro.
-- [Símbolo monocromático](../../assets/marca/mosaico-vivo-mono.svg) e [símbolo negativo](../../assets/marca/mosaico-vivo-negativo.svg). Preserve o desenho, as cores e uma margem livre equivalente a pelo menos um oitavo da largura do símbolo.
-- O cabeçalho usa o símbolo com o nome e a assinatura em HTML. As assinaturas para uso externo têm as letras convertidas em curvas. No celular, o menu abre em uma coluna com os mesmos quatro destinos.
+- [Símbolo e favicon](../../assets/marca/rede-da-paisagem.svg), [símbolo monocromático](../../assets/marca/rede-da-paisagem-mono.svg) e [símbolo negativo](../../assets/marca/rede-da-paisagem-negativo.svg). No cabeçalho, use 48 px em telas largas e 40 px em telas compactas.
+- [Assinatura horizontal](../../assets/marca/vitrine-ciencia-horizontal.svg), [vertical](../../assets/marca/vitrine-ciencia-vertical.svg), [monocromática](../../assets/marca/vitrine-ciencia-horizontal-mono.svg) e [negativa](../../assets/marca/vitrine-ciencia-horizontal-negativo.svg). Preserve uma margem livre equivalente a pelo menos um oitavo da largura do símbolo.
+- O cabeçalho usa o símbolo com o nome e a assinatura em HTML. Os arquivos de assinatura têm letras convertidas em curvas. No celular, o menu abre em uma coluna com os mesmos quatro destinos.
+- [Estudos gráficos anteriores](estudos-de-marca.svg), para registro da evolução visual.
 
 ## Componentes e cores
 
@@ -52,7 +42,7 @@ Os tokens em [assets/style.css](../../assets/style.css) são a referência para 
 
 ## Ilustrações e evidências
 
-A biblioteca [Atlas Vivo Editorial](../../assets/atlas) usa contornos cartográficos suaves, cores botânicas e minerais e cortes esquemáticos de paisagem. A família inclui uma paisagem geral, um corte térmico, camadas de evidências espaciais e três tipos de intervenção. As peças são originais. O material *Dinâmica Térmica Multiescala* orientou a representação espacial e o guia *Cultura e Clima* serviu de referência para o contraste editorial. O *Guia científico da dinâmica térmica da paisagem de Lavras* orientou a explicação dos mecanismos. A legenda e o texto da página explicam o que a imagem representa.
+A biblioteca [Atlas Vivo Editorial](../../assets/atlas) usa contornos cartográficos suaves, cores botânicas e minerais e cortes esquemáticos de paisagem. A família inclui uma paisagem geral, um corte térmico, camadas de evidências espaciais e três tipos de intervenção. As peças são originais. A imagem principal da página inicial é uma ilustração gerada para apresentar a paisagem e está identificada como ilustrativa. O material *Dinâmica Térmica Multiescala* orientou a representação espacial e o guia *Cultura e Clima* serviu de referência para o contraste editorial. O *Guia científico da dinâmica térmica da paisagem de Lavras* orientou a explicação dos mecanismos. A legenda e o texto da página explicam o que a imagem representa.
 
 Nos SVGs explicativos, mantenha os textos na interface e descreva no atributo `alt` a informação indispensável à leitura. Os mapas observacionais de Lavras conservam suas escalas, legendas, proveniência, datas e indicação da cobertura válida. As ilustrações de soluções representam os tipos de intervenção. As fichas de cada experiência contêm a documentação dos projetos.
 

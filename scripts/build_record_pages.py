@@ -586,7 +586,7 @@ def render_record_page(record: dict) -> str:
 <meta name="theme-color" content="#183b54">
 <meta name="color-scheme" content="light">
 <title>{esc(title)} · Vitrine Ciência</title>
-<link rel="icon" type="image/svg+xml" href="../../assets/marca/mosaico-vivo.svg"><link rel="stylesheet" href="../../assets/style.css?v=20261204-atlas">
+<link rel="icon" type="image/svg+xml" href="../../assets/marca/rede-da-paisagem.svg"><link rel="stylesheet" href="../../assets/style.css?v=20261204-rede">
 <link rel="stylesheet" href="../../assets/accessibility.css">
 <link rel="stylesheet" href="../../assets/visual-refinement.css">
 <link rel="stylesheet" href="../../assets/ux-v2.css">
@@ -599,7 +599,7 @@ def render_record_page(record: dict) -> str:
 <body class="record-page">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <nav class="site-nav" aria-label="Navegação principal"><div class="wrap nav-inner">
-<a class="brand" href="../../index.html" aria-label="Vitrine Ciência — página inicial"><img class="brand-mark" src="../../assets/marca/mosaico-vivo.svg" width="44" height="44" alt=""><span class="brand-name"><strong>Vitrine Ciência</strong><small>Compreender. Investigar. Agir.</small></span></a>
+<a class="brand" href="../../index.html" aria-label="Vitrine Ciência — página inicial"><img class="brand-mark" src="../../assets/marca/rede-da-paisagem.svg" width="44" height="44" alt=""><span class="brand-name"><strong>Vitrine Ciência</strong><small>Compreender. Investigar. Agir.</small></span></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links"><span aria-hidden="true">☰</span><span>Menu</span></button>
 <div class="nav-links" id="site-nav-links"><a href="../../investigacoes/" data-section="investigacoes">Investigações</a><a href="../../sources.html" data-section="catalogo">Dados científicos</a><a href="../../solucoes/" data-section="solucoes">Soluções e adaptação</a><a href="../../about.html" data-section="sobre">Sobre a Vitrine</a></div>
 </div></nav>

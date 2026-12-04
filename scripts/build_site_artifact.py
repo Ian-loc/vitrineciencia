@@ -20,7 +20,7 @@ REQUIRED_FILES = (
     "LICENSE", "LICENSE-DATA.md", "robots.txt", "sitemap.xml",
     "assets/institutional-support.css", "assets/investigations.css", "assets/thermal-editorial.css", "assets/investigation-story.css",
     "assets/lavras-visuais.css",
-    "assets/atlas.js", "assets/marca/mosaico-vivo.svg",
+    "assets/atlas.js", "assets/marca/rede-da-paisagem.svg", "assets/atlas/paisagem-editorial.webp",
     "assets/atlas/calor-na-paisagem.svg", "assets/atlas/dados-em-camadas.svg", "assets/atlas/jardim-de-chuva.svg",
     "assets/atlas/jardins-filtrantes.svg", "assets/atlas/paisagem.svg", "assets/atlas/parque-inundavel.svg",
     "assets/fonts/barlow-condensed-600.woff2", "assets/fonts/barlow-condensed-700.woff2", "assets/fonts/barlowcondensed-OFL.txt",

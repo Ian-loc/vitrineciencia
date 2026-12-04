@@ -92,7 +92,7 @@ button,input,select{font:inherit}
   border-bottom: 1px solid var(--vc-line);
 }
 .site-nav .nav-inner {
-  min-height: 76px;
+  min-height: 82px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -109,12 +109,13 @@ button,input,select{font:inherit}
   line-height: 1;
   text-decoration: none;
 }
-.brand-mark { width: 44px; height: 44px; }
+.brand-mark { width: 48px; height: 48px; }
 .brand-name { display: grid; gap: var(--vc-space-1); }
 .brand-name strong {
-  font-family: var(--vc-heading-font);
-  font-size: 1.75rem;
-  font-weight: 700;
+  font-family: var(--vc-body-font);
+  font-size: 1.38rem;
+  font-weight: 820;
+  letter-spacing: -.046em;
   white-space: nowrap;
 }
 .brand-name small { color: var(--vc-muted); font-size: .69rem; font-weight: 600; }
@@ -154,7 +155,8 @@ button,input,select{font:inherit}
   .site-nav { position: relative; }
   .site-nav .nav-inner { min-height: 64px; flex-wrap: wrap; gap: var(--vc-space-2); }
   .site-nav .brand-name small { display: none; }
-  .site-nav .brand-mark { width: 36px; height: 36px; }
+  .site-nav .brand-mark { width: 40px; height: 40px; }
+  .site-nav .brand-name strong { font-size: 1.15rem; }
   .site-nav .nav-links { flex: 1 0 100%; flex-wrap: wrap; }
   .site-nav[data-nav-ready] .nav-toggle { display: inline-flex; }
   .site-nav[data-nav-ready] .nav-links { display: none; }
@@ -444,3 +446,6 @@ code, kbd, samp { font-family: var(--vc-data-font); }
 .atlas-hotspot[data-feature="paisagem-agua"] { left: 41%; top: 75%; }
 .atlas-hotspot[data-feature="paisagem-solo"] { left: 58%; top: 87%; }
 .atlas-hotspot[data-feature="paisagem-pavimento"] { left: 81%; top: 62%; }
+
+.vc-hero-atlas { margin: 0; }
+.vc-hero-atlas figcaption { margin-top: var(--vc-space-2); color: var(--vc-muted); font-size: .875rem; }
