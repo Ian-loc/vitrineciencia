@@ -204,20 +204,14 @@ jobs:
                 }
 
                 if (name === 'home') {
-                  const direct = page.locator('.editorial-direct-links a');
-                  if (await direct.count() !== 4) { console.error('A Home deve oferecer acesso direto às quatro etapas'); failed=true; }
-                  for (const stage of ['investigacoes/ilhas-de-calor/','investigacoes/ilhas-de-calor/fenomeno/','investigacoes/ilhas-de-calor/caso-lavras/','investigacoes/ilhas-de-calor/dados-orbitais/']) {
-                    if (await direct.evaluateAll((links, suffix) => links.filter(a => a.getAttribute('href').endsWith(suffix)).length, stage) !== 1) { console.error('Atalho de etapa inválido na Home: '+stage); failed=true; }
-                  }
-                  if (!await direct.first().isVisible()) { console.error('Atalhos das quatro etapas invisíveis na Home'); failed=true; }
+                  if (await page.locator('.vc-habitat-card').count() !== 3) { console.error('A landing page deve apresentar os três habitats'); failed=true; }
+                  if (await page.locator('.vc-cycle svg').count() !== 1) { console.error('Diagrama de conexão dos habitats ausente'); failed=true; }
+                  if (await page.locator('.vc-flow-step').count() !== 4) { console.error('Percurso de navegação da landing page ausente'); failed=true; }
                 }
                 if (name === 'investigations-index') {
-                  const direct = page.locator('.editorial-direct-links a');
-                  if (await direct.count() !== 4) { console.error('O índice deve oferecer acesso direto às quatro etapas'); failed=true; }
-                  for (const stage of ['ilhas-de-calor/','ilhas-de-calor/fenomeno/','ilhas-de-calor/caso-lavras/','ilhas-de-calor/dados-orbitais/']) {
-                    if (await direct.evaluateAll((links, suffix) => links.filter(a => a.getAttribute('href').endsWith(suffix)).length, stage) !== 1) { console.error('Atalho de etapa inválido: '+stage); failed=true; }
-                  }
-                  if (!await direct.first().isVisible()) { console.error('Atalhos das quatro etapas invisíveis'); failed=true; }
+                  if (await page.locator('#investigacao-ilhas-calor').count() !== 1) { console.error('Estudo de caso de Lavras ausente no índice'); failed=true; }
+                  if (await page.locator('.vc-flow-step').count() !== 4) { console.error('Percurso de aprendizagem das investigações ausente'); failed=true; }
+                  if (await page.locator('a[href="../solucoes/"]').count() !== 1) { console.error('Conexão com o habitat de soluções ausente'); failed=true; }
                 }
                 if (['phenomenon','satellite-data','case-lavras'].includes(name)) {
                   const anchors = page.locator('.editorial-section-nav a');
