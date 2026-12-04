@@ -4,18 +4,12 @@
 
   function apply() {
     if (!roles) return;
-    const distributionCount = document.querySelector("#p-distributions");
-    const expectedCount = String(Object.keys(roles.routes || {}).length);
-    if (distributionCount && distributionCount.textContent !== expectedCount) distributionCount.textContent = expectedCount;
-
-    document.querySelectorAll("article.distribution").forEach(card => {
-      const heading = card.querySelector("h5");
-      if (!heading) return;
-      const meta = roles.routes[heading.textContent.trim()];
+    document.querySelectorAll("[data-distribution-id]").forEach(card => {
+      const distributionId = card.dataset.distributionId;
+      const meta = roles.routes?.[distributionId];
       if (!meta) return;
       card.dataset.routeRole = meta.role;
       card.dataset.accessClass = meta.access_class;
-      card.querySelector(".distribution-semantic-role")?.remove();
     });
   }
 
@@ -27,8 +21,7 @@
     .then(data => {
       roles = data;
       apply();
-      const list = document.querySelector("#product-list");
-      if (list) new MutationObserver(apply).observe(list, {childList:true, subtree:true});
+      if (document.body) new MutationObserver(apply).observe(document.body, {childList:true, subtree:true});
     })
     .catch(() => {});
 })();
