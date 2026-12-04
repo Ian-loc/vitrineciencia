@@ -256,12 +256,17 @@ def validate_functional_contracts() -> None:
     theme = (ROOT / "assets/static-catalog-51.js").read_text(encoding="utf-8")
     discovery = (ROOT / "assets/source-discovery-v2.js").read_text(encoding="utf-8")
     priority = (ROOT / "assets/applied-priority.js").read_text(encoding="utf-8")
+    public_access = (ROOT / "assets/public-access.js").read_text(encoding="utf-8")
     if "const PAGE_SIZE = 12;" not in app or "filtered.slice(0, visibleCount)" not in app: fail("assets/app.js: divulgação progressiva ausente")
     if "recordUrl" not in app or "Ver ficha da fonte" not in app: fail("assets/app.js: navegação principal para páginas individuais de registro ausente")
     for legacy in ("card-details", "detail-groups", "status-grid"):
         if legacy in app: fail(f"assets/app.js: ficha técnica redundante ainda gerada nos cards: {legacy}")
-    for token in ("const PAGE_SIZE = 18;", "THEME_GROUPS", "productAccessCategories", "parseQuery"):
-        if token not in products: fail(f"assets/products.js: contrato ausente: {token}")
+    for token in ("const PAGE_SIZE = 18;", "THEME_GROUPS", "productAccessCategories", "parseQuery", "VitrineDistributionRole"):
+        if token not in products and token != "VitrineDistributionRole": fail(f"assets/products.js: contrato ausente: {token}")
+    if "distribution.distribution_id" not in public_access or "VitrineDistributionRole" not in public_access:
+        fail("assets/public-access.js: papéis de distribuição devem ser resolvidos por DD estável")
+    if "distributionRoles[distribution.distribution_name]" in products:
+        fail("assets/products.js: não usar nome da distribuição como chave de classificação")
     for token in ("Dados / download", "access-review-note"):
         if token not in guardrails: fail(f"discovery-guardrails.js: semântica de acesso ausente: {token}")
     for token in ("source-theme-shortcut", "URLSearchParams", "sources.html"):
@@ -283,7 +288,7 @@ def validate_required_assets() -> None:
         "data/data_resources.csv", "data/data_resources.json", "data/data_products.csv", "data/data_products.json",
         "investigacoes/index.html", "investigacoes/ilhas-de-calor/index.html", "investigacoes/ilhas-de-calor/fenomeno/index.html", "investigacoes/ilhas-de-calor/dados-orbitais/index.html", "investigacoes/ilhas-de-calor/caso-lavras/index.html",
         "data/product_distributions.csv", "data/product_distribution_roles.json", "data/brazil_scope_priorities.json", "data/static_core_51_access_audit.json",
-        "data/applied_priority_gate.json", "data/access_routes.json", "data/offering_versions.json", "data/provenance_statements.json", "schema/public-record-v1.json", "schema/public-record-v2.json", "schema/access-routes-v1.json", "schema/offering-versions-v1.json", "schema/provenance-v1.json", "scripts/build_record_pages.py", "scripts/validate_record_pages.py", "scripts/build_public_records_v2.py", "scripts/build_record_pages_v2.py", "scripts/validate_access_routes.py", "scripts/validate_version_provenance.py", "scripts/validate_public_records_v2.py",
+        "data/applied_priority_gate.json", "data/access_routes.json", "data/offering_versions.json", "data/provenance_statements.json", "schema/public-record-v1.json", "schema/public-record-v2.json", "schema/product-distribution-roles-v2.json", "schema/access-routes-v1.json", "schema/offering-versions-v1.json", "schema/provenance-v1.json", "scripts/build_record_pages.py", "scripts/validate_record_pages.py", "scripts/build_public_records_v2.py", "scripts/build_record_pages_v2.py", "scripts/validate_access_routes.py", "scripts/validate_product_distribution_roles.py", "scripts/validate_version_provenance.py", "scripts/validate_public_records_v2.py",
     )
     missing = [name for name in required if not (ROOT / name).exists() or (ROOT / name).stat().st_size == 0]
     if missing: fail("artefatos obrigatórios ausentes: " + ", ".join(missing))
