@@ -19,7 +19,7 @@ A automação horária Vitrine Site Delivery foi atualizada para continuar este 
 - PR #306 já está integrado na `main`; seus documentos 110 entidades/176 rotas são o snapshot de 03/12.
 - PR #305 permanece como doador seletivo de semântica e padrão editorial; não será integrado integralmente.
 - A branch source-product é doadora dos registros promovidos; não será integrada integralmente.
-- A branch de reconciliação já contém a baseline candidata 64/25/43, 199 rotas, mapa de papéis por DD ID, matrizes 132/199, schema auxiliar e correções dos validadores.
+- A branch de reconciliação já contém a baseline candidata 64/25/43, 199 rotas, mapa de papéis por DD ID, matrizes 132/199, schema auxiliar, vocabulário de áreas científicas harmonizado e correções dos validadores.
 - A validação completa do workflow ainda está pendente. A Entrega 1 não está concluída; a Entrega 2 não começou.
 - A produção `main` permanece em 59/18/33 até a aprovação e integração do PR da reconciliação.
 
