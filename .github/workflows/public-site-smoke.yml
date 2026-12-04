@@ -30,7 +30,6 @@ jobs:
           TARGET_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
         run: |
           set -euo pipefail
-          set -x
           tmp="$(mktemp -d)"
           trap 'rm -rf "$tmp"' EXIT
 
@@ -84,6 +83,7 @@ jobs:
           fetch "$SITE/assets/ecosystem.js?v=$TARGET_SHA" "$tmp/ecosystem.js"
           fetch "$SITE/data/data_resources.json?v=$TARGET_SHA" "$tmp/resources.json"
           fetch "$SITE/data/data_products.json?v=$TARGET_SHA" "$tmp/products.json"
+          fetch "$SITE/data/applied_priority_gate.json?v=$TARGET_SHA" "$tmp/applied-priority.json"
           fetch "$SITE/data/public_records.json?v=$TARGET_SHA" "$tmp/public-records.json"
           fetch "$SITE/data/v2/public_records.json?v=$TARGET_SHA" "$tmp/public-records-v2.json"
           fetch "$SITE/data/offering_versions.json?v=$TARGET_SHA" "$tmp/product-versions.json"
