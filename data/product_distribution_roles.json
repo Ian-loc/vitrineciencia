@@ -1,172 +1,490 @@
 {
-  "schema_version": "1.0",
-  "scope": "Live product access routes",
-  "rule": "Distribution, DataService, viewer, metadata/documentation and software are distinct roles. Only A-C represent confirmed data access.",
+  "schema_version": "product-distribution-roles-v2",
+  "status": "canonical_auxiliary",
+  "authority": "data/product_distribution_roles.json",
+  "key_field": "distribution_id",
+  "scope": "Classificação curatorial de cada distribuição DD; identidade, URL, formato e condições permanecem nas autoridades canônicas product_distributions.csv e access_routes.json.",
+  "rule": "Cada DD possui uma classificação por ID estável. O nome é rótulo, nunca chave. Classe D inclui visualização ou documentação; documentação não é download de dados. Somente A representa arquivo de dados para download direto.",
+  "access_classes": {
+    "A": "Arquivo de dados disponível para download direto",
+    "B": "Página específica de dados com acesso ou exportação",
+    "C": "Serviço/API/catálogo programático",
+    "D": "Visualizador ou documentação; não equivale necessariamente a download de dados",
+    "E": "Acesso quebrado, restrito ou ainda não confirmado"
+  },
   "routes": {
-    "PRODES — arquivos para download": {
+    "DD000001": {
+      "distribution_id": "DD000001",
+      "product_id": "DP000001",
+      "distribution_name": "PRODES — arquivos para download",
       "role": "DISTRIBUTION",
       "access_class": "A",
-      "action": "Baixar dados"
+      "action": "Baixar dados",
+      "verified_at": "2026-07-22",
+      "evidence_reference": "https://terrabrasilis.dpi.inpe.br/downloads/",
+      "route_status": "active"
     },
-    "PRODES — metadados": {
+    "DD000002": {
+      "distribution_id": "DD000002",
+      "product_id": "DP000001",
+      "distribution_name": "PRODES — metadados",
       "role": "DOCUMENTATION_METADATA",
       "access_class": "D",
-      "action": "Ver metadados"
+      "action": "Ver metadados",
+      "verified_at": "2026-07-22",
+      "evidence_reference": "https://terrabrasilis.dpi.inpe.br/en/data-access/",
+      "route_status": "active"
     },
-    "DETER Amazônia — downloads": {
+    "DD000003": {
+      "distribution_id": "DD000003",
+      "product_id": "DP000002",
+      "distribution_name": "DETER Amazônia — downloads",
       "role": "DISTRIBUTION",
       "access_class": "A",
-      "action": "Baixar dados"
+      "action": "Baixar dados",
+      "verified_at": "2026-07-22",
+      "evidence_reference": "https://terrabrasilis.dpi.inpe.br/downloads/",
+      "route_status": "active"
     },
-    "DETER Cerrado — downloads": {
+    "DD000004": {
+      "distribution_id": "DD000004",
+      "product_id": "DP000003",
+      "distribution_name": "DETER Cerrado — downloads",
       "role": "DISTRIBUTION",
       "access_class": "A",
-      "action": "Baixar dados"
+      "action": "Baixar dados",
+      "verified_at": "2026-07-22",
+      "evidence_reference": "https://terrabrasilis.dpi.inpe.br/downloads/",
+      "route_status": "active"
     },
-    "DETER Pantanal — download experimental": {
+    "DD000005": {
+      "distribution_id": "DD000005",
+      "product_id": "DP000004",
+      "distribution_name": "DETER Pantanal — download experimental",
       "role": "DISTRIBUTION",
       "access_class": "A",
-      "action": "Baixar dados"
+      "action": "Baixar dados",
+      "verified_at": "2026-07-22",
+      "evidence_reference": "https://terrabrasilis.dpi.inpe.br/downloads/",
+      "route_status": "active"
     },
-    "TerraClass 2020 — downloads": {
+    "DD000006": {
+      "distribution_id": "DD000006",
+      "product_id": "DP000005",
+      "distribution_name": "TerraClass 2020 — downloads",
       "role": "DISTRIBUTION",
       "access_class": "A",
-      "action": "Baixar dados"
+      "action": "Baixar dados",
+      "verified_at": "2026-07-22",
+      "evidence_reference": "https://terrabrasilis.dpi.inpe.br/downloads/",
+      "route_status": "active"
     },
-    "Vegetação secundária — downloads por bioma": {
+    "DD000007": {
+      "distribution_id": "DD000007",
+      "product_id": "DP000006",
+      "distribution_name": "Vegetação secundária — downloads por bioma",
       "role": "DISTRIBUTION",
       "access_class": "A",
-      "action": "Baixar dados"
+      "action": "Baixar dados",
+      "verified_at": "2026-07-22",
+      "evidence_reference": "https://terrabrasilis.dpi.inpe.br/downloads/",
+      "route_status": "active"
     },
-    "TerraBrasilis WMS": {
+    "DD000008": {
+      "distribution_id": "DD000008",
+      "product_id": "DP000007",
+      "distribution_name": "TerraBrasilis WMS",
       "role": "VIEWER_SERVICE",
       "access_class": "D",
-      "action": "Explorar visualização"
+      "action": "Explorar visualização",
+      "verified_at": "2026-07-22",
+      "evidence_reference": "https://terrabrasilis.dpi.inpe.br/en/data-access/",
+      "route_status": "active"
     },
-    "TerraBrasilis WFS": {
+    "DD000009": {
+      "distribution_id": "DD000009",
+      "product_id": "DP000007",
+      "distribution_name": "TerraBrasilis WFS",
       "role": "DATASERVICE",
       "access_class": "C",
-      "action": "Consultar serviço"
+      "action": "Consultar serviço",
+      "verified_at": "2026-07-22",
+      "evidence_reference": "https://terrabrasilis.dpi.inpe.br/en/data-access/",
+      "route_status": "active"
     },
-    "TerraBrasilis WCS": {
+    "DD000010": {
+      "distribution_id": "DD000010",
+      "product_id": "DP000007",
+      "distribution_name": "TerraBrasilis WCS",
       "role": "DATASERVICE",
       "access_class": "C",
-      "action": "Consultar serviço"
+      "action": "Consultar serviço",
+      "verified_at": "2026-07-22",
+      "evidence_reference": "https://terrabrasilis.dpi.inpe.br/en/data-access/",
+      "route_status": "active"
     },
-    "TerraBrasilis CSW": {
+    "DD000011": {
+      "distribution_id": "DD000011",
+      "product_id": "DP000007",
+      "distribution_name": "TerraBrasilis CSW",
       "role": "METADATA_SERVICE",
       "access_class": "D",
-      "action": "Consultar metadados"
+      "action": "Consultar metadados",
+      "verified_at": "2026-07-22",
+      "evidence_reference": "https://terrabrasilis.dpi.inpe.br/en/data-access/",
+      "route_status": "active"
     },
-    "Earth Engine Data Catalog — catálogo web": {
+    "DD000012": {
+      "distribution_id": "DD000012",
+      "product_id": "DP000008",
+      "distribution_name": "Earth Engine Data Catalog — catálogo web",
       "role": "CATALOG",
       "access_class": "B",
-      "action": "Ver catálogo"
+      "action": "Ver catálogo",
+      "verified_at": "2026-07-22",
+      "evidence_reference": "https://developers.google.com/earth-engine/datasets/catalog",
+      "route_status": "active"
     },
-    "Publisher Data Catalogs — índice web": {
+    "DD000013": {
+      "distribution_id": "DD000013",
+      "product_id": "DP000009",
+      "distribution_name": "Publisher Data Catalogs — índice web",
       "role": "CATALOG",
       "access_class": "B",
-      "action": "Ver catálogo"
+      "action": "Ver catálogo",
+      "verified_at": "2026-07-22",
+      "evidence_reference": "https://developers.google.com/earth-engine/datasets/publisher",
+      "route_status": "active"
     },
-    "Earth Engine APIs e bibliotecas cliente": {
+    "DD000014": {
+      "distribution_id": "DD000014",
+      "product_id": "DP000010",
+      "distribution_name": "Earth Engine APIs e bibliotecas cliente",
       "role": "DATASERVICE",
       "access_class": "C",
-      "action": "Consultar API-serviço"
+      "action": "Consultar API-serviço",
+      "verified_at": "2026-07-22",
+      "evidence_reference": "https://developers.google.com/earth-engine/guides/access",
+      "route_status": "active"
     },
-    "Earth Engine — exportações": {
+    "DD000015": {
+      "distribution_id": "DD000015",
+      "product_id": "DP000010",
+      "distribution_name": "Earth Engine — exportações",
       "role": "DATASERVICE",
       "access_class": "C",
-      "action": "Consultar exportação"
+      "action": "Consultar exportação",
+      "verified_at": "2026-07-22",
+      "evidence_reference": "https://developers.google.com/earth-engine/guides/exporting",
+      "route_status": "active"
     },
-    "Dynamic World — ImageCollection no Earth Engine": {
+    "DD000016": {
+      "distribution_id": "DD000016",
+      "product_id": "DP000011",
+      "distribution_name": "Dynamic World — ImageCollection no Earth Engine",
       "role": "DATASERVICE",
       "access_class": "C",
-      "action": "Consultar dataset"
+      "action": "Consultar dataset",
+      "verified_at": "2026-08-03",
+      "evidence_reference": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1",
+      "route_status": "active"
     },
-    "Dynamic World — registro no WRI Data Explorer": {
+    "DD000017": {
+      "distribution_id": "DD000017",
+      "product_id": "DP000011",
+      "distribution_name": "Dynamic World — registro no WRI Data Explorer",
       "role": "DOCUMENTATION_METADATA",
       "access_class": "D",
-      "action": "Ver registro"
+      "action": "Ver registro",
+      "verified_at": "2026-08-03",
+      "evidence_reference": "https://datasets.wri.org/datasets/dynamic-world",
+      "route_status": "active"
     },
-    "Dynamic World — explorador visual": {
+    "DD000018": {
+      "distribution_id": "DD000018",
+      "product_id": "DP000011",
+      "distribution_name": "Dynamic World — explorador visual",
       "role": "VIEWER_PORTAL",
       "access_class": "D",
-      "action": "Explorar viewer"
+      "action": "Explorar viewer",
+      "verified_at": "2026-08-03",
+      "evidence_reference": "https://dynamicworld.app/explore/",
+      "route_status": "active"
     },
-    "Dynamic World — modelo e notebook de inferência": {
+    "DD000019": {
+      "distribution_id": "DD000019",
+      "product_id": "DP000011",
+      "distribution_name": "Dynamic World — modelo e notebook de inferência",
       "role": "SOFTWARE_DOCUMENTATION",
       "access_class": "D",
-      "action": "Ver código e modelo"
+      "action": "Ver código e modelo",
+      "verified_at": "2026-08-03",
+      "evidence_reference": "https://github.com/google/dynamicworld",
+      "route_status": "active"
     },
-    "MapBiomas Cobertura 30 m — catálogo de assets da Coleção 11": {
+    "DD000895": {
+      "distribution_id": "DD000895",
+      "product_id": "DP000862",
+      "distribution_name": "MapBiomas Cobertura 30 m — catálogo de assets da Coleção 11",
       "role": "DATASERVICE",
       "access_class": "C",
-      "action": "Usar no Earth Engine"
+      "action": "Usar no Earth Engine",
+      "verified_at": "2026-11-16",
+      "evidence_reference": "https://brasil.mapbiomas.org/downloads/assets-no-google-earth-engine/",
+      "route_status": "active"
     },
-    "MapBiomas Cobertura 30 m — mapa interativo": {
+    "DD000896": {
+      "distribution_id": "DD000896",
+      "product_id": "DP000862",
+      "distribution_name": "MapBiomas Cobertura 30 m — mapa interativo",
       "role": "VIEWER_PORTAL",
       "access_class": "D",
-      "action": "Visualizar mapas"
+      "action": "Visualizar mapas",
+      "verified_at": "2026-11-16",
+      "evidence_reference": "https://plataforma.brasil.mapbiomas.org/cobertura",
+      "route_status": "active"
     },
-    "MapBiomas Fogo — visualização de área queimada anual": {
+    "DD000897": {
+      "distribution_id": "DD000897",
+      "product_id": "DP000863",
+      "distribution_name": "MapBiomas Fogo — visualização de área queimada anual",
       "role": "VIEWER_PORTAL",
       "access_class": "D",
-      "action": "Visualizar mapas anuais"
+      "action": "Visualizar mapas anuais",
+      "verified_at": "2026-11-16",
+      "evidence_reference": "https://plataforma.brasil.mapbiomas.org/",
+      "route_status": "active"
     },
-    "MapBiomas Fogo 5.1 — mapas no Earth Engine": {
+    "DD000898": {
+      "distribution_id": "DD000898",
+      "product_id": "DP000863",
+      "distribution_name": "MapBiomas Fogo 5.1 — mapas no Earth Engine",
       "role": "DATASERVICE",
       "access_class": "C",
-      "action": "Usar no Earth Engine"
+      "action": "Usar no Earth Engine",
+      "verified_at": "2026-11-16",
+      "evidence_reference": "https://brasil.mapbiomas.org/downloads/assets-no-google-earth-engine/",
+      "route_status": "active"
     },
-    "INMET — arquivos anuais das estações automáticas": {
+    "DD000899": {
+      "distribution_id": "DD000899",
+      "product_id": "DP000864",
+      "distribution_name": "INMET — arquivos anuais das estações automáticas",
       "role": "DISTRIBUTION",
       "access_class": "A",
-      "action": "Ver arquivos por ano"
+      "action": "Ver arquivos por ano",
+      "verified_at": "2026-11-16",
+      "evidence_reference": "https://portal.inmet.gov.br/dadoshistoricos",
+      "route_status": "active"
     },
-    "SoilGrids SOC — arquivos por profundidade e estatística": {
+    "DD000900": {
+      "distribution_id": "DD000900",
+      "product_id": "DP000865",
+      "distribution_name": "SoilGrids SOC — arquivos por profundidade e estatística",
       "role": "DISTRIBUTION",
       "access_class": "A",
-      "action": "Ver arquivos SoilGrids"
+      "action": "Ver arquivos SoilGrids",
+      "verified_at": "2026-11-16",
+      "evidence_reference": "https://files.isric.org/soilgrids/latest/data/soc/",
+      "route_status": "active"
     },
-    "SoilGrids SOC — serviço de recortes WCS": {
+    "DD000901": {
+      "distribution_id": "DD000901",
+      "product_id": "DP000865",
+      "distribution_name": "SoilGrids SOC — serviço de recortes WCS",
       "role": "DATASERVICE",
       "access_class": "C",
-      "action": "Consultar serviço WCS"
+      "action": "Consultar serviço WCS",
+      "verified_at": "2026-11-16",
+      "evidence_reference": "https://docs.isric.org/globaldata/soilgrids/SoilGrids_faqs_02.html",
+      "route_status": "active"
     },
-    "RESOLVE 2017 — arquivo vetorial": {
+    "DD000902": {
+      "distribution_id": "DD000902",
+      "product_id": "DP000866",
+      "distribution_name": "RESOLVE 2017 — arquivo vetorial",
       "role": "DISTRIBUTION",
       "access_class": "A",
-      "action": "Baixar arquivo ZIP"
+      "action": "Baixar arquivo ZIP",
+      "verified_at": "2026-11-16",
+      "evidence_reference": "https://storage.googleapis.com/teow2016/Ecoregions2017.zip",
+      "route_status": "active"
     },
-    "RESOLVE 2017 — coleção de feições no Earth Engine": {
+    "DD000903": {
+      "distribution_id": "DD000903",
+      "product_id": "DP000866",
+      "distribution_name": "RESOLVE 2017 — coleção de feições no Earth Engine",
       "role": "DATASERVICE",
       "access_class": "C",
-      "action": "Usar no Earth Engine"
+      "action": "Usar no Earth Engine",
+      "verified_at": "2026-11-16",
+      "evidence_reference": "https://developers.google.com/earth-engine/datasets/catalog/RESOLVE_ECOREGIONS_2017",
+      "route_status": "active"
     },
-    "Carbon Mapper L4A — consulta e exportação pelo portal": {
+    "DD000904": {
+      "distribution_id": "DD000904",
+      "product_id": "DP000867",
+      "distribution_name": "Carbon Mapper L4A — consulta e exportação pelo portal",
       "role": "DATA_PAGE",
       "access_class": "B",
-      "action": "Consultar e obter dados"
+      "action": "Consultar e obter dados",
+      "verified_at": "2026-11-16",
+      "evidence_reference": "https://data.carbonmapper.org/",
+      "route_status": "active"
     },
-    "Carbon Mapper L4A — documentação da API de plumas": {
+    "DD000905": {
+      "distribution_id": "DD000905",
+      "product_id": "DP000867",
+      "distribution_name": "Carbon Mapper L4A — documentação da API de plumas",
       "role": "DATASERVICE",
       "access_class": "C",
-      "action": "Consultar documentação da API"
+      "action": "Consultar documentação da API",
+      "verified_at": "2026-11-16",
+      "evidence_reference": "https://api.carbonmapper.org/api/v1/docs",
+      "route_status": "active"
     },
-    "USGS EarthExplorer — Landsat Collection 2 Level-2": {
+    "DD000906": {
+      "distribution_id": "DD000906",
+      "product_id": "DP000868",
+      "distribution_name": "USGS EarthExplorer — Landsat Collection 2 Level-2",
       "role": "DISTRIBUTION",
       "access_class": "B",
-      "action": "Buscar e baixar cenas"
+      "action": "Buscar e baixar cenas",
+      "verified_at": "2026-12-03",
+      "evidence_reference": "https://earthexplorer.usgs.gov/",
+      "route_status": "active"
     },
-    "Google Earth Engine — Landsat 8 Collection 2 Level-2": {
+    "DD000907": {
+      "distribution_id": "DD000907",
+      "product_id": "DP000868",
+      "distribution_name": "Google Earth Engine — Landsat 8 Collection 2 Level-2",
       "role": "DATASERVICE",
       "access_class": "C",
-      "action": "Consultar dataset Landsat 8"
+      "action": "Consultar dataset Landsat 8",
+      "verified_at": "2026-12-03",
+      "evidence_reference": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2",
+      "route_status": "active"
     },
-    "Google Earth Engine — Landsat 9 Collection 2 Level-2": {
+    "DD000908": {
+      "distribution_id": "DD000908",
+      "product_id": "DP000868",
+      "distribution_name": "Google Earth Engine — Landsat 9 Collection 2 Level-2",
       "role": "DATASERVICE",
       "access_class": "C",
-      "action": "Consultar dataset Landsat 9"
+      "action": "Consultar dataset Landsat 9",
+      "verified_at": "2026-12-03",
+      "evidence_reference": "https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC09_C02_T1_L2",
+      "route_status": "active"
+    },
+    "DD000909": {
+      "distribution_id": "DD000909",
+      "product_id": "DP000869",
+      "distribution_name": "Painel e mapas interativos — Recursos Hídricos",
+      "role": "VIEWER_PORTAL",
+      "access_class": "D",
+      "action": "Explorar indicadores e mapas do setor Recursos Hídricos",
+      "verified_at": "2026-12-03",
+      "evidence_reference": "https://adaptabrasil.mcti.gov.br/detalhes-agua",
+      "route_status": "active"
+    },
+    "DD000910": {
+      "distribution_id": "DD000910",
+      "product_id": "DP000870",
+      "distribution_name": "Tabela de estatísticas por classe e unidade territorial — Coleção 11",
+      "role": "DATA_PAGE",
+      "access_class": "B",
+      "action": "Consultar estatísticas e exportar a tabela conforme opções do portal",
+      "verified_at": "2026-12-03",
+      "evidence_reference": "https://brasil.mapbiomas.org/estatisticas/",
+      "route_status": "active"
+    },
+    "DD000911": {
+      "distribution_id": "DD000911",
+      "product_id": "DP000871",
+      "distribution_name": "Página da Base da Divisão Territorial IEDE-MG",
+      "role": "UNCONFIRMED_ACCESS",
+      "access_class": "E",
+      "action": "Consultar a página da base; confirmar a disponibilidade do download atual",
+      "verified_at": "2026-12-03",
+      "evidence_reference": "https://fjp.mg.gov.br/base-da-divisao-territorial-iede/",
+      "route_status": "active"
+    },
+    "DD000912": {
+      "distribution_id": "DD000912",
+      "product_id": "DP000872",
+      "distribution_name": "Planilha de financiamentos ao setor público — XLSX",
+      "role": "DATA_PAGE",
+      "access_class": "B",
+      "action": "Consultar a página de distribuição XLSX",
+      "verified_at": "2026-12-03",
+      "evidence_reference": "https://www.bdmg.mg.gov.br/transparencia-municipios-xlsx/",
+      "route_status": "active"
+    },
+    "DD000913": {
+      "distribution_id": "DD000913",
+      "product_id": "DP000872",
+      "distribution_name": "Planilha de financiamentos ao setor público — CSV",
+      "role": "DATA_PAGE",
+      "access_class": "B",
+      "action": "Consultar a página de distribuição CSV",
+      "verified_at": "2026-12-03",
+      "evidence_reference": "https://www.bdmg.mg.gov.br/transparencia-municipios-csv/",
+      "route_status": "active"
+    },
+    "DD000914": {
+      "distribution_id": "DD000914",
+      "product_id": "DP000872",
+      "distribution_name": "Planilha de financiamentos ao setor público — PDF",
+      "role": "DATA_PAGE",
+      "access_class": "B",
+      "action": "Consultar a página de distribuição PDF",
+      "verified_at": "2026-12-03",
+      "evidence_reference": "https://www.bdmg.mg.gov.br/transparencia-municipios-pdf/",
+      "route_status": "active"
+    },
+    "DD000915": {
+      "distribution_id": "DD000915",
+      "product_id": "DP000873",
+      "distribution_name": "Painel da Regularização Ambiental Rural — Power BI",
+      "role": "VIEWER_PORTAL",
+      "access_class": "D",
+      "action": "Explorar o painel Power BI",
+      "verified_at": "2026-12-03",
+      "evidence_reference": "https://app.powerbi.com/view?r=eyJrIjoiZmRiM2QwZDQtYjUxZi00YWI0LWFjNGEtZTIxNjg1YWFkNmZlIiwidCI6ImViMjJjMjU4LWQ0ZWQtNGZmMC04Y2Y2LTI4NmQ2Mjc3OTQ5ZSJ9",
+      "route_status": "active"
+    },
+    "DD000916": {
+      "distribution_id": "DD000916",
+      "product_id": "DP000873",
+      "distribution_name": "Dicionário de dados do Painel da Regularização Ambiental Rural",
+      "role": "DOCUMENTATION_METADATA",
+      "access_class": "D",
+      "action": "Consultar o dicionário de dados (documentação; não contém microdados)",
+      "verified_at": "2026-12-03",
+      "evidence_reference": "https://dados.florestal.gov.br/pt_BR/dataset/3fa81553-cd43-48c3-bce1-8a2a132b0063/resource/37f946d9-c3b8-4b2b-9195-52f16139c112/download/metadados_painel_regularizacao-3.pdf",
+      "route_status": "active"
+    },
+    "DD000917": {
+      "distribution_id": "DD000917",
+      "product_id": "DP000874",
+      "distribution_name": "Serviço de consulta e download de imóveis rurais certificados",
+      "role": "DATA_PAGE",
+      "access_class": "B",
+      "action": "Consultar o serviço e obter arquivos dos imóveis certificados",
+      "verified_at": "2026-12-03",
+      "evidence_reference": "https://www.gov.br/pt-br/servicos/obter-coordenadas-e-baixar-os-arquivos-dos-imoveis-ruras-certificados",
+      "route_status": "active"
+    },
+    "DD000918": {
+      "distribution_id": "DD000918",
+      "product_id": "DP000875",
+      "distribution_name": "Consulta e exportação de indicadores — Cidades e Estados",
+      "role": "DATA_PAGE",
+      "access_class": "B",
+      "action": "Consultar e exportar indicadores por território",
+      "verified_at": "2026-12-03",
+      "evidence_reference": "https://www.ibge.gov.br/cidades-e-estados.html",
+      "route_status": "active"
     }
   }
 }
