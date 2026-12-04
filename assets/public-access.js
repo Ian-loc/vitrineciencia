@@ -20,14 +20,28 @@
     : "";
 
   window.VitrineProductDataLink = (product, roles) => {
-    const technical = /(?:\bapi\b|graphql|opendap|\bwms\b|\bwfs\b|\bwcs\b|wmts|stac|csw|swagger|openapi|earth engine|client librar|endpoint|\brest\b)/i;
-    const candidates = (product.distributions || []).filter(distribution =>
-      https(distribution.access_url) && !technical.test(
-        [distribution.access_url, distribution.distribution_name, distribution.access_protocol, distribution.access_tool].join(" ")
-      )
-    );
-    return candidates.find(distribution => window.VitrineDistributionRole(distribution, roles)?.access_class === "A")
-      || candidates.find(distribution => window.VitrineDistributionRole(distribution, roles)?.access_class === "B");
+    const priority = {A: 0, B: 1, C: 2, D: 3, E: 4};
+    const viewerPriority = {
+      VIEWER_PORTAL: 0,
+      VIEWER_SERVICE: 1,
+      METADATA_SERVICE: 2,
+      DOCUMENTATION_METADATA: 3,
+      SOFTWARE_DOCUMENTATION: 4
+    };
+    const candidates = (product.distributions || [])
+      .filter(distribution => https(distribution.access_url))
+      .map(distribution => {
+        const role = window.VitrineDistributionRole(distribution, roles);
+        return role ? {...distribution, role: role.role, access_class: role.access_class, action: role.action} : null;
+      })
+      .filter(Boolean);
+    candidates.sort((a, b) => {
+      const byClass = priority[a.access_class] - priority[b.access_class];
+      if (byClass) return byClass;
+      if (a.access_class === "D") return (viewerPriority[a.role] ?? 9) - (viewerPriority[b.role] ?? 9);
+      return 0;
+    });
+    return candidates[0];
   };
 
   const sourceRoles = {A: "direct_data", B: "data_page", C: "data_service", D: "viewer"};
