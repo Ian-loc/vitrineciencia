@@ -175,7 +175,10 @@
     "every_product_must_reference_an_existing_source",
     "license_is_recorded_at_the_lowest_verified_level",
     "last_verified_uses_iso_date",
-    "missing_methodology_is_preserved_when_no_product_level_methodology_exists"
+    "missing_methodology_is_preserved_when_no_product_level_methodology_exists",
+    "covers_brazil_indicates_any_spatial_overlap_not_national_extent",
+    "geographic_coverage_is_authority_for_actual_spatial_extent",
+    "source_origin_is_distinct_from_geographic_coverage"
   ],
   "search_index": {
     "recommended_fields": [
