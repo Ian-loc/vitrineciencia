@@ -144,3 +144,21 @@
 .investigation-map a{display:block}
 .investigation-map img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 .investigation-map figcaption{margin-top:.7rem;color:var(--muted);font-size:.9rem}
+
+/* Quadro de leitura de uma evidência ambiental, em ordem de observação. */
+.investigation-reading-figure { margin: 0; }
+.investigation-reading-figure dl { display: grid; grid-template-columns: minmax(7rem, 1fr) 3fr; margin-block: 1rem; }
+.investigation-reading-figure dt,
+.investigation-reading-figure dd { margin: 0; padding: .75rem; border-top: 1px solid currentColor; }
+.investigation-reading-figure dt { color: #214d3d; }
+.investigation-reading-figure figcaption { max-width: 70ch; }
+@media (max-width: 36rem) {
+  .investigation-reading-figure dl { display: block; }
+  .investigation-reading-figure dt { padding-bottom: .125rem; }
+  .investigation-reading-figure dd { padding-top: .125rem; border: 0; }
+}
+@media print {
+  [data-atlas-feature][hidden], [data-atlas-map][hidden] { display: block !important; }
+  .atlas-controls, .atlas-hotspot { display: none !important; }
+  .investigation-reading-figure { break-inside: avoid; }
+}
