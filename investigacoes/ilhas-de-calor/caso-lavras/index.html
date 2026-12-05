@@ -48,29 +48,12 @@
 <a href="../impactos/"><span class="stage-number">03</span><span class="stage-name">Quem sente os efeitos</span></a>
 <a href="./" aria-current="step"><span class="stage-number">04</span><span class="stage-name">O que as evidências mostram</span></a>
 </nav>
-<section class="vc-panel story-intro" aria-labelledby="case-intro">
+<section class="vc-panel story-intro" aria-labelledby="case-intro" data-editorial-box="pergunta">
   <p class="eyebrow">A paisagem em estudo</p><h2 id="case-intro">Como os padrões térmicos se distribuem no território de Lavras?</h2>
-  <p>Os mapas abaixo apresentam duas dimensões complementares da paisagem municipal: a temperatura da superfície observada por satélite e a classificação da cobertura e do uso da terra. Juntos, eles ajudam a localizar padrões térmicos e a compreender os contextos em que ocorrem.</p>
-  <p>A evidência disponível permite descrever a distribuição municipal das observações térmicas e a composição da cobertura da terra. Ainda não permite afirmar uma intensidade validada de ilha de calor superficial nem atribuir diferenças de temperatura a efeitos causais de uma classe de cobertura.</p>
-</section>
-<section id="observed-patterns" aria-labelledby="observed-patterns-heading">
-  <span id="ficha-execucao" class="story-anchor" aria-hidden="true"></span>
-  <div class="investigation-section-heading"><div><p class="eyebrow">Síntese das evidências</p><h2 id="observed-patterns-heading">O que já conseguimos observar</h2></div><p>Os indicadores abaixo descrevem a cobertura e o contexto dos mapas; não são estimativas de efeito causal.</p></div>
-  <div class="story-result-grid">
-    <article><strong>74,23%</strong><h3>Observação térmica válida</h3><p>41.872 de 56.405 células municipais de 100 m têm valor válido na composição Landsat utilizada.</p></article>
-    <article><strong>50,6%</strong><h3>Pastagem</h3><p>É a classe mais frequente no recorte municipal classificado pelo MapBiomas.</p></article>
-    <article><strong>2026 / 2025</strong><h3>Períodos diferentes</h3><p>A temperatura representa abril–julho de 2026; a cobertura da terra tem ano de referência 2025.</p></article>
-  </div>
-</section>
-<section class="vc-panel" aria-labelledby="urbverde-heading">
-  <h2 id="urbverde-heading">Ilhas de calor na área urbana de Lavras</h2>
-  <p>O mapa da Plataforma UrbVerde (IAU-USP) mostra onde as superfícies da área urbana estavam mais quentes ou mais frias que a temperatura típica do município em 2025. As cores indicam uma diferença em °C em relação à referência da plataforma.</p>
-  <div class="atlas-context"><a href="https://urbverde.iau.usp.br/mapa?code=3138203&amp;viewMode=map&amp;type=city&amp;year=2025&amp;category=climate&amp;layer=heat_island_national&amp;scale=intraurbana">Abrir o mapa de Lavras na UrbVerde</a><a href="https://www.iau.usp.br/institucional/historico-de-noticias-do-instituto/urbverde-lanca-base-nacional-de-dados-sobre-ilhas-de-calor-urbanas/">Conhecer a metodologia da UrbVerde</a></div>
-  <p>O mapa municipal abaixo mostra outra medida, a temperatura de superfície em °C entre abril e julho de 2026. O período, a área e a escala de cores precisam ser considerados ao consultar os dois produtos.</p>
-</section>
-<section id="comparar-mapas" aria-labelledby="comparar-mapas-heading">
+  <p>Onde há observações térmicas suficientes para comparar uma mancha de floresta e a pastagem ao redor? Use primeiro as legendas e o contorno municipal para localizar um trecho representado nos dois mapas.</p></section>
+<section id="comparar-mapas" aria-labelledby="comparar-mapas-heading" data-editorial-box="ler">
   <h2 id="comparar-mapas-heading">Compare temperatura e cobertura da terra</h2>
-  <p>Localize o mesmo ponto nos dois mapas. Use o contorno municipal e a posição da área urbanizada para se orientar. A ausência de observação térmica precisa ser considerada antes de comparar coberturas.</p>
+  <p>Identifique a unidade na legenda térmica e localize a área cinza. Escolha um trecho com observação válida. No mapa de cobertura, procure a mesma posição e identifique a classe.</p>
   <div class="atlas-controls atlas-map-controls" data-atlas-map-controls role="group" aria-label="Mapas de Lavras" hidden>
     <button type="button" data-map-choice="ambos" aria-controls="mapa-temperatura mapa-cobertura" aria-pressed="true">Ver ambos</button>
     <button type="button" data-map-choice="temperatura" aria-controls="mapa-temperatura mapa-cobertura" aria-pressed="false">Temperatura da superfície</button>
@@ -83,17 +66,24 @@
     <a href="../../../assets/investigacoes/lavras-landsat-lst.webp" aria-label="Abrir mapa municipal de temperatura da superfície em tamanho integral"><img src="../../../assets/investigacoes/lavras-landsat-lst.webp" alt="Mapa de Lavras. Pixels válidos variam em temperatura, de tons escuros a amarelos. Uma extensa área sem observações válidas aparece em cinza no setor sul e sudeste do município." width="1260" height="1314" loading="lazy" decoding="async"></a>
     <figcaption>Mediana sazonal da temperatura da superfície, em °C, de abril a julho de 2026. Há valores válidos em 41.872 das 56.405 células de 100 m no recorte municipal (74,23%). O cinza indica ausência de observação térmica válida, não uma temperatura baixa ou igual a zero. Fonte: <a href="../../../registros/dr0143/#dp000868">Landsat 8/9 Collection 2 Level-2 Surface Temperature</a>.</figcaption>
   </figure>
-  <p>O mapa permite localizar a distribuição espacial dos valores válidos e identificar onde a cobertura de observações é incompleta. Essa lacuna precisa ser considerada antes de comparar diferentes partes do município.</p>
-</section>
+  </section>
 <section id="mapa-cobertura" data-atlas-map="cobertura" aria-labelledby="mapa-cobertura-heading">
   <div class="investigation-section-heading"><div><p class="eyebrow">Contexto ecológico e territorial</p><h2 id="mapa-cobertura-heading">Quais coberturas compõem a paisagem?</h2></div></div>
   <figure class="investigation-map story-map">
     <a href="../../../assets/investigacoes/lavras-mapbiomas-c11.webp" aria-label="Abrir mapa municipal de cobertura e uso da terra em tamanho integral"><img src="../../../assets/investigacoes/lavras-mapbiomas-c11.webp" alt="Mapa de Lavras com 14 classes do MapBiomas. Pastagens distribuem-se pelo município, a área urbanizada concentra-se no centro-leste e as formações florestais aparecem em manchas dispersas." width="1260" height="1494" loading="lazy" decoding="async"></a>
     <figcaption>MapBiomas Brasil, Coleção 11, ano de referência 2025. No recorte municipal, pastagem corresponde a 50,6% das áreas classificadas, outras lavouras temporárias a 14,6% e formação florestal a 11,8%. As classes e cores seguem a <a href="https://brasil.mapbiomas.org/downloads/codigos-de-legenda/">legenda oficial da coleção</a>.</figcaption>
   </figure>
-  <p>O mapa caracteriza os contextos de cobertura da paisagem. Para saber se esses contextos apresentam distribuições térmicas diferentes, é necessário relacionar as classes ao suporte espacial da temperatura e comparar as observações válidas.</p>
+  </section>
+<section id="observed-patterns" aria-labelledby="observed-patterns-heading" data-editorial-box="padrao">
+  <span id="ficha-execucao" class="story-anchor" aria-hidden="true"></span>
+  <div class="investigation-section-heading"><div><p class="eyebrow">Síntese das evidências</p><h2 id="observed-patterns-heading">O que já conseguimos observar</h2></div><p>Os indicadores abaixo descrevem a cobertura e o contexto dos mapas; não são estimativas de efeito causal.</p></div>
+  <div class="story-result-grid">
+    <article><strong>74,23%</strong><h3>Observação térmica válida</h3><p>41.872 de 56.405 células municipais de 100 m têm valor válido na composição Landsat utilizada.</p></article>
+    <article><strong>50,6%</strong><h3>Pastagem</h3><p>É a classe mais frequente no recorte municipal classificado pelo MapBiomas.</p></article>
+    <article><strong>2026 / 2025</strong><h3>Períodos diferentes</h3><p>A temperatura representa abril–julho de 2026; a cobertura da terra tem ano de referência 2025.</p></article>
+  </div>
 </section>
-<section id="interpretation-lavras" aria-labelledby="interpretation-lavras-heading">
+<section id="interpretation-lavras" aria-labelledby="interpretation-lavras-heading" data-editorial-box="interpretar">
   <span id="limites-caso" class="story-anchor" aria-hidden="true"></span>
   <span id="afirmacoes-suportadas" class="story-anchor" aria-hidden="true"></span>
   <div class="investigation-section-heading"><div><p class="eyebrow">O alcance dos resultados</p><h2 id="interpretation-lavras-heading">O que podemos afirmar — e o que ainda não sabemos</h2></div></div>
@@ -101,25 +91,16 @@
     <article><h3>As evidências sustentam</h3><ul><li>A descrição espacial dos valores válidos de temperatura da superfície na composição analisada.</li><li>A caracterização da cobertura e do uso da terra no município.</li><li>A identificação de lacunas de observação que condicionam a interpretação.</li></ul></article>
     <article>
       <h3>O que uma mancha de floresta pode nos ensinar sobre o calor em Lavras?</h3>
-      <p>No mapa de cobertura, escolha uma mancha de floresta cercada por pastagem. Encontre o mesmo lugar no mapa térmico. Como a temperatura da superfície varia ao passar da floresta para o pasto?</p>
-      <p><strong>Da observação à hipótese.</strong> As copas sombreiam o solo, e a água que passa das folhas para o ar leva calor consigo. Se esses processos ajudarem a resfriar a paisagem, esperamos encontrar superfícies mais frescas onde há mais árvores.</p>
-      <p><strong>O padrão se repete?</strong> Compare vários trechos de floresta e pasto em altitudes semelhantes, observados nas mesmas datas. Estimar a diferença típica em °C e sua incerteza ajudaria a distinguir um contraste recorrente de uma coincidência local. Repetir a comparação após períodos secos e chuvosos permitiria investigar o papel da água. As <a href="../../../registros/dr0018/#dp000864">observações de chuva do INMET</a> podem ajudar a caracterizar esses períodos.</p>
-      <p><strong>E na cidade?</strong> Comparar a área urbanizada com áreas rurais de relevo semelhante permitiria estimar a intensidade da ilha de calor superficial. Para investigar o calor vivido pelas pessoas, o mapa ajuda a escolher onde medir a temperatura do ar e a perguntar quem usa esses lugares, em quais horários e com que acesso à sombra.</p>
-    </article>
+      <p>Escolha uma mancha de floresta cercada por pastagem e localize-a no mapa térmico. Há valores válidos nos dois ambientes?</p>
+      <p>Se a sombra das copas e a transpiração ajudarem a resfriar a superfície, esperamos encontrar menores temperaturas em áreas arborizadas.</p><p><strong>O padrão se repete?</strong> Compare vários pares em relevo semelhante e nas mesmas datas. Calcule a diferença típica em °C e sua incerteza. Para investigar se o contraste muda depois de períodos secos ou chuvosos, consulte as <a href="../../../registros/dr0018/#dp000864">observações de chuva do INMET</a>.</p>
+      <p>Na cidade, uma comparação com áreas rurais semelhantes pode testar a hipótese de ilha de calor superficial.</p></article>
   </div>
   <p class="story-plain-note">A diferença entre a grade de cobertura (30 m) e o suporte térmico efetivo (100 m), assim como a diferença entre os anos de referência (2025 e 2026), precisa ser considerada em qualquer comparação integrada.</p>
 </section>
-<section id="evidence-for-decisions" class="vc-panel" aria-labelledby="evidence-decisions-heading">
+<section id="evidence-for-decisions" class="vc-panel" aria-labelledby="evidence-decisions-heading" data-editorial-box="decidir">
 <span class="vc-kicker">Da evidência à decisão</span>
 <h2 id="evidence-decisions-heading">Como esses dados podem ajudar a orientar ações?</h2>
-<p>Os mapas ajudam a localizar padrões e a escolher onde investigar com mais detalhe. Por exemplo, podem indicar lugares em que vale observar a relação entre cobertura vegetal, superfícies mais aquecidas, disponibilidade de sombra e uso cotidiano do espaço.</p>
-<ul>
-<li>Identificar áreas onde a baixa presença de vegetação coincide com valores elevados de temperatura da superfície e que merecem observação adicional.</li>
-<li>Orientar onde medir temperatura do ar, umidade e condições de sombra para compreender melhor a exposição das pessoas.</li>
-<li>Relacionar os padrões da paisagem à distribuição de moradores, serviços, espaços públicos e habitats utilizados por outros animais.</li>
-<li>Acompanhar intervenções como arborização, recuperação de áreas verdes e criação de corredores e refúgios climáticos — sempre com indicadores adequados ao benefício que se pretende avaliar.</li>
-</ul>
-<p class="vc-note">A temperatura da superfície é uma evidência ambiental importante, mas não mede diretamente a temperatura do ar, o conforto térmico nem o risco individual à saúde. Decisões sobre bem-estar precisam considerar também as pessoas, os animais e as condições reais de exposição.</p>
+<p>Use o contraste entre lugares para escolher pontos de medição. Uma rota com pouca sombra, por exemplo, pode orientar uma visita nos horários de maior circulação. Registre a temperatura do ar e o uso do espaço antes de propor uma intervenção.</p>
 <nav class="atlas-context" aria-label="Da investigação às evidências e soluções">
   <a href="../fenomeno/#conceitos-chave">Como a paisagem regula o calor</a>
   <a href="../dados-orbitais/">Ver dados usados nesta investigação</a>
@@ -128,7 +109,13 @@
 </section>
 <section id="next-evidence" class="story-boundary" aria-labelledby="next-evidence-heading">
   <p class="eyebrow">Pergunta ainda em aberto</p><h2 id="next-evidence-heading">A temperatura varia entre diferentes contextos de cobertura?</h2>
-  <p>Esta é a próxima comparação científica a desenvolver. Para respondê-la, será necessário relacionar a temperatura observada à composição da cobertura dentro de unidades espaciais compatíveis, considerando as áreas sem observação e a dependência espacial. Até que essa análise seja realizada e avaliada, não apresentamos diferenças térmicas entre classes como resultado.</p>
+  <p>Que diferença entre floresta e pastagem se repete em vários trechos? Essa estimativa ainda precisa ser calculada com pares comparáveis e cobertura válida.</p>
+</section>
+<section class="vc-panel" aria-labelledby="urbverde-heading">
+  <h2 id="urbverde-heading">Ilhas de calor na área urbana de Lavras</h2>
+  <p>O mapa da Plataforma UrbVerde (IAU-USP) mostra onde as superfícies da área urbana estavam mais quentes ou mais frias que a temperatura típica do município em 2025. As cores indicam uma diferença em °C em relação à referência da plataforma.</p>
+  <div class="atlas-context"><a href="https://urbverde.iau.usp.br/mapa?code=3138203&amp;viewMode=map&amp;type=city&amp;year=2025&amp;category=climate&amp;layer=heat_island_national&amp;scale=intraurbana">Abrir o mapa de Lavras na UrbVerde</a><a href="https://www.iau.usp.br/institucional/historico-de-noticias-do-instituto/urbverde-lanca-base-nacional-de-dados-sobre-ilhas-de-calor-urbanas/">Conhecer a metodologia da UrbVerde</a></div>
+  <p>Compare as legendas. Nos mapas municipais acima, a temperatura é expressa em °C e a cobertura da terra em classes. Na UrbVerde, o valor expressa um desvio em relação à referência adotada pela plataforma.</p>
 </section>
 <section aria-labelledby="case-data-sources"><p class="eyebrow">Acesso às evidências</p><h2 id="case-data-sources">Consulte as fontes utilizadas</h2>
   <ul class="investigation-source-list"><li><a href="../../../registros/dr0143/#dp000868">Landsat 8/9 — temperatura da superfície</a>: fonte das observações térmicas.</li><li><a href="../../../registros/dr0010/#dp000862">MapBiomas — cobertura e uso da terra, Coleção 11</a>: fonte de contexto da paisagem.</li></ul>

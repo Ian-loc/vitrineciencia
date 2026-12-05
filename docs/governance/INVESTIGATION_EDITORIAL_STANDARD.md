@@ -1,6 +1,6 @@
 # Padrão editorial das investigações científicas
 
-**Versão:** 1.2  
+**Versão:** 1.3
 **Data:** 4 de dezembro de 2026  
 **Estado:** padrão editorial alinhado aos três habitats da Vitrine  
 **Escopo:** páginas públicas em `/investigacoes/`, navegação e materiais editoriais associados.
@@ -56,10 +56,10 @@ Os limites abaixo são metas editoriais para a leitura principal, não cotas que
 | Etapa | Extensão-alvo |
 |---|---:|
 | 01. O fenômeno | 100–180 palavras |
-| 02. Explicação ecológica | 250–450 palavras |
-| 03. Impactos sobre a vida | 180–350 palavras |
+| 02. Explicação ecológica | 200–450 palavras |
+| 03. Impactos sobre a vida | 180–400 palavras |
 | 04. Evidências e decisões | 250–450 palavras |
-| **Total desejável** | **750–1.400 palavras** |
+| **Total desejável** | **730–1.480 palavras** |
 
 A contagem exclui títulos, legendas, referências, metadados e rótulos de interface. As descrições de fontes devem ser concisas; metadados completos continuam nas fichas do catálogo.
 
@@ -81,6 +81,8 @@ Regras de composição:
 3. **Aprofundamento:** definições, equações, métodos, incertezas adicionais, referências e documentação.
 
 A camada técnica complementa a narrativa; não deve ser requisito para entender a conclusão principal.
+
+A anatomia de cada página, os tetos de cada bloco e as instruções de produção constam do [roteiro editorial v1.3](INVESTIGATION_EDITORIAL_TEMPLATE.md). A soma dos tetos dos blocos não substitui a meta de edição do capítulo.
 
 ## 4. Linguagem e voz editorial
 
@@ -150,7 +152,7 @@ Anéis concêntricos, gradientes térmicos e metáforas de escala só devem ser 
 ### 5.6. Quantidade e hierarquia
 
 - Uma figura principal por seção é preferível.
-- Na etapa 03, priorizar 2–4 figuras centrais; usar até 5 quando cada uma acrescentar evidência independente.
+- Na etapa 04, selecionar uma evidência visual principal e, quando a pergunta exigir comparação, uma segunda figura compatível. Usar uma terceira somente para uma dimensão independente e indicar o motivo no roteiro.
 - Evitar fotografias decorativas, galerias extensas e repetição da mesma figura em diferentes tamanhos.
 - Legendas e fontes fazem parte da figura e não podem ser removidas em layouts responsivos ou de impressão.
 

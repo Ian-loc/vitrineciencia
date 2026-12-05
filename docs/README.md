@@ -57,3 +57,5 @@ Se dois documentos divergirem, prevalecem os arquivos canônicos e a documentaç
 - Atualizar links internos quando arquivos forem movidos.
 - Não guardar logs transitórios ou notas de sessão como documentação permanente.
 - Nas investigações públicas, priorizar fenômeno, mecanismos, evidências, resultados e limites; manter detalhes de scripts e execução fora da interface, conforme `governance/INVESTIGATION_EDITORIAL_STANDARD.md`.
+
+Para preparar outra investigação, copie a ficha e a matriz do [roteiro editorial e visual](governance/INVESTIGATION_EDITORIAL_TEMPLATE.md). O piloto aplicado está nas quatro páginas de Lavras e no complemento de fontes.
