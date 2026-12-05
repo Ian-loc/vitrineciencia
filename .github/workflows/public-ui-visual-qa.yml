@@ -126,6 +126,8 @@ jobs:
                 const url = base + path;
                 const response = await page.goto(url,{waitUntil:'networkidle',timeout:60000});
                 if (!response || !response.ok()) { console.error(`HTTP inválido: ${url}`); failed=true; await page.close(); continue; }
+                const brandMark = page.locator('.site-nav .brand-mark');
+                if (await brandMark.count() !== 1 || !await brandMark.evaluate(image => image.decode().then(() => image.naturalWidth > 0, () => false))) { console.error(`Marca da Vitrine ausente em ${name}`); failed=true; }
                 if (name === 'home') {
                   const logos = page.locator('.institutional-logos img');
                   await logos.evaluateAll(images => Promise.all(images.map(image => image.decode().catch(() => null))));
