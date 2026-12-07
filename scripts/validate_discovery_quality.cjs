@@ -39,7 +39,8 @@ const modes = id => Array.from(sourceAccess.modes(routesBySource.get(id) || []))
 const sourceProvenance = context.window.VitrineSourceProvenance;
 const sourceAccessSummary = context.window.VitrineSourceAccessSummary;
 assert.ok(sourceProvenance && sourceAccessSummary, "Source provenance and access presentation helpers must be exposed");
-assert.deepEqual(sourceProvenance({owner_or_manager:"Rede X",official_identity:"Plataforma Y"}), {
+// Copy the VM object into this realm before strict structural comparison.
+assert.deepEqual({...sourceProvenance({owner_or_manager:"Rede X",official_identity:"Plataforma Y"})}, {
   label:"Vínculo institucional informado",value:"Rede X"
 });
 assert.equal(sourceProvenance({official_identity:"Plataforma Y"}), null, "Official identity alone must not be promoted to a responsibility statement");
