@@ -325,7 +325,7 @@ def validate_policrise_navigation() -> None:
         if token not in content: fail(f"{filename}: contrato de navegação ausente: {token}")
     if '<header class="topbar">' in content or 'class="navlinks"' in content:
         fail(f"{filename}: cabeçalho ou navegação concorrente ainda presente")
-    index = re.search(r'<nav class="page-index(?:\\s+wrap)?"[^>]*>(.*?)</nav>', content, re.S)
+    index = re.search(r'<nav class="page-index(?:\s+wrap)?"[^>]*>(.*?)</nav>', content, re.S)
     if not index: fail(f"{filename}: índice local da página ausente")
     targets = re.findall(r'href="#([^"]+)"', index.group(1))
     expected = {"conceito", "conexoes", "territorios", "governanca", "sbn", "evidencias", "vitrine", "fontes"}
