@@ -110,6 +110,12 @@ body>header.hero .lead,body>header.record-hero .lead{max-width:760px;margin:0!im
 body>header.hero .eyebrow,body>header.record-hero .eyebrow{color:var(--vc-rust)!important;font-size:.72rem!important;font-weight:800!important;letter-spacing:.11em!important;text-transform:uppercase}
 body>header.hero .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
 body>header.hero .btn,body>header.record-hero .btn{min-height:42px;border-radius:999px!important;font-weight:700;text-decoration:none}
+
+/* A4: secondary actions and local navigation need contrast on the light editorial header. */
+body>header.hero .btn:not(.primary),body>header.record-hero .btn:not(.primary){color:var(--vc-green-deep)!important;background:#fff!important;border:1px solid #6f8f80!important}
+body>header.hero .btn:not(.primary):hover,body>header.record-hero .btn:not(.primary):hover{color:var(--vc-green-deep)!important;background:var(--vc-green-soft)!important;border-color:var(--vc-green)!important}
+body>header.hero .about-subnav a{color:var(--vc-green-deep)!important;background:#fff!important;border-color:#6f8f80!important}
+body>header.hero .about-subnav a:hover{color:var(--vc-green-deep)!important;background:var(--vc-green-soft)!important;border-color:var(--vc-green)!important}
 body>header.hero .discovery-search,body>header.hero .catalog-search{padding:1rem!important;background:#fff!important;border:1px solid var(--vc-line)!important;border-radius:14px!important;box-shadow:none!important}
 body>header.hero .discovery-search label{color:var(--vc-muted);font-size:.8rem;font-weight:700}
 body>header.hero .discovery-search input{min-height:44px;border:1px solid #cbd8d1;border-radius:9px}
