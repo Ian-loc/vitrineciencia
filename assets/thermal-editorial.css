@@ -285,3 +285,21 @@
 .thermal-infographic figcaption span:nth-child(2) { border-color: #5d794c; }
 .thermal-infographic figcaption span:nth-child(3) { border-color: #23665e; }
 .thermal-infographic figcaption strong { display: block; margin-bottom: 0.2rem; }
+
+.thermal-infographic > a {
+  display: block;
+}
+.thermal-infographic > a:focus-visible {
+  outline: 3px solid #23665e;
+  outline-offset: -4px;
+}
+.thermal-figure-prompt {
+  padding: .85rem 1rem;
+  border-inline-start: 3px solid #23665e;
+  background: #edf4ee;
+}
+@media (max-width: 42rem) {
+  .thermal-infographic figcaption {
+    grid-template-columns: 1fr;
+  }
+}
