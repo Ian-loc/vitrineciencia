@@ -253,3 +253,35 @@
   .investigation-hero h1 { overflow-wrap: anywhere; }
 }
 @media print { .editorial-direct-links,.editorial-section-nav { display:none; } }
+
+/* Infográficos da investigação térmica */
+.thermal-infographic {
+  margin: 1.5rem 0 0;
+  overflow: hidden;
+  border: 1px solid #ded9cd;
+  border-radius: 1rem;
+  background: #fbf8f1;
+}
+
+.thermal-infographic img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.thermal-infographic figcaption {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.9rem 1.2rem;
+  padding: 1rem 1.2rem 1.25rem;
+  color: #263b39;
+}
+
+.thermal-infographic figcaption span {
+  border-top: 3px solid #a75237;
+  padding-top: 0.65rem;
+}
+
+.thermal-infographic figcaption span:nth-child(2) { border-color: #5d794c; }
+.thermal-infographic figcaption span:nth-child(3) { border-color: #23665e; }
+.thermal-infographic figcaption strong { display: block; margin-bottom: 0.2rem; }
