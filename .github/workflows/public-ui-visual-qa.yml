@@ -197,12 +197,16 @@ jobs:
                 }
                 if (name === 'policrise') {
                   if (!await page.getByRole('heading', {name:/Uma policrise planetária/}).count()) { console.error('Abertura da policrise ausente'); failed=true; }
-                  const localLinks = page.locator('.navlinks a[href^="#"]');
+                  if (await page.locator('.site-nav').count() !== 1 || await page.locator('#site-nav-links a').count() !== 4) { console.error('Navegação global compartilhada da policrise incompleta'); failed=true; }
+                  if (await page.locator('.topbar, .navlinks').count() !== 0) { console.error('Cabeçalho ou navegação concorrente ainda presente na policrise'); failed=true; }
+                  const localLinks = page.locator('.page-index a[href^="#"]');
                   const localTargets = await localLinks.evaluateAll(links => links.map(link => link.getAttribute('href').slice(1)));
                   const missingTargets = await page.evaluate(ids => ids.filter(id => !document.getElementById(id)), localTargets);
-                  if (localTargets.length < 6 || missingTargets.length) { console.error(`Índice da policrise incompleto: ${missingTargets.join(', ') || localTargets.length}`); failed=true; }
+                  if (localTargets.length !== 8 || missingTargets.length) { console.error(`Índice local da policrise incompleto: ${missingTargets.join(', ') || localTargets.length}`); failed=true; }
                   if (await page.locator('#vitrine a[href="../sources.html"]').count() < 1) { console.error('Acesso ao catálogo científico ausente na policrise'); failed=true; }
+                  if (await page.locator('#vitrine a[href="../investigacoes/"]').count() < 1) { console.error('Acesso ao habitat de investigações ausente na policrise'); failed=true; }
                   if (await page.locator('#vitrine a[href="../investigacoes/ilhas-de-calor/caso-lavras/"]').count() < 1) { console.error('Acesso ao exemplo de Lavras ausente na policrise'); failed=true; }
+                  if (await page.locator('#vitrine a[href="../solucoes/"]').count() < 1) { console.error('Acesso ao habitat de soluções ausente na policrise'); failed=true; }
                 }
                 if (name === 'home') {
                   const logos = page.locator('.institutional-logos img');
@@ -322,10 +326,21 @@ jobs:
                 const expectedSearch = ['home', 'sources', 'products', 'product-compact', 'product-index-legacy'].includes(name) ? 1 : 0;
                 if (metrics.visibleFreeSearch !== expectedSearch) { console.error(`Quantidade inesperada de campos de busca em ${mode}/${name}`); failed=true; }
 
-                if (mode !== 'desktop' && name !== 'policrise') {
+                if (mode !== 'desktop') {
                   const toggle = page.locator('.nav-toggle');
                   if (!await toggle.isVisible()) { console.error(`Menu responsivo ausente em ${mode}/${name}`); failed=true; }
-                  else { await toggle.click(); if (await page.locator('#site-nav-links a:visible').count() < 4) { console.error(`Navegação responsiva incompleta em ${mode}/${name}`); failed=true; } await toggle.click(); }
+                  else {
+                    await toggle.click();
+                    if (await page.locator('#site-nav-links a:visible').count() < 4) { console.error(`Navegação responsiva incompleta em ${mode}/${name}`); failed=true; }
+                    await toggle.click();
+                    if (name === 'policrise') {
+                      await toggle.focus();
+                      await page.keyboard.press('Enter');
+                      if (await toggle.getAttribute('aria-expanded') !== 'true' || await page.locator('#site-nav-links a:visible').count() !== 4) { console.error('Menu da policrise não abre por teclado'); failed=true; }
+                      await page.keyboard.press('Escape');
+                      if (await toggle.getAttribute('aria-expanded') !== 'false' || !await toggle.evaluate(el => document.activeElement === el)) { console.error('Escape não fecha o menu da policrise nem devolve o foco'); failed=true; }
+                    }
+                  }
                 }
 
                 if (name === 'home') {

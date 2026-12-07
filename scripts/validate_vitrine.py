@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
@@ -304,6 +305,36 @@ def validate_functional_contracts() -> None:
         if token not in priority: fail(f"applied-priority.js: contrato aplicado ausente: {token}")
 
 
+def validate_policrise_navigation() -> None:
+    filename = "policrise-planetaria/index.html"
+    content = (ROOT / filename).read_text(encoding="utf-8")
+    parser = Parser(); parser.feed(content)
+    if parser.lang != "pt-BR" or parser.tags.count("main") != 1 or parser.tags.count("h1") != 1 or not parser.skip:
+        fail(f"{filename}: estrutura semântica básica ou skip-link ausente")
+    if '<nav class="site-nav" aria-label="Navegação principal">' not in content or 'id="site-nav-links"' not in content:
+        fail(f"{filename}: navegação global compartilhada ausente")
+    for token in (
+        'data-section="investigacoes">Investigações</a>',
+        'data-section="catalogo">Dados científicos</a>',
+        'data-section="solucoes">Soluções e adaptação</a>',
+        'data-section="sobre">Sobre a Vitrine</a>',
+        'src="../assets/navigation.js?v=20261207-c2"',
+        'class="page-index" aria-label="Nesta página"',
+        'href="../investigacoes/">Explorar investigações científicas</a>',
+    ):
+        if token not in content: fail(f"{filename}: contrato de navegação ausente: {token}")
+    if '<header class="topbar">' in content or 'class="navlinks"' in content:
+        fail(f"{filename}: cabeçalho ou navegação concorrente ainda presente")
+    index = re.search(r'<nav class="page-index"[^>]*>(.*?)</nav>', content, re.S)
+    if not index: fail(f"{filename}: índice local da página ausente")
+    targets = re.findall(r'href="#([^"]+)"', index.group(1))
+    expected = {"conceito", "conexoes", "territorios", "governanca", "sbn", "evidencias", "vitrine", "fontes"}
+    if set(targets) != expected or len(targets) != len(expected):
+        fail(f"{filename}: índice local deve apontar uma vez para as oito seções principais")
+    missing = sorted(target for target in targets if f'id="{target}"' not in content)
+    if missing: fail(f"{filename}: destinos do índice local ausentes: {', '.join(missing)}")
+
+
 def validate_required_assets() -> None:
     required = (
         "assets/style.css", "assets/accessibility.css", "assets/brazil-scope.css", "assets/products.css", "assets/investigations.css",
@@ -329,6 +360,7 @@ for page in PUBLIC_PAGES: validate_page(page)
 validate_identity()
 validate_functional_contracts()
 validate_required_assets()
+validate_policrise_navigation()
 sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
 for legacy in ("products-list.html", "analytics-products.html"):
     if legacy in sitemap: fail(f"sitemap.xml: URL de compatibilidade noindex não deve ser listada: {legacy}")
