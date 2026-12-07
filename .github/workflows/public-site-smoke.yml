@@ -59,6 +59,10 @@ jobs:
             exit 1
           fi
 
+          fetch "$SITE/policrise-planetaria/?v=$TARGET_SHA" "$tmp/policrise.html"
+          grep -q 'href="policrise-planetaria/"' "$tmp/index.html"
+          grep -q 'id="evidencias"' "$tmp/policrise.html"
+          grep -q 'href="../sources.html"' "$tmp/policrise.html"
           fetch "$SITE/sources.html?v=$TARGET_SHA" "$tmp/sources.html"
           fetch "$SITE/solucoes/?v=$TARGET_SHA" "$tmp/solutions.html"
           fetch "$SITE/products.html?v=$TARGET_SHA" "$tmp/products.html"

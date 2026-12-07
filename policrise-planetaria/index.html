@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f8f7">
+  <meta name="description" content="Entenda a policrise planetária, as soluções baseadas na natureza, a governança e o papel dos dados científicos na tomada de decisão.">
+  <link rel="canonical" href="https://ian-loc.github.io/vitrineciencia/policrise-planetaria/">
+  <link rel="icon" type="image/svg+xml" href="../assets/marca/rede-da-paisagem.svg">
+  <title>Uma policrise planetária | Vitrine Ciência</title>
+  <style>
+    :root{
+      --ink:#202d35;
+      --ink-soft:#40515a;
+      --muted:#65747a;
+      --paper:#f6f8f7;
+      --surface:#ffffff;
+      --surface-2:#eef3f2;
+      --line:#dce5e3;
+      --navy:#173d58;
+      --blue:#527f99;
+      --teal:#397f78;
+      --green:#5c8a68;
+      --amber:#d99a3e;
+      --orange:#d56f43;
+      --red:#b95d52;
+      --shadow:0 16px 44px rgba(26,52,65,.08);
+      --radius:22px;
+      --content:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{
+      margin:0;background:var(--paper);color:var(--ink);
+      font:16px/1.68 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+      text-rendering:optimizeLegibility;
+    }
+    a{color:#176a7a;text-decoration-thickness:1px;text-underline-offset:3px}
+    a:hover{color:#0f4f61}
+    a:focus-visible,summary:focus-visible{outline:3px solid #d99a3e;outline-offset:4px;border-radius:5px}
+    .wrap{width:min(var(--content),calc(100% - 40px));margin-inline:auto}
+    .topbar{
+      position:sticky;top:0;z-index:20;background:rgba(246,248,247,.94);
+      border-bottom:1px solid rgba(220,229,227,.9);backdrop-filter:blur(14px);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:66px}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:12px;font-weight:850;letter-spacing:.13em;text-decoration:none;white-space:nowrap}
+    .brand-mark{width:25px;height:25px;border:2px solid var(--teal);border-radius:50%;position:relative}
+    .brand-mark:before,.brand-mark:after{content:"";position:absolute;border:1.5px solid var(--amber);border-radius:50%;inset:4px}
+    .brand-mark:after{inset:9px;background:var(--orange);border:0}
+    .navlinks{display:flex;align-items:center;gap:4px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+    .navlinks a{padding:9px 11px;border-radius:999px;color:var(--ink-soft);font-size:12px;font-weight:700;text-decoration:none}
+    .navlinks a:hover{background:#eaf0ef;color:var(--navy)}
+    .hero{padding:66px 0 42px}
+    .hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:36px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--teal);font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+    h1{max-width:760px;margin:17px 0 18px;color:#172f40;font-size:clamp(42px,6vw,72px);line-height:.99;letter-spacing:-.06em;font-weight:820}
+    .dek{max-width:720px;margin:0;color:var(--ink-soft);font-size:clamp(18px,2vw,21px);line-height:1.55}
+    .hero-copy{max-width:700px;margin:20px 0 0;color:var(--muted);font-size:15px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+    .action{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;color:var(--navy);font-size:13px;font-weight:800;text-decoration:none;background:var(--surface)}
+    .action.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+    .action:hover{transform:translateY(-1px);text-decoration:none;box-shadow:0 7px 18px rgba(23,61,88,.12)}
+    .hero-art{padding:15px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#fff 0%,#edf3f2 100%);box-shadow:var(--shadow);overflow:hidden}
+    .hero-art svg{display:block;width:100%;height:auto}
+    .art-caption{margin:8px 8px 2px;color:var(--muted);font-size:11px}
+    .evidence-band{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-top:35px;padding:20px 24px;border:1px solid #e6d9c5;border-radius:18px;background:#fffaf2}
+    .evidence-number{color:#9d5c2e;font-size:clamp(30px,4vw,44px);font-weight:850;letter-spacing:-.055em;line-height:1;white-space:nowrap}
+    .evidence-band p{margin:0;color:#65594b;font-size:13px;line-height:1.55}
+    .evidence-band strong{color:#553b28}
+    .evidence-band a{color:#87512b;font-weight:750}
+    main section{padding:48px 0}
+    .section-head{display:grid;grid-template-columns:58px 1fr;gap:17px;align-items:start;margin-bottom:23px}
+    .section-no{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#e6efed;color:var(--teal);font-size:15px;font-weight:900}
+    h2{margin:0 0 10px;color:#173d58;font-size:clamp(28px,3.7vw,43px);line-height:1.1;letter-spacing:-.045em}
+    .section-head p{max-width:850px;margin:0;color:var(--muted);font-size:15px}
+    h3{margin:0 0 9px;color:#23485e;font-size:20px;line-height:1.24;letter-spacing:-.02em}
+    h4{margin:0 0 6px;color:#29485a;font-size:15px}
+    p{margin:0 0 13px}
+    .lead{max-width:950px;color:var(--ink-soft);font-size:18px;line-height:1.62}
+    .muted{color:var(--muted)}
+    .small{font-size:12px;color:var(--muted)}
+    .panel,.card,.callout,.diagram-panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
+    .panel{padding:25px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+    .card{padding:20px;box-shadow:none}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .card .kicker{display:block;margin-bottom:8px;color:var(--teal);font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+    .icon-disc{display:grid;place-items:center;width:39px;height:39px;margin-bottom:13px;border-radius:13px;background:#eaf1f0;color:var(--teal);font-size:17px;font-weight:850}
+    .network-panel{padding:20px;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:var(--shadow)}
+    .network-panel svg{display:block;width:100%;height:auto}
+    .network-note{display:flex;gap:10px;align-items:flex-start;margin:12px 3px 0;color:var(--muted);font-size:12px}
+    .network-note b{color:var(--ink-soft)}
+    .three-ideas{margin-top:18px}
+    .chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;align-items:stretch}
+    .chain-step{position:relative;padding:17px 15px;border:1px solid var(--line);border-radius:16px;background:#fff}
+    .chain-step:not(:last-child):after{content:"→";position:absolute;right:-13px;top:42%;z-index:2;color:#8aa1a8;font-size:19px;font-weight:900}
+    .chain-step .step{display:grid;place-items:center;width:27px;height:27px;margin-bottom:11px;border-radius:9px;background:#e8f0ef;color:var(--teal);font-size:11px;font-weight:900}
+    .chain-step h4{font-size:14px}
+    .chain-step p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+    .territory-card{min-height:210px;position:relative;overflow:hidden}
+    .territory-card:before{content:"";position:absolute;right:-35px;top:-38px;width:115px;height:115px;border-radius:50%;background:var(--wash);opacity:.75}
+    .territory-card>*{position:relative}
+    .territory-card .symbol{display:block;margin-bottom:14px;color:var(--accent);font-size:25px;font-weight:900}
+    .politics-band{padding:28px;border:1px solid #d9e4e7;border-radius:24px;background:linear-gradient(130deg,#f0f5f7 0%,#fff 100%)}
+    .politics-band .statement{max-width:900px;margin:0 0 20px;color:#24485e;font-size:clamp(20px,2.6vw,28px);font-weight:750;line-height:1.35;letter-spacing:-.025em}
+    .governance-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .governance-item{padding:16px;border-top:3px solid var(--teal);border-radius:0 0 13px 13px;background:#fff}
+    .governance-item:nth-child(2){border-color:var(--amber)}
+    .governance-item:nth-child(3){border-color:var(--blue)}
+    .governance-item:nth-child(4){border-color:var(--orange)}
+    .governance-item p{margin:0;color:var(--muted);font-size:13px}
+    .definition{padding:24px;border-left:5px solid var(--green);border-radius:0 18px 18px 0;background:#eef5ef}
+    .definition p{margin:0;color:#344d3d;font-size:16px}
+    .definition strong{color:#244b35}
+    .nbs-card{min-height:190px}
+    .nbs-card .number{display:block;margin-bottom:10px;color:var(--accent);font-size:26px;font-weight:900;letter-spacing:-.04em}
+    .criteria-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:18px}
+    .criterion{padding:15px;border:1px solid var(--line);border-radius:15px;background:#fff}
+    .criterion b{display:block;margin-bottom:5px;color:#23485e;font-size:13px}
+    .criterion span{display:block;color:var(--muted);font-size:12px;line-height:1.5}
+    .warning-panel{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px;padding:23px;border:1px solid #ecd8cb;border-radius:20px;background:#fff7f2}
+    .warning-panel h3{color:#8e4d37}
+    .warning-panel ul{margin:0;padding-left:18px;color:#72564b;font-size:13px}
+    .warning-panel li{margin:6px 0}
+    .cycle{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+    .cycle-item{padding:17px 14px;border-radius:15px;background:#173d58;color:#fff}
+    .cycle-item:nth-child(2){background:#285e70}
+    .cycle-item:nth-child(3){background:#397f78}
+    .cycle-item:nth-child(4){background:#8b794e}
+    .cycle-item:nth-child(5){background:#a96042}
+    .cycle-item b{display:block;margin-bottom:7px;font-size:13px}
+    .cycle-item p{margin:0;color:rgba(255,255,255,.84);font-size:12px;line-height:1.5}
+    .data-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:17px}
+    .data-type{padding:16px;border:1px solid var(--line);border-radius:15px;background:#fff}
+    .data-type b{display:block;margin-bottom:4px;color:#23485e;font-size:13px}
+    .data-type span{display:block;color:var(--muted);font-size:12px}
+    .caution{margin-top:18px;padding:18px 20px;border:1px solid #e6dfca;border-radius:16px;background:#fffdf5;color:#675b3e;font-size:13px}
+    .caution strong{color:#584a2b}
+    .vitrine-panel{display:grid;grid-template-columns:1fr .8fr;gap:25px;align-items:center;padding:30px;border-radius:25px;background:#173d58;color:#fff;box-shadow:var(--shadow)}
+    .vitrine-panel h2{color:#fff}
+    .vitrine-panel p{color:rgba(255,255,255,.84)}
+    .vitrine-panel .action{border-color:rgba(255,255,255,.3);background:transparent;color:#fff}
+    .vitrine-panel .action.primary{background:#fff;color:#173d58;border-color:#fff}
+    .vitrine-list{display:grid;gap:10px}
+    .vitrine-list div{padding:13px 15px;border:1px solid rgba(255,255,255,.2);border-radius:13px;background:rgba(255,255,255,.07);font-size:13px}
+    .vitrine-list b{color:#fff}
+    .closing{max-width:900px;margin:0 auto;text-align:center;padding:30px 0 10px}
+    .closing h2{font-size:clamp(28px,4vw,42px)}
+    .closing p{color:var(--muted);font-size:16px}
+    .sources{padding:28px;border:1px solid var(--line);border-radius:20px;background:#fff}
+    .sources ol{margin:13px 0 0;padding-left:20px}
+    .sources li{margin:9px 0;color:var(--muted);font-size:12px;line-height:1.55}
+    .sources li strong{color:var(--ink-soft)}
+    .source-note{margin-top:15px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+    details{border-top:1px solid var(--line);padding:14px 0}
+    details:first-of-type{margin-top:10px}
+    summary{cursor:pointer;color:#24485e;font-size:14px;font-weight:800}
+    details p{margin:10px 0 0;color:var(--muted);font-size:13px}
+    .footer{padding:30px 0 45px;color:var(--muted);font-size:11px}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding-top:18px}
+    .backtop{color:var(--navy);font-weight:800;text-decoration:none}
+    .anchor{scroll-margin-top:90px}
+    @media(max-width:950px){
+      .hero-grid,.vitrine-panel{grid-template-columns:1fr}
+      .governance-grid,.criteria-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .chain,.cycle{grid-template-columns:1fr}
+      .chain-step:not(:last-child):after{content:"↓";right:50%;top:auto;bottom:-19px}
+      .cycle-item{min-height:100px}
+      .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:650px){
+      .wrap{width:min(100% - 24px,var(--content))}
+      .nav{align-items:flex-start;flex-direction:column;gap:3px;padding:10px 0}
+      .navlinks{width:100%;padding-bottom:2px}
+      .navlinks a{padding:7px 9px;font-size:11px}
+      .hero{padding:39px 0 25px}
+      h1{font-size:clamp(40px,13vw,58px)}
+      .evidence-band{grid-template-columns:1fr;gap:10px;padding:17px}
+      main section{padding:35px 0}
+      .section-head{grid-template-columns:42px 1fr;gap:11px}
+      .section-no{width:39px;height:39px;border-radius:12px}
+      .panel{padding:18px}
+      .grid-2,.grid-3,.grid-4,.governance-grid,.criteria-grid,.warning-panel,.data-types{grid-template-columns:1fr}
+      .territory-card{min-height:0}
+      .politics-band{padding:19px}
+      .vitrine-panel{padding:22px}
+      .footer-inner{flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *{transition:none!important}
+    }
+    @media print{
+      body{background:#fff;font-size:11pt}
+      .topbar{position:static}
+      .navlinks,.hero-actions{display:none}
+      .wrap{width:100%}
+      .panel,.card,.network-panel,.hero-art{box-shadow:none}
+      main section{break-inside:avoid;padding:20px 0}
+      a{color:inherit;text-decoration:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="../" aria-label="Vitrine Ciência — página inicial">
+        <img src="../assets/marca/rede-da-paisagem.svg" width="36" height="36" alt="">
+        <span>VITRINE CIÊNCIA</span>
+      </a>
+      <nav class="navlinks" aria-label="Navegação desta página">
+        <a href="#conceito">Policrise</a>
+        <a href="#conexoes">Conexões</a>
+        <a href="#governanca">Governança</a>
+        <a href="#sbn">Soluções</a>
+        <a href="#evidencias">Dados científicos</a>
+        <a href="#vitrine">A Vitrine</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap anchor" id="conceito">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Contexto científico · uma leitura dos socioecossistemas</span>
+          <h1>Uma policrise planetária</h1>
+          <p class="dek">Crises conectadas. Riscos desiguais. Decisões que precisam enxergar o sistema inteiro.</p>
+          <p class="hero-copy">Calor extremo, perda de biodiversidade, água sob pressão, degradação ambiental, insegurança alimentar e desigualdade podem parecer problemas separados. Mas eles se relacionam: mudanças em um sistema alteram as condições de outros, ampliam vulnerabilidades e distribuem custos e benefícios de maneira desigual.</p>
+          <p class="hero-copy">Essa leitura não atribui todas as crises a uma causa única. Ela mostra como processos ecológicos, sistemas econômicos e decisões políticas podem interagir, reforçar vulnerabilidades e produzir consequências que atravessam setores e territórios.</p>
+          <div class="hero-actions">
+            <a class="action primary" href="#conexoes">Entenda as conexões</a>
+            <a class="action" href="#evidencias">Por que precisamos de dados?</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <svg viewBox="0 0 640 440" role="img" aria-labelledby="heroTitle heroDesc">
+            <title id="heroTitle">Sistemas interligados em uma policrise</title>
+            <desc id="heroDesc">Diagrama conceitual com clima, biodiversidade, água, alimentação, saúde, economia e governança conectados em torno de pessoas, territórios e ecossistemas.</desc>
+            <defs>
+              <radialGradient id="core" cx="50%" cy="45%" r="65%">
+                <stop offset="0" stop-color="#f6c57a" stop-opacity=".95"/>
+                <stop offset=".7" stop-color="#e78b58" stop-opacity=".62"/>
+                <stop offset="1" stop-color="#e78b58" stop-opacity=".08"/>
+              </radialGradient>
+              <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#4e8796" stop-opacity=".7"/>
+                <stop offset="1" stop-color="#d98f4a" stop-opacity=".7"/>
+              </linearGradient>
+            </defs>
+            <circle cx="320" cy="215" r="181" fill="none" stroke="#d6e2e1" stroke-width="1.5"/>
+            <circle cx="320" cy="215" r="139" fill="none" stroke="url(#ring)" stroke-width="2"/>
+            <circle cx="320" cy="215" r="96" fill="none" stroke="#b8cbca" stroke-width="1.5" stroke-dasharray="4 7"/>
+            <g stroke="#9ab2b5" stroke-width="2" opacity=".8">
+              <path d="M320 215L320 55 M320 215L475 126 M320 215L484 304 M320 215L320 377 M320 215L153 304 M320 215L160 126"/>
+              <path d="M320 215L320 105 M320 215L425 160 M320 215L425 270 M320 215L320 325 M320 215L215 270 M320 215L215 160" opacity=".45"/>
+            </g>
+            <circle cx="320" cy="215" r="71" fill="url(#core)"/>
+            <circle cx="320" cy="215" r="51" fill="#fff" stroke="#d98f4a" stroke-width="2"/>
+            <text x="320" y="207" text-anchor="middle" font-size="15" font-weight="800" fill="#173d58">PESSOAS</text>
+            <text x="320" y="227" text-anchor="middle" font-size="13" font-weight="700" fill="#47606b">TERRITÓRIOS</text>
+            <text x="320" y="245" text-anchor="middle" font-size="11" fill="#65747a">ECOSSISTEMAS</text>
+            <g font-size="13" font-weight="800" text-anchor="middle">
+              <g><circle cx="320" cy="55" r="35" fill="#e9f1f3" stroke="#527f99" stroke-width="2"/><text x="320" y="60" fill="#315d75">CLIMA</text></g>
+              <g><circle cx="475" cy="126" r="43" fill="#edf4ee" stroke="#5c8a68" stroke-width="2"/><text x="475" y="131" fill="#42694c">BIODIVERSIDADE</text></g>
+              <g><circle cx="484" cy="304" r="35" fill="#eaf3f2" stroke="#397f78" stroke-width="2"/><text x="484" y="309" fill="#28645e">ÁGUA</text></g>
+              <g><circle cx="320" cy="377" r="40" fill="#fbf2e5" stroke="#d99a3e" stroke-width="2"/><text x="320" y="382" fill="#98682b">ALIMENTOS</text></g>
+              <g><circle cx="153" cy="304" r="35" fill="#f8ece9" stroke="#b95d52" stroke-width="2"/><text x="153" y="309" fill="#93473f">SAÚDE</text></g>
+              <g><circle cx="160" cy="126" r="39" fill="#edf0f5" stroke="#6d83a0" stroke-width="2"/><text x="160" y="131" fill="#4b627e">ECONOMIA</text></g>
+            </g>
+            <g fill="#d56f43"><circle cx="320" cy="215" r="5"/><circle cx="320" cy="55" r="4"/><circle cx="475" cy="126" r="4"/><circle cx="484" cy="304" r="4"/><circle cx="320" cy="377" r="4"/><circle cx="153" cy="304" r="4"/><circle cx="160" cy="126" r="4"/></g>
+            <text x="320" y="424" text-anchor="middle" fill="#65747a" font-size="11">Nenhum sistema funciona isoladamente</text>
+          </svg>
+          <p class="art-caption">Representação conceitual: as conexões variam conforme o território, o período e o processo investigado.</p>
+        </div>
+      </div>
+
+      <div class="evidence-band" aria-label="Indicador climático global">
+        <div class="evidence-number">1,43 ± 0,13 °C</div>
+        <p><strong>Temperatura média global em 2025</strong>, em relação a 1850–1900, segundo a síntese de nove conjuntos de dados da Organização Meteorológica Mundial. A OMM classificou 2025 como o segundo ou terceiro ano mais quente do registro; 2015–2025 foram os onze anos mais quentes. <a href="https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025" target="_blank" rel="noopener">Consultar a fonte</a>. Uma anomalia anual não deve ser confundida com a média de longo prazo usada para avaliar a meta de temperatura do Acordo de Paris.</p>
+      </div>
+    </section>
+
+    <section class="wrap anchor" id="conexoes">
+      <div class="section-head">
+        <div class="section-no">01</div>
+        <div>
+          <h2>Não é uma lista de problemas. É uma rede de interações.</h2>
+          <p>O termo <em>policrise</em> ajuda a descrever situações em que crises distintas se conectam, se amplificam ou deslocam riscos entre sistemas. Não significa que tudo tenha uma única causa, nem que todas as crises estejam ligadas da mesma forma em todos os lugares.</p>
+        </div>
+      </div>
+      <p class="lead">A crise climática interage com a perda de biodiversidade, a transformação do uso da terra, a poluição e a degradação de solos e águas. Essas mudanças afetam a produção de alimentos, a saúde, a infraestrutura, a renda e a estabilidade de atividades econômicas. As respostas também podem produzir efeitos positivos ou novos problemas.</p>
+
+      <div class="network-panel">
+        <svg viewBox="0 0 980 330" role="img" aria-labelledby="networkTitle networkDesc">
+          <title id="networkTitle">Como as crises se conectam</title>
+          <desc id="networkDesc">Clima, biodiversidade, água, alimentação, saúde, energia, economia e desigualdade formam uma rede de relações. Governança e decisões públicas influenciam as respostas.</desc>
+          <defs>
+            <marker id="arrowN" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#78979d" stroke-width="1.3"/></marker>
+          </defs>
+          <g stroke="#9bb2b4" stroke-width="2" fill="none" marker-end="url(#arrowN)">
+            <path d="M175 78L365 148"/><path d="M175 252L365 184"/><path d="M490 78L490 125"/>
+            <path d="M490 205L490 252"/><path d="M615 148L805 78"/><path d="M615 184L805 252"/>
+            <path d="M175 78L805 78" opacity=".28"/><path d="M175 252L805 252" opacity=".28"/>
+            <path d="M175 78L175 252" opacity=".25"/><path d="M805 78L805 252" opacity=".25"/>
+          </g>
+          <g>
+            <rect x="45" y="42" width="260" height="72" rx="16" fill="#eaf1f4" stroke="#b9cbd3"/>
+            <text x="175" y="72" text-anchor="middle" fill="#315d75" font-size="16" font-weight="800">Clima e energia</text>
+            <text x="175" y="93" text-anchor="middle" fill="#61747c" font-size="12">aquecimento, emissões, extremos</text>
+            <rect x="45" y="216" width="260" height="72" rx="16" fill="#edf4ee" stroke="#c3d6c6"/>
+            <text x="175" y="246" text-anchor="middle" fill="#42694c" font-size="16" font-weight="800">Biodiversidade e território</text>
+            <text x="175" y="267" text-anchor="middle" fill="#61747c" font-size="12">habitats, uso da terra, degradação</text>
+            <rect x="365" y="125" width="250" height="80" rx="18" fill="#fff4e6" stroke="#e7cda5" stroke-width="1.5"/>
+            <text x="490" y="158" text-anchor="middle" fill="#8a5b27" font-size="17" font-weight="850">Água e alimentos</text>
+            <text x="490" y="181" text-anchor="middle" fill="#786b59" font-size="12">disponibilidade, produção, acesso</text>
+            <rect x="675" y="42" width="260" height="72" rx="16" fill="#f8eeeb" stroke="#e3c5bd"/>
+            <text x="805" y="72" text-anchor="middle" fill="#93473f" font-size="16" font-weight="800">Saúde e bem-estar</text>
+            <text x="805" y="93" text-anchor="middle" fill="#786d69" font-size="12">calor, poluição, nutrição, doenças</text>
+            <rect x="675" y="216" width="260" height="72" rx="16" fill="#edf0f5" stroke="#c9d1de"/>
+            <text x="805" y="246" text-anchor="middle" fill="#4b627e" font-size="16" font-weight="800">Economia e desigualdade</text>
+            <text x="805" y="267" text-anchor="middle" fill="#68737f" font-size="12">trabalho, renda, infraestrutura, poder</text>
+          </g>
+          <rect x="390" y="8" width="200" height="35" rx="17" fill="#173d58"/>
+          <text x="490" y="31" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">GOVERNANÇA E DECISÕES</text>
+          <path d="M490 43V125" stroke="#173d58" stroke-width="2" stroke-dasharray="4 5"/>
+          <text x="490" y="319" text-anchor="middle" fill="#65747a" font-size="11">As conexões dependem das condições ecológicas, sociais e institucionais de cada lugar.</text>
+        </svg>
+        <div class="network-note"><b>Importante:</b><span>o diagrama sintetiza relações possíveis; não é um modelo causal universal. Cada conexão precisa ser investigada com evidências adequadas ao contexto.</span></div>
+      </div>
+
+      <div class="grid-3 three-ideas">
+        <article class="card">
+          <span class="kicker">Interação</span>
+          <h3>Uma mudança pode alterar outra</h3>
+          <p>O desmatamento pode modificar o ciclo da água, fragmentar habitats, afetar estoques de carbono e aumentar a exposição de comunidades a determinados riscos.</p>
+        </article>
+        <article class="card">
+          <span class="kicker">Cascata</span>
+          <h3>O impacto atravessa setores</h3>
+          <p>Uma seca pode reduzir a disponibilidade hídrica, afetar a produção agrícola, pressionar preços, comprometer a geração de energia e reduzir a renda de famílias.</p>
+        </article>
+        <article class="card">
+          <span class="kicker">Desigualdade</span>
+          <h3>O mesmo evento não produz o mesmo dano</h3>
+          <p>Moradia, renda, idade, saúde, infraestrutura, acesso a serviços e capacidade de resposta alteram quem fica exposto e quem consegue se recuperar.</p>
+        </article>
+      </div>
+
+      <div class="callout" style="margin-top:18px;padding:20px 22px;border-left:4px solid var(--amber);box-shadow:none">
+        <h3>O risco não depende apenas do perigo físico</h3>
+        <p style="margin:0;color:var(--muted);font-size:14px">Uma onda de calor, uma inundação ou uma seca se transforma em risco por meio da interação entre o perigo, a exposição de pessoas e ecossistemas e sua vulnerabilidade. A condição dos ecossistemas e a capacidade institucional de prevenir, responder e recuperar também importam. Essa abordagem é consistente com o enquadramento de riscos do IPCC e com a abordagem de nexos da IPBES.<sup><a href="#ref-ipcc">1</a></sup><sup><a href="#ref-ipbes-nexus">2</a></sup></p>
+      </div>
+    </section>
+
+    <section class="wrap anchor" id="territorios">
+      <div class="section-head">
+        <div class="section-no">02</div>
+        <div>
+          <h2>A policrise é vivida nos territórios</h2>
+          <p>Processos globais se tornam concretos em lugares específicos. É no território que perigos ambientais encontram moradias, atividades econômicas, infraestrutura, ecossistemas e desigualdades existentes.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="card territory-card" style="--wash:#f2d8c2;--accent:#c66b42">
+          <span class="symbol">01 / CIDADE</span>
+          <h3>Calor, enchentes e desigualdade urbana</h3>
+          <p>Superfícies impermeabilizadas, pouca arborização, drenagem insuficiente, moradias precárias e trabalho ao ar livre podem se combinar. A exposição ao calor e à inundação não é distribuída igualmente entre bairros e grupos sociais.</p>
+        </article>
+        <article class="card territory-card" style="--wash:#d6e6d7;--accent:#548260">
+          <span class="symbol">02 / CAMPO</span>
+          <h3>Água, solo, produção e renda</h3>
+          <p>Secas, chuvas intensas, erosão, perda de polinizadores e mudanças no calendário agrícola afetam a produção e os meios de vida. Manejo do solo, disponibilidade de água, diversidade produtiva e acesso a políticas alteram a capacidade de resposta.</p>
+        </article>
+        <article class="card territory-card" style="--wash:#d7e6eb;--accent:#4c8095">
+          <span class="symbol">03 / COSTA E ÁGUAS</span>
+          <h3>Ecossistemas, infraestrutura e proteção</h3>
+          <p>Elevação do nível do mar, erosão costeira, tempestades, alterações em rios e perda de áreas úmidas afetam comunidades, infraestrutura, pesca, turismo e biodiversidade. A proteção natural depende da integridade e do espaço disponível aos ecossistemas.</p>
+        </article>
+      </div>
+      <p class="small" style="margin-top:13px">Exemplos ilustrativos de relações socioecológicas. A intensidade e a direção dos efeitos devem ser verificadas com dados e conhecimento local.</p>
+    </section>
+
+    <section class="wrap anchor" id="governanca">
+      <div class="section-head">
+        <div class="section-no">03</div>
+        <div>
+          <h2>A crise também é política: quem decide, quem se beneficia e quem suporta os custos?</h2>
+          <p>Política, aqui, não significa apenas disputa partidária. Refere-se às regras, instituições, relações de poder e escolhas coletivas que organizam o uso do território, a distribuição de recursos e a resposta aos riscos.</p>
+        </div>
+      </div>
+      <div class="politics-band">
+        <p class="statement">Não basta perguntar o que está acontecendo com o ambiente. Também precisamos perguntar quem está exposto, quem tem poder para decidir, quem participa e quem recebe proteção.</p>
+        <p class="muted" style="font-size:14px">A avaliação de mudança transformadora da IPBES chama atenção para fatores estruturais da perda da natureza, como a desconexão entre pessoas e natureza, a concentração de poder e riqueza e a prioridade dada a ganhos materiais de curto prazo. Isso ajuda a compreender por que respostas ambientais também dependem de mudanças institucionais, econômicas e distributivas. <sup><a href="#ref-ipbes-change">5</a></sup></p>
+        <div class="governance-grid">
+          <article class="governance-item">
+            <h4>Coordenação</h4>
+            <p>Integrar políticas de clima, água, saúde, agricultura, habitação, infraestrutura e conservação entre escalas de governo.</p>
+          </article>
+          <article class="governance-item">
+            <h4>Justiça e distribuição</h4>
+            <p>Identificar quem recebe benefícios, quem arca com custos e quais grupos enfrentam maior exposição ou menor capacidade de resposta.</p>
+          </article>
+          <article class="governance-item">
+            <h4>Participação e direitos</h4>
+            <p>Incluir comunidades afetadas, povos indígenas e comunidades tradicionais, respeitando direitos, conhecimentos e processos legítimos de decisão.</p>
+          </article>
+          <article class="governance-item">
+            <h4>Transparência e responsabilidade</h4>
+            <p>Explicitar critérios, recursos, responsabilidades, resultados e mecanismos de acompanhamento e correção.</p>
+          </article>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:17px">
+        <article class="card">
+          <h3>Conhecimento não substitui participação</h3>
+          <p>Mapas, indicadores e modelos ajudam a revelar padrões e alternativas, mas não definem sozinhos quais riscos são aceitáveis ou como os benefícios devem ser distribuídos. Decisões legítimas precisam combinar evidência, direitos, experiência territorial e deliberação pública.</p>
+        </article>
+        <article class="card">
+          <h3>Participação não substitui responsabilidade pública</h3>
+          <p>A ação comunitária é importante, mas não deve transferir às pessoas afetadas obrigações de governos, empresas e instituições responsáveis por prevenir danos, regular atividades, prover serviços e financiar respostas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap anchor" id="sbn">
+      <div class="section-head">
+        <div class="section-no">04</div>
+        <div>
+          <h2>Soluções baseadas na natureza: responder às crises fortalecendo os ecossistemas</h2>
+          <p>As soluções baseadas na natureza conectam a integridade dos ecossistemas à redução de desafios sociais. Elas podem contribuir para adaptação, mitigação, conservação, saúde e bem-estar, desde que sejam adequadas ao contexto ecológico e construídas com as pessoas afetadas.</p>
+        </div>
+      </div>
+
+      <div class="definition">
+        <p><strong>Definição internacional:</strong> a Assembleia das Nações Unidas para o Meio Ambiente descreve soluções baseadas na natureza como ações de proteção, conservação, restauração e manejo sustentável de ecossistemas naturais ou modificados, capazes de enfrentar desafios sociais, econômicos e ambientais de forma eficaz e adaptativa, ao mesmo tempo que promovem bem-estar humano, serviços ecossistêmicos, resiliência e benefícios para a biodiversidade.<sup><a href="#ref-unea">3</a></sup></p>
+      </div>
+
+      <div class="grid-4" style="margin-top:17px">
+        <article class="card nbs-card" style="--accent:#548260">
+          <span class="number">01</span>
+          <h3>Proteger</h3>
+          <p>Conservar florestas, campos nativos, áreas úmidas, nascentes, manguezais e outros ecossistemas que ainda mantêm funções ecológicas importantes.</p>
+        </article>
+        <article class="card nbs-card" style="--accent:#4c8095">
+          <span class="number">02</span>
+          <h3>Restaurar</h3>
+          <p>Recuperar processos, estrutura, diversidade e conectividade em ecossistemas degradados, considerando as condições de referência e o contexto local.</p>
+        </article>
+        <article class="card nbs-card" style="--accent:#b47a35">
+          <span class="number">03</span>
+          <h3>Gerir sustentavelmente</h3>
+          <p>Adotar práticas produtivas e de manejo que mantenham funções ecológicas, reduzam pressões e sustentem os meios de vida.</p>
+        </article>
+        <article class="card nbs-card" style="--accent:#c66b42">
+          <span class="number">04</span>
+          <h3>Integrar natureza e infraestrutura</h3>
+          <p>Planejar áreas verdes e azuis, arborização, parques inundáveis, jardins de chuva e espaços permeáveis em paisagens urbanas e periurbanas.</p>
+        </article>
+      </div>
+
+      <h3 style="margin-top:30px">Como podem responder a diferentes desafios?</h3>
+      <div class="grid-2">
+        <article class="card">
+          <span class="kicker">Calor e saúde urbana</span>
+          <h3>Vegetação, sombra e conectividade verde</h3>
+          <p>Árvores, parques e corredores verdes podem reduzir temperaturas locais, oferecer sombra e melhorar a experiência térmica. O resultado depende de espécie, estrutura da vegetação, disponibilidade de água, desenho urbano, manutenção e distribuição dos espaços.</p>
+        </article>
+        <article class="card">
+          <span class="kicker">Água e inundação</span>
+          <h3>Áreas úmidas, várzeas e matas ciliares</h3>
+          <p>Conservar e recuperar áreas que armazenam e desaceleram fluxos de água pode contribuir para reduzir determinados riscos de inundação, proteger margens e manter funções hidrológicas. A eficácia depende da bacia, do evento e da ocupação do território.</p>
+        </article>
+        <article class="card">
+          <span class="kicker">Produção e solo</span>
+          <h3>Diversidade produtiva e cobertura do solo</h3>
+          <p>Sistemas agroflorestais, consórcios, cobertura vegetal e manejo conservacionista podem favorecer a proteção do solo, a ciclagem de nutrientes, a infiltração de água e a diversidade biológica, conforme o sistema e o manejo adotado.</p>
+        </article>
+        <article class="card">
+          <span class="kicker">Costa e proteção</span>
+          <h3>Manguezais, dunas e ecossistemas costeiros</h3>
+          <p>Ecossistemas costeiros íntegros podem amortecer ondas, reduzir erosão e sustentar pesca e biodiversidade. Sua contribuição depende de espaço para a dinâmica costeira e não elimina a necessidade de planejamento e proteção civil.</p>
+        </article>
+      </div>
+
+      <h3 style="margin-top:30px">Uma solução baseada na natureza precisa atender a critérios exigentes</h3>
+      <p class="muted">O Padrão Global da IUCN organiza a avaliação em oito critérios. Em conjunto, eles ajudam a evitar que uma intervenção seja chamada de solução apenas porque inclui vegetação ou uma obra verde.<sup><a href="#ref-iucn">4</a></sup></p>
+      <div class="criteria-grid">
+        <div class="criterion"><b>1. Desafio social claro</b><span>Definir qual problema vivido pelas pessoas e pelo território a intervenção pretende enfrentar.</span></div>
+        <div class="criterion"><b>2. Visão de sistema e escala</b><span>Considerar conexões ecológicas, sociais, econômicas, culturais e espaciais.</span></div>
+        <div class="criterion"><b>3. Ganho para a biodiversidade</b><span>Melhorar a integridade ecológica, a diversidade e a conectividade, com resultados verificáveis.</span></div>
+        <div class="criterion"><b>4. Viabilidade econômica</b><span>Considerar custos, benefícios, financiamento, manutenção e continuidade.</span></div>
+        <div class="criterion"><b>5. Governança inclusiva</b><span>Incluir titulares de direitos e grupos afetados em decisões e gestão.</span></div>
+        <div class="criterion"><b>6. Equilíbrio de impactos</b><span>Identificar trade-offs, salvaguardas e efeitos negativos não pretendidos.</span></div>
+        <div class="criterion"><b>7. Gestão adaptativa</b><span>Monitorar resultados, testar pressupostos e corrigir a intervenção com base em evidências.</span></div>
+        <div class="criterion"><b>8. Sustentabilidade institucional</b><span>Integrar a solução a políticas, regras, planejamento e condições duradouras de implementação.</span></div>
+      </div>
+
+      <div class="warning-panel">
+        <div>
+          <h3>O que não deve ser chamado automaticamente de solução</h3>
+          <ul>
+            <li>Plantar árvores sem avaliar o ecossistema original, a disponibilidade hídrica e a biodiversidade local.</li>
+            <li>Substituir campos nativos, savanas ou outros ecossistemas abertos por monoculturas arbóreas.</li>
+            <li>Implantar projetos que restrinjam direitos territoriais ou excluam comunidades afetadas.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Limites que precisam permanecer explícitos</h3>
+          <ul>
+            <li>Usar compensações de carbono para justificar a continuidade de emissões evitáveis.</li>
+            <li>Prometer benefícios sem linha de base, indicadores, monitoramento e manutenção.</li>
+            <li>Tratar SbN como substitutas universais de infraestrutura, regulação, proteção social ou redução rápida de emissões.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small" style="margin-top:12px">Uma SbN não é automaticamente justa, eficaz ou ecologicamente adequada. A definição do problema, a escolha do ecossistema, os direitos envolvidos, os resultados e os trade-offs precisam ser avaliados.</p>
+    </section>
+
+    <section class="wrap anchor" id="evidencias">
+      <div class="section-head">
+        <div class="section-no">05</div>
+        <div>
+          <h2>Por que precisamos de dados científicos para decidir?</h2>
+          <p>Porque uma resposta adequada começa por compreender o que está acontecendo, onde, quando, por quais processos, com quais consequências e para quem.</p>
+        </div>
+      </div>
+      <p class="lead">Em uma policrise, uma única base de dados raramente descreve o problema inteiro. Precisamos combinar observações de campo, sensoriamento remoto, séries climáticas, modelos, registros de biodiversidade e informações sobre população, infraestrutura e condições sociais.</p>
+
+      <div class="cycle" aria-label="Ciclo de decisão apoiada por evidências">
+        <article class="cycle-item"><b>1. Observar</b><p>Identificar mudanças no clima, na água, no solo, na vegetação, na biodiversidade e nas condições sociais.</p></article>
+        <article class="cycle-item"><b>2. Integrar</b><p>Cruzar fontes e escalas compatíveis, sem confundir observações, estimativas, modelos e indicadores.</p></article>
+        <article class="cycle-item"><b>3. Diagnosticar</b><p>Localizar perigos, exposição, vulnerabilidade, funções ecossistêmicas e grupos afetados.</p></article>
+        <article class="cycle-item"><b>4. Comparar</b><p>Avaliar alternativas, viabilidade, benefícios, custos, direitos e possíveis efeitos adversos.</p></article>
+        <article class="cycle-item"><b>5. Acompanhar</b><p>Medir resultados, identificar efeitos não previstos e ajustar políticas e intervenções.</p></article>
+      </div>
+
+      <h3 style="margin-top:30px">Diferentes perguntas exigem diferentes evidências</h3>
+      <div class="data-types">
+        <div class="data-type"><b>Clima e tempo</b><span>Temperatura, precipitação, vento, umidade, extremos e tendências. Exemplos: <a href="https://portal.inmet.gov.br/" target="_blank" rel="noopener">INMET</a> e <a href="https://cds.climate.copernicus.eu/" target="_blank" rel="noopener">Copernicus/ERA5</a>.</span></div>
+        <div class="data-type"><b>Vegetação e uso da terra</b><span>Cobertura, conversão, fragmentação, fogo e mudanças na paisagem. Exemplos: <a href="https://brasil.mapbiomas.org/" target="_blank" rel="noopener">MapBiomas</a> e <a href="https://terrabrasilis.dpi.inpe.br/" target="_blank" rel="noopener">INPE/TerraBrasilis</a>.</span></div>
+        <div class="data-type"><b>Água</b><span>Chuva, vazão, níveis, reservatórios e qualidade da água. Exemplo: <a href="https://www.snirh.gov.br/hidroweb/" target="_blank" rel="noopener">ANA/HidroWeb</a>.</span></div>
+        <div class="data-type"><b>Biodiversidade</b><span>Ocorrências, distribuição de espécies, ameaças e estado de conservação. Exemplos: <a href="https://www.gov.br/icmbio/" target="_blank" rel="noopener">ICMBio</a>, <a href="https://sibbr.gov.br/" target="_blank" rel="noopener">SiBBr</a> e <a href="https://www.gbif.org/" target="_blank" rel="noopener">GBIF</a>.</span></div>
+        <div class="data-type"><b>População e desigualdade</b><span>População, idade, renda, condições de moradia, saneamento e malhas territoriais. Exemplo: <a href="https://www.ibge.gov.br/" target="_blank" rel="noopener">IBGE</a>.</span></div>
+        <div class="data-type"><b>Qualidade do ar e saúde</b><span>Poluentes atmosféricos, exposição e indicadores de saúde. Exemplos: <a href="https://dados.mma.gov.br/" target="_blank" rel="noopener">dados do MMA/MonitorAr</a> e <a href="https://www.who.int/data/gho" target="_blank" rel="noopener">OMS</a>.</span></div>
+      </div>
+
+      <div class="caution">
+        <strong>Integrar não é simplesmente sobrepor mapas.</strong> É preciso verificar se as variáveis representam o mesmo fenômeno, se suas escalas espaciais e temporais são compatíveis, como foram produzidas, quais áreas ou grupos não estão bem representados e quanta incerteza existe. Um mapa de temperatura da superfície, por exemplo, não equivale automaticamente à temperatura do ar nem mede, sozinho, a exposição humana ao calor.
+      </div>
+
+      <div class="grid-2" style="margin-top:18px">
+        <article class="card">
+          <h3>Dados não são uma verdade completa</h3>
+          <p>Todo conjunto tem finalidade, cobertura, resolução, período, método, limitações e incertezas. Ausência de registro não significa necessariamente ausência do fenômeno. Uma estimativa modelada não é uma observação direta.</p>
+        </article>
+        <article class="card">
+          <h3>Dados não decidem sozinhos</h3>
+          <p>Evidências ajudam a comparar cenários e tornar escolhas transparentes. A decisão também envolve valores, direitos, prioridades, recursos, responsabilidades e participação social. A ciência informa o debate; não elimina a dimensão pública e política da decisão.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap anchor" id="vitrine">
+      <div class="vitrine-panel">
+        <div>
+          <span class="eyebrow" style="color:#a9d1c9">Da compreensão ao acesso</span>
+          <h2>É aqui que a Vitrine Ciência entra.</h2>
+          <p>A Vitrine Ciência aproxima perguntas sobre fenômenos socioecológicos das evidências disponíveis para investigá-los. Ela organiza e contextualiza fontes de dados, explica o que elas permitem observar e orienta o acesso aos provedores originais.</p>
+          <p>Seu papel não é substituir os institutos, bases de dados ou equipes científicas que produzem conhecimento. É reduzir a distância entre uma pergunta relevante, os dados que podem ajudar a respondê-la e a compreensão de seus limites.</p>
+          <div class="hero-actions">
+            <a class="action primary" href="../sources.html">Consultar o catálogo científico</a>
+            <a class="action" href="../investigacoes/ilhas-de-calor/caso-lavras/">Ver os dados de Lavras em uso</a>
+            <a class="action" href="../solucoes/">Explorar soluções e adaptação</a>
+            <a class="action" href="#fontes">Consultar referências desta página</a>
+          </div>
+        </div>
+        <div class="vitrine-list">
+          <div><b>Começar pelo fenômeno</b><br>O que está acontecendo e por que isso importa?</div>
+          <div><b>Encontrar evidências</b><br>Quais dados ajudam a observar o processo, em que território e período?</div>
+          <div><b>Entender o alcance</b><br>O que cada fonte mede, quais são suas limitações e incertezas?</div>
+          <div><b>Chegar ao dado</b><br>Onde consultar, baixar ou explorar a informação original?</div>
+        </div>
+      </div>
+
+      <div class="closing">
+        <h2>Compreender as conexões é o primeiro passo para agir sem perder o contexto.</h2>
+        <p>Dados científicos bem contextualizados ajudam a reconhecer mudanças, localizar riscos, explicitar desigualdades, comparar alternativas e verificar se as respostas estão funcionando. Em uma policrise, precisamos de conhecimento que conecte sistemas — e de governança capaz de transformar esse conhecimento em decisões responsáveis.</p>
+      </div>
+    </section>
+
+    <section class="wrap anchor" id="fontes">
+      <div class="section-head">
+        <div class="section-no">06</div>
+        <div>
+          <h2>Referências e leituras para aprofundamento</h2>
+          <p>Fontes institucionais e científicas que sustentam a contextualização apresentada nesta página.</p>
+        </div>
+      </div>
+      <div class="sources">
+        <ol>
+          <li id="ref-ipcc"><strong>IPCC (2023).</strong> <em>Climate Change 2023: Synthesis Report — Summary for Policymakers.</em> Base para a discussão sobre interdependência entre clima, ecossistemas, biodiversidade e sociedades; riscos compostos e em cascata; governança inclusiva e desenvolvimento resiliente ao clima. <a href="https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/" target="_blank" rel="noopener">Acessar relatório</a>.</li>
+          <li id="ref-ipbes-nexus"><strong>IPBES (2024).</strong> <em>Thematic Assessment Report on the Interlinkages among Biodiversity, Water, Food and Health (Nexus Assessment).</em> Avalia as interdependências entre biodiversidade, água, alimentação e saúde, incluindo relações com a mudança climática e implicações para políticas e governança. <a href="https://www.ipbes.net/nexus-assessment" target="_blank" rel="noopener">Acessar avaliação</a>.</li>
+          <li id="ref-unea"><strong>United Nations Environment Assembly (2022).</strong> Resolution 5/5, <em>Nature-based solutions for supporting sustainable development.</em> Referência multilateral para a definição de soluções baseadas na natureza. <a href="https://digitallibrary.un.org/record/3999268" target="_blank" rel="noopener">Acessar resolução</a>.</li>
+          <li id="ref-iucn"><strong>IUCN (2020; padrão global).</strong> <em>IUCN Global Standard for Nature-based Solutions.</em> Oito critérios e indicadores para orientar desenho, avaliação, governança inclusiva, biodiversidade, trade-offs e gestão adaptativa. <a href="https://inbs.iucn.org/understand/8-criteria/" target="_blank" rel="noopener">Consultar os oito critérios</a>.</li>
+          <li id="ref-ipbes-change"><strong>IPBES (2024).</strong> <em>Thematic Assessment Report on the Underlying Causes of Biodiversity Loss and the Determinants of Transformative Change.</em> Discute causas estruturais da perda de biodiversidade e condições para mudanças transformadoras. <a href="https://www.ipbes.net/tca" target="_blank" rel="noopener">Acessar avaliação</a>.</li>
+          <li id="ref-wmo"><strong>World Meteorological Organization (2026).</strong> <em>State of the Global Climate 2025.</em> Síntese das observações climáticas globais de 2025 e da série recente de temperatura. <a href="https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025" target="_blank" rel="noopener">Acessar relatório</a>.</li>
+          <li id="ref-guide"><strong>C de Cultura; Outra Onda Conteúdo; Vivência Lab (2026).</strong> <em>O fim do mês chega antes do fim do mundo: guia prático para comunicar futuros.</em> Material de referência fornecido ao projeto. A abordagem editorial desta página incorpora a recomendação de conectar fenômenos climáticos à experiência cotidiana, reconhecer vozes e conhecimentos dos territórios e aproximar informação de caminhos concretos de ação.</li>
+        </ol>
+        <p class="source-note">Esta página apresenta uma síntese introdutória, não uma revisão sistemática da literatura nem um diagnóstico de risco para um território específico. As afirmações sobre cada lugar devem ser verificadas com dados, referências e conhecimento local apropriados.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <div class="footer-inner">
+      <span>Vitrine Ciência · Contexto científico: policrise planetária, soluções baseadas na natureza e evidências.</span>
+      <a class="backtop" href="#conceito">Voltar ao início ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
