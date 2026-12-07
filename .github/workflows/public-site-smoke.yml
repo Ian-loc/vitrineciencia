@@ -78,6 +78,16 @@ jobs:
           fi
 
           fetch "$SITE/policrise-planetaria/?v=$TARGET_SHA" "$tmp/policrise.html"
+          fetch "$SITE/assets/illustrations/paisagem-conectada.svg?v=$TARGET_SHA" "$tmp/paisagem.svg"
+          fetch "$SITE/assets/illustrations/policrise-network.svg?v=$TARGET_SHA" "$tmp/policrise-network.svg"
+          fetch "$SITE/assets/illustrations/ruas-sombra.svg?v=$TARGET_SHA" "$tmp/ruas-sombra.svg"
+          fetch "$SITE/assets/illustrations/refugios-termicos.svg?v=$TARGET_SHA" "$tmp/refugios-termicos.svg"
+          fetch "$SITE/assets/illustrations/abrigo-trabalho-animal.svg?v=$TARGET_SHA" "$tmp/abrigo-trabalho-animal.svg"
+          grep -q '<title id="title">Paisagem socioecológica conectada</title>' "$tmp/paisagem.svg"
+          grep -q '<title id="title">Sistemas que se conectam em uma policrise</title>' "$tmp/policrise-network.svg"
+          grep -q '<title id="title">Rua com trechos expostos e sombreados</title>' "$tmp/ruas-sombra.svg"
+          grep -q '<title id="title">Fragmentos de vegetação e refúgios térmicos</title>' "$tmp/refugios-termicos.svg"
+          grep -q '<title id="title">Sombra, água e abrigo em área de trabalho e cuidado animal</title>' "$tmp/abrigo-trabalho-animal.svg"
           grep -q 'href="policrise-planetaria/"' "$tmp/index.html"
           grep -q 'id="evidencias"' "$tmp/policrise.html"
           grep -q 'href="../sources.html"' "$tmp/policrise.html"

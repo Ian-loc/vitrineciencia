@@ -197,6 +197,21 @@ jobs:
                 }
                 if (name === 'policrise') {
                   if (!await page.getByRole('heading', {name:/Uma policrise planetária/}).count()) { console.error('Abertura da policrise ausente'); failed=true; }
+                  const networkImage = page.locator('.hero-art img');
+                  if (await networkImage.count() !== 1) { console.error('Diagrama vetorial da policrise ausente'); failed=true; }
+                  else {
+                    await networkImage.evaluate(image => image.decode());
+                    const state = await networkImage.evaluate(image => ({width:image.naturalWidth,alt:image.alt,complete:image.complete}));
+                    if (!state.complete || state.width < 500 || !state.alt.trim()) { console.error('Diagrama da policrise não carregou ou não possui texto alternativo'); failed=true; }
+                  }
+                  const legend = page.locator('.system-legend li');
+                  if (await legend.count() !== 7) { console.error('Legenda da policrise deve identificar os sete sistemas'); failed=true; }
+                  const legendNumbers = await legend.locator('.system-dot').allTextContents();
+                  if (legendNumbers.join(',') !== '1,2,3,4,5,6,7') { console.error('Legenda numerada da policrise não corresponde aos sete nós'); failed=true; }
+                  const legendText = (await legend.allTextContents()).join(' | ');
+                  for (const label of ['Clima e energia','Biodiversidade','Água','Alimentação','Saúde','Economia','Governança']) {
+                    if (!legendText.includes(label)) { console.error(`Sistema ausente na legenda da policrise: ${label}`); failed=true; }
+                  }
                   const skipLink = page.locator('.skip');
                   const skipInitial = await skipLink.evaluate(el => {
                     const style = getComputedStyle(el);
@@ -243,6 +258,13 @@ jobs:
                   const logos = page.locator('.institutional-logos img');
                   await logos.evaluateAll(images => Promise.all(images.map(image => image.decode().catch(() => null))));
                   if (!await logos.evaluateAll(images => images.length === 3 && images.every(image => image.naturalWidth > 0))) { console.error('Logos institucionais ausentes ou não carregados na landing page'); failed=true; }
+                  const landscape = page.locator('.vc-graphic img');
+                  if (await landscape.count() !== 1) { console.error('Ilustração de paisagem da landing page ausente'); failed=true; }
+                  else {
+                    await landscape.evaluate(image => image.decode());
+                    const state = await landscape.evaluate(image => ({width:image.naturalWidth,alt:image.alt,complete:image.complete}));
+                    if (!state.complete || state.width < 500 || !state.alt.trim()) { console.error('Ilustração da landing page não carregou ou não possui texto alternativo'); failed=true; }
+                  }
                 }
                 if (name === 'solutions') {
                   const cards = page.locator('[data-solution-card]');
@@ -278,6 +300,11 @@ jobs:
                 if (name === 'investigation-heat') {
                   if (!await page.getByRole('heading', {name:/Por que alguns lugares ficam mais quentes do que outros/}).count()) { console.error('Pergunta central da investigação ausente'); failed=true; }
                   if (!await page.locator('#contexto-lavras').count()) { console.error('Contexto territorial da investigação ausente'); failed=true; }
+                  const energyFigure = page.locator('.thermal-infographic img').first();
+                  await energyFigure.scrollIntoViewIfNeeded();
+                  await energyFigure.evaluate(image => image.decode());
+                  const state = await energyFigure.evaluate(image => ({width:image.naturalWidth,complete:image.complete,alt:image.alt}));
+                  if (!state.complete || state.width < 1000 || !state.alt.trim()) { console.error('Prancha de balanço de energia não carregou corretamente'); failed=true; }
                 }
                 if (['investigations-index','investigation-heat','phenomenon','impacts','satellite-data','case-lavras'].includes(name)) {
                   if (await page.locator('.institutional-logos img').count() !== 3) { console.error('Os três logos institucionais devem aparecer nas páginas de investigação'); failed=true; }
@@ -294,6 +321,24 @@ jobs:
                 if (name === 'phenomenon') {
                   if (!await page.getByRole('heading', {name:/Como a paisagem regula o calor/}).count()) { console.error('Explicação ecológica do fenômeno ausente'); failed=true; }
                   if (await page.locator('.investigation-chapter-nav a[aria-current="step"]').count() !== 1) { console.error('Navegação contextual do capítulo do fenômeno ausente'); failed=true; }
+                  const landscapeFigure = page.locator('.thermal-infographic img').first();
+                  await landscapeFigure.scrollIntoViewIfNeeded();
+                  await landscapeFigure.evaluate(image => image.decode());
+                  const state = await landscapeFigure.evaluate(image => ({width:image.naturalWidth,complete:image.complete,alt:image.alt}));
+                  if (!state.complete || state.width < 1000 || !state.alt.trim()) { console.error('Ilustração de sombra e evapotranspiração não carregou corretamente'); failed=true; }
+                }
+                if (name === 'impacts') {
+                  const figures = page.locator('.vc-impact-illustration');
+                  if (await figures.count() !== 3) { console.error('A página de respostas deve apresentar três ilustrações contextuais'); failed=true; }
+                  for (let i=0; i<await figures.count(); i++) {
+                    const figure = figures.nth(i);
+                    const image = figure.locator('img');
+                    await image.scrollIntoViewIfNeeded();
+                    await image.evaluate(node => node.decode());
+                    const state = await image.evaluate(node => ({width:node.naturalWidth,complete:node.complete,alt:node.alt}));
+                    if (!state.complete || state.width < 500 || !state.alt.trim()) { console.error(`Ilustração contextual ${i+1} não carregou ou não possui texto alternativo`); failed=true; }
+                    if (!/Esquema ilustrativo/.test(await figure.locator('figcaption').innerText())) { console.error(`Ilustração contextual ${i+1} não foi identificada como esquemática`); failed=true; }
+                  }
                 }
                 if (name === 'satellite-data') {
                   if (!await page.getByRole('heading', {name:/De onde vêm as evidências desta investigação/}).count()) { console.error('Página complementar de fontes ausente'); failed=true; }
@@ -345,11 +390,17 @@ jobs:
                   await page.waitForSelector('#product-summary > div');
                 }
                 if (name === 'sources') await page.waitForSelector('#list .card');
+                // Capture a neutral viewport after interaction and image-decode checks.
+                // Preserve URL anchors; reset focus and scroll only for visual evidence.
+                await page.evaluate(async () => {
+                  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+                  window.scrollTo({top:0,left:0,behavior:'instant'});
+                  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                });
                 await page.screenshot({path:`visual-qa/${mode}-${name}.png`,fullPage:true});
 
                 const metrics = await page.evaluate(() => ({title:document.title,viewportWidth:window.innerWidth,documentWidth:document.documentElement.scrollWidth,h1:(document.querySelector('h1')?.textContent||'').trim(),hasMain:Boolean(document.querySelector('main')),visibleFreeSearch:[...document.querySelectorAll('input[type="search"],input[type="text"]')].filter(el=>{const s=getComputedStyle(el); return s.display!=='none'&&s.visibility!=='hidden'&&el.getClientRects().length;}).length}));
                 report.push({mode,page:name,...metrics,browserErrors});
-                if (browserErrors.length) { console.error(`Erros de navegador em ${mode}/${name}: ${browserErrors.join(" | ")}`); failed=true; }
                 if (!metrics.hasMain || !metrics.h1) failed=true;
                 const publicText = await page.locator('body').innerText();
                 if (/snapshot estático curado|atualizações futuras por API|sem inventar produtos|interface viva|ainda falta auditoria|revisar acesso/i.test(publicText)) { console.error(`Linguagem de desenvolvimento em ${mode}/${name}`); failed=true; }
@@ -569,10 +620,13 @@ jobs:
 
                 if (name === 'product-index-legacy') {
                   await page.goto(base + 'products.html');
+                  await page.waitForSelector('#product-list .product-card');
                   await page.goto(base + 'products-list.html');
                   await page.waitForURL(target => target.pathname.endsWith('/products.html') && target.searchParams.get('view') === 'compact', {timeout:10000});
+                  await page.waitForSelector('#product-list .product-card');
                   await page.goBack();
                   if (!new URL(page.url()).pathname.endsWith('/products.html') || new URL(page.url()).searchParams.has('view')) { console.error('Navegação de retorno após a URL legada de produtos não foi preservada'); failed=true; }
+                  await page.waitForSelector('#product-list .product-card');
                 }
 
                 if (name === 'catalog-overview') {
@@ -606,9 +660,15 @@ jobs:
 
                 if (name === 'catalog-products-legacy') {
                   await page.goto(base + 'analytics.html');
+                  await page.waitForSelector('#summary > div');
+                  await page.waitForSelector('#product-summary > div');
                   await page.goto(base + 'analytics-products.html');
                   await page.waitForURL(target => target.pathname.endsWith('/analytics.html') && target.hash === '#produtos', {timeout:10000});
+                  await page.waitForSelector('#summary > div');
+                  await page.waitForSelector('#product-summary > div');
                   await page.goBack();
+                  await page.waitForSelector('#summary > div');
+                  await page.waitForSelector('#product-summary > div');
                   if (!new URL(page.url()).pathname.endsWith('/analytics.html') || new URL(page.url()).hash) {
                     console.error('Navegação de retorno após a URL legada de análises não foi preservada'); failed=true;
                   }
@@ -707,7 +767,9 @@ jobs:
                     if (!new URL(page.url()).searchParams.get('q')) { console.error('Tema controlado não persistiu na URL'); failed=true; }
                   }
                 }
+                // Errors emitted by later interaction tests must also fail the QA gate.
                 await page.close();
+                if (browserErrors.length) { console.error(`Erros de navegador em ${mode}/${name}: ${browserErrors.join(" | ")}`); failed=true; }
               }
               await context.close();
             }

@@ -150,3 +150,11 @@ body>header.hero:not(.home-hero) .eyebrow{color:var(--vc-rust)!important}
 .analytics-section+.analytics-section{margin-top:3rem;padding-top:2.5rem;border-top:1px solid var(--vc-line,#d6e0db)}
 .analytics-base{margin:.45rem 0 0;color:var(--vc-green-deep,#244d42);font-size:.78rem;font-weight:800}
 .chart-note{margin:.15rem 0 .75rem;color:var(--vc-muted,#596b6c);font-size:.78rem;line-height:1.45}
+
+
+/* Ilustrações conceituais — família vetorial da Vitrine Ciência */
+.vc-graphic img{display:block;width:100%;height:auto;overflow:hidden;border-radius:18px}
+.vc-impact-illustration{margin:0 0 .25rem;padding:.45rem;background:linear-gradient(145deg,#f6f8f4,#eef3ef);border:1px solid var(--vc-line);border-radius:12px}
+.vc-impact-illustration img{display:block;width:100%;height:auto;border-radius:8px}
+.vc-impact-illustration figcaption{margin:.5rem .2rem .15rem;color:var(--vc-muted);font-size:.76rem;line-height:1.4}
+@media(max-width:620px){.vc-impact-illustration{padding:.35rem}.vc-impact-illustration figcaption{font-size:.74rem}}

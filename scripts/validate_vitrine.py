@@ -305,6 +305,47 @@ def validate_functional_contracts() -> None:
         if token not in priority: fail(f"applied-priority.js: contrato aplicado ausente: {token}")
 
 
+def validate_visual_illustrations() -> None:
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    policrise = (ROOT / "policrise-planetaria/index.html").read_text(encoding="utf-8")
+    impacts = (ROOT / "investigacoes/ilhas-de-calor/impactos/index.html").read_text(encoding="utf-8")
+    energy = (ROOT / "investigacoes/ilhas-de-calor/index.html").read_text(encoding="utf-8")
+    landscape = (ROOT / "investigacoes/ilhas-de-calor/fenomeno/index.html").read_text(encoding="utf-8")
+    if 'src="assets/illustrations/paisagem-conectada.svg"' not in home or 'alt="Ilustração conceitual de uma paisagem' not in home:
+        fail("index.html: ilustração de contexto e texto alternativo ausentes")
+    if 'src="../assets/illustrations/policrise-network.svg"' not in policrise or 'class="system-legend"' not in policrise:
+        fail("policrise-planetaria/index.html: diagrama vetorial e legenda HTML ausentes")
+    if re.findall(r'<li><span class="system-dot system-[a-z-]+">([1-7])</span>', policrise) != list("1234567"):
+        fail("policrise-planetaria/index.html: legenda deve identificar os sete sistemas do diagrama")
+    if impacts.count('class="vc-impact-illustration"') != 3:
+        fail("impactos/index.html: as três situações devem ter uma ilustração cada")
+    for asset in ("ruas-sombra.svg", "refugios-termicos.svg", "abrigo-trabalho-animal.svg"):
+        if f"../../../assets/illustrations/{asset}" not in impacts:
+            fail(f"impactos/index.html: ilustração ausente: {asset}")
+    if impacts.count("Esquema ilustrativo.") != 3:
+        fail("impactos/index.html: as três figuras devem ser identificadas como esquemas ilustrativos")
+    for filename, content in (
+        ("investigacoes/ilhas-de-calor/index.html", energy),
+        ("investigacoes/ilhas-de-calor/fenomeno/index.html", landscape),
+    ):
+        if 'loading="eager" fetchpriority="high"' not in content:
+            fail(f"{filename}: figura científica de abertura deve ter prioridade de carregamento")
+    for filename in (
+        "paisagem-conectada.svg", "policrise-network.svg", "ruas-sombra.svg",
+        "refugios-termicos.svg", "abrigo-trabalho-animal.svg",
+    ):
+        svg = (ROOT / "assets/illustrations" / filename).read_text(encoding="utf-8")
+        if "<title" not in svg or "<desc" not in svg or "viewBox=" not in svg:
+            fail(f"assets/illustrations/{filename}: título, descrição ou viewBox ausente")
+        root = re.search(r'<svg\b[^>]*\bwidth="(\d+)"\s+height="(\d+)"\s+viewBox="[^"]+"', svg)
+        if not root or int(root.group(1)) < 500 or int(root.group(2)) <= 0:
+            fail(f"assets/illustrations/{filename}: dimensões intrínsecas explícitas ausentes ou inválidas")
+        if filename == "policrise-network.svg" and re.findall(r'id="system-([1-7])"', svg) != list("1234567"):
+            fail("policrise-network.svg: identificadores dos nós devem corresponder à legenda numerada")
+        if "<script" in svg.lower() or "<foreignObject" in svg:
+            fail(f"assets/illustrations/{filename}: conteúdo ativo não permitido")
+
+
 def validate_policrise_navigation() -> None:
     filename = "policrise-planetaria/index.html"
     content = (ROOT / filename).read_text(encoding="utf-8")
@@ -342,7 +383,9 @@ def validate_required_assets() -> None:
         "assets/style.css", "assets/accessibility.css", "assets/brazil-scope.css", "assets/products.css", "assets/investigations.css",
         "assets/visual-refinement.css", "assets/ux-v2.css", "assets/ux-simple.css", "assets/product-card-refinement.css", "assets/record-page.css", "assets/print.css",
         "assets/discovery-guardrails.css", "assets/app.js", "assets/ptbr.js", "assets/products.js", "assets/home.js",
-        "assets/navigation.js", "assets/ecosystem.css", "assets/ecosystem.js", "assets/analytics.js", "assets/compat-redirect.js", "assets/export-selective.js",
+        "assets/navigation.js", "assets/ecosystem.css", "assets/ecosystem.js", "assets/analytics.js",
+        "assets/illustrations/paisagem-conectada.svg", "assets/illustrations/policrise-network.svg",
+        "assets/illustrations/ruas-sombra.svg", "assets/illustrations/refugios-termicos.svg", "assets/illustrations/abrigo-trabalho-animal.svg", "assets/compat-redirect.js", "assets/export-selective.js",
         "assets/source-comparison.js", "assets/discovery-guardrails.js", "assets/static-catalog-51.js",
         "assets/source-discovery-v2.js", "assets/applied-priority.js",
         "data/data_resources.csv", "data/data_resources.json", "data/data_products.csv", "data/data_products.json",
@@ -362,6 +405,7 @@ for page in PUBLIC_PAGES: validate_page(page)
 validate_identity()
 validate_functional_contracts()
 validate_required_assets()
+validate_visual_illustrations()
 validate_policrise_navigation()
 sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
 for legacy in ("products-list.html", "analytics-products.html"):

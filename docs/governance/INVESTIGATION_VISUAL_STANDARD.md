@@ -25,6 +25,16 @@ Em 7 de dezembro de 2026, a Vitrine adotou a **prancha de anatomia térmica (op�
 - **Estilo.** Cortes, vistas axonométricas, ícones geométricos e diagramas planos pertencem à mesma família quando compartilham hierarquia, traço, paleta e rótulos. O grau de realismo depende do que precisa ser reconhecido. A perspectiva organiza a cena; os dados mantêm geometria e escala próprias.
 - **Continuidade.** Introduza a paisagem no panorama, retome a mesma lógica cromática no detalhe e use palavras consistentes na passagem para os dados. Preserve o vocabulário entre imagem, legenda, página e catálogo.
 
+## Ilustrações conceituais e distinção de evidências
+
+Ilustrações vetoriais ajudam a reconhecer elementos de uma paisagem ou a acompanhar relações possíveis, mas não constituem observações de campo nem resultados medidos.
+
+- Identifique a peça na legenda HTML como **ilustração conceitual** ou **esquema ilustrativo** sempre que a cena não representar um local documentado.
+- Não use ilustrações para substituir mapas, fotografias de campo, gráficos ou produtos científicos. Mapas e dados preservam geometria, escala, legenda, valores, NoData e proveniência originais.
+- Mantenha texto essencial fora da imagem quando a redução para telas estreitas comprometer a leitura. Diagramas com ícones podem usar uma legenda HTML responsiva.
+- Cada SVG público deve conter título e descrição; cada elemento `img` deve ter texto alternativo que descreva a informação visual relevante.
+- Use a mesma espessura de traço, paleta semântica e tratamento de fundo entre peças relacionadas. Não atribua às cores valores quantitativos quando a figura não representa uma escala de dados.
+
 ## Formatos e requisitos
 
 | Formato | Trabalho que o leitor consegue realizar | Inspeção antes da publicação |
@@ -52,3 +62,6 @@ Em figuras de evidência, vincule a fonte a um registro do catálogo quando houv
 - **My NASA Data.** Sequência que começa pela comparação de superfícies e desenvolve a investigação da ilha de calor em etapas. [Urban Heat Islands Implementation Sequence](https://mynasadata.larc.nasa.gov/print/pdf/node/889)
 - **NASA Science e EPA.** Distinção entre a explicação dos mecanismos, os contrastes observados e as condições em que aparecem. [NASA Science](https://science.nasa.gov/kids/earth/what-is-an-urban-heat-island/) · [EPA](https://www.epa.gov/heatislands/what-are-heat-islands)
 - **Referências fornecidas para a Vitrine.** Nos slides de ecologia subterrânea, a passagem floresta → corte → comparação e o uso de pares visuais dão continuidade à investigação. Nos materiais térmicos, o panorama reúne o gradiente e as chamadas localizam processos. Os painéis modulares ajudam a repartir conteúdo em partes escaneáveis. A Vitrine adota esses recursos de composição e mantém a própria paleta, linguagem, recorte e evidência.
+
+
+Para diagramas vetoriais responsivos, declare dimensões intrínsecas coerentes com o viewBox e com o HTML. Quando houver legenda externa, use identificadores textuais ou numéricos compartilhados com os elementos da figura; cor e ícones complementam, mas não substituem a identificação. Verifique a leitura em tela estreita sem exigir distinção cromática.

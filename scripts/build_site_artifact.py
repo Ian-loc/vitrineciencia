@@ -21,6 +21,8 @@ REQUIRED_FILES = (
     "assets/institutional-support.css", "assets/investigations.css", "assets/thermal-editorial.css", "assets/investigation-story.css",
     "assets/lavras-visuais.css",
     "assets/marca/rede-da-paisagem.svg",
+    "assets/illustrations/paisagem-conectada.svg", "assets/illustrations/policrise-network.svg",
+    "assets/illustrations/ruas-sombra.svg", "assets/illustrations/refugios-termicos.svg", "assets/illustrations/abrigo-trabalho-animal.svg",
     "assets/investigacoes/prancha-termorregulacao-lavras.webp", "assets/investigacoes/sombra-agua-pavimento.webp",
     "assets/investigacoes/lavras-landsat-lst.webp", "assets/investigacoes/lavras-mapbiomas-c11.webp",
     "assets/institutions/ufla.png", "assets/institutions/ppg-ecologia-aplicada-ufla.png", "assets/institutions/fapemig.png",
