@@ -24,7 +24,7 @@ CANONICAL_URLS = {
     "investigacoes/ilhas-de-calor/dados-orbitais/index.html": SITE_URL + "investigacoes/ilhas-de-calor/dados-orbitais/",
     "investigacoes/ilhas-de-calor/caso-lavras/index.html": SITE_URL + "investigacoes/ilhas-de-calor/caso-lavras/",
     "products.html": SITE_URL + "products.html",
-    "products-list.html": SITE_URL + "products.html?view=compact",
+    "products-list.html": SITE_URL + "products.html",
     "sources.html": SITE_URL + "sources.html",
     "analytics.html": SITE_URL + "analytics.html",
     "analytics-products.html": SITE_URL + "analytics.html",
@@ -251,12 +251,14 @@ def validate_page(filename: str) -> None:
         if 'id="product-scope"' not in content: fail("products.html: escopo e origens do subconjunto detalhado devem estar explícitos")
         if 'data-product-view="compact"' not in content or 'data-product-view="detailed"' not in content: fail("products.html: alternância entre visualização detalhada e compacta ausente")
     elif filename == "products-list.html":
+        if '<meta name="robots" content="noindex,follow">' not in content: fail("products-list.html: página de compatibilidade deve ser noindex")
         if 'data-redirect-target="products.html"' not in content or 'data-redirect-view="compact"' not in content or "products.html?view=compact" not in content: fail("products-list.html: compatibilidade com o modo compacto ausente")
     elif filename == "analytics.html":
         analytics = (ROOT / "assets/analytics.js").read_text(encoding="utf-8")
         if "data/data_resources.json" not in analytics or "data/data_products.json" not in analytics: fail("analytics.html: as duas populações do acervo devem ser carregadas")
         if "Base de contagem: registros de fonte (DR)." not in content or "Base de contagem: produtos (DP) e distribuições (DD)." not in content: fail("analytics.html: denominadores distintos ausentes")
     elif filename == "analytics-products.html":
+        if '<meta name="robots" content="noindex,follow">' not in content: fail("analytics-products.html: página de compatibilidade deve ser noindex")
         if 'data-redirect-target="analytics.html"' not in content or 'data-redirect-hash="produtos"' not in content or "analytics.html#produtos" not in content: fail("analytics-products.html: compatibilidade com a seção de produtos ausente")
 
 
@@ -327,4 +329,7 @@ for page in PUBLIC_PAGES: validate_page(page)
 validate_identity()
 validate_functional_contracts()
 validate_required_assets()
+sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+for legacy in ("products-list.html", "analytics-products.html"):
+    if legacy in sitemap: fail(f"sitemap.xml: URL de compatibilidade noindex não deve ser listada: {legacy}")
 print("OK: Vitrine validada — 59 registros públicos (51 do núcleo preservados + 8 pós-core), 18 produtos, 33 distribuições; A–E 51/51 no núcleo e gate P1–P6")
