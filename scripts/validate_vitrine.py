@@ -282,6 +282,9 @@ def validate_functional_contracts() -> None:
     if "data-product-view" not in products or "VitrineProductDataLink" not in products or 'view:currentView === "compact" ? "compact" : ""' not in products or "function populateSelect" not in products or "function countBy" not in products or "function sortedEntries" not in products: fail("assets/products.js: modo compacto, acesso direto, estado de URL ou auxiliares de filtros ausentes")
     for token in ("data/data_resources.json", "data/data_products.json", "product-chart-access", "distributionCount"):
         if token not in analytics: fail(f"assets/analytics.js: visão unificada do acervo ausente: {token}")
+    if "new Set(all.map(product => product.resource_id).filter(Boolean))" not in analytics: fail("assets/analytics.js: fontes representadas devem ser contadas por identificador canônico")
+    for token in ('["Informação temporal registrada", withTemporal]', '["Informação de resolução espacial registrada", withSpatial]'):
+        if token not in analytics: fail("assets/analytics.js: indicadores de metadados devem descrever informação registrada, sem inferir disponibilidade efetiva")
     if "window.location.replace" not in redirect: fail("assets/compat-redirect.js: redirecionamento substitutivo do histórico ausente")
     if "const PAGE_SIZE = 12;" not in app or "filtered.slice(0, visibleCount)" not in app: fail("assets/app.js: divulgação progressiva ausente")
     if "recordUrl" not in app or "Ver ficha da fonte" not in app: fail("assets/app.js: navegação principal para páginas individuais de registro ausente")

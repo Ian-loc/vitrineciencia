@@ -84,7 +84,7 @@ async function initProducts() {
     const response = await fetch("data/data_products.json");
     if (!response.ok) throw new Error("Falha ao carregar os produtos.");
     const all = await response.json();
-    const sources = new Set(all.map(product => product.source?.resource_name).filter(Boolean));
+    const sources = new Set(all.map(product => product.resource_id).filter(Boolean));
     const areas = new Set(all.flatMap(product => split(product.research_areas)));
     const distributionCount = all.reduce((sum, product) => sum + distributions(product).length, 0);
     const formats = all.flatMap(product => distributions(product).flatMap(item => split(item.format)));
@@ -99,8 +99,8 @@ async function initProducts() {
       ["Distribuições documentadas", distributionCount],
       ["Áreas de pesquisa", areas.size],
       ["Com dados para o Brasil", all.filter(product => ["sim", "parcial"].includes(product.covers_brazil)).length],
-      ["Com período informado", withTemporal],
-      ["Com resolução espacial", withSpatial]
+      ["Informação temporal registrada", withTemporal],
+      ["Informação de resolução espacial registrada", withSpatial]
     ]);
     bars("#product-chart-areas", sorted(countValues(all.flatMap(product => split(product.research_areas)))).slice(0, 18), labelArea, "associações produto–área");
     bars("#product-chart-kinds", sorted(countValues(all.map(product => product.product_kind))), labelKind, "produtos");
