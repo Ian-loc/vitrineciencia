@@ -1,5 +1,37 @@
 # Estado canônico — Vitrine Ciência
 
+## Checkpoint operacional de 07/12/2026
+
+**Snapshot observado (não novo marco de aceite):** `4ea31180fc5071561bc9759da9a6eeccf0f4fdf3` da main. [Build/deploy](https://github.com/Ian-loc/vitrineciencia/actions/runs/47937917133), [QA visual](https://github.com/Ian-loc/vitrineciencia/actions/runs/47937917246) e [smoke pós-publicação](https://github.com/Ian-loc/vitrineciencia/actions/runs/47938000424) aprovados. Os checks não equivalem a revisão visual e editorial humana integral.
+
+**Fase ativa:** consolidação e estabilização. O histórico abaixo preserva referências de fases anteriores; as prioridades operacionais deste checkpoint prevalecem sobre descrições datadas de 03–04/12. Reconsultar HEAD, PRs e checks antes de retomar.
+
+- Integrados: #327 (Lavras), #329 (publicação), #331 (semântica e acesso), #332 (rótulos de Lavras), #333–334 (smoke), #336 (contraste), #337 (catálogo), #338 (policrise).
+- C3: [#339](https://github.com/Ian-loc/vitrineciencia/pull/339), head `e807538c9b8ddf1ff896e6bc3d945d2ffc4b5b9d`, build e QA aprovados; ainda aberto na consulta. Cinco SVGs conceituais, sem alteração de produtos de dados. Inspeção das capturas e aceite editorial pendentes.
+- Catálogo documentado: 59 DR / 18 DP / 33 DD. #307 (64/25/43) é candidato não integrado, não substitui o acervo corrente.
+- Gestão: [MEI-20](https://linear.app/ianloc/issue/MEI-20/encerrar-ciclo-de-estabilizacao-da-vitrine-ciencia-dezembro-de-2026) concentra o encerramento. Projeto no Linear em In Progress; manter federação como backlog futuro.
+
+### Reconciliação seletiva dos PRs anteriores
+
+| PR | Achado confirmado na consulta | Encaminhamento |
+| --- | --- | --- |
+| #305 | Conflito; contrato de apresentação v1 já existe na main; vocabulário e matriz auditada não encontrados nos caminhos propostos | Comparar com B/C1 e recuperar somente lacunas verificadas; não restaurar narrativa antiga |
+| #307 | Conflito; contrato v1.1 e relatório de reconciliação não encontrados nos caminhos propostos; expansão candidata | Avaliar evidência de acesso e testes úteis separadamente da promoção de registros |
+| #316 | Conflito; identidade atual já recebeu integração parcial; guia de identidade não encontrado no caminho proposto | Recuperar apenas regras e ativos compatíveis com C3 |
+| #317 | Base é a branch do #316; template na main é v1.1 de 07/12; teste editorial proposto não encontrado | Adaptar teste/limites úteis à sequência vigente, sem reverter a ordem científica |
+
+A ausência nos caminhos consultados não comprova inexistência de conteúdo equivalente em outro arquivo.
+
+### Calibração visual e critérios de encerramento
+
+A referência estética fornecida em 07/12/2026 reforça a direção visual vigente: fundo claro, azul-petróleo, verde/azul para natureza e água, ocre/terracota para energia, cenas integradas, cortes axonométricos, linhas-guia finas e comparações pareadas. Texturas cartográficas e fundos escuros somente quando contribuírem para a compreensão e preservarem contraste. Não incorporar valores, gráficos, correlações, mapas ou conclusões científicas dos anexos como evidência de Lavras. Priorizar figuras com função didática; preservar mapas reais, geometrias, máscara, período e legenda.
+
+Ordem: revisar C3 e confirmar integração/publicação quando autorizada; reconciliar propostas anteriores; validar experiência pública (incluindo referência espacial comum nos mapas, sem alterar dados); sincronizar documentação e espelho Drive; registrar SHA servido, testes e aceite. Nenhuma expansão em lote, migração de backend, nova release ou nova investigação neste ciclo. Automação horária só deve ser encerrada após comprovação dos critérios e autorização aplicável.
+
+---
+
+
+
 **Data de referência:** 3 de dezembro de 2026
 
 **Fuso:** `America/Sao_Paulo`
