@@ -279,7 +279,7 @@ def validate_functional_contracts() -> None:
     priority = (ROOT / "assets/applied-priority.js").read_text(encoding="utf-8")
     analytics = (ROOT / "assets/analytics.js").read_text(encoding="utf-8")
     redirect = (ROOT / "assets/compat-redirect.js").read_text(encoding="utf-8")
-    if "data-product-view" not in products or "VitrineProductDataLink" not in products or 'view:currentView === "compact" ? "compact" : ""' not in products: fail("assets/products.js: modo compacto, acesso direto e estado de URL ausentes")
+    if "data-product-view" not in products or "VitrineProductDataLink" not in products or 'view:currentView === "compact" ? "compact" : ""' not in products or "function populateSelect" not in products or "function countBy" not in products or "function sortedEntries" not in products: fail("assets/products.js: modo compacto, acesso direto, estado de URL ou auxiliares de filtros ausentes")
     for token in ("data/data_resources.json", "data/data_products.json", "product-chart-access", "distributionCount"):
         if token not in analytics: fail(f"assets/analytics.js: visão unificada do acervo ausente: {token}")
     if "window.location.replace" not in redirect: fail("assets/compat-redirect.js: redirecionamento substitutivo do histórico ausente")

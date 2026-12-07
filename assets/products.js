@@ -441,6 +441,22 @@ function productCard(product) {
   </article>`;
 }
 
+
+function populateSelect(element, entries, emptyLabel) {
+  if (!element) return;
+  element.innerHTML = "";
+  element.add(new Option(emptyLabel, ""));
+  entries.forEach(([value, label, count]) => element.add(new Option(count == null ? label : `${label} (${count})`, value)));
+}
+function countBy(values) {
+  const map = new Map();
+  values.filter(Boolean).forEach(value => map.set(value, (map.get(value) || 0) + 1));
+  return map;
+}
+function sortedEntries(map, labeler = value => value) {
+  return [...map.entries()].sort((a,b) => String(labeler(a[0])).localeCompare(String(labeler(b[0])), "pt-BR")).map(([value,count]) => [value,labeler(value),count]);
+}
+
 function populateFilters() {
   const themeCounts = new Map(THEME_GROUPS.map(group => [group.key, all.filter(p => themeMatches(p, group.key)).length]));
   populateSelect(els.theme, THEME_GROUPS.map(group => [group.key, group.label, themeCounts.get(group.key)]).filter(x => x[2] > 0), "Todos os temas");
