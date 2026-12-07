@@ -165,9 +165,9 @@ def access_routes_html(record: dict) -> str:
     verification_note = ""
     verified = str((primary_route or {}).get("verified_at") or "").strip()
     if verified:
-        match = re.match(r"^(\d{4})-(\d{2})-(\d{2})", verified)
-        if match:
-            verified = f"{match.group(3)}/{match.group(2)}/{match.group(1)}"
+        parts = verified[:10].split("-")
+        if len(parts) == 3 and all(part.isdigit() for part in parts):
+            verified = f"{parts[2]}/{parts[1]}/{parts[0]}"
         verification_note = (
             f'<p class="access-verification">Rota principal verificada em {esc(verified)}. '
             'Esta data registra a última conferência documental; não garante disponibilidade contínua.</p>'
