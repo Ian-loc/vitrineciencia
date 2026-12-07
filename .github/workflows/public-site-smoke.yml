@@ -93,6 +93,8 @@ jobs:
           grep -q 'href="#fontes"' "$tmp/policrise.html"
           grep -q 'href="../investigacoes/">Explorar investigações científicas</a>' "$tmp/policrise.html"
           grep -q 'id="conteudo"' "$tmp/policrise.html"
+          grep -q '.skip{position:absolute;left:-9999px' "$tmp/policrise.html"
+          grep -q '.skip:focus{' "$tmp/policrise.html"
           ! grep -q '<header class="topbar">' "$tmp/policrise.html"
           fetch "$SITE/sources.html?v=$TARGET_SHA" "$tmp/sources.html"
           fetch "$SITE/solucoes/?v=$TARGET_SHA" "$tmp/solutions.html"

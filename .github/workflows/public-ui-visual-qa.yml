@@ -197,6 +197,24 @@ jobs:
                 }
                 if (name === 'policrise') {
                   if (!await page.getByRole('heading', {name:/Uma policrise planetária/}).count()) { console.error('Abertura da policrise ausente'); failed=true; }
+                  const skipLink = page.locator('.skip');
+                  const skipInitial = await skipLink.evaluate(el => {
+                    const style = getComputedStyle(el);
+                    const rect = el.getBoundingClientRect();
+                    return {left:style.left,width:rect.width,height:rect.height};
+                  });
+                  if (skipInitial.left !== '-9999px' || skipInitial.width > 1 || skipInitial.height > 1) { console.error('Skip-link da policrise não está oculto no estado inicial'); failed=true; }
+                  if (mode === 'desktop') {
+                    await page.keyboard.press('Tab');
+                    const skipFocused = await skipLink.evaluate(el => document.activeElement === el);
+                    const skipVisible = await skipLink.evaluate(el => {
+                      const style = getComputedStyle(el);
+                      const rect = el.getBoundingClientRect();
+                      return style.left !== '-9999px' && rect.width > 1 && rect.height > 1;
+                    });
+                    if (!skipFocused || !skipVisible) { console.error('Skip-link da policrise não aparece no primeiro foco de teclado'); failed=true; }
+                    await page.evaluate(() => document.activeElement?.blur());
+                  }
                   if (await page.locator('.site-nav').count() !== 1 || await page.locator('#site-nav-links a').count() !== 4) { console.error('Navegação global compartilhada da policrise incompleta'); failed=true; }
                   if (await page.locator('.topbar, .navlinks').count() !== 0) { console.error('Cabeçalho ou navegação concorrente ainda presente na policrise'); failed=true; }
                   const localLinks = page.locator('.page-index a[href^="#"]');
