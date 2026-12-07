@@ -99,7 +99,7 @@ required_labels = (
     "Dados e produtos disponíveis",
     "Como acessar",
     "Usos e limitações",
-    "Responsáveis, licenças e referências",
+    "Vínculos institucionais, licenças e referências",
     "Verificação da ficha",
 )
 
