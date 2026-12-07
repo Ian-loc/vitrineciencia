@@ -210,8 +210,14 @@ jobs:
           grep -q 'Versão ou coleção: atualização publicada em 2026-03-03' "$tmp/dr0011.html"
           grep -q 'Usos e limitações' "$tmp/dr0139.html"
           grep -q 'Carbon Mapper' "$tmp/dr0139.html"
-          grep -q 'Instituição ou organização responsável' "$tmp/dr0139.html"
-          grep -q 'consulte a documentação desse conjunto' "$tmp/dr0139.html"
+          grep -Fq 'Vínculo institucional informado' "$tmp/dr0139.html" || {
+            echo "ERRO: vínculo institucional informado ausente na ficha Carbon Mapper."
+            exit 1
+          }
+          grep -Fq 'Consulte a documentação de acesso e as condições para uso programático.' "$tmp/dr0139.html" || {
+            echo "ERRO: orientação de acesso programático ausente na ficha Carbon Mapper."
+            exit 1
+          }
           grep -q 'Condições de uso e licença' "$tmp/dr0141.html"
           grep -q 'id="dp000868"' "$tmp/dr0143.html"
           grep -q 'Landsat 8/9' "$tmp/dr0143.html"
