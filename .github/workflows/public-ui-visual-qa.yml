@@ -390,11 +390,17 @@ jobs:
                   await page.waitForSelector('#product-summary > div');
                 }
                 if (name === 'sources') await page.waitForSelector('#list .card');
+                // Capture a neutral viewport after interaction and image-decode checks.
+                // Preserve URL anchors; reset focus and scroll only for visual evidence.
+                await page.evaluate(async () => {
+                  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+                  window.scrollTo({top:0,left:0,behavior:'instant'});
+                  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                });
                 await page.screenshot({path:`visual-qa/${mode}-${name}.png`,fullPage:true});
 
                 const metrics = await page.evaluate(() => ({title:document.title,viewportWidth:window.innerWidth,documentWidth:document.documentElement.scrollWidth,h1:(document.querySelector('h1')?.textContent||'').trim(),hasMain:Boolean(document.querySelector('main')),visibleFreeSearch:[...document.querySelectorAll('input[type="search"],input[type="text"]')].filter(el=>{const s=getComputedStyle(el); return s.display!=='none'&&s.visibility!=='hidden'&&el.getClientRects().length;}).length}));
                 report.push({mode,page:name,...metrics,browserErrors});
-                if (browserErrors.length) { console.error(`Erros de navegador em ${mode}/${name}: ${browserErrors.join(" | ")}`); failed=true; }
                 if (!metrics.hasMain || !metrics.h1) failed=true;
                 const publicText = await page.locator('body').innerText();
                 if (/snapshot estático curado|atualizações futuras por API|sem inventar produtos|interface viva|ainda falta auditoria|revisar acesso/i.test(publicText)) { console.error(`Linguagem de desenvolvimento em ${mode}/${name}`); failed=true; }
@@ -614,10 +620,13 @@ jobs:
 
                 if (name === 'product-index-legacy') {
                   await page.goto(base + 'products.html');
+                  await page.waitForSelector('#product-list .product-card');
                   await page.goto(base + 'products-list.html');
                   await page.waitForURL(target => target.pathname.endsWith('/products.html') && target.searchParams.get('view') === 'compact', {timeout:10000});
+                  await page.waitForSelector('#product-list .product-card');
                   await page.goBack();
                   if (!new URL(page.url()).pathname.endsWith('/products.html') || new URL(page.url()).searchParams.has('view')) { console.error('Navegação de retorno após a URL legada de produtos não foi preservada'); failed=true; }
+                  await page.waitForSelector('#product-list .product-card');
                 }
 
                 if (name === 'catalog-overview') {
@@ -651,9 +660,15 @@ jobs:
 
                 if (name === 'catalog-products-legacy') {
                   await page.goto(base + 'analytics.html');
+                  await page.waitForSelector('#summary > div');
+                  await page.waitForSelector('#product-summary > div');
                   await page.goto(base + 'analytics-products.html');
                   await page.waitForURL(target => target.pathname.endsWith('/analytics.html') && target.hash === '#produtos', {timeout:10000});
+                  await page.waitForSelector('#summary > div');
+                  await page.waitForSelector('#product-summary > div');
                   await page.goBack();
+                  await page.waitForSelector('#summary > div');
+                  await page.waitForSelector('#product-summary > div');
                   if (!new URL(page.url()).pathname.endsWith('/analytics.html') || new URL(page.url()).hash) {
                     console.error('Navegação de retorno após a URL legada de análises não foi preservada'); failed=true;
                   }
@@ -752,7 +767,9 @@ jobs:
                     if (!new URL(page.url()).searchParams.get('q')) { console.error('Tema controlado não persistiu na URL'); failed=true; }
                   }
                 }
+                // Errors emitted by later interaction tests must also fail the QA gate.
                 await page.close();
+                if (browserErrors.length) { console.error(`Erros de navegador em ${mode}/${name}: ${browserErrors.join(" | ")}`); failed=true; }
               }
               await context.close();
             }
