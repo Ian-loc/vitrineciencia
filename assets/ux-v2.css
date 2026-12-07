@@ -156,3 +156,8 @@
 @media(prefers-reduced-motion:reduce){
   .product-area-card{transition:none}.product-area-card:hover{transform:none}
 }
+
+.facet-note{max-width:78rem;margin:.65rem auto 1rem;color:var(--vc-muted,#596b6c);font-size:.88rem;line-height:1.5}
+
+.priority-explainer{max-width:78rem;margin:.4rem auto 1rem;color:var(--vc-muted,#596b6c);font-size:.9rem;line-height:1.5}
+.record-reference-type,.access-verification{color:var(--vc-muted,#596b6c);font-size:.9rem;line-height:1.5}.record-reference-type{margin:.35rem 0}.access-verification{margin:.7rem 0}
