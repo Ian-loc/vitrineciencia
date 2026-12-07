@@ -748,6 +748,7 @@ async function init() {
     }
     filter(false);
   } catch (error) {
+    console.error("Falha ao inicializar o catálogo de produtos", error);
     els.count.textContent = "Falha ao carregar produtos";
     els.list.innerHTML = `<div class="empty"><h3>Falha ao carregar os produtos</h3><p>Atualize a página para tentar novamente.</p></div>`;
     els.list.setAttribute("aria-busy", "false");
