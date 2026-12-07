@@ -290,3 +290,5 @@ Uma investigação só está pronta quando:
 - **WCAG 2.2** — referência de acessibilidade para navegação, conteúdo visual e interações.
 
 Este padrão deve ser versionado quando houver mudança de regra editorial. Ajustes de conteúdo de uma investigação não alteram o padrão por si só.
+
+A interface e os materiais públicos devem falar diretamente com o leitor sobre o fenômeno. Registre justificativas de produção e decisões de edição na documentação interna. Nas legendas, nomeie o processo ilustrado. Quando um limite científico afetar a leitura, formule-o como orientação para interpretar a evidência.
