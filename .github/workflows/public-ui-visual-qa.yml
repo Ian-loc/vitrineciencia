@@ -182,16 +182,24 @@ jobs:
                   if (await cards.count() !== 4) { console.error('A página de soluções deve apresentar quatro experiências documentadas'); failed=true; }
                   for (let i=0; i<await cards.count(); i++) {
                     const card = cards.nth(i);
-                    const labels = await card.locator('.solution-evidence dt').allTextContents();
                     for (const label of ['Implantação documentada','Benefício esperado','Resultado ambiental medido']) {
-                      if (!labels.includes(label)) { console.error(`Campo de evidência ausente no card ${i+1}: ${label}`); failed=true; }
+                      const field = card.locator('.solution-evidence > div').filter({has: page.locator('dt').filter({hasText: label})});
+                      if (await field.count() !== 1 || !await field.locator('dt').isVisible() || !await field.locator('dd').isVisible() || !(await field.locator('dd').innerText()).trim()) {
+                        console.error(`Campo de evidência ausente, oculto ou vazio no card ${i+1}: ${label}`); failed=true;
+                      } else if ((await field.locator('dt').textContent()).trim() !== label) {
+                        console.error(`Rótulo de evidência incorreto no card ${i+1}: ${label}`); failed=true;
+                      }
                     }
-                    const measured = await card.locator('.solution-evidence').innerText();
-                    if (!/Resultado ambiental medido[\\s\\S]*(não informado|não apresenta)/i.test(measured)) { console.error(`Resultado medido sem estado explícito no card ${i+1}`); failed=true; }
+                    const measured = card.locator('.solution-evidence > div').filter({has: page.locator('dt').filter({hasText:'Resultado ambiental medido'})});
+                    if (await measured.count() !== 1 || !await measured.locator('dd').isVisible() || !/não informado|não apresenta/i.test(await measured.locator('dd').innerText())) {
+                      console.error(`Resultado medido sem estado explícito no card ${i+1}`); failed=true;
+                    }
                   }
-                  const recife = cards.filter({hasText:'Jardins Filtrantes do Parque do Caiara'}).first();
-                  const recifeText = await recife.locator('.solution-evidence').innerText();
-                  if (!recifeText.includes('Capacidade anunciada') || !/não equivale a vazão efetivamente medida/i.test(recifeText)) { console.error('Capacidade anunciada do Recife confundida com resultado medido'); failed=true; }
+                  const recife = cards.filter({hasText:'Jardins Filtrantes do Parque do Caiara'});
+                  const capacity = recife.locator('.solution-evidence > div').filter({has: page.locator('dt').filter({hasText:'Capacidade anunciada'})});
+                  if (await recife.count() !== 1 || await capacity.count() !== 1 || !await capacity.locator('dt').isVisible() || !await capacity.locator('dd').isVisible() || (await capacity.locator('dt').textContent()).trim() !== 'Capacidade anunciada' || !/não equivale a vazão efetivamente medida/i.test(await capacity.locator('dd').innerText())) {
+                    console.error('Capacidade anunciada do Recife confundida com resultado medido'); failed=true;
+                  }
                   const columns = await page.locator('.vc-project-grid').evaluate(element => getComputedStyle(element).gridTemplateColumns.split(' ').length);
                   const expectedColumns = mode === 'mobile' ? 1 : 2;
                   if (columns !== expectedColumns) { console.error(`Grade de soluções desequilibrada em ${mode}: ${columns} colunas`); failed=true; }
