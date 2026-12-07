@@ -41,8 +41,9 @@
 
   function modes(routes) {
     const available = Object.keys(sourceRoles).filter(mode => routes.some(route => supports(route, mode)));
-    return available.length || !routes.some(route => route.primary && route.access_assessment === "E")
-      ? available : ["E"];
+    const primary = routes.find(route => route.primary);
+    if (primary?.status === "not_applicable") return available;
+    return available.length || primary?.access_assessment !== "E" ? available : ["E"];
   }
 
   function destination(routes, mode) {
