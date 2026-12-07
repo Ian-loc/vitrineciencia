@@ -303,3 +303,7 @@
     grid-template-columns: 1fr;
   }
 }
+
+.thermal-infographic figcaption span:only-child {
+  grid-column:1 / -1;
+}

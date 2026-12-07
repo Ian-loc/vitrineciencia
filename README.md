@@ -55,7 +55,7 @@ A unidade pública persistente é o **Registro da Vitrine** (`DR####`). Cada reg
 
 O contrato público corrente é `schema/public-record-v2.json`. Ele separa explicitamente o **Registro da Vitrine** do **Recurso catalogado** descrito por esse registro. O v1 permanece temporariamente publicado como camada de compatibilidade e regressão.
 
-A landing page explica por que a Vitrine existe e como navegar pelos três habitats. O índice de investigações apresenta o percurso de aprendizagem; o estudo de caso do calor em Lavras percorre o fenômeno, sua explicação ecológica, os efeitos sobre pessoas e outros animais e as evidências disponíveis. A documentação das fontes e dos dados permanece como conteúdo complementar, não como uma aula de processamento ou sensoriamento remoto. A página [Soluções e adaptação](https://ian-loc.github.io/vitrineciencia/solucoes/) conecta o conhecimento a experiências brasileiras implementadas e documentadas.
+A landing page explica por que a Vitrine existe e como navegar pelos três habitats. O índice de investigações apresenta o percurso de aprendizagem; o estudo de caso do calor em Lavras percorre o balanço de energia, os elementos da paisagem, as evidências de Lavras e as respostas para proteger pessoas, outros animais e seus ambientes. A documentação das fontes e dos dados permanece como conteúdo complementar, não como uma aula de processamento ou sensoriamento remoto. A página [Soluções e adaptação](https://ian-loc.github.io/vitrineciencia/solucoes/) conecta o conhecimento a experiências brasileiras implementadas e documentadas.
 
 ## Dados e autoridades materiais
 

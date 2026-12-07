@@ -1,7 +1,7 @@
 # Padrão editorial das investigações científicas
 
-**Versão:** 1.2  
-**Data:** 4 de dezembro de 2026  
+**Versão:** 1.3
+**Data:** 7 de dezembro de 2026
 **Estado:** padrão editorial alinhado aos três habitats da Vitrine  
 **Escopo:** páginas públicas em `/investigacoes/`, navegação e materiais editoriais associados.
 
@@ -25,18 +25,18 @@ Cada investigação deve oferecer quatro funções narrativas. Elas podem corres
 |---|---|---|---|
 | 01 | **O fenômeno** | O que acontece na natureza e por que isso importa? | Situação reconhecível, contexto ambiental ou territorial, pergunta científica e relevância para a vida. |
 | 02 | **Como a paisagem regula o fenômeno** | Quais processos e relações ecológicas o produzem ou modificam? | Mecanismos ecológicos, relações entre vegetação, água, solo, clima e uso do território. |
-| 03 | **Quem sente os efeitos** | Como o fenômeno afeta pessoas, outros animais e ecossistemas? | Consequências para saúde, bem-estar, comportamento, habitats e vulnerabilidades diferenciadas. |
-| 04 | **O que as evidências mostram** | O que os dados permitem compreender e como podem apoiar decisões? | Evidências, mapas e observações; interpretação; incertezas; limites; perguntas adicionais e relação com respostas possíveis. |
+| 03 | **O que os dados mostram** | Como o fenômeno aparece em um território real? | Evidências, leitura orientada de mapas ou observações, resultados, incertezas e limites. |
+| 04 | **O que podemos fazer?** | Como as evidências ajudam a escolher e avaliar respostas? | Efeitos sobre a vida, prioridades, intervenções e indicadores de acompanhamento. |
 
 ### 2.1. Relação entre as etapas
 
 - A etapa 01 aproxima a pergunta científica da experiência e da paisagem, sem antecipar conclusões.
 - A etapa 02 explica mecanismos ecológicos; não deve ser uma lista de métodos de análise ou de operações de sensores.
-- A etapa 03 torna explícitos os efeitos sobre pessoas, outros animais e ecossistemas, incluindo diferenças de exposição e vulnerabilidade.
-- A etapa 04 reúne evidência, demonstração e interpretação. Resultados e interpretação devem aparecer articulados, com limites junto às afirmações correspondentes, e com indicação de como os dados podem apoiar novas perguntas e decisões.
+- A etapa 03 apresenta evidências de um território e orienta a leitura, com os limites junto às afirmações.
+- A etapa 04 usa as evidências para discutir efeitos sobre a vida, decisões e como acompanhar os benefícios.
 - A proveniência e a documentação detalhada das fontes permanecem disponíveis em conteúdo complementar e nas fichas do catálogo; não constituem uma etapa técnica obrigatória.
 
-**Fontes e dados** é um conteúdo complementar, não uma etapa de aprendizagem nem uma aula de processamento. Pode identificar as fontes utilizadas, o que cada uma representa, sua cobertura e limitações, e encaminhar às fichas do catálogo. Informações essenciais para interpretar uma evidência — sobretudo limitações e incertezas — devem permanecer visíveis na etapa 04. Detalhes técnicos adicionais podem ficar em aprofundamento opcional.
+**Fontes e dados** é um conteúdo complementar, não uma etapa de aprendizagem nem uma aula de processamento. Pode identificar as fontes utilizadas, o que cada uma representa, sua cobertura e limitações, e encaminhar às fichas do catálogo. Informações essenciais para interpretar uma evidência — sobretudo limitações e incertezas — devem permanecer visíveis na etapa 03. Detalhes técnicos adicionais podem ficar em aprofundamento opcional.
 
 ### 2.2. Mapeamento do piloto de Lavras
 
@@ -44,8 +44,8 @@ A sequência principal do estudo de caso fica:
 
 1. `investigacoes/ilhas-de-calor/` — O fenômeno;
 2. `investigacoes/ilhas-de-calor/fenomeno/` — Como a paisagem regula o calor;
-3. `investigacoes/ilhas-de-calor/impactos/` — Quem sente os efeitos;
-4. `investigacoes/ilhas-de-calor/caso-lavras/` — O que as evidências mostram.
+3. `investigacoes/ilhas-de-calor/caso-lavras/` — Termorregulação em Lavras;
+4. `investigacoes/ilhas-de-calor/impactos/` — O que podemos fazer?
 
 A rota `investigacoes/ilhas-de-calor/dados-orbitais/` permanece como página complementar de fontes e dados, fora da sequência principal. As URLs publicadas são preservadas.
 
@@ -57,9 +57,9 @@ Os limites abaixo são metas editoriais para a leitura principal, não cotas que
 |---|---:|
 | 01. O fenômeno | 100–180 palavras |
 | 02. Explicação ecológica | 250–450 palavras |
-| 03. Impactos sobre a vida | 180–350 palavras |
-| 04. Evidências e decisões | 250–450 palavras |
-| **Total desejável** | **750–1.400 palavras** |
+| 03. Evidências locais | 250–450 palavras |
+| 04. Respostas e avaliação | 250–450 palavras |
+| **Total desejável** | **850–1.530 palavras** |
 
 A contagem exclui títulos, legendas, referências, metadados e rótulos de interface. As descrições de fontes devem ser concisas; metadados completos continuam nas fichas do catálogo.
 
@@ -181,7 +181,7 @@ Toda interação deve funcionar por teclado, ter foco visível, rótulos acessí
 
 ## 7. Fontes, produtos e proveniência
 
-A etapa 04 apresenta os recursos efetivamente utilizados. Não deve reproduzir o catálogo inteiro nem duplicar a ficha técnica.
+O complemento de fontes e dados apresenta os recursos efetivamente utilizados. Os mapas e resultados da etapa 03 ligam diretamente às fichas e fontes pertinentes.
 
 Para cada fonte/produto, informar, conforme disponível e relevante:
 1. nome reconhecível e produtor/responsável;
@@ -234,21 +234,17 @@ No piloto térmico, por exemplo, temperatura da superfície não equivale a temp
 - escalas temporal e espacial relevantes;
 - distinções necessárias para evitar confusão entre variáveis.
 
-### Etapa 03 — Quem sente os efeitos
-- efeitos sobre ecossistemas, pessoas e outros animais;
-- consequências para saúde, bem-estar, comportamento e habitats;
-- diferenças de exposição, vulnerabilidade e possibilidade de proteção;
-- evidências científicas e limites do que pode ser generalizado;
-- conexão com respostas e decisões possíveis.
-
-### Etapa 04 — Evidências e decisões
+### Etapa 03 — Evidências no território
 - pergunta empírica e território/período analisados;
-- síntese do que foi efetivamente observado;
-- figuras centrais e interpretação de cada uma;
-- o que os dados sustentam e o que não sustentam;
-- como as evidências podem orientar novas perguntas e decisões;
-- quais observações adicionais seriam necessárias;
+- evidências verificadas com figuras, legendas, lacunas e orientação para leitura;
+- distinção entre observação, associação e explicação;
 - links para as fichas DR/DP e para as fontes originais.
+
+### Etapa 04 — Respostas e avaliação
+- efeitos sobre ecossistemas, pessoas e outros animais que ajudem a entender a finalidade da ação;
+- vínculo entre evidência, o que observar no local, resposta possível e indicador de acompanhamento;
+- condições para comparar antes e depois e, quando possível, local de referência;
+- encaminhamento ao habitat de Soluções e adaptação.
 
 ### Conteúdo complementar — Fontes e dados
 - identificação concisa das fontes e produtos efetivamente utilizados;

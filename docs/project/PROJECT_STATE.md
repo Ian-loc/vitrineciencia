@@ -293,6 +293,6 @@ Entregas versionadas:
 - `docs/governance/INVESTIGATION_EDITORIAL_TEMPLATE.md`: roteiro copiável para planejar e produzir novas investigações;
 - protótipo funcional de navegação em quatro etapas aplicado ao piloto de Lavras, preservando as URLs existentes.
 
-Mapeamento do piloto: hub = etapa 01; fenômeno = etapa 02; caso Lavras = etapa 03; dados orbitais = etapa 04. A navegação permite acesso direto a cada etapa e mantém o catálogo como camada de rastreabilidade.
+Decisão editorial de 7 de dezembro de 2026, a partir de `ba1d1f7`: abertura (01) explica o balanço de energia; `fenomeno/` (02) compara os elementos da paisagem; `caso-lavras/` passa de 04 para 03 e mantém os mapas e a atividade floresta–pastagem; `impactos/` passa de 03 para 04, incorporando as respostas e a avaliação antes tratadas no caso de Lavras. `dados-orbitais/` permanece como complemento. A prancha da abertura e a âncora de interpretação dos PRs #325 e #326 foram preservadas. A navegação permite acesso direto a cada etapa e mantém o catálogo como camada de rastreabilidade.
 
 A aplicação integral dos limites de extensão ao conteúdo de todos os capítulos e a revisão editorial final do piloto permanecem trabalho de implementação/curadoria posterior; esta entrega estabelece o padrão e o protótipo, sem declarar o conteúdo integral já revisado.

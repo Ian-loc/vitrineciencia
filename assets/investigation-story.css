@@ -84,3 +84,22 @@
   .story-next-links { display:none; }
   .story-question-grid article,.story-evidence-card,.story-path-grid a,.story-result-grid article,.story-quality-grid article,.story-interpretation-grid article,.story-source-card,.story-process-list li { break-inside:avoid; box-shadow:none; }
 }
+.lavras-map-pair {
+  display:grid;
+  gap:1.25rem;
+}
+.lavras-map-pair .investigation-map figcaption {
+  font-size:.95rem;
+}
+.lavras-map-pair figcaption a {
+  display:inline;
+}
+.lavras-map-pair figcaption p {
+  margin:.5rem 0;
+}
+@media screen and (min-width: 880px) {
+  .lavras-map-pair {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:start;
+  }
+}

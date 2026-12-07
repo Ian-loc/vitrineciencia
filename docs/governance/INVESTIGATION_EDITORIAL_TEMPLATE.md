@@ -1,7 +1,7 @@
 # Template editorial reutilizável — investigações científicas
 
-**Versão:** 1.0  
-**Data:** 3 de dezembro de 2026  
+**Versão:** 1.1
+**Data:** 7 de dezembro de 2026
 **Documento normativo associado:** `INVESTIGATION_EDITORIAL_STANDARD.md`
 
 Este documento é o roteiro de produção de uma investigação. Deve ser copiado e preenchido para cada novo fenômeno. Os campos entre colchetes são instruções editoriais, não conteúdo a ser publicado.
@@ -70,7 +70,19 @@ Não transformar esta etapa em tutorial de processamento, sequência de scripts 
 
 Cada figura deve acrescentar informação independente. Não apresentar como resultado uma comparação não calculada, uma camada candidata ou uma hipótese. Limitações que alterem a interpretação devem aparecer junto ao resultado correspondente.
 
-## 5. Etapa 04 — De onde vêm os dados
+## 5. Etapa 04 — O que podemos fazer?
+
+**Objetivo:** usar as evidências da etapa 03 para escolher respostas e acompanhar seus efeitos sobre pessoas, outros animais e ecossistemas.
+
+- **Evidência de partida:** [padrão que ajuda a localizar ou estabelecer prioridades]
+- **Onde investigar:** [situação, pessoas ou animais e condição que exige observação complementar]
+- **Que resposta considerar:** [ação, benefício esperado e contexto em que faz sentido]
+- **Como acompanhar:** [indicador, condição inicial e comparação]
+- **Encaminhamento:** [experiência ou fonte pertinente no habitat de Soluções e adaptação]
+
+**Extensão-alvo:** 250–450 palavras.
+
+## Conteúdo complementar — De onde vêm os dados
 
 **Objetivo:** permitir que o visitante identifique e consulte os recursos que sustentam a investigação.
 
@@ -129,7 +141,7 @@ Para cada ativo:
 - [ ] A etapa 01 parte de uma situação compreensível.
 - [ ] A etapa 02 explica o fenômeno, não o pipeline computacional.
 - [ ] A etapa 03 apresenta apenas evidências e resultados verificados.
-- [ ] A etapa 04 liga cada fonte utilizada à ficha e ao provedor corretos.
+- [ ] A etapa 04 relaciona evidência, resposta e indicador. O complemento liga as fontes às fichas e aos provedores.
 - [ ] As quatro etapas podem ser acessadas diretamente.
 - [ ] A extensão está dentro das metas ou há justificativa científica.
 - [ ] Fotografias são autênticas/contextualizadas e têm origem documentada.
