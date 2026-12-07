@@ -315,7 +315,7 @@ def validate_visual_illustrations() -> None:
         fail("index.html: ilustração de contexto e texto alternativo ausentes")
     if 'src="../assets/illustrations/policrise-network.svg"' not in policrise or 'class="system-legend"' not in policrise:
         fail("policrise-planetaria/index.html: diagrama vetorial e legenda HTML ausentes")
-    if len(re.findall(r'<li><span class="system-dot system-[a-z-]+"></span>', policrise)) != 7:
+    if re.findall(r'<li><span class="system-dot system-[a-z-]+">([1-7])</span>', policrise) != list("1234567"):
         fail("policrise-planetaria/index.html: legenda deve identificar os sete sistemas do diagrama")
     if impacts.count('class="vc-impact-illustration"') != 3:
         fail("impactos/index.html: as três situações devem ter uma ilustração cada")
@@ -337,6 +337,11 @@ def validate_visual_illustrations() -> None:
         svg = (ROOT / "assets/illustrations" / filename).read_text(encoding="utf-8")
         if "<title" not in svg or "<desc" not in svg or "viewBox=" not in svg:
             fail(f"assets/illustrations/{filename}: título, descrição ou viewBox ausente")
+        root = re.search(r'<svg\b[^>]*\bwidth="(\d+)"\s+height="(\d+)"\s+viewBox="[^"]+"', svg)
+        if not root or int(root.group(1)) < 500 or int(root.group(2)) <= 0:
+            fail(f"assets/illustrations/{filename}: dimensões intrínsecas explícitas ausentes ou inválidas")
+        if filename == "policrise-network.svg" and re.findall(r'id="system-([1-7])"', svg) != list("1234567"):
+            fail("policrise-network.svg: identificadores dos nós devem corresponder à legenda numerada")
         if "<script" in svg.lower() or "<foreignObject" in svg:
             fail(f"assets/illustrations/{filename}: conteúdo ativo não permitido")
 

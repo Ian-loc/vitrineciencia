@@ -206,6 +206,8 @@ jobs:
                   }
                   const legend = page.locator('.system-legend li');
                   if (await legend.count() !== 7) { console.error('Legenda da policrise deve identificar os sete sistemas'); failed=true; }
+                  const legendNumbers = await legend.locator('.system-dot').allTextContents();
+                  if (legendNumbers.join(',') !== '1,2,3,4,5,6,7') { console.error('Legenda numerada da policrise não corresponde aos sete nós'); failed=true; }
                   const legendText = (await legend.allTextContents()).join(' | ');
                   for (const label of ['Clima e energia','Biodiversidade','Água','Alimentação','Saúde','Economia','Governança']) {
                     if (!legendText.includes(label)) { console.error(`Sistema ausente na legenda da policrise: ${label}`); failed=true; }

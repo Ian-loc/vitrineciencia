@@ -60,10 +60,10 @@
     .action:hover{transform:translateY(-1px);text-decoration:none;box-shadow:0 7px 18px rgba(23,61,88,.12)}
     .hero-art{padding:15px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#fff 0%,#edf3f2 100%);box-shadow:var(--shadow);overflow:hidden}
     .hero-art svg,.hero-art img{display:block;width:100%;height:auto}
-    .system-legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px;margin:14px 0 0;padding:0;list-style:none}
-    .system-legend li{display:flex;align-items:center;gap:7px;min-width:0;color:var(--muted);font-size:11px;font-weight:750;line-height:1.3}
-    .system-dot{width:9px;height:9px;flex:none;border-radius:50%}
-    .system-climate{background:#6f9aad}.system-biodiversity{background:#7da28a}.system-water{background:#79aaa6}.system-food{background:#d9a65c}.system-health{background:#c8887e}.system-economy{background:#8d9bb2}.system-governance{background:#8e9f91}
+    .system-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;margin:14px 0 0;padding:0;list-style:none}
+    .system-legend li{display:flex;align-items:center;gap:7px;min-width:0;color:var(--muted);font-size:13px;font-weight:750;line-height:1.4}
+    .system-dot{display:inline-grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;color:#fff;background:#214d3d;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+    .system-climate{box-shadow:inset 0 0 0 2px #6f9aad}.system-biodiversity{box-shadow:inset 0 0 0 2px #7da28a}.system-water{box-shadow:inset 0 0 0 2px #79aaa6}.system-food{box-shadow:inset 0 0 0 2px #d9a65c}.system-health{box-shadow:inset 0 0 0 2px #c8887e}.system-economy{box-shadow:inset 0 0 0 2px #8d9bb2}.system-governance{box-shadow:inset 0 0 0 2px #8e9f91}
     @media(max-width:650px){.system-legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .art-caption{margin:8px 8px 2px;color:var(--muted);font-size:11px}
     .evidence-band{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-top:35px;padding:20px 24px;border:1px solid #e6d9c5;border-radius:18px;background:#fffaf2}
@@ -225,15 +225,15 @@
           </div>
         </div>
         <div class="hero-art">
-          <img src="../assets/illustrations/policrise-network.svg" width="760" height="500" alt="Diagrama conceitual: pessoas, territórios e ecossistemas se relacionam com clima, biodiversidade, água, alimentação, saúde, economia e governança." loading="eager" fetchpriority="high" decoding="async">
+          <img src="../assets/illustrations/policrise-network.svg" width="550" height="516" alt="Diagrama conceitual: pessoas, territórios e ecossistemas se relacionam com clima, biodiversidade, água, alimentação, saúde, economia e governança." loading="eager" fetchpriority="high" decoding="async">
           <ul class="system-legend" aria-label="Sistemas representados no diagrama">
-            <li><span class="system-dot system-climate"></span>Clima e energia</li>
-            <li><span class="system-dot system-biodiversity"></span>Biodiversidade</li>
-            <li><span class="system-dot system-water"></span>Água</li>
-            <li><span class="system-dot system-food"></span>Alimentação</li>
-            <li><span class="system-dot system-health"></span>Saúde</li>
-            <li><span class="system-dot system-economy"></span>Economia</li>
-            <li><span class="system-dot system-governance"></span>Governança</li>
+            <li><span class="system-dot system-climate">1</span>Clima e energia</li>
+            <li><span class="system-dot system-biodiversity">2</span>Biodiversidade</li>
+            <li><span class="system-dot system-water">3</span>Água</li>
+            <li><span class="system-dot system-food">4</span>Alimentação</li>
+            <li><span class="system-dot system-health">5</span>Saúde</li>
+            <li><span class="system-dot system-economy">6</span>Economia</li>
+            <li><span class="system-dot system-governance">7</span>Governança</li>
           </ul>
           <p class="art-caption">Representação conceitual: as relações variam conforme o território, o período e o processo investigado.</p>
         </div>
