@@ -21,6 +21,7 @@ const els = {
   origin: $("#product-origin"),
   brazil: $("#product-brazil"),
   sort: $("#product-sort"),
+  viewButtons: [...document.querySelectorAll("[data-product-view]")],
   list: $("#product-list"),
   empty: $("#product-empty"),
   count: $("#product-count"),
@@ -50,6 +51,7 @@ let all = [];
 let filtered = [];
 let visibleCount = PAGE_SIZE;
 let distributionRoles = {};
+let currentView = "detailed";
 const selected = new Set();
 
 const ENUM_ORDER = ["sim", "parcial", "não", "desconhecido", "não se aplica"];
@@ -413,6 +415,11 @@ function productCard(product) {
   const title = esc(product.product_name);
   const limitation = product.limitations && !/desconhe|nao inform|não inform/i.test(product.limitations)
     ? `<details class="product-limitation"><summary class="limitation-flag">Ver limitação</summary><p>${esc(product.limitations)}</p></details>` : "";
+  const directData = currentView === "compact" && typeof window.VitrineProductDataLink === "function" ? window.VitrineProductDataLink(product, distributionRoles) : null;
+  const fallbackUrl = validUrl(product.product_page_url) ? product.product_page_url : (validUrl(product.source?.homepage_url) ? product.source.homepage_url : "");
+  const actionUrl = currentView === "compact" ? (directData?.access_url || fallbackUrl) : product.product_page_url;
+  const actionLabel = currentView === "compact" ? (directData ? "Acessar dados" : "Acessar site") : "Abrir";
+  const actionMarkup = currentView === "compact" && !actionUrl ? `<span class="access-unavailable">Link de acesso não informado</span>` : actionLink(actionLabel, actionUrl, "action-primary");
   return `<article class="card product-card" data-product-id="${esc(product.product_id)}" role="listitem" aria-labelledby="${cardId}" aria-describedby="${descriptionId}">
     <header class="product-card-head">
       <p class="product-source">${product.source?.resource_id ? `<a href="registros/${esc(String(product.source.resource_id).toLowerCase())}/">${esc(product.source?.resource_name || "Fonte não informada")}</a>` : esc(product.source?.resource_name || "Fonte não informada")}</p>
@@ -430,26 +437,8 @@ function productCard(product) {
       <div><dt>Acesso</dt><dd>${esc(displayAccess(product))}</dd></div>
     </dl>
     <div class="product-card-bottom">${limitation}</div>
-    <div class="card-actions compact-actions">
-      ${actionLink("Abrir", product.product_page_url, "action-primary")}
-      <label class="compare-toggle compact-compare"><input type="checkbox" data-compare="${esc(product.product_id)}"${checked}><span>Comparar</span></label>
-    </div>
+    <div class="card-actions compact-actions">${actionMarkup}<label class="compare-toggle compact-compare"><input type="checkbox" data-compare="${esc(product.product_id)}"${checked}><span>Comparar</span></label></div>
   </article>`;
-}
-
-function populateSelect(element, entries, emptyLabel) {
-  if (!element) return;
-  element.innerHTML = "";
-  element.add(new Option(emptyLabel, ""));
-  entries.forEach(([value, label, count]) => element.add(new Option(count == null ? label : `${label} (${count})`, value)));
-}
-function countBy(values) {
-  const map = new Map();
-  values.filter(Boolean).forEach(value => map.set(value, (map.get(value) || 0) + 1));
-  return map;
-}
-function sortedEntries(map, labeler = value => value) {
-  return [...map.entries()].sort((a,b) => String(labeler(a[0])).localeCompare(String(labeler(b[0])), "pt-BR")).map(([value,count]) => [value,labeler(value),count]);
 }
 
 function populateFilters() {
@@ -548,6 +537,7 @@ function filter(syncUrl = true) {
   if (syncUrl) writeUrl();
 }
 function render() {
+  els.list.classList.toggle("is-compact", currentView === "compact");
   const shown = filtered.slice(0,visibleCount);
   els.list.innerHTML = shown.map(productCard).join("");
   els.list.setAttribute("aria-busy", "false");
@@ -594,8 +584,15 @@ function renderActiveFilters(f) {
   }));
 }
 
+function setProductView(value, syncUrl = false) {
+  currentView = value === "compact" ? "compact" : "detailed";
+  els.list.classList.toggle("is-compact", currentView === "compact");
+  els.viewButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.productView === currentView)));
+  if (syncUrl) { render(); writeUrl(); }
+}
+
 function writeUrl() {
-  const values = {q:els.q.value.trim(),theme:els.theme.value,coverage:els.coverage.value.trim(),from:els.yearStart.value,to:els.yearEnd.value,temporal:els.temporal.value,support:els.support.value,spatial:els.spatial.value,access:els.access.value,format:els.format.value,free:els.free.value,license:els.license.value,area:els.area.value,source:els.source.value,kind:els.kind.value,auth:els.auth.value,status:els.status.value,origin:els.origin.value,brazil:els.brazil.value,sort:els.sort.value === "relevance" ? "" : els.sort.value};
+  const values = {q:els.q.value.trim(),theme:els.theme.value,coverage:els.coverage.value.trim(),from:els.yearStart.value,to:els.yearEnd.value,temporal:els.temporal.value,support:els.support.value,spatial:els.spatial.value,access:els.access.value,format:els.format.value,free:els.free.value,license:els.license.value,area:els.area.value,source:els.source.value,kind:els.kind.value,auth:els.auth.value,status:els.status.value,origin:els.origin.value,brazil:els.brazil.value,sort:els.sort.value === "relevance" ? "" : els.sort.value,view:currentView === "compact" ? "compact" : ""};
   const params = new URLSearchParams();
   Object.entries(values).forEach(([key,value]) => { if (value) params.set(key,value); });
   history.replaceState(null,"",`${location.pathname}${params.toString() ? `?${params}` : ""}${location.hash}`);
@@ -609,6 +606,7 @@ function setFromParam(element, value) {
 }
 function readUrl() {
   const p = new URLSearchParams(location.search);
+  setProductView(p.get("view"), false);
   const coverage = p.get("coverage");
   if (coverage && ![...els.coverage.options].some(option => option.value === coverage)) {
     const product = all.find(item => norm(item.geographic_coverage) === norm(coverage));
@@ -724,6 +722,7 @@ function bind() {
   $("#compare-close").addEventListener("click", () => closeComparison(true));
   els.compareDialog.addEventListener("click", event => { if (event.target === els.compareDialog) closeComparison(true); });
   els.compareDialog.addEventListener("close", () => { if (selected.size) resetComparison(); });
+  els.viewButtons.forEach(button => button.addEventListener("click", () => setProductView(button.dataset.productView, true)));
   window.addEventListener("popstate", () => { readUrl(); filter(false); });
 }
 

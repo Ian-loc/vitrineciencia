@@ -143,3 +143,10 @@ body>header.hero .collection-tabs a[aria-current="page"]{color:var(--vc-green-de
 body>header.hero:not(.home-hero) .eyebrow{color:var(--vc-rust)!important}
 
 .solution-evidence{display:grid;gap:.7rem;margin:1rem 0}.solution-evidence>div{border-left:3px solid var(--vc-sage,#6f9278);padding:.35rem .75rem}.solution-evidence dt{font-size:.72rem;font-weight:750;letter-spacing:.045em;text-transform:uppercase;color:var(--vc-muted,#596b6c)}.solution-evidence dd{margin:.25rem 0 0;color:var(--vc-ink,#263330);line-height:1.5}
+
+
+/* C1: one transparency surface with two separately anchored data populations. */
+.analytics-section{scroll-margin-top:1.25rem}
+.analytics-section+.analytics-section{margin-top:3rem;padding-top:2.5rem;border-top:1px solid var(--vc-line,#d6e0db)}
+.analytics-base{margin:.45rem 0 0;color:var(--vc-green-deep,#244d42);font-size:.78rem;font-weight:800}
+.chart-note{margin:.15rem 0 .75rem;color:var(--vc-muted,#596b6c);font-size:.78rem;line-height:1.45}
