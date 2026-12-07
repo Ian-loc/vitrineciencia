@@ -178,7 +178,20 @@ jobs:
                   if (!await logos.evaluateAll(images => images.length === 3 && images.every(image => image.naturalWidth > 0))) { console.error('Logos institucionais ausentes ou não carregados na landing page'); failed=true; }
                 }
                 if (name === 'solutions') {
-                  if (await page.locator('[data-solution-card]').count() !== 4) { console.error('A página de soluções deve apresentar quatro experiências documentadas'); failed=true; }
+                  const cards = page.locator('[data-solution-card]');
+                  if (await cards.count() !== 4) { console.error('A página de soluções deve apresentar quatro experiências documentadas'); failed=true; }
+                  for (let i=0; i<await cards.count(); i++) {
+                    const card = cards.nth(i);
+                    const labels = await card.locator('.solution-evidence dt').allTextContents();
+                    for (const label of ['Implantação documentada','Benefício esperado','Resultado ambiental medido']) {
+                      if (!labels.includes(label)) { console.error(`Campo de evidência ausente no card ${i+1}: ${label}`); failed=true; }
+                    }
+                    const measured = await card.locator('.solution-evidence').innerText();
+                    if (!/Resultado ambiental medido[\\s\\S]*(não informado|não apresenta)/i.test(measured)) { console.error(`Resultado medido sem estado explícito no card ${i+1}`); failed=true; }
+                  }
+                  const recife = cards.filter({hasText:'Jardins Filtrantes do Parque do Caiara'}).first();
+                  const recifeText = await recife.locator('.solution-evidence').innerText();
+                  if (!recifeText.includes('Capacidade anunciada') || !/não equivale a vazão efetivamente medida/i.test(recifeText)) { console.error('Capacidade anunciada do Recife confundida com resultado medido'); failed=true; }
                   const columns = await page.locator('.vc-project-grid').evaluate(element => getComputedStyle(element).gridTemplateColumns.split(' ').length);
                   const expectedColumns = mode === 'mobile' ? 1 : 2;
                   if (columns !== expectedColumns) { console.error(`Grade de soluções desequilibrada em ${mode}: ${columns} colunas`); failed=true; }

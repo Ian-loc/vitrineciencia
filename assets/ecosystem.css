@@ -135,3 +135,5 @@ body>header.hero .collection-tabs a[aria-current="page"]{color:var(--vc-green-de
 
 /* A4: keep non-home page-header eyebrows legible on the paper surface. */
 body>header.hero:not(.home-hero) .eyebrow{color:var(--vc-rust)!important}
+
+.solution-evidence{display:grid;gap:.7rem;margin:1rem 0}.solution-evidence>div{border-left:3px solid var(--vc-sage,#6f9278);padding:.35rem .75rem}.solution-evidence dt{font-size:.72rem;font-weight:750;letter-spacing:.045em;text-transform:uppercase;color:var(--vc-muted,#596b6c)}.solution-evidence dd{margin:.25rem 0 0;color:var(--vc-ink,#263330);line-height:1.5}
