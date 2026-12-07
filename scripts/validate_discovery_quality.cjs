@@ -35,6 +35,29 @@ const counts = {'home-sources':resources.length,'home-all-sources':resources.len
 const sourceAccess = context.window.VitrineSourceAccess;
 const routesBySource = sourceAccess.index(json('data/access_routes.json').routes);
 const modes = id => Array.from(sourceAccess.modes(routesBySource.get(id) || []));
+
+const sourceProvenance = context.window.VitrineSourceProvenance;
+const sourceAccessSummary = context.window.VitrineSourceAccessSummary;
+assert.ok(sourceProvenance && sourceAccessSummary, "Source provenance and access presentation helpers must be exposed");
+assert.deepEqual(sourceProvenance({owner_or_manager:"Rede X",official_identity:"Plataforma Y"}), {
+  label:"Vínculo institucional informado",value:"Rede X"
+});
+assert.equal(sourceProvenance({official_identity:"Plataforma Y"}), null, "Official identity alone must not be promoted to a responsibility statement");
+assert.equal(facets.coverageCategory({geographic_coverage:"Global, including Brazil"}), "global");
+assert.equal(facets.coverageCategory({geographic_coverage:"Minas Gerais, Brasil"}), "mg");
+assert.ok(facets.informationCategories({data_product_types:"visualização interativa de financiamento"}).includes("indicadores"));
+assert.ok(facets.informationCategories({data_product_types:"lista de espécies"}).includes("inventarios"));
+assert.ok(facets.informationCategories({data_product_types:"conteúdo narrativo"}).includes("outros"));
+const canonicalRoutes = json("data/access_routes.json").routes;
+const routesForId = id => canonicalRoutes.filter(route => route.target_type === "resource" && route.record_id === id);
+assert.deepEqual(modes("DR0039"), [], "A not-applicable software route must not be classified as E");
+assert.ok(sourceAccessSummary({resource_id:"DR0014"}, routesForId("DR0014")).includes("Acesso não confirmado"));
+assert.ok(sourceAccessSummary({resource_id:"DR0014"}, routesForId("DR0014")).includes("Rota verificada em 04/09/2026"));
+assert.ok(sourceAccessSummary({resource_id:"DR0010"}, routesForId("DR0010")).includes("Rota verificada em 10/08/2026"));
+assert.ok(sourceAccessSummary({resource_id:"DR0010"}, routesForId("DR0010")).toLowerCase().includes("atribui"));
+assert.ok(sourceAccessSummary({resource_id:"DR0143"}, routesForId("DR0143")).includes("Rota verificada em 03/12/2026"));
+assert.ok(sourceAccessSummary({resource_id:"DR0143"}, routesForId("DR0143")).includes("EROS"));
+assert.ok(sourceAccessSummary({resource_id:"DR0039"}, routesForId("DR0039")).includes("Não se aplica diretamente a dados"));
 assert.deepEqual(modes('DR0010'), ['B','C','D']);
 assert.deepEqual(modes('DR0139'), ['C','D']);
 assert.deepEqual(modes('DR0011'), ['B','C']);
