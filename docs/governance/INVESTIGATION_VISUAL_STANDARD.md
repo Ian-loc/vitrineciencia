@@ -25,6 +25,16 @@ Em 7 de dezembro de 2026, a Vitrine adotou a **prancha de anatomia térmica (op�
 - **Estilo.** Cortes, vistas axonométricas, ícones geométricos e diagramas planos pertencem à mesma família quando compartilham hierarquia, traço, paleta e rótulos. O grau de realismo depende do que precisa ser reconhecido. A perspectiva organiza a cena; os dados mantêm geometria e escala próprias.
 - **Continuidade.** Introduza a paisagem no panorama, retome a mesma lógica cromática no detalhe e use palavras consistentes na passagem para os dados. Preserve o vocabulário entre imagem, legenda, página e catálogo.
 
+## Ilustrações conceituais e distinção de evidências
+
+Ilustrações vetoriais ajudam a reconhecer elementos de uma paisagem ou a acompanhar relações possíveis, mas não constituem observações de campo nem resultados medidos.
+
+- Identifique a peça na legenda HTML como **ilustração conceitual** ou **esquema ilustrativo** sempre que a cena não representar um local documentado.
+- Não use ilustrações para substituir mapas, fotografias de campo, gráficos ou produtos científicos. Mapas e dados preservam geometria, escala, legenda, valores, NoData e proveniência originais.
+- Mantenha texto essencial fora da imagem quando a redução para telas estreitas comprometer a leitura. Diagramas com ícones podem usar uma legenda HTML responsiva.
+- Cada SVG público deve conter título e descrição; cada elemento `img` deve ter texto alternativo que descreva a informação visual relevante.
+- Use a mesma espessura de traço, paleta semântica e tratamento de fundo entre peças relacionadas. Não atribua às cores valores quantitativos quando a figura não representa uma escala de dados.
+
 ## Formatos e requisitos
 
 | Formato | Trabalho que o leitor consegue realizar | Inspeção antes da publicação |
