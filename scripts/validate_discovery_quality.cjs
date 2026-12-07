@@ -35,6 +35,29 @@ const counts = {'home-sources':resources.length,'home-all-sources':resources.len
 const sourceAccess = context.window.VitrineSourceAccess;
 const routesBySource = sourceAccess.index(json('data/access_routes.json').routes);
 const modes = id => Array.from(sourceAccess.modes(routesBySource.get(id) || []));
+
+const sourceProvenance = context.window.VitrineSourceProvenance;
+const sourceAccessSummary = context.window.VitrineSourceAccessSummary;
+assert.ok(sourceProvenance && sourceAccessSummary, "Source provenance and access presentation helpers must be exposed");
+assert.deepEqual(sourceProvenance({owner_or_manager:"Rede X",official_identity:"Plataforma Y"}), {
+  label:"Vínculo institucional informado",value:"Rede X"
+});
+assert.equal(sourceProvenance({official_identity:"Plataforma Y"}), null, "Official identity alone must not be promoted to a responsibility statement");
+assert.equal(facets.coverageCategory({geographic_coverage:"Global, including Brazil"}), "global");
+assert.equal(facets.coverageCategory({geographic_coverage:"Minas Gerais, Brasil"}), "mg");
+assert.ok(facets.informationCategories({data_product_types:"visualização interativa de financiamento"}).includes("indicadores"));
+assert.ok(facets.informationCategories({data_product_types:"lista de espécies"}).includes("inventarios"));
+assert.ok(facets.informationCategories({data_product_types:"conteúdo narrativo"}).includes("outros"));
+const canonicalRoutes = json("data/access_routes.json").routes;
+const routesForId = id => canonicalRoutes.filter(route => route.target_type === "resource" && route.record_id === id);
+assert.deepEqual(modes("DR0039"), [], "A not-applicable software route must not be classified as E");
+assert.ok(sourceAccessSummary({resource_id:"DR0014"}, routesForId("DR0014")).includes("Acesso não confirmado"));
+assert.ok(sourceAccessSummary({resource_id:"DR0014"}, routesForId("DR0014")).includes("Rota verificada em 04/09/2026"));
+assert.ok(sourceAccessSummary({resource_id:"DR0010"}, routesForId("DR0010")).includes("Rota verificada em 10/08/2026"));
+assert.ok(sourceAccessSummary({resource_id:"DR0010"}, routesForId("DR0010")).toLowerCase().includes("atribui"));
+assert.ok(sourceAccessSummary({resource_id:"DR0143"}, routesForId("DR0143")).includes("Rota verificada em 03/12/2026"));
+assert.ok(sourceAccessSummary({resource_id:"DR0143"}, routesForId("DR0143")).includes("EROS"));
+assert.ok(sourceAccessSummary({resource_id:"DR0039"}, routesForId("DR0039")).includes("Não se aplica diretamente a dados"));
 assert.deepEqual(modes('DR0010'), ['B','C','D']);
 assert.deepEqual(modes('DR0139'), ['C','D']);
 assert.deepEqual(modes('DR0011'), ['B','C']);
@@ -63,4 +86,49 @@ for (const filename of ['index.html','sources.html','products.html','products-li
   const nav = read(filename).match(/id="site-nav-links">([\s\S]*?)<\/nav>/)[1];
   for (const [href,label] of Object.entries(labels)) assert(new RegExp(`href="${href}"[^>]*>${label}</a>`).test(nav), `${filename}: ${label}`);
 }
+
+const productContext = vm.createContext({
+  window: {
+    matchMedia: () => ({matches:false}),
+    addEventListener: () => {},
+    VitrineProductRecordLink: () => "",
+    VitrineIsDataDownload: () => false,
+    VitrineProductDistributionRoles: {}
+  },
+  document: {
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    addEventListener: () => {},
+    createElement: () => ({})
+  },
+  location: {search:"",pathname:"/products.html",hash:""},
+  history: {replaceState: () => {}},
+  URLSearchParams,
+  Set, Map, Date, Math, Intl, console
+});
+vm.runInNewContext(read("assets/products.js"), productContext);
+const productFacets = productContext.window.VitrineProductFacets;
+assert.ok(productFacets, "Product facet helpers must be exposed for deterministic validation");
+assert.deepEqual(Array.from(productFacets.supportCategories({spatial_support:"célula raster | polígono ou feição"})), ["grade","poligono"]);
+assert.deepEqual(Array.from(productFacets.supportCategories({spatial_support:"desconhecido"})), ["desconhecido"]);
+assert.deepEqual(Array.from(productFacets.supportCategories({spatial_support:""})), ["desconhecido"]);
+assert.equal(productFacets.temporalBucket({temporal_resolution:"não se aplica"}), "nao_aplicavel");
+assert.equal(productFacets.temporalBucket({temporal_resolution:"varia por dataset"}), "variavel");
+assert.equal(productFacets.temporalBucket({temporal_resolution:""}), "desconhecida");
+assert.equal(productFacets.spatialBucket({spatial_resolution:"30 m (grade do produto); suporte efetivo ~100 m; grade de análise 100 m"}), "variavel");
+assert.equal(productFacets.spatialBucket({spatial_resolution:"250 m"}), "100m1km");
+assert.equal(productFacets.spatialBucket({spatial_resolution:"não se aplica"}), "nao_aplicavel");
+assert.equal(productFacets.spatialBucket({spatial_resolution:"consultar metadados do produto"}), "desconhecida");
+assert.equal(productFacets.displayMetadata(""), "Não informado");
+assert.equal(productFacets.displayMetadata("não se aplica"), "Não se aplica");
+const canonicalProducts = JSON.parse(read("data/data_products.json"));
+const dp001 = canonicalProducts.find(product => product.product_id === "DP000001");
+const dp010 = canonicalProducts.find(product => product.product_id === "DP000010");
+const dp868 = canonicalProducts.find(product => product.product_id === "DP000868");
+assert.ok(dp001 && dp010 && dp868, "Canonical products used by the facet tests must exist");
+assert.deepEqual(Array.from(productFacets.supportCategories(dp001)), ["grade","poligono"]);
+assert.equal(productFacets.temporalBucket(dp010), "nao_aplicavel");
+assert.equal(productFacets.temporalBucket(dp868), "por_aquisicao");
+assert.equal(productFacets.spatialBucket(dp868), "variavel");
+
 console.log(`OK: contagens ${resources.length}/${products.length}/${counts['home-access']}, destinos de acesso, vocabulário agrupado e navegação consistentes`);

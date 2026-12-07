@@ -121,13 +121,13 @@ def offering_versions(record: dict, offering_id: str) -> list[dict]:
 
 def access_routes_html(record: dict) -> str:
     all_routes = resource_routes(record)
+    primary_route = next((route for route in all_routes if route.get("primary")), None)
     routes = [route for route in all_routes if route.get("status") == "active" and route.get("url")]
     has_data_page = any(
         "data_page" in route["roles"] and "official_site" not in route["roles"] for route in routes
     )
     inserted: set[str] = set()
     groups: list[str] = []
-    has_access = False
     for group_id, heading, roles in ACCESS_GROUPS:
         links: list[str] = []
         for route in sorted(routes, key=lambda item: item["route_type"] != "direct_data"):
@@ -141,13 +141,8 @@ def access_routes_html(record: dict) -> str:
             if not action:
                 continue
             inserted.add(route["route_id"])
-            if group_id != "acesso-documentacao":
-                has_access = True
-            note = ""
-            if not route["primary"] and group_id != "acesso-documentacao":
-                context = " ".join(filter(None, (route.get("access_conditions"), route.get("notes"))))
-                if context:
-                    note = f'<p class="access-link-note">{esc(context)}</p>'
+            context = " ".join(filter(None, (route.get("access_conditions"), route.get("notes"))))
+            note = f'<p class="access-link-note">{esc(context)}</p>' if context else ""
             links.append(f"<li>{action}{note}</li>")
         if links:
             groups.append(
@@ -156,10 +151,30 @@ def access_routes_html(record: dict) -> str:
             )
 
     notice = ""
-    if not has_access and any(route.get("access_assessment") == "E" for route in all_routes):
-        notice = '<p class="notice">Link para obter dados ainda não confirmado.</p>'
+    if primary_route and primary_route.get("status") == "not_applicable":
+        notice = (
+            '<p class="notice">Acesso direto a dados não se aplica a esta oferta. '
+            'Consulte a documentação do software e os conjuntos disponibilizados pelo projeto.</p>'
+        )
+    elif primary_route and primary_route.get("access_assessment") == "E":
+        notice = (
+            '<p class="notice">Acesso aos dados não confirmado na última verificação. '
+            'A página institucional pode ser consultada, mas a disponibilidade do conjunto não está comprovada nesta ficha.</p>'
+        )
 
-    return notice + ('<div class="access-panel">' + "".join(groups) + '</div>' if groups else "")
+    verification_note = ""
+    verified = str((primary_route or {}).get("verified_at") or "").strip()
+    if verified:
+        match = re.match(r"^(\d{4})-(\d{2})-(\d{2})", verified)
+        if match:
+            verified = f"{match.group(3)}/{match.group(2)}/{match.group(1)}"
+        verification_note = (
+            f'<p class="access-verification">Rota principal verificada em {esc(verified)}. '
+            'Esta data registra a última conferência documental; não garante disponibilidade contínua.</p>'
+        )
+
+    panel = '<div class="access-panel">' + "".join(groups) + '</div>' if groups else ""
+    return notice + verification_note + panel
 
 
 def access_facts_html(access: dict) -> str:
@@ -287,10 +302,16 @@ def references_html(record: dict) -> str:
         else:
             label = "Referência"
 
+        type_value = str(ref.get("type") or "").strip()
+        type_html = ""
+        if type_value and type_value not in {"verification_source", "scientific_or_technical_evidence"}:
+            type_label = "Tipo de evidência" if "scientific_or_technical_evidence" in roles else "Tipo de fonte"
+            type_html = f'<p class="record-reference-type"><strong>{esc(type_label)}:</strong> {esc(type_value)}</p>'
         note = f'<p>{esc(ref["note"])}</p>' if ref.get("note") else ""
         blocks.append(
             '<article class="record-reference">'
             f'<strong>{esc(label)}</strong>'
+            f'{type_html}'
             f'{note}'
             f'<div class="record-footer-actions">{external_link("Abrir referência", ref.get("url"))}</div>'
             '</article>'
@@ -358,8 +379,11 @@ def render_record_page(record: dict) -> str:
         agent.get("identity_status") == "unresolved_label"
         for agent in agents
     )
+    provenance_label = "Vínculo institucional informado" if unresolved_provenance else "Instituição ou organização responsável"
     provenance_note = (
-        '<p class="provenance-status">Para identificar quem produziu ou publicou um conjunto de dados específico, consulte a documentação desse conjunto.</p>'
+        '<p class="provenance-status">O vínculo institucional registrado não resolve o papel específico de cada organização. '
+        'Não o interprete, isoladamente, como prova de autoria, produção, publicação ou manutenção do recurso. '
+        'Consulte a documentação do conjunto ou serviço para confirmar esse papel.</p>'
         if unresolved_provenance else ""
     )
 
@@ -369,7 +393,7 @@ def render_record_page(record: dict) -> str:
             nav_link("dados-produtos", "Dados e produtos"),
             nav_link("acesso", "Como acessar"),
             nav_link("interpretacao", "Usos e limitações"),
-            nav_link("proveniencia-referencias", "Responsáveis e referências"),
+            nav_link("proveniencia-referencias", "Vínculos e referências"),
         ]
     )
 
@@ -465,9 +489,9 @@ def render_record_page(record: dict) -> str:
 </section>
 
 <section class="record-section" id="proveniencia-referencias">
-<h2>Responsáveis, licenças e referências</h2>
+<h2>Vínculos institucionais, licenças e referências</h2>
 <div class="record-grid">
-{fact("Instituição ou organização responsável", responsible)}
+{fact(provenance_label, responsible)}
 {fact("Natureza institucional", resource.get("institutional_status"))}
 </div>
 {provenance_note}
