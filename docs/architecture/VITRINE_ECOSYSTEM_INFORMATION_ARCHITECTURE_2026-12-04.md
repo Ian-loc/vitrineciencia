@@ -86,6 +86,9 @@ Rotas principais:
 - /solucoes/ — habitat de soluções e adaptação;
 - /about.html — finalidade, princípios, autoria e informações institucionais.
 
+Página complementar de contexto:
+- /policrise-planetaria/ — leitura transversal sobre a policrise, suas conexões socioecológicas e o papel das evidências; acessada pela landing page, sem constituir um quarto habitat nem uma investigação específica do índice /investigacoes/.
+
 Rotas complementares do catálogo:
 - /products.html — dados detalhados e comparação;
 - /products-list.html — lista complementar;
