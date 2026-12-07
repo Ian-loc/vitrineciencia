@@ -152,7 +152,7 @@ jobs:
                   if (await page.locator('#site-nav-links a').filter({hasText:'Investigações'}).count() !== 1) { console.error('Entrada Investigações ausente na navegação global'); failed=true; }
                 }
                 if (name === 'investigation-heat') {
-                  if (await page.locator('.story-question-grid article').count() !== 5) { console.error('A abertura deve apresentar os cinco conceitos físicos'); failed=true; }
+                  if (await page.locator('.story-question-grid article').count() !== 5 || await page.locator('.story-question-grid').evaluate(grid => getComputedStyle(grid).display) !== 'grid') { console.error('A abertura deve apresentar os cinco conceitos físicos'); failed=true; }
                   if (await page.locator('#limites-interpretacao').count() !== 1) { console.error('A abertura deve explicitar o alcance da investigação'); failed=true; }
                   if (await page.locator('.story-evidence-grid article').count() !== 0) { console.error('A abertura não deve duplicar cartões de fontes; a rastreabilidade acompanha as evidências'); failed=true; }
                 }
@@ -181,6 +181,7 @@ jobs:
                       console.error('Mapa municipal ultrapassa a largura da página'); failed=true;
                     }
                   }
+                  await page.evaluate(() => window.scrollTo(0, 0));
                 }
                 if (['investigation-heat','phenomenon','impacts','case-lavras','satellite-data'].includes(name)) {
                   const publicCopy = (await page.locator('body').innerText()).toLowerCase();
