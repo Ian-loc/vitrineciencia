@@ -59,10 +59,29 @@ jobs:
             exit 1
           fi
 
+          fetch "$SITE/build-meta.json?v=$TARGET_SHA" "$tmp/build-meta.json"
+          served_sha=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit_sha"])' "$tmp/build-meta.json")
+          if [ "$served_sha" != "$TARGET_SHA" ]; then
+            echo "ERRO: SHA servido divergente com cache-buster: esperado=$TARGET_SHA recebido=$served_sha"
+            exit 1
+          fi
+          direct_sha=""
+          for attempt in {1..5}; do
+            fetch "$SITE/build-meta.json" "$tmp/build-meta-direct.json"
+            direct_sha=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit_sha"])' "$tmp/build-meta-direct.json")
+            [ "$direct_sha" = "$TARGET_SHA" ] && break
+            sleep 2
+          done
+          if [ "$direct_sha" != "$TARGET_SHA" ]; then
+            echo "ERRO: SHA servido na URL pública habitual divergente: esperado=$TARGET_SHA recebido=$direct_sha"
+            exit 1
+          fi
+
           fetch "$SITE/policrise-planetaria/?v=$TARGET_SHA" "$tmp/policrise.html"
           grep -q 'href="policrise-planetaria/"' "$tmp/index.html"
           grep -q 'id="evidencias"' "$tmp/policrise.html"
           grep -q 'href="../sources.html"' "$tmp/policrise.html"
+          grep -q 'href="../investigacoes/ilhas-de-calor/caso-lavras/"' "$tmp/policrise.html"
           fetch "$SITE/sources.html?v=$TARGET_SHA" "$tmp/sources.html"
           fetch "$SITE/solucoes/?v=$TARGET_SHA" "$tmp/solutions.html"
           fetch "$SITE/products.html?v=$TARGET_SHA" "$tmp/products.html"
@@ -139,6 +158,7 @@ jobs:
           grep -q 'investigacoes/ilhas-de-calor/fenomeno/' "$tmp/sitemap.xml"
           grep -q 'investigacoes/ilhas-de-calor/dados-orbitais/' "$tmp/sitemap.xml"
           grep -q 'investigacoes/ilhas-de-calor/caso-lavras/' "$tmp/sitemap.xml"
+          grep -q 'policrise-planetaria/' "$tmp/sitemap.xml"
           grep -q 'Landsat 8/9 — temperatura da superfície' "$tmp/dados-orbitais.html"
           grep -q '74,23%' "$tmp/caso-lavras.html"
           grep -q '.story-process-list' "$tmp/investigation-story.css"
