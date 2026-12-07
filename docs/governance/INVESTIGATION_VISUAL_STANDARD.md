@@ -6,6 +6,17 @@ Antes de desenhar, escreva a pergunta que a peça ajuda a responder, a afirmaç�
 
 O infográfico deve funcionar em três níveis de leitura: a pergunta e a comparação principal; as chamadas ligadas aos elementos do desenho; e a explicação que dá significado aos mecanismos, condições e escalas. Nas figuras com várias cenas, mantenha o sentido da leitura e alinhe as grandezas comparáveis. Use um panorama para localizar, um corte para revelar processos e um mapa ou gráfico para examinar dados.
 
+## Direção visual adotada
+
+Em 7 de dezembro de 2026, a Vitrine adotou a **prancha de anatomia térmica (opção 1)** como referência para seus infográficos científicos e esquemas de processo. A primeira aplicação é a figura de abertura da investigação de Lavras. A decisão consolida a composição inspirada nos exemplos de anatomia da ilha de calor e regulação térmica da apresentação *Termorregulação Urbana*.
+
+- **Estrutura:** título curto e subtítulo explicativo no topo, uma cena central integrada, chamadas técnicas que apontam para os mecanismos e uma faixa final de síntese ou de observação. Use um corte axonométrico quando ele permitir ver relações entre o que ocorre acima e abaixo da superfície.
+- **Tratamento:** fundo claro, tipografia azul-petróleo, linhas-guia finas e cor com função semântica. Uma textura discreta pode ocupar as margens quando preservar a leitura. Em Lavras, o dourado acompanha a radiação, o terracota o calor armazenado e liberado, o verde o sombreamento e o azul os fluxos de água.
+- **Conteúdo e aplicação:** cada chamada nomeia um mecanismo e explica seu efeito ou condição. A figura deve ter sentido quando ampliada e consultada isoladamente. A legenda em HTML mantém a leitura acessível e a página liga a explicação a evidências verificáveis.
+- **Evolução:** gráficos e mapas adotam a hierarquia, o vocabulário e o cuidado com a cor da prancha, com eixos, escalas, unidades e legendas próprios. Ao evoluir a direção visual, atualize esta seção e indique uma peça publicada que demonstre a mudança.
+
+[Referência aplicada: termorregulação da paisagem em Lavras](https://ian-loc.github.io/vitrineciencia/investigacoes/ilhas-de-calor/)
+
 ## Gramática visual
 
 - **Composição.** Uma cena principal, com detalhes e chamadas organizados em torno dela. Linhas-guia terminam no elemento explicado. Setas indicam um fluxo ou uma direção; linhas-guia sem ponta localizam um objeto. Use vistas equivalentes para comparar e recortes adicionais para mudar de escala.
