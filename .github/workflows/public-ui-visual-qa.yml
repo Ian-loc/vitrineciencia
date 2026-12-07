@@ -178,7 +178,28 @@ jobs:
                   if (!await logos.evaluateAll(images => images.length === 3 && images.every(image => image.naturalWidth > 0))) { console.error('Logos institucionais ausentes ou não carregados na landing page'); failed=true; }
                 }
                 if (name === 'solutions') {
-                  if (await page.locator('[data-solution-card]').count() !== 4) { console.error('A página de soluções deve apresentar quatro experiências documentadas'); failed=true; }
+                  const cards = page.locator('[data-solution-card]');
+                  if (await cards.count() !== 4) { console.error('A página de soluções deve apresentar quatro experiências documentadas'); failed=true; }
+                  for (let i=0; i<await cards.count(); i++) {
+                    const card = cards.nth(i);
+                    for (const label of ['Implantação documentada','Benefício esperado','Resultado ambiental medido']) {
+                      const field = card.locator('.solution-evidence > div').filter({has: page.locator('dt').filter({hasText: label})});
+                      if (await field.count() !== 1 || !await field.locator('dt').isVisible() || !await field.locator('dd').isVisible() || !(await field.locator('dd').innerText()).trim()) {
+                        console.error(`Campo de evidência ausente, oculto ou vazio no card ${i+1}: ${label}`); failed=true;
+                      } else if ((await field.locator('dt').textContent()).trim() !== label) {
+                        console.error(`Rótulo de evidência incorreto no card ${i+1}: ${label}`); failed=true;
+                      }
+                    }
+                    const measured = card.locator('.solution-evidence > div').filter({has: page.locator('dt').filter({hasText:'Resultado ambiental medido'})});
+                    if (await measured.count() !== 1 || !await measured.locator('dd').isVisible() || !/não informado|não apresenta/i.test(await measured.locator('dd').innerText())) {
+                      console.error(`Resultado medido sem estado explícito no card ${i+1}`); failed=true;
+                    }
+                  }
+                  const recife = cards.filter({hasText:'Jardins Filtrantes do Parque do Caiara'});
+                  const capacity = recife.locator('.solution-evidence > div').filter({has: page.locator('dt').filter({hasText:'Capacidade anunciada'})});
+                  if (await recife.count() !== 1 || await capacity.count() !== 1 || !await capacity.locator('dt').isVisible() || !await capacity.locator('dd').isVisible() || (await capacity.locator('dt').textContent()).trim() !== 'Capacidade anunciada' || !/não equivale a vazão efetivamente medida/i.test(await capacity.locator('dd').innerText())) {
+                    console.error('Capacidade anunciada do Recife confundida com resultado medido'); failed=true;
+                  }
                   const columns = await page.locator('.vc-project-grid').evaluate(element => getComputedStyle(element).gridTemplateColumns.split(' ').length);
                   const expectedColumns = mode === 'mobile' ? 1 : 2;
                   if (columns !== expectedColumns) { console.error(`Grade de soluções desequilibrada em ${mode}: ${columns} colunas`); failed=true; }
@@ -292,6 +313,46 @@ jobs:
                   if (/autoridade P1|gates P1|núcleo histórico|rota correta|papel A|papéis A|termos controlados|busca textual livre|API\s*\/\s*serviço/i.test(await page.locator('body').innerText())) { console.error('Linguagem interna exposta na Home'); failed=true; }
                 }
 
+                if (name === 'sources') {
+                  await page.reload();
+                  await page.waitForSelector('#list .card');
+                  const search = page.locator('#q');
+                  await search.fill('SiBBr');
+                  await page.waitForTimeout(200);
+                  const sibbr = page.locator('#list .card').filter({hasText:'SiBBr'}).first();
+                  if (await sibbr.count() !== 1) { console.error('Registro SiBBr não encontrado na busca'); failed=true; }
+                  else {
+                    const text = await sibbr.locator('.discovery-facts').innerText();
+                    if (!text.includes('Acesso não confirmado') || !text.includes('Rota verificada em 04/09/2026')) { console.error('Status e data da rota não confirmada do SiBBr ausentes'); failed=true; }
+                  }
+                  await search.fill('MapBiomas');
+                  await page.waitForTimeout(200);
+                  const mapbiomas = page.locator('#list .card').filter({hasText:'MapBiomas'}).first();
+                  if (await mapbiomas.count() !== 1) { console.error('Registro MapBiomas não encontrado na busca'); failed=true; }
+                  else {
+                    const text = await mapbiomas.locator('.discovery-facts').innerText();
+                    if (!text.includes('Rota verificada em 10/08/2026') || !/atribui/i.test(text)) { console.error('Condições e data da rota MapBiomas ausentes'); failed=true; }
+                  }
+                  await search.fill('Landsat');
+                  await page.waitForTimeout(200);
+                  const landsat = page.locator('#list .card').filter({hasText:'Landsat'}).first();
+                  if (await landsat.count() !== 1) { console.error('Registro Landsat não encontrado na busca'); failed=true; }
+                  else {
+                    const text = await landsat.locator('.discovery-facts').innerText();
+                    if (!text.includes('Rota verificada em 03/12/2026') || !text.includes('EROS')) { console.error('Condições e data da rota Landsat ausentes'); failed=true; }
+                  }
+                  await search.fill('GBIF IPT');
+                  await page.waitForTimeout(200);
+                  const gbif = page.locator('#list .card').filter({hasText:'GBIF IPT'}).first();
+                  if (await gbif.count() !== 1) { console.error('Registro GBIF IPT não encontrado na busca'); failed=true; }
+                  else {
+                    const text = await gbif.locator('.discovery-facts').innerText();
+                    if (!text.includes('Não se aplica diretamente a dados')) { console.error('Estado não aplicável do GBIF IPT ausente'); failed=true; }
+                  }
+                  // Restore the unfiltered catalog before the independent discovery scenario.
+                  await page.locator('#clear').click();
+                  await page.waitForFunction(() => document.querySelector('#q').value === '' && document.querySelectorAll('#list .card').length === 12, null, {timeout:10000});
+                }
                 if (name === 'products') {
                   const cards = page.locator('#product-list .product-card');
                   if (await cards.count() !== 18) { console.error(`Visão detalhada deve exibir 18 itens: ${await cards.count()}`); failed=true; }
@@ -346,8 +407,34 @@ jobs:
                   if (await page.locator('#compare-content [data-remove-compare]').count() !== 3) { console.error('Comparação não contém 3 itens'); failed=true; }
                   if (await page.locator('#compare-content .compare-table').count() !== 1) { console.error('Comparação não usa matriz tabular'); failed=true; }
                   if (await page.locator('#compare-content .comparison-diff').count() < 1) { console.error('Comparação não destaca diferenças'); failed=true; }
-                  if (await page.locator('#product-list .card-details').count()) { console.error('Cards detalhados ainda carregam ficha expansível redundante'); failed=true; }
+                  const comparisonText = await page.locator('#compare-content .compare-table').innerText();
+                  for (const label of ['Período coberto','Suporte espacial','Resolução espacial','Resolução temporal']) {
+                    if (!comparisonText.includes(label)) { console.error(`Dimensão ausente na comparação: ${label}`); failed=true; }
+                  }
+                  const csvButton = page.locator('#compare-download-csv');
+                  if (await csvButton.count() !== 1) { console.error('Exportação CSV da comparação ausente'); failed=true; }
+                  else {
+                    const downloadPromise = page.waitForEvent('download');
+                    await csvButton.click();
+                    const download = await downloadPromise;
+                    const csvPath = await download.path();
+                    if (!csvPath) { console.error('CSV da comparação não foi materializado'); failed=true; }
+                    else {
+                      const csv = fs.readFileSync(csvPath,'utf8');
+                      for (const label of ['Período coberto','Suporte espacial','Resolução espacial','Resolução temporal']) {
+                        if (!csv.includes(label)) { console.error(`Dimensão ausente no CSV: ${label}`); failed=true; }
+                      }
+                    }
+                  }
                   await page.locator('#compare-close').click();
+                  const firstProductCard = page.locator('#product-list .product-card').first();
+                  for (const label of ['Suporte espacial','Resolução espacial','Resolução temporal','Período coberto']) {
+                    const field = firstProductCard.locator('.triage-strip > div').filter({has:page.getByText(label,{exact:true}).and(page.locator('dt'))});
+                    if (await field.count() !== 1 || !await field.locator('dt').isVisible() || !await field.locator('dd').isVisible() || !(await field.locator('dd').textContent()).trim()) {
+                      console.error(`Dimensão ausente, oculta ou vazia no card: ${label}`); failed=true;
+                    }
+                  }
+                  if (await page.locator('#product-list .card-details').count()) { console.error('Cards detalhados ainda carregam ficha expansível redundante'); failed=true; }
                   await page.emulateMedia({media:'print'});
                   if (await page.locator('.site-nav').evaluate(el => getComputedStyle(el).display) !== 'none') { console.error('Navegação aparece na impressão de produtos'); failed=true; }
                   if (await page.locator('.product-filters').evaluate(el => getComputedStyle(el).display) !== 'none') { console.error('Filtros aparecem na impressão de produtos'); failed=true; }
@@ -407,7 +494,9 @@ jobs:
                   for (const selector of ['#coverage','#information','#access-role']) {
                     if (await page.locator(selector).evaluate(el => el.tagName) !== 'SELECT') { console.error(`Filtro principal não controlado: ${selector}`); failed=true; }
                   }
-                  if (await page.locator('#list .provenance-line').count() < 1) { console.error('Responsável visível ausente nos cards'); failed=true; }
+                  if (await page.locator('#list .provenance-line').count() < 1) { console.error('Vínculo institucional informado ausente nos cards'); failed=true; }
+                  const provenanceText = await page.locator('#list .provenance-line').first().innerText();
+                  if (!provenanceText.startsWith('Vínculo institucional informado: ')) { console.error(`Rótulo de vínculo institucional incorreto: ${provenanceText}`); failed=true; }
                   if (await page.locator('#list .card-details, #list .detail-group, #list .status-grid').count()) { console.error('Ficha técnica redundante ainda presente nos cards'); failed=true; }
                   const recordActions = page.locator('#list .record-detail-actions .action-primary');
                   if (await recordActions.count() !== 12) { console.error(`Cada card inicial deve priorizar o registro completo: ${await recordActions.count()}`); failed=true; }

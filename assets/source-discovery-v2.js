@@ -7,7 +7,7 @@
     B: "Página de dados",
     C: "API ou serviço de dados",
     D: "Visualização ou consulta",
-    E: "Acesso a confirmar"
+    E: "Acesso não confirmado"
   };
 
   const THEMES = [
@@ -91,6 +91,8 @@
   const informationMatches = (resource, value) => !value || (INFORMATION_LABELS[value]
     ? informationCategories(resource).includes(value) : splitValues(resource.data_product_types).includes(value));
   window.VitrineSourceFacets = {coverageCategory, informationCategories, coverageMatches, informationMatches};
+  window.VitrineSourceProvenance = provenancePresentation;
+  window.VitrineSourceAccessSummary = accessSummary;
 
   const sourceAccess = window.VitrineSourceAccess;
   let verifiedRoutes = null;
@@ -114,6 +116,28 @@
     container.appendChild(link);
   }
 
+  function provenancePresentation(resource) {
+    const value = String(resource?.owner_or_manager || "").trim();
+    return value ? {label:"Vínculo institucional informado",value} : null;
+  }
+
+  function routeDateLabel(value) {
+    const match = String(value || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return match ? match[3] + "/" + match[2] + "/" + match[1] : String(value || "");
+  }
+
+  function accessSummary(resource, routes = routesFor(resource)) {
+    const primary = routes.find(route => route.primary) || routes[0];
+    const modes = sourceAccess.modes(routes);
+    const labels = modes.map(mode => ACCESS_LABELS[mode] || mode);
+    const status = primary?.status === "not_applicable"
+      ? "Não se aplica diretamente a dados"
+      : primary?.access_assessment === "E" ? "Acesso não confirmado na última verificação" : "";
+    const conditions = String(primary?.access_conditions || "").trim();
+    const verified = routeDateLabel(primary?.verified_at);
+    return [...new Set([...labels, status, conditions, verified ? "Rota verificada em " + verified : ""].filter(Boolean))]
+      .join(" · ") || (verifiedRoutes ? "Acesso ainda não descrito" : "Informação de acesso indisponível");
+  }
   function decorateAccess(card, resource) {
     const routes = routesFor(resource);
     const modes = accessModes(resource);
@@ -142,8 +166,7 @@
     }
     actions.hidden = !actions.children.length;
 
-    if (modes.length) return modes.map(mode => ACCESS_LABELS[mode]).join(" · ");
-    return verifiedRoutes ? "Acesso ainda não descrito" : "Informação de acesso indisponível";
+    return accessSummary(resource, routes);
   }
 
   function populateDerivedSelect(select, entries, emptyLabel, labels = {}) {
@@ -216,13 +239,13 @@
       const actions = card.querySelector(".card-actions");
       const recordAction = card.querySelector(".record-detail-actions");
       const chips = card.querySelector(".chips");
-      const provenance = resource.owner_or_manager || resource.official_identity || "Não informada";
-      if (!card.querySelector(".provenance-line") && description) {
+      const provenance = provenancePresentation(resource);
+      if (provenance && !card.querySelector(".provenance-line") && description) {
         const line = document.createElement("p");
         line.className = "provenance-line";
         const strong = document.createElement("strong");
-        strong.textContent = "Responsável: ";
-        line.append(strong, document.createTextNode(provenance));
+        strong.textContent = `${provenance.label}: `;
+        line.append(strong, document.createTextNode(provenance.value));
         description.insertAdjacentElement("afterend", line);
       }
       if (chips) chips.classList.add("source-topic-chips");

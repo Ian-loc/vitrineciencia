@@ -158,8 +158,11 @@ function biomeMatches(product, key) {
 
 function temporalBucket(product) {
   const text = norm(product.temporal_resolution);
-  if (!text || /desconhe|nao inform|variav/.test(text)) return "desconhecida";
+  if (/nao se aplica|not applicable/.test(text)) return "nao_aplicavel";
+  if (!text || /desconhe|nao inform|consultar metadados|consultar documentacao/.test(text)) return "desconhecida";
+  if (/vari[a-z]*|depend|by dataset|varies/.test(text)) return "variavel";
   if (/mapa estatico|static map/.test(text)) return "estatica";
+  if (/aquisic|por cena|per scene|per acquisition/.test(text)) return "por_aquisicao";
   if (/instantane|snapshot/.test(text)) return "instantanea";
   if (/minut|hour|hora|3-hour|subdiar|sub-di/.test(text)) return "subdiaria";
   if (/daily|diari|dia\b/.test(text)) return "diaria";
@@ -173,39 +176,44 @@ function temporalBucket(product) {
   return "outra";
 }
 
-function supportBucket(product) {
+function supportCategories(product) {
   const text = norm(product.spatial_support);
-  if (!text || /desconhe|nao inform/.test(text)) return "desconhecido";
-  if (/point|ponto|station|estacao|estação|site\b|parcela/.test(text)) return "ponto";
-  if (/pixel|raster|grid|grade|cell|celula|célula/.test(text)) return "grade";
-  if (/municip|admin|uf\b|estado\b|state\b|censo|census/.test(text)) return "administrativo";
-  if (/basin|bacia|watershed|sub-bacia|subbacia/.test(text)) return "bacia";
-  if (/polygon|polig|políg|vector|vetor|feature/.test(text)) return "poligono";
-  if (/region|regiao|região|territor|zone|zona|area\b|área/.test(text)) return "regiao";
-  if (/national|nacional|country|pais\b|país|global/.test(text)) return "nacional_global";
-  if (/table|tabular|non.?spatial|sem componente espacial/.test(text)) return "tabular";
-  return "outro";
+  if (/nao se aplica|not applicable/.test(text)) return ["nao_aplicavel"];
+  if (!text || /desconhe|nao inform|unknown/.test(text)) return ["desconhecido"];
+  const categories = [];
+  if (/point|ponto|station|estacao|site\b|parcela|plot/.test(text)) categories.push("ponto");
+  if (/pixel|raster|grid|grade|cell|celula/.test(text)) categories.push("grade");
+  if (/municip|admin|uf\b|estado|state|censo|census/.test(text)) categories.push("administrativo");
+  if (/basin|bacia|watershed|sub-bacia|subbacia/.test(text)) categories.push("bacia");
+  if (/polygon|polig|feicao|vector|vetor|feature/.test(text)) categories.push("poligono");
+  if (/region|regiao|territor|zone|zona|area\b/.test(text)) categories.push("regiao");
+  if (/national|nacional|country|pais\b|global/.test(text)) categories.push("nacional_global");
+  if (/table|tabular|non.?spatial|sem componente espacial|sem suporte espacial/.test(text)) categories.push("tabular");
+  return [...new Set(categories.length ? categories : ["outro"])];
 }
 
-function extractMeters(textValue) {
+function extractMetersValues(textValue) {
   const text = norm(textValue).replace(/,/g, ".");
-  const match = text.match(/(?:^|[^\d])(\d+(?:\.\d+)?)\s*(km|m)\b/);
-  if (!match) return null;
-  const value = Number(match[1]);
-  return match[2] === "km" ? value * 1000 : value;
+  const matches = [...text.matchAll(/(?:^|[^\d])(\d+(?:\.\d+)?)\s*(km|m)\b/g)];
+  return [...new Set(matches.map(match => {
+    const value = Number(match[1]);
+    return match[2] === "km" ? value * 1000 : value;
+  }))];
 }
 function spatialBucket(product) {
   const text = norm(product.spatial_resolution);
-  if (!text || /desconhe|nao inform/.test(text)) return "desconhecida";
-  if (/municip|admin|uf\b|estado\b|state\b|censo|regiao|região/.test(text)) return "administrativa";
-  if (/variav|depende|multiple|multipla|múltipla/.test(text)) return "variavel";
-  const meters = extractMeters(text);
-  if (meters === null) return "outra";
-  if (meters <= 10) return "ate10m";
-  if (meters <= 30) return "10a30m";
-  if (meters <= 100) return "30a100m";
-  if (meters <= 1000) return "100m1km";
-  if (meters <= 10000) return "1a10km";
+  if (/nao se aplica|not applicable/.test(text)) return "nao_aplicavel";
+  if (!text || /desconhe|nao inform|unknown|consultar metadados|consultar documentacao/.test(text)) return "desconhecida";
+  if (/municip|admin|uf\b|estado|state|censo|regiao/.test(text)) return "administrativa";
+  if (/vari[a-z]*|depende|herdada|multiple|multipla|definida no processamento|cartografica variavel/.test(text)) return "variavel";
+  const meters = extractMetersValues(text);
+  if (meters.length > 1) return "variavel";
+  if (!meters.length) return "outra";
+  if (meters[0] <= 10) return "ate10m";
+  if (meters[0] <= 30) return "10a30m";
+  if (meters[0] <= 100) return "30a100m";
+  if (meters[0] <= 1000) return "100m1km";
+  if (meters[0] <= 10000) return "1a10km";
   return "mais10km";
 }
 
@@ -382,11 +390,16 @@ function displayAccess(product) {
     .map(value => value === "arquivo" && downloadStatus(product) === "sim" ? "Download gratuito de dados" : ACCESS_LABELS[value])
     .join(" · ") || "Consulte a fonte";
 }
-function displayScale(product) {
-  const spatial = product.spatial_resolution && !/desconhe/i.test(product.spatial_resolution) ? product.spatial_resolution : product.spatial_support;
-  const temporal = product.temporal_resolution && !/desconhe/i.test(product.temporal_resolution) ? product.temporal_resolution : "";
-  return [spatial, temporal].filter(Boolean).join(" · ") || "não informado";
+function displayMetadata(value) {
+  const raw = String(value ?? "").trim();
+  if (!raw) return "Não informado";
+  const normalized = norm(raw);
+  if (/^(desconhecido|unknown|nao informado|not informed|not specified)$/.test(normalized)) return "Não informado";
+  if (/^(nao se aplica|not applicable)$/.test(normalized)) return "Não se aplica";
+  return raw;
 }
+window.VitrineProductFacets = {temporalBucket, supportCategories, spatialBucket, displayMetadata};
+
 function areaChips(product) {
   const areas = split(product.research_areas).map(labelArea);
   const shown = areas.slice(0,2).map(area => `<span class="chip">${esc(area)}</span>`).join("");
@@ -408,11 +421,13 @@ function productCard(product) {
     </header>
     <p class="description product-description" id="${descriptionId}">${esc(product.product_description)}</p>
     <div class="chips product-area-chips" aria-label="Áreas de pesquisa">${areaChips(product)}</div>
-    <dl class="triage-strip" aria-label="Cobertura, período, escala e acesso">
-      <div><dt>Onde?</dt><dd>${esc(product.geographic_coverage || "Não informado")}</dd></div>
-      <div><dt>Quando?</dt><dd>${esc(product.temporal_coverage || "Não informado")}</dd></div>
-      <div><dt>Escala?</dt><dd>${esc(displayScale(product))}</dd></div>
-      <div><dt>Acesso?</dt><dd>${esc(displayAccess(product))}</dd></div>
+    <dl class="triage-strip" aria-label="Território, período coberto, suporte espacial, resolução espacial, resolução temporal e acesso">
+      <div><dt>Território</dt><dd>${esc(displayMetadata(product.geographic_coverage))}</dd></div>
+      <div><dt>Período coberto</dt><dd>${esc(displayMetadata(product.temporal_coverage))}</dd></div>
+      <div><dt>Suporte espacial</dt><dd>${esc(displayMetadata(product.spatial_support))}</dd></div>
+      <div><dt>Resolução espacial</dt><dd>${esc(displayMetadata(product.spatial_resolution))}</dd></div>
+      <div><dt>Resolução temporal</dt><dd>${esc(displayMetadata(product.temporal_resolution))}</dd></div>
+      <div><dt>Acesso</dt><dd>${esc(displayAccess(product))}</dd></div>
     </dl>
     <div class="product-card-bottom">${limitation}</div>
     <div class="card-actions compact-actions">
@@ -446,11 +461,11 @@ function populateFilters() {
   ]).filter(([, , count]) => count > 0);
   populateSelect(els.coverage, coverageEntries, "Qualquer território");
 
-  const temporalLabels = {subdiaria:"Subdiária",diaria:"Diária",semanal:"Semanal",mensal:"Mensal",trimestral:"Trimestral",sazonal:"Sazonal",anual:"Anual",estatica:"Mapa estático",instantanea:"Retrato de um período",continua:"Contínua / tempo real",outra:"Outra / irregular",desconhecida:"Não informada"};
+  const temporalLabels = {subdiaria:"Subdiária",diaria:"Diária",semanal:"Semanal",mensal:"Mensal",trimestral:"Trimestral",sazonal:"Sazonal",anual:"Anual",estatica:"Mapa estático",instantanea:"Retrato de um período",continua:"Contínua / tempo real",por_aquisicao:"Por aquisição ou cena",variavel:"Variável por conjunto de dados",nao_aplicavel:"Não se aplica",outra:"Outra / irregular",desconhecida:"Não informada"};
   populateSelect(els.temporal, sortedEntries(countBy(all.map(temporalBucket)), value => temporalLabels[value] || value), "Qualquer resolução temporal");
-  const supportLabels = {ponto:"Ponto / estação / parcela",grade:"Pixel / grade / raster",administrativo:"Unidade administrativa",bacia:"Bacia hidrográfica",poligono:"Polígono / feição",regiao:"Região / zona / território",nacional_global:"Nacional / país / global",tabular:"Sem suporte espacial explícito",outro:"Outro",desconhecido:"Não informado"};
-  populateSelect(els.support, sortedEntries(countBy(all.map(supportBucket)), value => supportLabels[value] || value), "Qualquer suporte espacial");
-  const spatialLabels = {ate10m:"≤ 10 m", "10a30m":"> 10–30 m", "30a100m":"> 30–100 m", "100m1km":"> 100 m–1 km", "1a10km":"> 1–10 km", mais10km:"> 10 km", administrativa:"Administrativa / agregada", variavel:"Variável", outra:"Outra", desconhecida:"Não informada"};
+  const supportLabels = {ponto:"Ponto / estação / parcela",grade:"Célula / grade / raster",administrativo:"Unidade administrativa",bacia:"Bacia hidrográfica",poligono:"Polígono / feição",regiao:"Região / zona / território",nacional_global:"Nacional / país / global",tabular:"Tabular / sem suporte espacial",outro:"Outro / não classificado",desconhecido:"Não informado",nao_aplicavel:"Não se aplica"};
+  populateSelect(els.support, sortedEntries(countBy(all.flatMap(supportCategories)), value => supportLabels[value] || value), "Qualquer suporte espacial");
+  const spatialLabels = {ate10m:"≤ 10 m", "10a30m":"> 10–30 m", "30a100m":"> 30–100 m", "100m1km":"> 100 m–1 km", "1a10km":"> 1–10 km", mais10km:"> 10 km", administrativa:"Administrativa / agregada", variavel:"Variável ou múltipla", nao_aplicavel:"Não se aplica", outra:"Outra", desconhecida:"Não informada"};
   populateSelect(els.spatial, sortedEntries(countBy(all.map(spatialBucket)), value => spatialLabels[value] || value), "Qualquer resolução espacial");
   populateSelect(els.access, sortedEntries(countBy(all.flatMap(productAccessCategories)), value => ACCESS_LABELS[value]), "Qualquer forma de acesso");
   const formatLabels = {geotiff:"GeoTIFF/TIFF",csv:"CSV",shapefile:"Shapefile",geojson:"GeoJSON",netcdf:"NetCDF",parquet:"Parquet",json:"JSON",kml:"KML/KMZ",excel:"Excel",raster:"Raster",vetor:"Vetor",outro:"Outro / não padronizado"};
@@ -484,7 +499,7 @@ function productMatches(product, f) {
     (!f.coverage || norm(product.geographic_coverage).includes(f.coverage)) &&
     coversRequestedPeriod(product, f.yearStart, f.yearEnd) &&
     (!f.temporal || temporalBucket(product) === f.temporal) &&
-    (!f.support || supportBucket(product) === f.support) &&
+    (!f.support || supportCategories(product).includes(f.support)) &&
     (!f.spatial || spatialBucket(product) === f.spatial) &&
     (!f.access || productAccessCategories(product).includes(f.access)) &&
     (!f.format || productFormatCategories(product).includes(f.format)) &&
@@ -635,10 +650,11 @@ function renderCompareBar() {
 }
 function comparisonValue(product,key) {
   const values = {
-    where:product.geographic_coverage,
-    when:product.temporal_coverage,
-    scale:displayScale(product),
-    temporal:product.temporal_resolution,
+    where:displayMetadata(product.geographic_coverage),
+    when:displayMetadata(product.temporal_coverage),
+    support:displayMetadata(product.spatial_support),
+    spatial:displayMetadata(product.spatial_resolution),
+    temporal:displayMetadata(product.temporal_resolution),
     update:product.update_frequency,
     access:displayAccess(product),
     formats:productFormatsRaw(product).join(" | "),
@@ -655,7 +671,7 @@ function renderComparison() {
   const products = [...selected].map(id => all.find(product => product.product_id === id)).filter(Boolean);
   if (products.length < 2) return false;
   const rows = [
-    ["Território","where"],["Período","when"],["Escala espacial","scale"],["Resolução temporal","temporal"],
+    ["Território","where"],["Período coberto","when"],["Suporte espacial","support"],["Resolução espacial","spatial"],["Resolução temporal","temporal"],
     ["Atualização","update"],["Acesso","access"],["Formatos","formats"],["Fonte / provedor","source"],
     ["Versão / coleção","version"],["Licença(s)","license"],["Metodologia","methodology"],
     ["Limitações","limitations"],["Registro revisado em","verified"]
