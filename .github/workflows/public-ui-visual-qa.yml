@@ -487,8 +487,9 @@ jobs:
                   const cards = page.locator('#product-list .product-card');
                   if (await cards.count() !== 18) { console.error(`Modo compacto deve conter 18 produtos: ${await cards.count()}`); failed=true; }
                   if (await page.locator('#product-list.is-compact').count() !== 1 || await page.locator('#product-view-toggle [data-product-view="compact"]').getAttribute('aria-pressed') !== 'true') { console.error('Modo compacto não foi restaurado pela URL'); failed=true; }
-                  const inmet = cards.filter({hasText:'INMET — observações horárias de estações automáticas'});
-                  if (await inmet.locator('.compact-actions a').getAttribute('href') !== 'https://portal.inmet.gov.br/dadoshistoricos') { console.error('Acesso direto do produto INMET ausente na lista compacta'); failed=true; }
+                  const inmetLink = page.locator('#product-list .product-card .compact-actions a[href="https://portal.inmet.gov.br/dadoshistoricos"]');
+                  if (await inmetLink.count() === 0) { console.error('Acesso direto do produto INMET ausente na lista compacta'); failed=true; }
+                  else if (!(await inmetLink.first().evaluate(el => el.closest('.product-card')?.innerText || '')).includes('INMET')) { console.error('A rota de acesso do INMET não está associada ao card correspondente'); failed=true; }
                   if (!await validatePublicActions(page, '#product-list .compact-actions a:visible', 'Lista compacta')) failed=true;
                   if (await page.locator('#product-list [data-compare]').count() !== 18) { console.error('Controles de comparação ausentes no modo compacto'); failed=true; }
                 }
