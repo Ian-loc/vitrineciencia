@@ -30,8 +30,8 @@ Para o estudo de caso do calor na paisagem de Lavras, a sequência principal é:
 
 - 01 — O fenômeno: por que alguns lugares ficam mais quentes do que outros?
 - 02 — A ecologia: como vegetação, água, solo e urbanização regulam o calor?
-- 03 — A vida: quem sente os efeitos e como o calor afeta saúde e bem-estar?
-- 04 — As evidências: o que os dados disponíveis em Lavras permitem compreender e como podem apoiar decisões?
+- 03 — Termorregulação em Lavras: que padrões os mapas permitem reconhecer?
+- 04 — O que podemos fazer? Como usar as evidências para orientar e avaliar respostas?
 
 A página de fontes e dados é material complementar, não uma etapa obrigatória de aprendizagem técnica.
 

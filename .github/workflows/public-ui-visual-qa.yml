@@ -152,9 +152,9 @@ jobs:
                   if (await page.locator('#site-nav-links a').filter({hasText:'Investigações'}).count() !== 1) { console.error('Entrada Investigações ausente na navegação global'); failed=true; }
                 }
                 if (name === 'investigation-heat') {
-                  if (await page.locator('.story-question-grid article').count() !== 3) { console.error('A visão geral deve apresentar as três perguntas orientadoras'); failed=true; }
+                  if (await page.locator('.story-question-grid article').count() !== 5) { console.error('A abertura deve apresentar os cinco conceitos físicos'); failed=true; }
                   if (await page.locator('#limites-interpretacao').count() !== 1) { console.error('A abertura deve explicitar o alcance da investigação'); failed=true; }
-                  if (await page.locator('.story-evidence-grid article').count() !== 0) { console.error('A abertura não deve duplicar cartões de fontes; a rastreabilidade fica na etapa 04'); failed=true; }
+                  if (await page.locator('.story-evidence-grid article').count() !== 0) { console.error('A abertura não deve duplicar cartões de fontes; a rastreabilidade acompanha as evidências'); failed=true; }
                 }
                 if (name === 'satellite-data') {
                   if (await page.locator('.story-source-card').count() !== 2) { console.error('A página de fontes deve apresentar Landsat e MapBiomas'); failed=true; }
@@ -169,7 +169,7 @@ jobs:
                   if (await page.locator('a[href="../../../registros/dr0010/#dp000862"]').count() < 1) { console.error('Referência ao registro MapBiomas ausente no capítulo de dados'); failed=true; }
                 }
                 if (name === 'case-lavras') {
-                  if (!await page.getByRole('heading', {name:/O que as evidências mostram em Lavras/}).count()) { console.error('Capítulo de evidências de Lavras ausente'); failed=true; }
+                  if (!await page.getByRole('heading', {name:"Termorregulação em Lavras",exact:true}).count()) { console.error('Capítulo de evidências de Lavras ausente'); failed=true; }
                   if (!await page.getByText('74,23%', {exact:true}).count()) { console.error('Cobertura válida não está visível no caso Lavras'); failed=true; }
                   const maps = page.locator('.investigation-map img');
                   if (await maps.count() !== 2) { console.error('A página deve apresentar os dois mapas municipais'); failed=true; }
@@ -189,12 +189,15 @@ jobs:
                 if (['investigation-heat','phenomenon','impacts','case-lavras'].includes(name)) {
                   if (await page.locator('.investigation-chapter-nav a').count() !== 4) { console.error('Percurso da investigação deve conter quatro etapas'); failed=true; }
                   if (await page.locator('.investigation-chapter-nav a[aria-current="step"]').count() !== 1) { console.error('Etapa atual do percurso não está identificada'); failed=true; }
+                  const activeStage = await page.locator('.investigation-chapter-nav [aria-current="step"] .stage-number').textContent();
+                  const expectedStage = {'investigation-heat':'01',phenomenon:'02','case-lavras':'03',impacts:'04'}[name];
+                  if (activeStage !== expectedStage) { console.error('O número da etapa ativa diverge da sequência editorial'); failed=true; }
                   const stageLabels = await page.locator('.investigation-chapter-nav .stage-name').allTextContents();
-                  if (stageLabels.join('|') !== 'O fenômeno|Como a paisagem regula o calor|Quem sente os efeitos|O que as evidências mostram') { console.error('Ordem ou rótulos das quatro etapas divergentes'); failed=true; }
+                  if (stageLabels.join('|') !== 'O fenômeno|Como a paisagem regula o calor|Termorregulação em Lavras|O que podemos fazer?') { console.error('Ordem ou rótulos das quatro etapas divergentes'); failed=true; }
                 }
                 if (name === 'impacts') {
-                  if (!await page.getByRole('heading', {name:/Quem sente os efeitos do calor/}).count()) { console.error('Capítulo de impactos sobre a vida ausente'); failed=true; }
-                  if (await page.locator('.vc-impact-card').count() !== 3) { console.error('Impactos sobre fauna, animais de companhia e animais de criação ausentes'); failed=true; }
+                  if (!await page.getByRole('heading', {name:"O que podemos fazer?",exact:true}).count()) { console.error('Capítulo de respostas ausente'); failed=true; }
+                  if (await page.locator('.vc-impact-card').count() !== 3) { console.error('Três situações de resposta ausentes'); failed=true; }
                   if (!await page.locator('#impactos-pessoas').count() || !await page.locator('#impactos-decisoes').count()) { console.error('Conteúdo de saúde humana ou conexão com decisões ausente'); failed=true; }
                 }
                 if (name === 'products') {
