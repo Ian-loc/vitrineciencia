@@ -207,6 +207,19 @@ jobs:
                   if (await page.locator('#vitrine a[href="../investigacoes/"]').count() < 1) { console.error('Acesso ao habitat de investigações ausente na policrise'); failed=true; }
                   if (await page.locator('#vitrine a[href="../investigacoes/ilhas-de-calor/caso-lavras/"]').count() < 1) { console.error('Acesso ao exemplo de Lavras ausente na policrise'); failed=true; }
                   if (await page.locator('#vitrine a[href="../solucoes/"]').count() < 1) { console.error('Acesso ao habitat de soluções ausente na policrise'); failed=true; }
+                  if (mode === 'desktop') {
+                    await page.emulateMedia({media:'print'});
+                    const printState = await page.evaluate(() => ({
+                      globalNavigation: getComputedStyle(document.querySelector('.site-nav')).display,
+                      localIndex: getComputedStyle(document.querySelector('.page-index')).display,
+                      mainVisible: document.querySelector('#conteudo')?.getClientRects().length > 0,
+                      openingVisible: document.querySelector('#conceito')?.getClientRects().length > 0
+                    }));
+                    if (printState.globalNavigation !== 'none' || printState.localIndex !== 'none' || !printState.mainVisible || !printState.openingVisible) {
+                      console.error('A impressão da policrise não oculta as navegações e preserva o conteúdo'); failed=true;
+                    }
+                    await page.emulateMedia({media:'screen'});
+                  }
                 }
                 if (name === 'home') {
                   const logos = page.locator('.institutional-logos img');
