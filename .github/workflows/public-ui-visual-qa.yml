@@ -483,6 +483,29 @@ jobs:
                   if (new URL(page.url()).searchParams.has('view') || await page.locator('#product-list.is-compact').count()) { console.error('A alternância para a visualização detalhada não restaurou o estado padrão'); failed=true; }
                 }
 
+                if (name === 'products') {
+                  const detailedButton = page.locator('#product-view-toggle [data-product-view="detailed"]');
+                  const compactButton = page.locator('#product-view-toggle [data-product-view="compact"]');
+                  await detailedButton.focus();
+                  await page.keyboard.press('Tab');
+                  const keyboardFocus = await compactButton.evaluate(el => ({
+                    focused: document.activeElement === el,
+                    outlineStyle: getComputedStyle(el).outlineStyle,
+                    outlineWidth: parseFloat(getComputedStyle(el).outlineWidth)
+                  }));
+                  if (!keyboardFocus.focused || keyboardFocus.outlineStyle === 'none' || keyboardFocus.outlineWidth < 2) {
+                    console.error('Alternância de visualização sem foco de teclado visível ou ordem de tabulação correta'); failed=true;
+                  }
+                  await page.keyboard.press('Enter');
+                  if (await compactButton.getAttribute('aria-pressed') !== 'true' || new URL(page.url()).searchParams.get('view') !== 'compact') {
+                    console.error('Ativação por Enter não selecionou a lista compacta'); failed=true;
+                  }
+                  await page.keyboard.press('Space');
+                  if (await detailedButton.getAttribute('aria-pressed') !== 'true' || new URL(page.url()).searchParams.has('view')) {
+                    console.error('Ativação por Espaço não restaurou a visualização detalhada'); failed=true;
+                  }
+                }
+
                 if (name === 'product-compact' || name === 'product-index-legacy') {
                   const cards = page.locator('#product-list .product-card');
                   if (await cards.count() !== 18) { console.error(`Modo compacto deve conter 18 produtos: ${await cards.count()}`); failed=true; }
@@ -509,8 +532,36 @@ jobs:
                   if (await page.locator('#product-chart-access .bar-row').count() === 0) { console.error('Distribuições de acesso dos produtos não foram renderizadas'); failed=true; }
                 }
 
+                if (name === 'catalog-overview') {
+                  const productsTab = page.locator('.collection-tabs a[href="#produtos"]');
+                  await productsTab.focus();
+                  await page.keyboard.press('Enter');
+                  if (new URL(page.url()).hash !== '#produtos') { console.error('A seção de produtos do acervo não pode ser aberta pelo teclado'); failed=true; }
+                  await page.emulateMedia({media:'print'});
+                  const printState = await page.evaluate(() => ({
+                    navigation: getComputedStyle(document.querySelector('.site-nav')).display,
+                    sourcesVisible: document.querySelector('#fontes')?.getClientRects().length > 0,
+                    productsVisible: document.querySelector('#produtos')?.getClientRects().length > 0,
+                    accessChartVisible: document.querySelector('#product-chart-access')?.getClientRects().length > 0
+                  }));
+                  if (printState.navigation !== 'none' || !printState.sourcesVisible || !printState.productsVisible || !printState.accessChartVisible) {
+                    console.error('A impressão não preserva as duas visões e os gráficos do acervo'); failed=true;
+                  }
+                  await page.emulateMedia({media:'screen'});
+                }
+
                 if (name === 'catalog-products-legacy') {
                   if (!new URL(page.url()).hash.includes('produtos') || await page.locator('#product-summary > div').count() !== 7) { console.error('URL legada de produtos não encaminhou à seção correspondente'); failed=true; }
+                }
+
+                if (name === 'catalog-products-legacy') {
+                  await page.goto(base + 'analytics.html');
+                  await page.goto(base + 'analytics-products.html');
+                  await page.waitForURL(target => target.pathname.endsWith('/analytics.html') && target.hash === '#produtos', {timeout:10000});
+                  await page.goBack();
+                  if (!new URL(page.url()).pathname.endsWith('/analytics.html') || new URL(page.url()).hash) {
+                    console.error('Navegação de retorno após a URL legada de análises não foi preservada'); failed=true;
+                  }
                 }
 
                 if (name.startsWith('record-')) {
