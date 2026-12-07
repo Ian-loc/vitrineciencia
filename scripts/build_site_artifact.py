@@ -26,10 +26,10 @@ REQUIRED_FILES = (
     "assets/institutions/ufla.png", "assets/institutions/ppg-ecologia-aplicada-ufla.png", "assets/institutions/fapemig.png",
     "assets/ecosystem.css", "assets/ecosystem.js", "assets/style.css", "assets/accessibility.css", "assets/brazil-scope.css", "assets/products.css",
     "assets/visual-refinement.css", "assets/export-selective.css", "assets/ux-v2.css", "assets/ux-v3.css", "assets/ux-simple.css",
-    "assets/product-card-refinement.css", "assets/product-index.css", "assets/discovery-guardrails.css", "assets/record-page.css", "assets/print.css",
-    "assets/public-access.js", "assets/app.js", "assets/ptbr.js", "assets/products.js", "assets/product-filter-ux.js", "assets/product-index.js", "assets/product-ui-fixes.js",
+    "assets/product-card-refinement.css", "assets/discovery-guardrails.css", "assets/record-page.css", "assets/print.css",
+    "assets/public-access.js", "assets/app.js", "assets/ptbr.js", "assets/products.js", "assets/product-filter-ux.js", "assets/compat-redirect.js", "assets/product-ui-fixes.js",
     "assets/product-label-fix.js", "assets/product-distribution-roles.js", "assets/home.js", "assets/navigation.js",
-    "assets/analytics.js", "assets/analytics-products.js", "assets/export-selective.js", "assets/source-comparison.js",
+    "assets/analytics.js", "assets/export-selective.js", "assets/source-comparison.js",
     "assets/discovery-guardrails.js", "assets/static-catalog-51.js", "assets/source-discovery-v2.js",
     "assets/semantic-roles.js", "assets/applied-priority.js", "assets/public-interface-guardrails.js",
     "data/data_resources.json", "data/data_products.json", "data/brazil_scope_priorities.json",
@@ -43,7 +43,7 @@ FORBIDDEN_PUBLIC_PATHS = (
     "data/data_resources.csv", "data/data_products.csv", "data/product_distributions.csv",
     "data/product_distributions.json", "data/build-meta.json", "data/quarantine",
     "assets/product-ux-v2.js", "assets/product-ux-compat.js",
-    "assets/quality-summary.js", "assets/build-meta.js",
+    "assets/quality-summary.js", "assets/build-meta.js", "assets/product-index.js", "assets/product-index.css", "assets/analytics-products.js",
     "migration", "scripts", ".github", "schema", "docs", "config", "release", "archive", "candidates",
 )
 

@@ -11,8 +11,8 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 SITE_URL = "https://ian-loc.github.io/vitrineciencia/"
 REPO_URL = "https://github.com/Ian-loc/vitrineciencia"
-PUBLIC_PAGES = ("index.html", "investigacoes/index.html", "solucoes/index.html", "investigacoes/ilhas-de-calor/index.html", "investigacoes/ilhas-de-calor/fenomeno/index.html", "investigacoes/ilhas-de-calor/impactos/index.html", "investigacoes/ilhas-de-calor/dados-orbitais/index.html", "investigacoes/ilhas-de-calor/caso-lavras/index.html", "products.html", "sources.html", "analytics.html", "analytics-products.html", "about.html")
-INTERACTIVE_PAGES = {"products.html", "sources.html", "analytics.html", "analytics-products.html", "solucoes/index.html"}
+PUBLIC_PAGES = ("index.html", "investigacoes/index.html", "solucoes/index.html", "investigacoes/ilhas-de-calor/index.html", "investigacoes/ilhas-de-calor/fenomeno/index.html", "investigacoes/ilhas-de-calor/impactos/index.html", "investigacoes/ilhas-de-calor/dados-orbitais/index.html", "investigacoes/ilhas-de-calor/caso-lavras/index.html", "products.html", "products-list.html", "sources.html", "analytics.html", "analytics-products.html", "about.html")
+INTERACTIVE_PAGES = {"products.html", "sources.html", "analytics.html", "solucoes/index.html"}
 ACCESS_ROLES = {"A", "B", "C", "D", "E"}
 CANONICAL_URLS = {
     "index.html": SITE_URL,
@@ -24,9 +24,10 @@ CANONICAL_URLS = {
     "investigacoes/ilhas-de-calor/dados-orbitais/index.html": SITE_URL + "investigacoes/ilhas-de-calor/dados-orbitais/",
     "investigacoes/ilhas-de-calor/caso-lavras/index.html": SITE_URL + "investigacoes/ilhas-de-calor/caso-lavras/",
     "products.html": SITE_URL + "products.html",
+    "products-list.html": SITE_URL + "products.html",
     "sources.html": SITE_URL + "sources.html",
     "analytics.html": SITE_URL + "analytics.html",
-    "analytics-products.html": SITE_URL + "analytics-products.html",
+    "analytics-products.html": SITE_URL + "analytics.html",
     "about.html": SITE_URL + "about.html",
 }
 REQUIRED_IDS = {
@@ -43,17 +44,23 @@ REQUIRED_IDS = {
         "product-year-start", "product-year-end", "product-temporal", "product-support", "product-spatial",
         "product-access", "product-format", "product-free", "product-license", "product-area", "product-source",
         "product-kind", "product-auth", "product-status", "product-origin", "product-brazil", "product-sort",
-        "product-clear", "product-list", "product-count", "product-results-more", "product-show-more",
+        "product-view-toggle", "product-clear", "product-list", "product-count", "product-results-more", "product-show-more",
         "product-shown-count", "product-scope", "product-advanced-filters", "interpreted-query", "compare-bar", "compare-dialog"
     },
+    "products-list.html": {"compat-redirect"},
     "sources.html": {
         "conteudo", "catalogo", "hero-search", "q", "source-theme-shortcut", "source-theme-status", "filters",
         "scope", "area", "brazil", "download", "programmatic", "coverage", "information", "access-role", "format",
         "evidence", "sort", "clear", "list", "count", "results-more", "show-more", "shown-count",
         "dados-aplicados", "priority-applied-status", "priority-applied-list"
     },
-    "analytics.html": {"analise", "summary", "chart-areas", "chart-programmatic", "chart-brazil", "chart-evidence", "chart-formats", "chart-visualizations"},
-    "analytics-products.html": {"analise-produtos", "product-summary", "product-chart-areas", "product-chart-kinds", "product-chart-brazil", "product-chart-temporal", "product-chart-support", "product-chart-formats", "product-chart-access"},
+    "analytics.html": {
+        "analise", "fontes", "produtos", "source-denominator", "product-denominator", "summary",
+        "chart-areas", "chart-programmatic", "chart-brazil", "chart-evidence", "chart-formats", "chart-visualizations",
+        "product-summary", "product-chart-areas", "product-chart-kinds", "product-chart-brazil",
+        "product-chart-temporal", "product-chart-support", "product-chart-formats", "product-chart-access"
+    },
+    "analytics-products.html": {"compat-redirect"},
     "about.html": {"sobre", "o-que-e", "como-usar", "verificacao", "limites", "citacao"},
 }
 FORBIDDEN_PAGE_TOKENS = (
@@ -242,6 +249,17 @@ def validate_page(filename: str) -> None:
         if not any(item.get("type") == "search" and item.get("id") == "product-q" and "hidden" not in item for item in parser.inputs): fail("products.html: campo de busca livre ausente")
         if "assets/products.js" not in content: fail("products.html: controlador canônico ausente")
         if 'id="product-scope"' not in content: fail("products.html: escopo e origens do subconjunto detalhado devem estar explícitos")
+        if 'data-product-view="compact"' not in content or 'data-product-view="detailed"' not in content: fail("products.html: alternância entre visualização detalhada e compacta ausente")
+    elif filename == "products-list.html":
+        if '<meta name="robots" content="noindex,follow">' not in content: fail("products-list.html: página de compatibilidade deve ser noindex")
+        if 'data-redirect-target="products.html"' not in content or 'data-redirect-view="compact"' not in content or "products.html?view=compact" not in content: fail("products-list.html: compatibilidade com o modo compacto ausente")
+    elif filename == "analytics.html":
+        analytics = (ROOT / "assets/analytics.js").read_text(encoding="utf-8")
+        if "data/data_resources.json" not in analytics or "data/data_products.json" not in analytics: fail("analytics.html: as duas populações do acervo devem ser carregadas")
+        if "Base de contagem: registros de fonte (DR)." not in content or "Base de contagem: produtos (DP) e distribuições (DD)." not in content: fail("analytics.html: denominadores distintos ausentes")
+    elif filename == "analytics-products.html":
+        if '<meta name="robots" content="noindex,follow">' not in content: fail("analytics-products.html: página de compatibilidade deve ser noindex")
+        if 'data-redirect-target="analytics.html"' not in content or 'data-redirect-hash="produtos"' not in content or "analytics.html#produtos" not in content: fail("analytics-products.html: compatibilidade com a seção de produtos ausente")
 
 
 def validate_identity() -> None:
@@ -261,6 +279,15 @@ def validate_functional_contracts() -> None:
     theme = (ROOT / "assets/static-catalog-51.js").read_text(encoding="utf-8")
     discovery = (ROOT / "assets/source-discovery-v2.js").read_text(encoding="utf-8")
     priority = (ROOT / "assets/applied-priority.js").read_text(encoding="utf-8")
+    analytics = (ROOT / "assets/analytics.js").read_text(encoding="utf-8")
+    redirect = (ROOT / "assets/compat-redirect.js").read_text(encoding="utf-8")
+    if "data-product-view" not in products or "VitrineProductDataLink" not in products or 'view:currentView === "compact" ? "compact" : ""' not in products or "function populateSelect" not in products or "function countBy" not in products or "function sortedEntries" not in products: fail("assets/products.js: modo compacto, acesso direto, estado de URL ou auxiliares de filtros ausentes")
+    for token in ("data/data_resources.json", "data/data_products.json", "product-chart-access", "distributionCount"):
+        if token not in analytics: fail(f"assets/analytics.js: visão unificada do acervo ausente: {token}")
+    if "new Set(all.map(product => product.resource_id).filter(Boolean))" not in analytics: fail("assets/analytics.js: fontes representadas devem ser contadas por identificador canônico")
+    for token in ('["Informação temporal registrada", withTemporal]', '["Informação de resolução espacial registrada", withSpatial]'):
+        if token not in analytics: fail("assets/analytics.js: indicadores de metadados devem descrever informação registrada, sem inferir disponibilidade efetiva")
+    if "window.location.replace" not in redirect: fail("assets/compat-redirect.js: redirecionamento substitutivo do histórico ausente")
     if "const PAGE_SIZE = 12;" not in app or "filtered.slice(0, visibleCount)" not in app: fail("assets/app.js: divulgação progressiva ausente")
     if "recordUrl" not in app or "Ver ficha da fonte" not in app: fail("assets/app.js: navegação principal para páginas individuais de registro ausente")
     for legacy in ("card-details", "detail-groups", "status-grid"):
@@ -282,7 +309,7 @@ def validate_required_assets() -> None:
         "assets/style.css", "assets/accessibility.css", "assets/brazil-scope.css", "assets/products.css", "assets/investigations.css",
         "assets/visual-refinement.css", "assets/ux-v2.css", "assets/ux-simple.css", "assets/product-card-refinement.css", "assets/record-page.css", "assets/print.css",
         "assets/discovery-guardrails.css", "assets/app.js", "assets/ptbr.js", "assets/products.js", "assets/home.js",
-        "assets/navigation.js", "assets/ecosystem.css", "assets/ecosystem.js", "assets/analytics.js", "assets/analytics-products.js", "assets/export-selective.js",
+        "assets/navigation.js", "assets/ecosystem.css", "assets/ecosystem.js", "assets/analytics.js", "assets/compat-redirect.js", "assets/export-selective.js",
         "assets/source-comparison.js", "assets/discovery-guardrails.js", "assets/static-catalog-51.js",
         "assets/source-discovery-v2.js", "assets/applied-priority.js",
         "data/data_resources.csv", "data/data_resources.json", "data/data_products.csv", "data/data_products.json",
@@ -302,4 +329,7 @@ for page in PUBLIC_PAGES: validate_page(page)
 validate_identity()
 validate_functional_contracts()
 validate_required_assets()
+sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+for legacy in ("products-list.html", "analytics-products.html"):
+    if legacy in sitemap: fail(f"sitemap.xml: URL de compatibilidade noindex não deve ser listada: {legacy}")
 print("OK: Vitrine validada — 59 registros públicos (51 do núcleo preservados + 8 pós-core), 18 produtos, 33 distribuições; A–E 51/51 no núcleo e gate P1–P6")

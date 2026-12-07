@@ -43,10 +43,10 @@ jobs:
           node --check assets/ptbr.js
           node --check assets/products.js
           node --check assets/product-filter-ux.js
-          node --check assets/product-index.js
           node --check assets/product-label-fix.js
           node --check assets/product-distribution-roles.js
           node --check assets/navigation.js
+          node --check assets/compat-redirect.js
           node --check assets/public-access.js
           node --check assets/home.js
           node --check assets/source-discovery-v2.js
@@ -54,7 +54,6 @@ jobs:
           node --check assets/applied-priority.js
           node --check assets/public-interface-guardrails.js
           node --check assets/analytics.js
-          node --check assets/analytics-products.js
           node --check assets/export-selective.js
           node --check assets/source-comparison.js
           node --check assets/quality-summary.js
@@ -88,6 +87,11 @@ jobs:
           test -s _site/sources.html
           test -s _site/analytics.html
           test -s _site/analytics-products.html
+          test -s _site/products-list.html
+          test -s _site/assets/compat-redirect.js
+          test ! -e _site/assets/product-index.js
+          test ! -e _site/assets/product-index.css
+          test ! -e _site/assets/analytics-products.js
           test -s _site/about.html
           test -s _site/assets/discovery-guardrails.js
           test -s _site/assets/discovery-guardrails.css

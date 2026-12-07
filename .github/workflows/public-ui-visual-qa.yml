@@ -100,7 +100,7 @@ jobs:
           const { chromium } = require('playwright');
           const fs = require('fs');
           const base = process.env.CANDIDATE_URL;
-          const pages = [['home',''],['investigations-index','investigacoes/'],['solutions','solucoes/'],['policrise','policrise-planetaria/'],['investigation-heat','investigacoes/ilhas-de-calor/'],['phenomenon','investigacoes/ilhas-de-calor/fenomeno/'],['impacts','investigacoes/ilhas-de-calor/impactos/'],['satellite-data','investigacoes/ilhas-de-calor/dados-orbitais/'],['case-lavras','investigacoes/ilhas-de-calor/caso-lavras/'],['products','products.html'],['product-index','products-list.html'],['sources','sources.html'],['about','about.html'],['catalog-overview','analytics.html'],['catalog-products-overview','analytics-products.html'],['record-mapbiomas','registros/dr0010/'],['record-terrabrasilis','registros/dr0011/'],['record-gee','registros/dr0019/'],['record-carbon-mapper','registros/dr0139/'],['record-planet-carbon','registros/dr0141/'],['record-usgs-landsat','registros/dr0143/'],['not-found','404.html']];
+          const pages = [['home',''],['investigations-index','investigacoes/'],['solutions','solucoes/'],['policrise','policrise-planetaria/'],['investigation-heat','investigacoes/ilhas-de-calor/'],['phenomenon','investigacoes/ilhas-de-calor/fenomeno/'],['impacts','investigacoes/ilhas-de-calor/impactos/'],['satellite-data','investigacoes/ilhas-de-calor/dados-orbitais/'],['case-lavras','investigacoes/ilhas-de-calor/caso-lavras/'],['products','products.html'],['product-compact','products.html?view=compact'],['product-index-legacy','products-list.html'],['sources','sources.html'],['about','about.html'],['catalog-overview','analytics.html'],['catalog-products-legacy','analytics-products.html'],['record-mapbiomas','registros/dr0010/'],['record-terrabrasilis','registros/dr0011/'],['record-gee','registros/dr0019/'],['record-carbon-mapper','registros/dr0139/'],['record-planet-carbon','registros/dr0141/'],['record-usgs-landsat','registros/dr0143/'],['not-found','404.html']];
           const viewports = [['desktop',{width:1440,height:1100}],['tablet',{width:820,height:1180}],['mobile',{width:390,height:844}]];
           const allowedActions = new Set(['Acessar site','Acessar dados']);
           const sourceActions = new Set(['Abrir visualização ou consulta', 'Abrir página de dados', 'Ver API ou serviço', 'Abrir site oficial', 'Arquivos para baixar', 'Baixar o arquivo de ecorregiões (ZIP)', 'Abrir o diretório de arquivos SoilGrids', 'Consultar o guia de dados climáticos', 'Consultar a documentação do Planet Forest Carbon']);
@@ -141,11 +141,13 @@ jobs:
                 const url = base + path;
                 const response = await page.goto(url,{waitUntil:'networkidle',timeout:60000});
                 if (!response || !response.ok()) { console.error(`HTTP inválido: ${url}`); failed=true; await page.close(); continue; }
+                if (name === 'product-index-legacy') await page.waitForURL(target => target.pathname.endsWith('/products.html') && target.searchParams.get('view') === 'compact', {timeout:10000});
+                if (name === 'catalog-products-legacy') await page.waitForURL(target => target.pathname.endsWith('/analytics.html') && target.hash === '#produtos', {timeout:10000});
                 if (name !== 'policrise') {
                   const brandMark = page.locator('.site-nav .brand-mark');
                   if (await brandMark.count() !== 1 || !await brandMark.evaluate(image => image.decode().then(() => image.naturalWidth > 0, () => false))) { console.error(`Marca da Vitrine ausente em ${name}`); failed=true; }
                 }
-                if (['about','sources','products','product-index','catalog-overview','catalog-products-overview'].includes(name)) {
+                if (['about','sources','products','product-compact','product-index-legacy','catalog-overview','catalog-products-legacy'].includes(name)) {
                   const header = page.locator('header.hero').first();
                   const headerBackground = await header.evaluate(el => getComputedStyle(el).backgroundColor);
                   const heading = page.locator('header.hero h1').first();
@@ -296,14 +298,17 @@ jobs:
                   if (await page.locator('.vc-impact-card').count() !== 3) { console.error('Três situações de resposta ausentes'); failed=true; }
                   if (!await page.locator('#impactos-pessoas').count() || !await page.locator('#impactos-decisoes').count()) { console.error('Conteúdo de saúde humana ou conexão com decisões ausente'); failed=true; }
                 }
-                if (name === 'products') {
+                if (['products','product-compact','product-index-legacy'].includes(name)) {
                   await page.waitForFunction(() => document.querySelector('#product-list .product-card') || /Falha ao carregar os produtos/i.test(document.querySelector('#product-list')?.textContent || ''), null, {timeout:10000});
                   if (await page.locator('#product-list .product-card').count() === 0) {
                     const diagnostic = (await page.locator('#product-list').innerText()).trim();
                     throw new Error(`Dados detalhados não foram materializados. DOM: ${diagnostic || '(vazio)'}; navegador: ${browserErrors.join(' | ') || '(sem erro capturado)'}`);
                   }
                 }
-                if (name === 'product-index') await page.waitForSelector('#product-index-list .product-index-row');
+                if (name === 'catalog-overview' || name === 'catalog-products-legacy') {
+                  await page.waitForSelector('#summary > div');
+                  await page.waitForSelector('#product-summary > div');
+                }
                 if (name === 'sources') await page.waitForSelector('#list .card');
                 await page.screenshot({path:`visual-qa/${mode}-${name}.png`,fullPage:true});
 
@@ -314,7 +319,7 @@ jobs:
                 const publicText = await page.locator('body').innerText();
                 if (/snapshot estático curado|atualizações futuras por API|sem inventar produtos|interface viva|ainda falta auditoria|revisar acesso/i.test(publicText)) { console.error(`Linguagem de desenvolvimento em ${mode}/${name}`); failed=true; }
                 if (metrics.documentWidth > metrics.viewportWidth + 2) { console.error(`Overflow horizontal: ${mode}/${name}`); failed=true; }
-                const expectedSearch = ['home', 'sources', 'products'].includes(name) ? 1 : 0;
+                const expectedSearch = ['home', 'sources', 'products', 'product-compact', 'product-index-legacy'].includes(name) ? 1 : 0;
                 if (metrics.visibleFreeSearch !== expectedSearch) { console.error(`Quantidade inesperada de campos de busca em ${mode}/${name}`); failed=true; }
 
                 if (mode !== 'desktop' && name !== 'policrise') {
@@ -471,12 +476,96 @@ jobs:
                   await page.emulateMedia({media:'screen'});
                 }
 
-                if (name === 'product-index') {
-                  const rows = page.locator('#product-index-list .product-index-row');
-                  if (await rows.count() !== 18) { console.error(`Lista deve conter 18 itens: ${await rows.count()}`); failed=true; }
-                  const inmet = rows.filter({hasText:'INMET — observações horárias'});
-                  if (await inmet.locator('.index-actions a').getAttribute('href') !== 'https://portal.inmet.gov.br/dadoshistoricos') { console.error('Arquivo anual do INMET ausente na lista'); failed=true; }
-                  if (!await validatePublicActions(page, '#product-index-list .index-actions a:visible', 'Lista de dados')) failed=true;
+                if (name === 'products') {
+                  await page.locator('#product-view-toggle [data-product-view="compact"]').click();
+                  if (new URL(page.url()).searchParams.get('view') !== 'compact' || await page.locator('#product-list.is-compact').count() !== 1) { console.error('A alternância para a lista compacta não atualizou a interface e a URL'); failed=true; }
+                  await page.locator('#product-view-toggle [data-product-view="detailed"]').click();
+                  if (new URL(page.url()).searchParams.has('view') || await page.locator('#product-list.is-compact').count()) { console.error('A alternância para a visualização detalhada não restaurou o estado padrão'); failed=true; }
+                }
+
+                if (name === 'products') {
+                  const detailedButton = page.locator('#product-view-toggle [data-product-view="detailed"]');
+                  const compactButton = page.locator('#product-view-toggle [data-product-view="compact"]');
+                  await detailedButton.focus();
+                  await page.keyboard.press('Tab');
+                  const keyboardFocus = await compactButton.evaluate(el => ({
+                    focused: document.activeElement === el,
+                    outlineStyle: getComputedStyle(el).outlineStyle,
+                    outlineWidth: parseFloat(getComputedStyle(el).outlineWidth)
+                  }));
+                  if (!keyboardFocus.focused || keyboardFocus.outlineStyle === 'none' || keyboardFocus.outlineWidth < 2) {
+                    console.error('Alternância de visualização sem foco de teclado visível ou ordem de tabulação correta'); failed=true;
+                  }
+                  await page.keyboard.press('Enter');
+                  if (await compactButton.getAttribute('aria-pressed') !== 'true' || new URL(page.url()).searchParams.get('view') !== 'compact') {
+                    console.error('Ativação por Enter não selecionou a lista compacta'); failed=true;
+                  }
+                  await page.keyboard.press('Shift+Tab');
+                  if (!await detailedButton.evaluate(el => document.activeElement === el)) {
+                    console.error('A ordem de tabulação não retorna à visualização detalhada'); failed=true;
+                  }
+                  await page.keyboard.press('Space');
+                  if (await detailedButton.getAttribute('aria-pressed') !== 'true' || new URL(page.url()).searchParams.has('view')) {
+                    console.error('Ativação por Espaço não restaurou a visualização detalhada'); failed=true;
+                  }
+                }
+
+                if (name === 'product-compact' || name === 'product-index-legacy') {
+                  const cards = page.locator('#product-list .product-card');
+                  if (await cards.count() !== 18) { console.error(`Modo compacto deve conter 18 produtos: ${await cards.count()}`); failed=true; }
+                  if (await page.locator('#product-list.is-compact').count() !== 1 || await page.locator('#product-view-toggle [data-product-view="compact"]').getAttribute('aria-pressed') !== 'true') { console.error('Modo compacto não foi restaurado pela URL'); failed=true; }
+                  const inmetLink = page.locator('#product-list .product-card .compact-actions a[href="https://portal.inmet.gov.br/dadoshistoricos"]');
+                  if (await inmetLink.count() === 0) { console.error('Acesso direto do produto INMET ausente na lista compacta'); failed=true; }
+                  else if (!(await inmetLink.first().evaluate(el => el.closest('.product-card')?.innerText || '')).includes('INMET')) { console.error('A rota de acesso do INMET não está associada ao card correspondente'); failed=true; }
+                  if (!await validatePublicActions(page, '#product-list .compact-actions a:visible', 'Lista compacta')) failed=true;
+                  if (await page.locator('#product-list [data-compare]').count() !== 18) { console.error('Controles de comparação ausentes no modo compacto'); failed=true; }
+                }
+
+                if (name === 'product-index-legacy') {
+                  await page.goto(base + 'products.html');
+                  await page.goto(base + 'products-list.html');
+                  await page.waitForURL(target => target.pathname.endsWith('/products.html') && target.searchParams.get('view') === 'compact', {timeout:10000});
+                  await page.goBack();
+                  if (!new URL(page.url()).pathname.endsWith('/products.html') || new URL(page.url()).searchParams.has('view')) { console.error('Navegação de retorno após a URL legada de produtos não foi preservada'); failed=true; }
+                }
+
+                if (name === 'catalog-overview') {
+                  if (await page.locator('#fontes').count() !== 1 || await page.locator('#produtos').count() !== 1) { console.error('As duas visões do acervo devem estar na mesma página'); failed=true; }
+                  if (await page.locator('#summary > div').count() !== 5 || await page.locator('#product-summary > div').count() !== 7) { console.error('Resumo de fontes/produtos incompleto'); failed=true; }
+                  if (!(await page.locator('#source-denominator').innerText()).includes('59 registros de fonte') || !(await page.locator('#product-denominator').innerText()).includes('18 produtos') || !(await page.locator('#product-denominator').innerText()).includes('33 distribuições')) { console.error('Denominadores distintos de fontes, produtos e distribuições ausentes'); failed=true; }
+                  if (await page.locator('#product-chart-access .bar-row').count() === 0) { console.error('Distribuições de acesso dos produtos não foram renderizadas'); failed=true; }
+                }
+
+                if (name === 'catalog-overview') {
+                  const productsTab = page.locator('.collection-tabs a[href="#produtos"]');
+                  await productsTab.focus();
+                  await page.keyboard.press('Enter');
+                  if (new URL(page.url()).hash !== '#produtos') { console.error('A seção de produtos do acervo não pode ser aberta pelo teclado'); failed=true; }
+                  await page.emulateMedia({media:'print'});
+                  const printState = await page.evaluate(() => ({
+                    navigation: getComputedStyle(document.querySelector('.site-nav')).display,
+                    sourcesVisible: document.querySelector('#fontes')?.getClientRects().length > 0,
+                    productsVisible: document.querySelector('#produtos')?.getClientRects().length > 0,
+                    accessChartVisible: document.querySelector('#product-chart-access')?.getClientRects().length > 0
+                  }));
+                  if (printState.navigation !== 'none' || !printState.sourcesVisible || !printState.productsVisible || !printState.accessChartVisible) {
+                    console.error('A impressão não preserva as duas visões e os gráficos do acervo'); failed=true;
+                  }
+                  await page.emulateMedia({media:'screen'});
+                }
+
+                if (name === 'catalog-products-legacy') {
+                  if (!new URL(page.url()).hash.includes('produtos') || await page.locator('#product-summary > div').count() !== 7) { console.error('URL legada de produtos não encaminhou à seção correspondente'); failed=true; }
+                }
+
+                if (name === 'catalog-products-legacy') {
+                  await page.goto(base + 'analytics.html');
+                  await page.goto(base + 'analytics-products.html');
+                  await page.waitForURL(target => target.pathname.endsWith('/analytics.html') && target.hash === '#produtos', {timeout:10000});
+                  await page.goBack();
+                  if (!new URL(page.url()).pathname.endsWith('/analytics.html') || new URL(page.url()).hash) {
+                    console.error('Navegação de retorno após a URL legada de análises não foi preservada'); failed=true;
+                  }
                 }
 
                 if (name.startsWith('record-')) {
