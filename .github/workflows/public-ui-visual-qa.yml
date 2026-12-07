@@ -142,10 +142,18 @@ jobs:
                   if (await brandMark.count() !== 1 || !await brandMark.evaluate(image => image.decode().then(() => image.naturalWidth > 0, () => false))) { console.error(`Marca da Vitrine ausente em ${name}`); failed=true; }
                 }
                 if (['about','sources','products','product-index','catalog-overview','catalog-products-overview'].includes(name)) {
-                  const target = page.locator('header.hero .eyebrow').first();
-                  const colors = await target.evaluate(el => ({foreground:getComputedStyle(el).color,background:getComputedStyle(el.closest('header.hero')).backgroundColor}));
-                  const ratio = contrastRatio(colors.foreground, colors.background);
-                  if (ratio < 4.5) { console.error(`Contraste insuficiente no cabeçalho ${name}: ${ratio.toFixed(2)}:1`); failed=true; }
+                  const header = page.locator('header.hero').first();
+                  const headerBackground = await header.evaluate(el => getComputedStyle(el).backgroundColor);
+                  const heading = page.locator('header.hero h1').first();
+                  const headingColor = await heading.evaluate(el => getComputedStyle(el).color);
+                  const headingRatio = contrastRatio(headingColor, headerBackground);
+                  if (headingRatio < 4.5) { console.error(`Contraste insuficiente no título do cabeçalho ${name}: ${headingRatio.toFixed(2)}:1`); failed=true; }
+                  const eyebrow = page.locator('header.hero .eyebrow').first();
+                  if (await eyebrow.count()) {
+                    const eyebrowColor = await eyebrow.evaluate(el => getComputedStyle(el).color);
+                    const eyebrowRatio = contrastRatio(eyebrowColor, headerBackground);
+                    if (eyebrowRatio < 4.5) { console.error(`Contraste insuficiente no rótulo do cabeçalho ${name}: ${eyebrowRatio.toFixed(2)}:1`); failed=true; }
+                  }
                 }
                 if (name === 'products') {
                   for (const selector of ['.detailed-hero .detailed-scope','.detailed-hero .detailed-other-sources a']) {
