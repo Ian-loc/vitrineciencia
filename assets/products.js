@@ -162,6 +162,7 @@ function temporalBucket(product) {
   if (!text || /desconhe|nao inform|consultar metadados|consultar documentacao/.test(text)) return "desconhecida";
   if (/vari[a-z]*|depend|by dataset|varies/.test(text)) return "variavel";
   if (/mapa estatico|static map/.test(text)) return "estatica";
+  if (/aquisic|por cena|per scene|per acquisition/.test(text)) return "por_aquisicao";
   if (/instantane|snapshot/.test(text)) return "instantanea";
   if (/minut|hour|hora|3-hour|subdiar|sub-di/.test(text)) return "subdiaria";
   if (/daily|diari|dia\b/.test(text)) return "diaria";
@@ -460,7 +461,7 @@ function populateFilters() {
   ]).filter(([, , count]) => count > 0);
   populateSelect(els.coverage, coverageEntries, "Qualquer território");
 
-  const temporalLabels = {subdiaria:"Subdiária",diaria:"Diária",semanal:"Semanal",mensal:"Mensal",trimestral:"Trimestral",sazonal:"Sazonal",anual:"Anual",estatica:"Mapa estático",instantanea:"Retrato de um período",continua:"Contínua / tempo real",variavel:"Variável por conjunto de dados",nao_aplicavel:"Não se aplica",outra:"Outra / irregular",desconhecida:"Não informada"};
+  const temporalLabels = {subdiaria:"Subdiária",diaria:"Diária",semanal:"Semanal",mensal:"Mensal",trimestral:"Trimestral",sazonal:"Sazonal",anual:"Anual",estatica:"Mapa estático",instantanea:"Retrato de um período",continua:"Contínua / tempo real",por_aquisicao:"Por aquisição ou cena",variavel:"Variável por conjunto de dados",nao_aplicavel:"Não se aplica",outra:"Outra / irregular",desconhecida:"Não informada"};
   populateSelect(els.temporal, sortedEntries(countBy(all.map(temporalBucket)), value => temporalLabels[value] || value), "Qualquer resolução temporal");
   const supportLabels = {ponto:"Ponto / estação / parcela",grade:"Célula / grade / raster",administrativo:"Unidade administrativa",bacia:"Bacia hidrográfica",poligono:"Polígono / feição",regiao:"Região / zona / território",nacional_global:"Nacional / país / global",tabular:"Tabular / sem suporte espacial",outro:"Outro / não classificado",desconhecido:"Não informado",nao_aplicavel:"Não se aplica"};
   populateSelect(els.support, sortedEntries(countBy(all.flatMap(supportCategories)), value => supportLabels[value] || value), "Qualquer suporte espacial");

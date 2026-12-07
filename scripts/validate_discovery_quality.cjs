@@ -128,6 +128,7 @@ const dp868 = canonicalProducts.find(product => product.product_id === "DP000868
 assert.ok(dp001 && dp010 && dp868, "Canonical products used by the facet tests must exist");
 assert.deepEqual(Array.from(productFacets.supportCategories(dp001)), ["grade","poligono"]);
 assert.equal(productFacets.temporalBucket(dp010), "nao_aplicavel");
+assert.equal(productFacets.temporalBucket(dp868), "por_aquisicao");
 assert.equal(productFacets.spatialBucket(dp868), "variavel");
 
 console.log(`OK: contagens ${resources.length}/${products.length}/${counts['home-access']}, destinos de acesso, vocabulário agrupado e navegação consistentes`);
