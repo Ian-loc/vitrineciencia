@@ -346,6 +346,30 @@ jobs:
                   if (await page.locator('#compare-content [data-remove-compare]').count() !== 3) { console.error('Comparação não contém 3 itens'); failed=true; }
                   if (await page.locator('#compare-content .compare-table').count() !== 1) { console.error('Comparação não usa matriz tabular'); failed=true; }
                   if (await page.locator('#compare-content .comparison-diff').count() < 1) { console.error('Comparação não destaca diferenças'); failed=true; }
+                  const comparisonText = await page.locator('#compare-content .compare-table').innerText();
+                  for (const label of ['Período coberto','Suporte espacial','Resolução espacial','Resolução temporal']) {
+                    if (!comparisonText.includes(label)) { console.error(`Dimensão ausente na comparação: ${label}`); failed=true; }
+                  }
+                  const csvButton = page.locator('#compare-download-csv');
+                  if (await csvButton.count() !== 1) { console.error('Exportação CSV da comparação ausente'); failed=true; }
+                  else {
+                    const downloadPromise = page.waitForEvent('download');
+                    await csvButton.click();
+                    const download = await downloadPromise;
+                    const csvPath = await download.path();
+                    if (!csvPath) { console.error('CSV da comparação não foi materializado'); failed=true; }
+                    else {
+                      const csv = fs.readFileSync(csvPath,'utf8');
+                      for (const label of ['Período coberto','Suporte espacial','Resolução espacial','Resolução temporal']) {
+                        if (!csv.includes(label)) { console.error(`Dimensão ausente no CSV: ${label}`); failed=true; }
+                      }
+                    }
+                  }
+                  const firstProductCard = page.locator('#product-list .product-card').first();
+                  const cardText = await firstProductCard.innerText();
+                  for (const label of ['Suporte espacial','Resolução espacial','Resolução temporal','Período coberto']) {
+                    if (!cardText.includes(label)) { console.error(`Dimensão ausente no card: ${label}`); failed=true; }
+                  }
                   if (await page.locator('#product-list .card-details').count()) { console.error('Cards detalhados ainda carregam ficha expansível redundante'); failed=true; }
                   await page.locator('#compare-close').click();
                   await page.emulateMedia({media:'print'});

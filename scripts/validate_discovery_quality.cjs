@@ -63,4 +63,48 @@ for (const filename of ['index.html','sources.html','products.html','products-li
   const nav = read(filename).match(/id="site-nav-links">([\s\S]*?)<\/nav>/)[1];
   for (const [href,label] of Object.entries(labels)) assert(new RegExp(`href="${href}"[^>]*>${label}</a>`).test(nav), `${filename}: ${label}`);
 }
+
+const productContext = vm.createContext({
+  window: {
+    matchMedia: () => ({matches:false}),
+    addEventListener: () => {},
+    VitrineProductRecordLink: () => "",
+    VitrineIsDataDownload: () => false,
+    VitrineProductDistributionRoles: {}
+  },
+  document: {
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    addEventListener: () => {},
+    createElement: () => ({})
+  },
+  location: {search:"",pathname:"/products.html",hash:""},
+  history: {replaceState: () => {}},
+  URLSearchParams,
+  Set, Map, Date, Math, Intl, console
+});
+vm.runInNewContext(read("assets/products.js"), productContext);
+const productFacets = productContext.window.VitrineProductFacets;
+assert.ok(productFacets, "Product facet helpers must be exposed for deterministic validation");
+assert.deepEqual(Array.from(productFacets.supportCategories({spatial_support:"célula raster | polígono ou feição"})), ["grade","poligono"]);
+assert.deepEqual(Array.from(productFacets.supportCategories({spatial_support:"desconhecido"})), ["desconhecido"]);
+assert.deepEqual(Array.from(productFacets.supportCategories({spatial_support:""})), ["desconhecido"]);
+assert.equal(productFacets.temporalBucket({temporal_resolution:"não se aplica"}), "nao_aplicavel");
+assert.equal(productFacets.temporalBucket({temporal_resolution:"varia por dataset"}), "variavel");
+assert.equal(productFacets.temporalBucket({temporal_resolution:""}), "desconhecida");
+assert.equal(productFacets.spatialBucket({spatial_resolution:"30 m (grade do produto); suporte efetivo ~100 m; grade de análise 100 m"}), "variavel");
+assert.equal(productFacets.spatialBucket({spatial_resolution:"250 m"}), "100m1km");
+assert.equal(productFacets.spatialBucket({spatial_resolution:"não se aplica"}), "nao_aplicavel");
+assert.equal(productFacets.spatialBucket({spatial_resolution:"consultar metadados do produto"}), "desconhecida");
+assert.equal(productFacets.displayMetadata(""), "Não informado");
+assert.equal(productFacets.displayMetadata("não se aplica"), "Não se aplica");
+const canonicalProducts = JSON.parse(read("data/data_products.json"));
+const dp001 = canonicalProducts.find(product => product.product_id === "DP000001");
+const dp010 = canonicalProducts.find(product => product.product_id === "DP000010");
+const dp868 = canonicalProducts.find(product => product.product_id === "DP000868");
+assert.ok(dp001 && dp010 && dp868, "Canonical products used by the facet tests must exist");
+assert.deepEqual(Array.from(productFacets.supportCategories(dp001)), ["grade","poligono"]);
+assert.equal(productFacets.temporalBucket(dp010), "nao_aplicavel");
+assert.equal(productFacets.spatialBucket(dp868), "variavel");
+
 console.log(`OK: contagens ${resources.length}/${products.length}/${counts['home-access']}, destinos de acesso, vocabulário agrupado e navegação consistentes`);
