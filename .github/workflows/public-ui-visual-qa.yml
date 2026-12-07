@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/public-ui-visual-qa.yml"
+      - ".github/workflows/public-site-smoke.yml"
       - "index.html"
       - "products.html"
       - "products-list.html"
@@ -12,6 +13,7 @@ on:
       - "analytics.html"
       - "analytics-products.html"
       - "about.html"
+      - "404.html"
       - "investigacoes/**"
       - "solucoes/**"
       - "policrise-planetaria/**"
@@ -32,6 +34,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/public-ui-visual-qa.yml"
+      - ".github/workflows/public-site-smoke.yml"
       - "index.html"
       - "products.html"
       - "products-list.html"
@@ -39,6 +42,7 @@ on:
       - "analytics.html"
       - "analytics-products.html"
       - "about.html"
+      - "404.html"
       - "investigacoes/**"
       - "solucoes/**"
       - "policrise-planetaria/**"
@@ -96,7 +100,7 @@ jobs:
           const { chromium } = require('playwright');
           const fs = require('fs');
           const base = process.env.CANDIDATE_URL;
-          const pages = [['home',''],['investigations-index','investigacoes/'],['solutions','solucoes/'],['policrise','policrise-planetaria/'],['investigation-heat','investigacoes/ilhas-de-calor/'],['phenomenon','investigacoes/ilhas-de-calor/fenomeno/'],['impacts','investigacoes/ilhas-de-calor/impactos/'],['satellite-data','investigacoes/ilhas-de-calor/dados-orbitais/'],['case-lavras','investigacoes/ilhas-de-calor/caso-lavras/'],['products','products.html'],['product-index','products-list.html'],['sources','sources.html'],['about','about.html'],['catalog-overview','analytics.html'],['catalog-products-overview','analytics-products.html'],['record-mapbiomas','registros/dr0010/'],['record-terrabrasilis','registros/dr0011/'],['record-gee','registros/dr0019/'],['record-carbon-mapper','registros/dr0139/'],['record-planet-carbon','registros/dr0141/'],['record-usgs-landsat','registros/dr0143/']];
+          const pages = [['home',''],['investigations-index','investigacoes/'],['solutions','solucoes/'],['policrise','policrise-planetaria/'],['investigation-heat','investigacoes/ilhas-de-calor/'],['phenomenon','investigacoes/ilhas-de-calor/fenomeno/'],['impacts','investigacoes/ilhas-de-calor/impactos/'],['satellite-data','investigacoes/ilhas-de-calor/dados-orbitais/'],['case-lavras','investigacoes/ilhas-de-calor/caso-lavras/'],['products','products.html'],['product-index','products-list.html'],['sources','sources.html'],['about','about.html'],['catalog-overview','analytics.html'],['catalog-products-overview','analytics-products.html'],['record-mapbiomas','registros/dr0010/'],['record-terrabrasilis','registros/dr0011/'],['record-gee','registros/dr0019/'],['record-carbon-mapper','registros/dr0139/'],['record-planet-carbon','registros/dr0141/'],['record-usgs-landsat','registros/dr0143/'],['not-found','404.html']];
           const viewports = [['desktop',{width:1440,height:1100}],['tablet',{width:820,height:1180}],['mobile',{width:390,height:844}]];
           const allowedActions = new Set(['Acessar site','Acessar dados']);
           const sourceActions = new Set(['Abrir visualização ou consulta', 'Abrir página de dados', 'Ver API ou serviço', 'Abrir site oficial', 'Arquivos para baixar', 'Baixar o arquivo de ecorregiões (ZIP)', 'Abrir o diretório de arquivos SoilGrids', 'Consultar o guia de dados climáticos', 'Consultar a documentação do Planet Forest Carbon']);
@@ -153,6 +157,32 @@ jobs:
                     const eyebrowColor = await eyebrow.evaluate(el => getComputedStyle(el).color);
                     const eyebrowRatio = contrastRatio(eyebrowColor, headerBackground);
                     if (eyebrowRatio < 4.5) { console.error(`Contraste insuficiente no rótulo do cabeçalho ${name}: ${eyebrowRatio.toFixed(2)}:1`); failed=true; }
+                  }
+                }
+                if (['about','sources','not-found'].includes(name)) {
+                  const controls = page.locator('header.hero .btn, header.hero .about-subnav a');
+                  const controlCount = await controls.count();
+                  if (controlCount === 0) { console.error(`Ações do cabeçalho ausentes em ${name}`); failed=true; }
+                  for (let i = 0; i < controlCount; i++) {
+                    const target = controls.nth(i);
+                    const colors = await target.evaluate(el => {
+                      const style = getComputedStyle(el);
+                      return {
+                        label:(el.innerText || el.textContent || '').trim(),
+                        foreground:style.color,
+                        background:style.backgroundColor,
+                        border:style.borderTopColor,
+                        borderWidth:parseFloat(style.borderTopWidth),
+                        primary:el.classList.contains('primary')
+                      };
+                    });
+                    const background = colors.background === 'rgba(0, 0, 0, 0)' ? await target.evaluate(el => getComputedStyle(el.closest('header.hero')).backgroundColor) : colors.background;
+                    const ratio = contrastRatio(colors.foreground, background);
+                    if (ratio < 4.5) { console.error(`Contraste insuficiente em ação do cabeçalho ${name} — ${colors.label}: ${ratio.toFixed(2)}:1`); failed=true; }
+                    if (!colors.primary && colors.borderWidth > 0) {
+                      const borderRatio = contrastRatio(colors.border, background);
+                      if (borderRatio < 3) { console.error(`Limite visual insuficiente em ação do cabeçalho ${name} — ${colors.label}: ${borderRatio.toFixed(2)}:1`); failed=true; }
+                    }
                   }
                 }
                 if (name === 'products') {
