@@ -500,6 +500,10 @@ jobs:
                   if (await compactButton.getAttribute('aria-pressed') !== 'true' || new URL(page.url()).searchParams.get('view') !== 'compact') {
                     console.error('Ativação por Enter não selecionou a lista compacta'); failed=true;
                   }
+                  await page.keyboard.press('Shift+Tab');
+                  if (!await detailedButton.evaluate(el => document.activeElement === el)) {
+                    console.error('A ordem de tabulação não retorna à visualização detalhada'); failed=true;
+                  }
                   await page.keyboard.press('Space');
                   if (await detailedButton.getAttribute('aria-pressed') !== 'true' || new URL(page.url()).searchParams.has('view')) {
                     console.error('Ativação por Espaço não restaurou a visualização detalhada'); failed=true;
