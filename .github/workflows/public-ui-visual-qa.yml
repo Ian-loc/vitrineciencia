@@ -10,9 +10,11 @@ on:
       - "products-list.html"
       - "sources.html"
       - "analytics.html"
+      - "analytics-products.html"
       - "about.html"
       - "investigacoes/**"
       - "solucoes/**"
+      - "policrise-planetaria/**"
       - "assets/**"
       - "data/**"
       - "scripts/build_catalog.py"
@@ -35,9 +37,11 @@ on:
       - "products-list.html"
       - "sources.html"
       - "analytics.html"
+      - "analytics-products.html"
       - "about.html"
       - "investigacoes/**"
       - "solucoes/**"
+      - "policrise-planetaria/**"
       - "assets/**"
       - "data/**"
       - "scripts/build_catalog.py"
@@ -92,11 +96,18 @@ jobs:
           const { chromium } = require('playwright');
           const fs = require('fs');
           const base = process.env.CANDIDATE_URL;
-          const pages = [['home',''],['investigations-index','investigacoes/'],['solutions','solucoes/'],['investigation-heat','investigacoes/ilhas-de-calor/'],['phenomenon','investigacoes/ilhas-de-calor/fenomeno/'],['impacts','investigacoes/ilhas-de-calor/impactos/'],['satellite-data','investigacoes/ilhas-de-calor/dados-orbitais/'],['case-lavras','investigacoes/ilhas-de-calor/caso-lavras/'],['products','products.html'],['product-index','products-list.html'],['sources','sources.html'],['about','about.html'],['catalog-overview','analytics.html'],['record-mapbiomas','registros/dr0010/'],['record-terrabrasilis','registros/dr0011/'],['record-gee','registros/dr0019/'],['record-carbon-mapper','registros/dr0139/'],['record-planet-carbon','registros/dr0141/'],['record-usgs-landsat','registros/dr0143/']];
+          const pages = [['home',''],['investigations-index','investigacoes/'],['solutions','solucoes/'],['policrise','policrise-planetaria/'],['investigation-heat','investigacoes/ilhas-de-calor/'],['phenomenon','investigacoes/ilhas-de-calor/fenomeno/'],['impacts','investigacoes/ilhas-de-calor/impactos/'],['satellite-data','investigacoes/ilhas-de-calor/dados-orbitais/'],['case-lavras','investigacoes/ilhas-de-calor/caso-lavras/'],['products','products.html'],['product-index','products-list.html'],['sources','sources.html'],['about','about.html'],['catalog-overview','analytics.html'],['catalog-products-overview','analytics-products.html'],['record-mapbiomas','registros/dr0010/'],['record-terrabrasilis','registros/dr0011/'],['record-gee','registros/dr0019/'],['record-carbon-mapper','registros/dr0139/'],['record-planet-carbon','registros/dr0141/'],['record-usgs-landsat','registros/dr0143/']];
           const viewports = [['desktop',{width:1440,height:1100}],['tablet',{width:820,height:1180}],['mobile',{width:390,height:844}]];
           const allowedActions = new Set(['Acessar site','Acessar dados']);
           const sourceActions = new Set(['Abrir visualização ou consulta', 'Abrir página de dados', 'Ver API ou serviço', 'Abrir site oficial', 'Arquivos para baixar', 'Baixar o arquivo de ecorregiões (ZIP)', 'Abrir o diretório de arquivos SoilGrids', 'Consultar o guia de dados climáticos', 'Consultar a documentação do Planet Forest Carbon']);
           const technicalHref = /(?:\/api(?:\/|$)|graphql|opendap|\bwms\b|\bwfs\b|\bwcs\b|wmts|stac|csw|swagger|openapi)/i;
+          function contrastRatio(foreground, background) {
+            const rgb = value => (value.match(/[\d.]+/g) || []).slice(0,3).map(Number);
+            const linear = value => { const channel=value/255; return channel<=0.04045 ? channel/12.92 : ((channel+0.055)/1.055)**2.4; };
+            const luminance = value => { const [r,g,b]=rgb(value).map(linear); return 0.2126*r+0.7152*g+0.0722*b; };
+            const a=luminance(foreground), b=luminance(background);
+            return (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+          }
 
           async function validatePublicActions(page, selector, label, labels = allowedActions) {
             await page.waitForTimeout(150);
@@ -126,8 +137,33 @@ jobs:
                 const url = base + path;
                 const response = await page.goto(url,{waitUntil:'networkidle',timeout:60000});
                 if (!response || !response.ok()) { console.error(`HTTP inválido: ${url}`); failed=true; await page.close(); continue; }
-                const brandMark = page.locator('.site-nav .brand-mark');
-                if (await brandMark.count() !== 1 || !await brandMark.evaluate(image => image.decode().then(() => image.naturalWidth > 0, () => false))) { console.error(`Marca da Vitrine ausente em ${name}`); failed=true; }
+                if (name !== 'policrise') {
+                  const brandMark = page.locator('.site-nav .brand-mark');
+                  if (await brandMark.count() !== 1 || !await brandMark.evaluate(image => image.decode().then(() => image.naturalWidth > 0, () => false))) { console.error(`Marca da Vitrine ausente em ${name}`); failed=true; }
+                }
+                if (['about','sources','products','product-index','catalog-overview','catalog-products-overview'].includes(name)) {
+                  const target = page.locator('header.hero .eyebrow').first();
+                  const colors = await target.evaluate(el => ({foreground:getComputedStyle(el).color,background:getComputedStyle(el.closest('header.hero')).backgroundColor}));
+                  const ratio = contrastRatio(colors.foreground, colors.background);
+                  if (ratio < 4.5) { console.error(`Contraste insuficiente no cabeçalho ${name}: ${ratio.toFixed(2)}:1`); failed=true; }
+                }
+                if (name === 'products') {
+                  for (const selector of ['.detailed-hero .detailed-scope','.detailed-hero .detailed-other-sources a']) {
+                    const target = page.locator(selector).first();
+                    const colors = await target.evaluate(el => ({foreground:getComputedStyle(el).color,background:getComputedStyle(el.closest('header.hero')).backgroundColor}));
+                    const ratio = contrastRatio(colors.foreground, colors.background);
+                    if (ratio < 4.5) { console.error(`Contraste insuficiente em ${selector}: ${ratio.toFixed(2)}:1`); failed=true; }
+                  }
+                }
+                if (name === 'policrise') {
+                  if (!await page.getByRole('heading', {name:/Uma policrise planetária/}).count()) { console.error('Abertura da policrise ausente'); failed=true; }
+                  const localLinks = page.locator('.navlinks a[href^="#"]');
+                  const localTargets = await localLinks.evaluateAll(links => links.map(link => link.getAttribute('href').slice(1)));
+                  const missingTargets = await page.evaluate(ids => ids.filter(id => !document.getElementById(id)), localTargets);
+                  if (localTargets.length < 6 || missingTargets.length) { console.error(`Índice da policrise incompleto: ${missingTargets.join(', ') || localTargets.length}`); failed=true; }
+                  if (await page.locator('#vitrine a[href="../sources.html"]').count() < 1) { console.error('Acesso ao catálogo científico ausente na policrise'); failed=true; }
+                  if (await page.locator('#vitrine a[href="../investigacoes/ilhas-de-calor/caso-lavras/"]').count() < 1) { console.error('Acesso ao exemplo de Lavras ausente na policrise'); failed=true; }
+                }
                 if (name === 'home') {
                   const logos = page.locator('.institutional-logos img');
                   await logos.evaluateAll(images => Promise.all(images.map(image => image.decode().catch(() => null))));
@@ -222,7 +258,7 @@ jobs:
                 const expectedSearch = ['home', 'sources', 'products'].includes(name) ? 1 : 0;
                 if (metrics.visibleFreeSearch !== expectedSearch) { console.error(`Quantidade inesperada de campos de busca em ${mode}/${name}`); failed=true; }
 
-                if (mode !== 'desktop') {
+                if (mode !== 'desktop' && name !== 'policrise') {
                   const toggle = page.locator('.nav-toggle');
                   if (!await toggle.isVisible()) { console.error(`Menu responsivo ausente em ${mode}/${name}`); failed=true; }
                   else { await toggle.click(); if (await page.locator('#site-nav-links a:visible').count() < 4) { console.error(`Navegação responsiva incompleta em ${mode}/${name}`); failed=true; } await toggle.click(); }

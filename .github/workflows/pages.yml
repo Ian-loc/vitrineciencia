@@ -66,6 +66,7 @@ jobs:
         run: |
           python3 -m py_compile scripts/build_site_artifact.py scripts/build_record_pages.py scripts/build_public_records_v2.py scripts/build_record_pages_v2.py scripts/validate_access_routes.py scripts/validate_version_provenance.py scripts/validate_record_pages.py scripts/validate_public_records_v2.py
           python3 scripts/build_site_artifact.py
+          printf '{"schema_version":1,"commit_sha":"%s"}\n' "$GITHUB_SHA" > _site/build-meta.json
           python3 scripts/validate_record_pages.py
           python3 scripts/validate_public_records_v2.py
           node scripts/validate_discovery_quality.cjs
@@ -73,6 +74,9 @@ jobs:
       - name: Confirmar fronteira pública
         run: |
           test -s _site/index.html
+          test -s _site/policrise-planetaria/index.html
+          test -s _site/build-meta.json
+          python3 -c 'import json, os; assert json.load(open("_site/build-meta.json"))["commit_sha"] == os.environ["GITHUB_SHA"]'
           test -s _site/investigacoes/index.html
           test -s _site/investigacoes/ilhas-de-calor/index.html
           test -s _site/investigacoes/ilhas-de-calor/fenomeno/index.html

@@ -132,3 +132,6 @@ body>header.hero .collection-tabs a[aria-current="page"]{color:var(--vc-green-de
 .vc-home-hero h1{max-width:760px;font-size:clamp(2rem,3.8vw,3.5rem);line-height:1.06}
 .vc-solutions .vc-project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:620px){.vc-solutions .vc-project-grid{grid-template-columns:1fr}}
+
+/* A4: keep non-home page-header eyebrows legible on the paper surface. */
+body>header.hero:not(.home-hero) .eyebrow{color:var(--vc-rust)!important}

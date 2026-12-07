@@ -104,9 +104,9 @@
 
 .all-products-link { gap:.25em; }
 
-.detailed-hero .detailed-scope{margin:.65rem 0 0;color:#e4eee8;font-size:.92rem}
+.detailed-hero .detailed-scope{margin:.65rem 0 0;color:#596b6c;font-size:.92rem}
 .detailed-other-sources{margin:.45rem 0 0;font-size:.88rem}
-.detailed-other-sources a{color:#fff;text-underline-offset:.2em}
+.detailed-other-sources a{color:#214d3d;text-underline-offset:.2em}
 .product-filter-options{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65rem;margin-top:.75rem;border-top:1px solid var(--line)}
 .product-filter-options .layered-filters{margin-top:0}
 .product-filter-options .layered-filters>summary{display:list-item;width:fit-content}
