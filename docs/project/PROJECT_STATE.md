@@ -1,5 +1,15 @@
 # Estado canônico — Vitrine Ciência
 
+## Checkpoint de reconciliação Atlas — 08/12/2026 (candidato, não publicado)
+
+**Objetivo vigente:** compreender fenômenos socioecológicos, investigar evidências científicas rastreáveis e orientar/avaliar respostas; policrise como contexto, soluções baseadas na natureza como perspectiva. Não reabrir reformulação estrutural, expansão do corpus ou federação nesta fase.
+
+Base da execução: `4e33dce77dd2c99b48d3d9ba572d4ab04d0ab80a`. [PR #345](https://github.com/Ian-loc/vitrineciencia/pull/345) concentra a entrega de interface: paleta escura aprofundada para ambientes iluminados, navegação por tarefas do [PR #346](https://github.com/Ian-loc/vitrineciencia/pull/346) e testes combinados. #346 permanece rastreável, mas não deve ser integrado separadamente: alterações absorvidas seletivamente por #345. [PR #344](https://github.com/Ian-loc/vitrineciencia/pull/344) permanece entrega científica separada; as folhas `atlas-shell.css` e `atlas-catalog.css` foram reconciliadas com conteúdo idêntico entre #344 e #345, incluindo regras específicas das molduras/legendas de mapas escuros sem alteração dos pixels científicos. Padrão visual atualizado na branch #344. Não presumir aceite científico dos delineamentos multianuais.
+
+Paleta da interface: fundo #050B09, cartão #193029, painel #20372E, texto #FFFFFF, secundário #EDF5EC, links #D8FFBD, ação #C2EF9F. A meta interna de 7:1 para elementos-chave não substitui auditoria WCAG nem teste físico sob sol. Dados 59/18/33, URLs, JS público e ativos científicos originais preservados na entrega de interface.
+
+**Ordem de integração proposta:** #345 após CI do candidato reconciliado, inspeção e autorização específica; confirmar deploy/smoke. Depois atualizar/reconciliar #344 com a main efetivamente publicada, revisar ciência, reprodutibilidade e CI combinado; publicar somente após os gates. Não integrar #346 de forma independente. Em seguida: ergonomia das fichas, filtros e comparação; teste de tarefas com usuários; reconciliar PRs legados e índice Drive; aceite MEI-20. Nenhum merge, publicação ou encerramento de PR é declarado por este registro.
+
 ## Marco Atlas — publicação verificada em 07/12/2026 (Brasília)
 
 O PR [#341](https://github.com/Ian-loc/vitrineciencia/pull/341) integrou a identidade Atlas escura, o novo logotipo e a revisão científico-didática. Baseline publicado e validado: `667eb736c1f99d9642879dcce4d5c94115d34b28`. Evidências: [build/deploy](https://github.com/Ian-loc/vitrineciencia/actions/runs/47974417004), [QA pós-integração](https://github.com/Ian-loc/vitrineciencia/actions/runs/47974417081), [smoke público](https://github.com/Ian-loc/vitrineciencia/actions/runs/47974484955), todos concluídos com sucesso. O catálogo permanece 59 DR / 18 DP / 33 DD, 59 fichas e 176 objetos de acesso; dados e JavaScript originais preservados na integração.
