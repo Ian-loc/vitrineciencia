@@ -147,6 +147,16 @@ jobs:
                   const brandMark = page.locator('.site-nav .brand-mark');
                   if (await brandMark.count() !== 1 || !await brandMark.evaluate(image => image.decode().then(() => image.naturalWidth > 0 && image.getAttribute('src').endsWith('/vitrine-atlas.webp'), () => false))) { console.error(`Marca da Vitrine ausente em ${name}`); failed=true; }
                 }
+                // A pessoa pode alternar entre os três trabalhos do catálogo em qualquer tela.
+                if (['sources','products','catalog-overview'].includes(name)) {
+                  const localNav = page.getByRole('navigation', {name:'Navegação do catálogo', exact:true});
+                  const expected = {sources:'sources.html',products:'products.html','catalog-overview':'analytics.html'}[name];
+                  if (await localNav.count() !== 1) { console.error('Menu local ausente: '+name); failed=true; }
+                  else {
+                    const entries = await localNav.locator('a').evaluateAll(nodes => nodes.map(a => ({href:a.getAttribute('href'), current:a.getAttribute('aria-current'), height:a.getBoundingClientRect().height, visible:!!a.getClientRects().length})));
+                    if (entries.map(a=>a.href).join(',') !== 'sources.html,products.html,analytics.html' || entries.filter(a=>a.current==='page').length!==1 || !entries.some(a=>a.href===expected && a.current==='page') || entries.some(a=>!a.visible||a.height<44)) { console.error('Menu local incorreto: '+name+' '+JSON.stringify(entries)); failed=true; }
+                  }
+                }
                 if (['about','sources','products','product-compact','product-index-legacy','catalog-overview','catalog-products-legacy'].includes(name)) {
                   const header = page.locator('header.hero').first();
                   const headerBackground = await header.evaluate(el => getComputedStyle(el).backgroundColor);
