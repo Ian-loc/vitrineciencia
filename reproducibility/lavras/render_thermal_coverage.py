@@ -30,14 +30,14 @@ def pt(n):return f'{n:,}'.replace(',','.')
 def pct(n):return f'{n:.1f}'.replace('.',',')+'%'
 def render(counts):
     n=sum(counts.values()); ok=sum(counts[k] for k in range(7,10)); rate=ok/n
-    lines=['<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="555" viewBox="0 0 1120 555" role="img" aria-labelledby="title desc">',f'<title id="title">Disponibilidade térmica em Lavras, 2018–2026</title><desc id="desc">{pt(ok)} de {pt(n)} candidatos cumprem o critério. Distribuição de anos com ambas as estações válidas: '+escape('; '.join(f'{i} anos: {pt(v)}' for i,v in counts.items()))+'.</desc>','<rect width="1120" height="555" rx="10" fill="#101716"/>','<g fill="none" stroke="#4b6855" stroke-width="1"><path d="M22 57V22H57 M1063 22H1098V57 M22 498V533H57 M1063 533H1098V498"/><path d="M50 104H1070 M430 138V461 M50 480H1070" stroke-opacity=".7"/></g>','<g font-family="DejaVu Sans,Arial,sans-serif">']
+    lines=['<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="555" viewBox="0 0 1120 555" role="img" aria-labelledby="title desc">',f'<title id="title">Disponibilidade térmica em Lavras, 2018–2026</title><desc id="desc">{pt(ok)} de {pt(n)} candidatos cumprem o critério. Distribuição de anos com ambas as estações válidas: '+escape('; '.join(f'{i} anos: {pt(v)}' for i,v in counts.items()))+'. Zero pares válidos não significa ausência de observações.</desc>','<rect width="1120" height="555" rx="10" fill="#101716"/>','<g fill="none" stroke="#4b6855" stroke-width="1"><path d="M22 57V22H57 M1063 22H1098V57 M22 498V533H57 M1063 533H1098V498"/><path d="M50 104H1070 M430 138V461 M50 480H1070" stroke-opacity=".7"/></g>','<g font-family="DejaVu Sans,Arial,sans-serif">']
     def t(x,y,s,size=18,fill='#f2f1e7',weight=400,anchor='start'):
         lines.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" font-weight="{weight}" text-anchor="{anchor}">{escape(s)}</text>')
-    t(50,52,'LAVRAS  /  DISPONIBILIDADE DE OBSERVAÇÕES',15,'#91bc80',600);t(50,85,'Onde a comparação entre anos é possível?',28,weight=700)
+    t(50,52,'LAVRAS  /  DISPONIBILIDADE DE OBSERVAÇÕES',15,'#91bc80',600);t(50,85,'Quantas áreas permitem comparar anos?',28,weight=700)
     t(50,157,'CANDIDATOS ELEGÍVEIS',15,'#c0cec3',600);t(45,245,pct(rate*100),80,'#b0d296',700);t(50,285,f'{pt(ok)} de {pt(n)} áreas',24,weight=600)
     # Exact area-proportional strip; never inflate small categories.
     lines.append('<rect x="50" y="312" width="332" height="12" rx="2" fill="#586763"/>');lines.append(f'<rect x="50" y="312" width="{332*rate:.6f}" height="12" rx="2" fill="#91bc80"/>')
-    t(50,359,'≥ 7 anos com as duas estações',17);t(50,385,'≥ 80% de cobertura válida por estação',16,'#c0cec3');t(50,410,'≥ 2 observações claras por célula',15,'#c0cec3')
+    t(50,359,'≥ 7 anos com as duas estações',17);t(50,385,'≥ 80% de cobertura válida por estação',16,'#c0cec3');t(50,410,'≥ 2 observações claras por célula',15,'#c0cec3');t(50,440,'0 pares não significa zero observações.',14,'#c0cec3')
     t(462,154,'Anos com as duas estações válidas',22,weight=600);t(462,181,'Número de áreas candidatas',15,'#c0cec3')
     # show all bins, including zeros; linear scale from 0 to n rounded up to 500.
     maxv=((max(counts.values())+499)//500)*500; x0=513; w=480
