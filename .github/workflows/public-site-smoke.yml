@@ -194,6 +194,18 @@ jobs:
           grep -q 'investigacoes/ilhas-de-calor/caso-lavras/' "$tmp/sitemap.xml"
           grep -q 'policrise-planetaria/' "$tmp/sitemap.xml"
           grep -q 'Landsat 8/9 — temperatura da superfície' "$tmp/dados-orbitais.html"
+          grep -q 'id="comparar-anos"' "$tmp/dados-orbitais.html"
+          fetch "$SITE/assets/investigacoes/lavras-disponibilidade-atlas.svg?v=$TARGET_SHA" "$tmp/lavras-disponibilidade-atlas.svg"
+          grep -q '<svg' "$tmp/lavras-disponibilidade-atlas.svg"
+          grep -q 'lavras-disponibilidade-atlas.svg' "$tmp/dados-orbitais.html"
+          grep -q 'https://github.com/Ian-loc/vitrineciencia/tree/main/reproducibility/lavras' "$tmp/dados-orbitais.html"
+          grep -q 'https://github.com/Ian-loc/vitrineciencia/tree/main/reproducibility/lavras' "$tmp/caso-lavras.html"
+          for atlas_map in lavras-landsat-atlas lavras-mapbiomas-atlas; do
+            fetch "$SITE/assets/investigacoes/$atlas_map.webp?v=$TARGET_SHA" "$tmp/$atlas_map.webp"
+            test "$(dd if="$tmp/$atlas_map.webp" bs=1 skip=8 count=4 status=none)" = WEBP
+          done
+          grep -q 'Triagem de disponibilidade de observações, não resultado ecológico' "$tmp/dados-orbitais.html"
+          grep -q 'href="../dados-orbitais/#comparar-anos"' "$tmp/caso-lavras.html"
           grep -q '74,23%' "$tmp/caso-lavras.html"
           grep -q '.story-process-list' "$tmp/investigation-story.css"
           ! grep -E -q 'execução V3|produtos abaixo constam|rasters de drone processados|manifesto de drone' "$tmp/ilhas-de-calor.html" "$tmp/fenomeno.html" "$tmp/impactos.html" "$tmp/dados-orbitais.html" "$tmp/caso-lavras.html"
@@ -203,7 +215,7 @@ jobs:
           done
           grep -q 'assets/atlas/balanco-energia.svg' "$tmp/ilhas-de-calor.html"
           grep -q 'assets/investigacoes/sombra-agua-pavimento.webp' "$tmp/fenomeno.html"
-          for map in lavras-landsat-lst lavras-mapbiomas-c11 lavras-landsat-referencia lavras-mapbiomas-referencia; do
+          for map in lavras-landsat-lst lavras-mapbiomas-c11 lavras-landsat-referencia lavras-mapbiomas-referencia lavras-landsat-atlas lavras-mapbiomas-atlas; do
             grep -q "assets/investigacoes/$map.webp" "$tmp/caso-lavras.html"
             test "$(dd if="$tmp/$map.webp" bs=1 skip=8 count=4 status=none)" = WEBP
           done

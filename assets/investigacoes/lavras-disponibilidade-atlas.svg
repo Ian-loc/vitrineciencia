@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="555" viewBox="0 0 1120 555" role="img" aria-labelledby="title desc">
+<title id="title">Disponibilidade térmica em Lavras, 2018–2026</title><desc id="desc">1.551 de 2.127 candidatos cumprem o critério. Distribuição de anos com ambas as estações válidas: 0 anos: 576; 1 anos: 0; 2 anos: 0; 3 anos: 0; 4 anos: 0; 5 anos: 0; 6 anos: 0; 7 anos: 0; 8 anos: 18; 9 anos: 1.533. Zero pares válidos não significa ausência de observações.</desc>
+<rect width="1120" height="555" rx="10" fill="#101716"/>
+<g fill="none" stroke="#4b6855" stroke-width="1"><path d="M22 57V22H57 M1063 22H1098V57 M22 498V533H57 M1063 533H1098V498"/><path d="M50 104H1070 M430 138V461 M50 480H1070" stroke-opacity=".7"/></g>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="50" y="52" font-size="15" fill="#91bc80" font-weight="600" text-anchor="start">LAVRAS  /  DISPONIBILIDADE DE OBSERVAÇÕES</text>
+<text x="50" y="85" font-size="28" fill="#f2f1e7" font-weight="700" text-anchor="start">Quantas áreas permitem comparar anos?</text>
+<text x="50" y="157" font-size="15" fill="#c0cec3" font-weight="600" text-anchor="start">CANDIDATOS ELEGÍVEIS</text>
+<text x="45" y="245" font-size="80" fill="#b0d296" font-weight="700" text-anchor="start">72,9%</text>
+<text x="50" y="285" font-size="24" fill="#f2f1e7" font-weight="600" text-anchor="start">1.551 de 2.127 áreas</text>
+<rect x="50" y="312" width="332" height="12" rx="2" fill="#586763"/>
+<rect x="50" y="312" width="242.093089" height="12" rx="2" fill="#91bc80"/>
+<text x="50" y="359" font-size="17" fill="#f2f1e7" font-weight="400" text-anchor="start">≥ 7 anos com as duas estações</text>
+<text x="50" y="385" font-size="16" fill="#c0cec3" font-weight="400" text-anchor="start">≥ 80% de cobertura válida por estação</text>
+<text x="50" y="410" font-size="15" fill="#c0cec3" font-weight="400" text-anchor="start">≥ 2 observações claras por célula</text>
+<text x="50" y="440" font-size="14" fill="#c0cec3" font-weight="400" text-anchor="start">0 pares não significa zero observações.</text>
+<text x="462" y="154" font-size="22" fill="#f2f1e7" font-weight="600" text-anchor="start">Anos com as duas estações válidas</text>
+<text x="462" y="181" font-size="15" fill="#c0cec3" font-weight="400" text-anchor="start">Número de áreas candidatas</text>
+<path d="M513.000 207V447" stroke="#4b6855" stroke-width="1" stroke-opacity=".6"/>
+<text x="513.0" y="466" font-size="12" fill="#c0cec3" font-weight="400" text-anchor="middle">0</text>
+<path d="M633.000 207V447" stroke="#4b6855" stroke-width="1" stroke-opacity=".6"/>
+<text x="633.0" y="466" font-size="12" fill="#c0cec3" font-weight="400" text-anchor="middle">500</text>
+<path d="M753.000 207V447" stroke="#4b6855" stroke-width="1" stroke-opacity=".6"/>
+<text x="753.0" y="466" font-size="12" fill="#c0cec3" font-weight="400" text-anchor="middle">1.000</text>
+<path d="M873.000 207V447" stroke="#4b6855" stroke-width="1" stroke-opacity=".6"/>
+<text x="873.0" y="466" font-size="12" fill="#c0cec3" font-weight="400" text-anchor="middle">1.500</text>
+<path d="M993.000 207V447" stroke="#4b6855" stroke-width="1" stroke-opacity=".6"/>
+<text x="993.0" y="466" font-size="12" fill="#c0cec3" font-weight="400" text-anchor="middle">2.000</text>
+<text x="493" y="223" font-size="13" fill="#c0cec3" font-weight="400" text-anchor="end">0</text>
+<rect x="513" y="212" width="138.240000" height="12" rx="1" fill="#e8b267"/>
+<text x="660.24" y="223" font-size="13" fill="#f2f1e7" font-weight="600" text-anchor="start">576</text>
+<text x="493" y="246" font-size="13" fill="#c0cec3" font-weight="400" text-anchor="end">1</text>
+<text x="522.0" y="246" font-size="13" fill="#f2f1e7" font-weight="600" text-anchor="start">0</text>
+<text x="493" y="269" font-size="13" fill="#c0cec3" font-weight="400" text-anchor="end">2</text>
+<text x="522.0" y="269" font-size="13" fill="#f2f1e7" font-weight="600" text-anchor="start">0</text>
+<text x="493" y="292" font-size="13" fill="#c0cec3" font-weight="400" text-anchor="end">3</text>
+<text x="522.0" y="292" font-size="13" fill="#f2f1e7" font-weight="600" text-anchor="start">0</text>
+<text x="493" y="315" font-size="13" fill="#c0cec3" font-weight="400" text-anchor="end">4</text>
+<text x="522.0" y="315" font-size="13" fill="#f2f1e7" font-weight="600" text-anchor="start">0</text>
+<text x="493" y="338" font-size="13" fill="#c0cec3" font-weight="400" text-anchor="end">5</text>
+<text x="522.0" y="338" font-size="13" fill="#f2f1e7" font-weight="600" text-anchor="start">0</text>
+<text x="493" y="361" font-size="13" fill="#c0cec3" font-weight="400" text-anchor="end">6</text>
+<text x="522.0" y="361" font-size="13" fill="#f2f1e7" font-weight="600" text-anchor="start">0</text>
+<text x="493" y="384" font-size="13" fill="#c0cec3" font-weight="400" text-anchor="end">7</text>
+<text x="522.0" y="384" font-size="13" fill="#f2f1e7" font-weight="600" text-anchor="start">0</text>
+<text x="493" y="407" font-size="13" fill="#c0cec3" font-weight="400" text-anchor="end">8</text>
+<rect x="513" y="396" width="4.320000" height="12" rx="1" fill="#91bc80"/>
+<text x="526.32" y="407" font-size="13" fill="#f2f1e7" font-weight="600" text-anchor="start">18</text>
+<text x="493" y="430" font-size="13" fill="#c0cec3" font-weight="400" text-anchor="end">9</text>
+<rect x="513" y="419" width="367.920000" height="12" rx="1" fill="#91bc80"/>
+<text x="889.92" y="430" font-size="13" fill="#f2f1e7" font-weight="600" text-anchor="start">1.533</text>
+<text x="50" y="513" font-size="15" fill="#c0cec3" font-weight="400" text-anchor="start">Landsat 8/9  ·  2018–2026  ·  38.286 registros área–ano–estação</text>
+<text x="1070" y="513" font-size="14" fill="#e8b267" font-weight="600" text-anchor="end">Triagem, não resultado ecológico</text>
+</g></svg>

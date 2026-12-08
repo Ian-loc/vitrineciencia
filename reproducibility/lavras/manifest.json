@@ -1,0 +1,39 @@
+{
+  "scope": "reproduction_of_figures_not_orbital_acquisition",
+  "date": "2026-12-08",
+  "qa_run": "20261208T000300-0300",
+  "qa_protocol": "4.4.4",
+  "qa_source_sha256": "dd730cce507ef84cbb92462484a91aa6177c7492566230f46a39c44730a9ad69",
+  "qa_source_public": false,
+  "map_inputs": [
+    {
+      "filename": "landsat89_lst_median_2026_apr_jul_lavras_100m.tif",
+      "sha256": "c01b8de75ac7d237e0fba92db7817762bdff935f0b25d7792a3ce82bde03b8cf",
+      "included": false
+    },
+    {
+      "filename": "mapbiomas_c11_2025_lavras_30m.tif",
+      "sha256": "00ad16c836b1bd2a1a888abf3bd5ddfc2a0ea8f1a48ef37e11078241a44bc78d",
+      "included": false
+    },
+    {
+      "filename": "limite_municipal_lavras.gpkg",
+      "sha256": "8f54710e9a740104b48c50cd7820a19cd8c8bd59155f04c7e56fe0fb627328e0",
+      "included": false
+    },
+    {
+      "filename": "municipal_raster_mask_audit.csv",
+      "sha256": "1cd8652547f9cd0e090519a0b79532159fed533c020344da640bd86b499741c5",
+      "included": false
+    }
+  ],
+  "outputs": {
+    "assets/investigacoes/lavras-disponibilidade-atlas.svg": "dda9e5422ae8708bce4345969f24e6d35780ff830497492a146cf511d75f7336",
+    "assets/investigacoes/lavras-landsat-atlas.webp": "0c28f268457abc9d62ecfd5ceb994b2c44e72b00306e024ae1859c79ef4addc0",
+    "assets/investigacoes/lavras-mapbiomas-atlas.webp": "56b1cf182113983a0d05aad2477218ee9e0cbc38aba6556739417ebd21344abb"
+  },
+  "public_counts_sha256": "fff47e0a3df2efdfddae214bd2e040af67f76ade3d6f5e5d1534ec441833443d",
+  "map_data_parity": true,
+  "map_renderer": "scripts/render_lavras_comparison_atlas.py",
+  "design_status": "awaiting_scientific_review"
+}
