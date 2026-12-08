@@ -1,6 +1,16 @@
 # Estado do workflow — Vitrine Ciência
 
-**Atualização:** 7 de dezembro de 2026 (`America/Sao_Paulo`)
+## Checkpoint vigente — 08/12/2026 (Brasília): interface publicada e verificada
+
+**Baseline público verificado:** `d26a481fca05174a5976c1561b128523eaa56a98`, [PR #345](https://github.com/Ian-loc/vitrineciencia/pull/345) integrado por squash. [Build/deploy](https://github.com/Ian-loc/vitrineciencia/actions/runs/47985932915), [QA visual pós-merge](https://github.com/Ian-loc/vitrineciencia/actions/runs/47985932896) e [smoke público](https://github.com/Ian-loc/vitrineciencia/actions/runs/47985991232) concluídos com sucesso. O delta de #345 contém oito arquivos, sem alterações no corpus, JavaScript público ou ativos científicos originais. Mantidos 59 DR / 18 DP / 33 DD, 59 fichas e 176 objetos de acesso. Paleta Atlas aprofundada e navegação por tarefas consolidadas. O aceite técnico não certifica WCAG integral, legibilidade sob sol ou impacto educacional.
+
+**Reconciliação:** #342 e #343 já integrados; #346 absorvido pelo #345, não integrar separadamente. #344 permanece candidato científico, head `498a2df844dde98a339e56d06d7e6727feaf1d36`, aberto e mergeable=false na inspeção. [Build](https://github.com/Ian-loc/vitrineciencia/actions/runs/47985121256) e [QA](https://github.com/Ian-loc/vitrineciencia/actions/runs/47985121206) do candidato anterior aprovados, não certificam a combinação com a main atual. #340 é checkpoint histórico; não integrar integralmente. #305/#307/#316/#317/#339 exigem reconciliação seletiva; a expansão candidata 64/25/43 não está autorizada.
+
+**Próxima unidade de execução:** reconciliar #344 com a main publicada sem substituir a paleta e a navegação já aceitas; conferir os dados e scripts de reprodução, fontes, denominadores, mapas, máscaras, limites inferenciais e distinção entre disponibilidade de observação e resultado ecológico. A triagem de 38.286 registros e as alternativas amostrais não constituem validação de associações multianuais. AT-R05–07 pendentes. Renovar CI, inspeção e aceite científico; integração/publicação somente mediante autorização específica e confirmação pós-deploy. Depois avançar em ergonomia de fichas, filtros, comparação, auditoria de figuras, teste de compreensão com visitantes e reconciliação seletiva de pendências. Manter [MEI-20](https://linear.app/ianloc/issue/MEI-20/encerrar-ciclo-de-estabilizacao-da-vitrine-ciencia-dezembro-de-2026) em andamento.
+
+**Restrições vigentes:** não repetir #345, não reabrir reformulação visual geral, não expandir corpus nem federar nesta fase. Preservar a sequência Fenômeno → Como a paisagem regula o calor → Termorregulação em Lavras → O que podemos fazer?, com fontes como complemento. Dados são instrumentos da investigação; policrise é contexto e soluções baseadas na natureza são perspectiva de ação. Não promover candidatos científicos sem gate. Os checkpoints abaixo são históricos; em divergência, prevalece este registro. Reconsultar HEAD e evidências antes de executar.
+
+**Atualização:** 8 de dezembro de 2026 (`America/Sao_Paulo`)
 
 ## Marco Atlas — publicação verificada em 07/12/2026 (Brasília)
 
@@ -12,7 +22,7 @@ O PR [#341](https://github.com/Ian-loc/vitrineciencia/pull/341) integrou a ident
 
 **Pendências:** teste de compreensão com usuários, aprimoramento da biblioteca de ilustrações, uso de dados e ergonomia das interfaces, referência espacial comum nos mapas somente após verificar geometria/máscara, reconciliação seletiva dos diffs e aceite gerencial MEI-20. Não confundir aprovação técnica com avaliação de impacto educacional. Expansão e federação permanecem fora deste ciclo.
 
-Os checkpoints abaixo são históricos; em caso de divergência, vale o marco Atlas acima.
+Os checkpoints abaixo são históricos; em caso de divergência, vale o checkpoint vigente de 08/12/2026.
 
 ## Retomada de 04/12/2026 — integração da padronização do catálogo
 
