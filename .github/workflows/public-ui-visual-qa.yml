@@ -187,6 +187,33 @@ jobs:
                     }
                   }
                 }
+                // Atlas contrast: computed colors on the screen, not just static palette tokens.
+                if (name === 'home' || name === 'products') {
+                  const selectors = name === 'home'
+                    ? ['.vc-home-hero .vc-button-primary', '.vc-home-hero .vc-button:not(.vc-button-primary)', '.vc-habitat-card h3', '.vc-habitat-card p', '.vc-habitat-card .vc-card-link']
+                    : ['#product-q', '#product-count', '.product-view-toggle button[aria-pressed="true"]', '.product-view-toggle button[aria-pressed="false"]'];
+                  for (const selector of selectors) {
+                    const target = page.locator(selector).first();
+                    if (!await target.count()) { console.error(`Alvo de contraste ausente: ${name} ${selector}`); failed=true; continue; }
+                    const colors = await target.evaluate(el => {
+                      const style = getComputedStyle(el);
+                      let ancestor=el;
+                      let background=style.backgroundColor;
+                      while (ancestor.parentElement && (background==='transparent' || background==='rgba(0, 0, 0, 0)')) {
+                        ancestor=ancestor.parentElement;
+                        background=getComputedStyle(ancestor).backgroundColor;
+                      }
+                      return {foreground:style.color,background,border:style.borderRightColor};
+                    });
+                    const ratio=contrastRatio(colors.foreground,colors.background);
+                    if (!Number.isFinite(ratio) || ratio<4.5) { console.error(`Contraste Atlas insuficiente: ${name} ${selector} — ${ratio.toFixed(2)}:1`); failed=true; }
+                    if (selector==='#product-q' && contrastRatio(colors.border,colors.background)<3) { console.error('Contorno insuficiente no campo de busca'); failed=true; }
+                  }
+                  if (name === 'home') {
+                    const colors=await page.locator('.vc-habitat-card').first().evaluate(el=>({surface:getComputedStyle(el).backgroundColor,paper:getComputedStyle(document.body).backgroundColor,border:getComputedStyle(el).borderRightColor}));
+                    if (contrastRatio(colors.surface,colors.paper)<1.4 || contrastRatio(colors.border,colors.surface)<3) { console.error('Hierarquia de superfícies Atlas insuficiente'); failed=true; }
+                  }
+                }
                 if (name === 'products') {
                   for (const selector of ['.detailed-hero .detailed-scope','.detailed-hero .detailed-other-sources a']) {
                     const target = page.locator(selector).first();
