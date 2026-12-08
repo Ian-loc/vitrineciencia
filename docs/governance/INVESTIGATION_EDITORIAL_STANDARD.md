@@ -1,6 +1,6 @@
 # Padrão editorial das investigações científicas
 
-**Versão:** 1.3
+**Versão:** 1.4
 **Data:** 7 de dezembro de 2026
 **Estado:** padrão editorial alinhado aos três habitats da Vitrine  
 **Escopo:** páginas públicas em `/investigacoes/`, navegação e materiais editoriais associados.
@@ -17,13 +17,15 @@ A investigação não é diário de processamento, inventário de arquivos, docu
 
 **A ordem editorial é determinada pelo fenômeno e pela pergunta científica, não pela ordem em que os dados foram processados.**
 
+A policrise planetária é a motivação e o contexto socioecológico, não o objeto obrigatório de cada investigação. A finalidade da Vitrine é estimular a investigação científica e o uso de dados para compreender a natureza e fundamentar ações, com especial atenção às soluções baseadas na natureza. Cada investigação oferece uma ação observável do leitor (localizar, comparar, registrar, interpretar ou avaliar), sem apresentar hipóteses como resultados.
+
 ## 2. Arquitetura narrativa: quatro etapas
 
 Cada investigação deve oferecer quatro funções narrativas. Elas podem corresponder a páginas separadas ou a seções de uma mesma página; a divisão em quatro URLs não é obrigatória. A navegação deve permitir acesso direto às etapas publicadas, sem impor leitura linear.
 
 | Etapa | Título público | Pergunta orientadora | Conteúdo principal |
 |---|---|---|---|
-| 01 | **O fenômeno** | O que acontece na natureza e por que isso importa? | Situação reconhecível, contexto ambiental ou territorial, pergunta científica e relevância para a vida. |
+| 01 | **O fenômeno** | O que acontece na natureza e por que isso importa? | Situação reconhecível, pergunta científica, princípios gerais do processo e relevância para a vida. |
 | 02 | **Como a paisagem regula o fenômeno** | Quais processos e relações ecológicas o produzem ou modificam? | Mecanismos ecológicos, relações entre vegetação, água, solo, clima e uso do território. |
 | 03 | **O que os dados mostram** | Como o fenômeno aparece em um território real? | Evidências, leitura orientada de mapas ou observações, resultados, incertezas e limites. |
 | 04 | **O que podemos fazer?** | Como as evidências ajudam a escolher e avaliar respostas? | Efeitos sobre a vida, prioridades, intervenções e indicadores de acompanhamento. |
@@ -98,13 +100,13 @@ O *Guia Prático para Comunicar Futuros* oferece princípios úteis: imagens rec
 
 ### 5.1. Direção de arte
 
-A referência principal é a apresentação **Dinâmica Térmica Multiescala**. Aplicar:
-- fundo branco ou neutro muito claro;
-- tipografia de alto contraste em grafite;
-- verde como cor principal de ecologia e ação;
-- azul como cor de evidência e informação;
-- ferrugem/terracota como acento pontual;
-- linhas finas, divisões discretas e bastante espaço em branco;
+A direção vigente da interface é o **Atlas Científico**, publicada no PR #341. A apresentação **Dinâmica Térmica Multiescala** permanece referência de composição de figuras. Aplicar:
+- fundo grafite esverdeado e superfícies verde profundo na interface;
+- tipografia marfim de alto contraste; pranchas de evidência podem manter fundo claro e texto escuro;
+- verde para ecologia e ação;
+- azul para água, evidência e informação;
+- âmbar para calor e energia, respeitando as legendas científicas originais;
+- linhas finas, textura topográfica discreta, divisões e respiro editorial;
 - hierarquia tipográfica nítida e títulos curtos;
 - figuras científicas limpas, com legendas e rótulos legíveis.
 

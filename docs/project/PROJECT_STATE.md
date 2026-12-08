@@ -1,5 +1,16 @@
 # Estado canônico — Vitrine Ciência
 
+## Marco Atlas — publicação verificada em 07/12/2026 (Brasília)
+
+O PR [#341](https://github.com/Ian-loc/vitrineciencia/pull/341) integrou a identidade Atlas escura, o novo logotipo e a revisão científico-didática. Baseline publicado e validado: `667eb736c1f99d9642879dcce4d5c94115d34b28`. Evidências: [build/deploy](https://github.com/Ian-loc/vitrineciencia/actions/runs/47974417004), [QA pós-integração](https://github.com/Ian-loc/vitrineciencia/actions/runs/47974417081), [smoke público](https://github.com/Ian-loc/vitrineciencia/actions/runs/47974484955), todos concluídos com sucesso. O catálogo permanece 59 DR / 18 DP / 33 DD, 59 fichas e 176 objetos de acesso; dados e JavaScript originais preservados na integração.
+
+**Direção vigente:** policrise como contexto, investigação científica como finalidade, dados como instrumentos de evidência, soluções baseadas na natureza como perspectiva de ação e avaliação. Quatro etapas: O fenômeno → Como a paisagem regula o calor → Termorregulação em Lavras → O que podemos fazer?; fontes como complemento. O tema escuro substitui a direção anterior da interface, não as cores ou escalas de evidências originais.
+
+**Conciliação dos PRs ainda abertos (07/12):** #339 e #316 não devem ser integrados integralmente, pois seus temas/marcas foram superados; verificar contribuições residuais. #317 tem padrões e testes editoriais reaproveitáveis, mas deve ser reconciliado com a sequência vigente; #305 contém propostas semânticas a comparar com o runtime; #307 inclui expansão candidata 64/25/43 e não pode promover dados sem gate curatorial específico; #340 é checkpoint histórico anterior à publicação. Nenhum encerramento de PR é presumido.
+
+**Pendências:** teste de compreensão com usuários, aprimoramento da biblioteca de ilustrações, uso de dados e ergonomia das interfaces, referência espacial comum nos mapas somente após verificar geometria/máscara, reconciliação seletiva dos diffs e aceite gerencial MEI-20. Não confundir aprovação técnica com avaliação de impacto educacional. Expansão e federação permanecem fora deste ciclo.
+
+
 **Data de referência:** 3 de dezembro de 2026
 
 **Fuso:** `America/Sao_Paulo`
@@ -286,7 +297,7 @@ Plano: `docs/architecture/web/WEB_API_EVOLUTION_PLAN.md`.
 
 ### Fase 2 — modelo editorial e experiência narrativa (03/12/2026)
 
-O padrão editorial v1.1 define quatro etapas reutilizáveis: **Na vida real → Como funciona → O que os dados mostram → De onde vêm os dados**. A demonstração e a interpretação foram consolidadas na terceira etapa; **Aprofunde** é uma camada transversal, não uma quinta etapa.
+Historicamente, o padrão editorial v1.1 definiu quatro etapas reutilizáveis: **Na vida real → Como funciona → O que os dados mostram → De onde vêm os dados**. Essa sequência foi substituída pela decisão editorial de 07/12/2026, registrada abaixo e no marco Atlas. A demonstração e a interpretação foram consolidadas na terceira etapa; **Aprofunde** é uma camada transversal, não uma quinta etapa.
 
 Entregas versionadas:
 - `docs/governance/INVESTIGATION_EDITORIAL_STANDARD.md`: regras editoriais, limites de extensão/profundidade, padrões visuais, interações permitidas, proveniência e critérios de aceite;
