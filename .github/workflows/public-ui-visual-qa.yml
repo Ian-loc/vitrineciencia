@@ -147,6 +147,16 @@ jobs:
                   const brandMark = page.locator('.site-nav .brand-mark');
                   if (await brandMark.count() !== 1 || !await brandMark.evaluate(image => image.decode().then(() => image.naturalWidth > 0 && image.getAttribute('src').endsWith('/vitrine-atlas.webp'), () => false))) { console.error(`Marca da Vitrine ausente em ${name}`); failed=true; }
                 }
+                // A pessoa pode alternar entre os três trabalhos do catálogo em qualquer tela.
+                if (['sources','products','catalog-overview'].includes(name)) {
+                  const localNav = page.getByRole('navigation', {name:'Navegação do catálogo', exact:true});
+                  const expected = {sources:'sources.html',products:'products.html','catalog-overview':'analytics.html'}[name];
+                  if (await localNav.count() !== 1) { console.error('Menu local ausente: '+name); failed=true; }
+                  else {
+                    const entries = await localNav.locator('a').evaluateAll(nodes => nodes.map(a => ({href:a.getAttribute('href'), current:a.getAttribute('aria-current'), height:a.getBoundingClientRect().height, visible:!!a.getClientRects().length})));
+                    if (entries.map(a=>a.href).join(',') !== 'sources.html,products.html,analytics.html' || entries.filter(a=>a.current==='page').length!==1 || !entries.some(a=>a.href===expected && a.current==='page') || entries.some(a=>!a.visible||a.height<44)) { console.error('Menu local incorreto: '+name+' '+JSON.stringify(entries)); failed=true; }
+                  }
+                }
                 if (['about','sources','products','product-compact','product-index-legacy','catalog-overview','catalog-products-legacy'].includes(name)) {
                   const header = page.locator('header.hero').first();
                   const headerBackground = await header.evaluate(el => getComputedStyle(el).backgroundColor);
@@ -185,6 +195,33 @@ jobs:
                       const borderRatio = contrastRatio(colors.border, background);
                       if (borderRatio < 3) { console.error(`Limite visual insuficiente em ação do cabeçalho ${name} — ${colors.label}: ${borderRatio.toFixed(2)}:1`); failed=true; }
                     }
+                  }
+                }
+                // Atlas contrast: computed colors on the screen, not just static palette tokens.
+                if (name === 'home' || name === 'products') {
+                  const selectors = name === 'home'
+                    ? ['.vc-home-hero .vc-button-primary', '.vc-home-hero .vc-button:not(.vc-button-primary)', '.vc-habitat-card h3', '.vc-habitat-card p', '.vc-habitat-card .vc-card-link']
+                    : ['#product-q', '#product-count', '.product-view-toggle button[aria-pressed="true"]', '.product-view-toggle button[aria-pressed="false"]'];
+                  for (const selector of selectors) {
+                    const target = page.locator(selector).first();
+                    if (!await target.count()) { console.error(`Alvo de contraste ausente: ${name} ${selector}`); failed=true; continue; }
+                    const colors = await target.evaluate(el => {
+                      const style = getComputedStyle(el);
+                      let ancestor=el;
+                      let background=style.backgroundColor;
+                      while (ancestor.parentElement && (background==='transparent' || background==='rgba(0, 0, 0, 0)')) {
+                        ancestor=ancestor.parentElement;
+                        background=getComputedStyle(ancestor).backgroundColor;
+                      }
+                      return {foreground:style.color,background,border:style.borderRightColor};
+                    });
+                    const ratio=contrastRatio(colors.foreground,colors.background);
+                    if (!Number.isFinite(ratio) || ratio<7) { console.error(`Contraste Atlas insuficiente: ${name} ${selector} — ${ratio.toFixed(2)}:1`); failed=true; }
+                    if (selector==='#product-q' && contrastRatio(colors.border,colors.background)<3) { console.error('Contorno insuficiente no campo de busca'); failed=true; }
+                  }
+                  if (name === 'home') {
+                    const colors=await page.locator('.vc-habitat-card').first().evaluate(el=>({surface:getComputedStyle(el).backgroundColor,paper:getComputedStyle(document.body).backgroundColor,border:getComputedStyle(el).borderRightColor}));
+                    if (contrastRatio(colors.surface,colors.paper)<1.4 || contrastRatio(colors.border,colors.surface)<3) { console.error('Hierarquia de superfícies Atlas insuficiente'); failed=true; }
                   }
                 }
                 if (name === 'products') {
