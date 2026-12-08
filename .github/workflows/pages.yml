@@ -36,6 +36,12 @@ jobs:
           python3 scripts/validate_doi_readiness.py
           git diff --check
 
+      - name: Reproduzir gráfico científico e conferir manifesto
+        run: |
+          python3 reproducibility/lavras/render_thermal_coverage.py reproducibility/lavras/thermal_coverage_counts.csv /tmp/lavras-disponibilidade-atlas.svg
+          cmp /tmp/lavras-disponibilidade-atlas.svg assets/investigacoes/lavras-disponibilidade-atlas.svg
+          python3 -c 'import hashlib,json,pathlib; m=json.load(open("reproducibility/lavras/manifest.json")); assert all(hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()==h for p,h in m["outputs"].items()); assert hashlib.sha256(pathlib.Path("reproducibility/lavras/thermal_coverage_counts.csv").read_bytes()).hexdigest()==m["public_counts_sha256"]'
+
       - name: Validar interface e fronteira da Vitrine
         run: |
           python3 scripts/validate_vitrine.py
