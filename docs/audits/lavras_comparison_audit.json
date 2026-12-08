@@ -1,0 +1,83 @@
+{
+  "crs": "EPSG:31983",
+  "bounds": [
+    480000,
+    7630000,
+    515000,
+    7665000
+  ],
+  "grid_m": 5000,
+  "grid": "A1–G7, norte para cima; localização, não unidade amostral",
+  "map_axes": [
+    0.125,
+    0.25000000000000006,
+    0.76,
+    0.6409638554216868
+  ],
+  "source_lst": {
+    "shape": [
+      308,
+      329
+    ],
+    "transform": [
+      100.0,
+      0.0,
+      481200.0,
+      0.0,
+      -100.0,
+      7664100.0
+    ],
+    "bounds": [
+      481200.0,
+      7633300.0,
+      514100.0,
+      7664100.0
+    ],
+    "nodata": -9999.0,
+    "municipal": 56405,
+    "valid": 41872,
+    "statistics": [
+      18.078222274780273,
+      25.036304473876953,
+      43.7295036315918
+    ],
+    "sha256": "c01b8de75ac7d237e0fba92db7817762bdff935f0b25d7792a3ce82bde03b8cf"
+  },
+  "source_landcover": {
+    "shape": [
+      1022,
+      1096
+    ],
+    "transform": [
+      30.0,
+      0.0,
+      481230.0,
+      0.0,
+      -30.0,
+      7664040.0
+    ],
+    "bounds": [
+      481230.0,
+      7633380.0,
+      514110.0,
+      7664040.0
+    ],
+    "nodata": 0.0,
+    "municipal": 626979,
+    "valid": 626979,
+    "statistics": [
+      3.0,
+      15.0,
+      48.0
+    ],
+    "sha256": "00ad16c836b1bd2a1a888abf3bd5ddfc2a0ea8f1a48ef37e11078241a44bc78d"
+  },
+  "boundary_sha256": "8f54710e9a740104b48c50cd7820a19cd8c8bd59155f04c7e56fe0fb627328e0",
+  "audit_sha256": "1cd8652547f9cd0e090519a0b79532159fed533c020344da640bd86b499741c5",
+  "resampling": false,
+  "source_counts_match": true,
+  "outputs": {
+    "lavras-landsat-referencia.webp": "23cac34bd3234556388499ac84ad45db2ff325b33a60d1f9caf05e1e537646d3",
+    "lavras-mapbiomas-referencia.webp": "8c4b06d6bf44752c6e25a57acd101aead050da3402f3029c1d6b2022f15a0e75"
+  }
+}

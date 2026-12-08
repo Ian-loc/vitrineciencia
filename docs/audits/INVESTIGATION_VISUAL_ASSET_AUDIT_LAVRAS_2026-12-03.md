@@ -133,3 +133,10 @@ python3 scripts/render_lavras_landcover_map.py \
   municipal_raster_mask_audit.csv \
   assets/investigacoes/lavras-mapbiomas-c11.webp
 ```
+
+
+## 9. Pranchas de comparação espacial (Atlas)
+
+Foram recuperados os mesmos GeoTIFFs, o limite municipal e a auditoria citados nas seções 7 e 8. A execução de `scripts/render_lavras_comparison.py` conferiu CRS EPSG:31983, orientação, resolução, máscara municipal e estatísticas originais. Reproduziu 41.872/56.405 células térmicas válidas e 626.979/626.979 células MapBiomas. Extensão comum E 480000–515000 m, N 7630000–7665000 m; quadrícula A1–G7 de 5 km; mesma área gráfica. Sem reamostragem analítica. Paleta inferno 18–44 °C, cinza NoData, classes e cores MapBiomas C11 preservadas. Relatório de hashes, transformações e contagens: [lavras_comparison_audit.json](lavras_comparison_audit.json). As pranchas originais permanecem disponíveis. A quadrícula orienta localização aproximada, não define réplicas nem permite extrair valores precisos das cores.
+
+Reprodução (rasterio, fiona, numpy, matplotlib): `python scripts/render_lavras_comparison.py landsat89_lst_median_2026_apr_jul_lavras_100m.tif mapbiomas_c11_2025_lavras_30m.tif limite_municipal_lavras.gpkg municipal_raster_mask_audit.csv assets/investigacoes`.
