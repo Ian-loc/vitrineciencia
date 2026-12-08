@@ -65,3 +65,12 @@ body.atlas-site>header.hero .discovery-search button{background:#c2ef9f!importan
 .atlas-site :is(.vc-card-link,.story-link,.investigation-backlink,.textlink){font-weight:650}
 .atlas-site :is(.vc-button,.btn,.action,.product-view-toggle button,.vc-filter-button){font-weight:700}
 }
+
+/* Variante Atlas de mapas: fundo da prancha preservado; somente moldura e legenda. */
+@media screen {
+.atlas-site .atlas-map-dark{background:#101716!important;border-color:#91ae98!important}
+.atlas-site .atlas-map-dark img{background:#101716}
+.atlas-site .atlas-map-dark :is(figcaption,figcaption p,figcaption strong){background:#101716!important;color:#ffffff!important}
+.atlas-site .atlas-map-dark figcaption a{color:#d8ffbd!important;text-decoration:underline;text-underline-offset:.16em}
+.atlas-site .atlas-map-dark figcaption a:focus-visible{outline-color:#ffd17c!important}
+}
