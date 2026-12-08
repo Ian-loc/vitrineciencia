@@ -1,6 +1,18 @@
 # Estado do workflow — Vitrine Ciência
 
-**Atualização:** 3 de dezembro de 2026 (`America/Sao_Paulo`)
+**Atualização:** 7 de dezembro de 2026 (`America/Sao_Paulo`)
+
+## Marco Atlas — publicação verificada em 07/12/2026 (Brasília)
+
+O PR [#341](https://github.com/Ian-loc/vitrineciencia/pull/341) integrou a identidade Atlas escura, o novo logotipo e a revisão científico-didática. Baseline publicado e validado: `667eb736c1f99d9642879dcce4d5c94115d34b28`. Evidências: [build/deploy](https://github.com/Ian-loc/vitrineciencia/actions/runs/47974417004), [QA pós-integração](https://github.com/Ian-loc/vitrineciencia/actions/runs/47974417081), [smoke público](https://github.com/Ian-loc/vitrineciencia/actions/runs/47974484955), todos concluídos com sucesso. O catálogo permanece 59 DR / 18 DP / 33 DD, 59 fichas e 176 objetos de acesso; dados e JavaScript originais preservados na integração.
+
+**Direção vigente:** policrise como contexto, investigação científica como finalidade, dados como instrumentos de evidência, soluções baseadas na natureza como perspectiva de ação e avaliação. Quatro etapas: O fenômeno → Como a paisagem regula o calor → Termorregulação em Lavras → O que podemos fazer?; fontes como complemento. O tema escuro substitui a direção anterior da interface, não as cores ou escalas de evidências originais.
+
+**Conciliação dos PRs ainda abertos (07/12):** #339 e #316 não devem ser integrados integralmente, pois seus temas/marcas foram superados; verificar contribuições residuais. #317 tem padrões e testes editoriais reaproveitáveis, mas deve ser reconciliado com a sequência vigente; #305 contém propostas semânticas a comparar com o runtime; #307 inclui expansão candidata 64/25/43 e não pode promover dados sem gate curatorial específico; #340 é checkpoint histórico anterior à publicação. Nenhum encerramento de PR é presumido.
+
+**Pendências:** teste de compreensão com usuários, aprimoramento da biblioteca de ilustrações, uso de dados e ergonomia das interfaces, referência espacial comum nos mapas somente após verificar geometria/máscara, reconciliação seletiva dos diffs e aceite gerencial MEI-20. Não confundir aprovação técnica com avaliação de impacto educacional. Expansão e federação permanecem fora deste ciclo.
+
+Os checkpoints abaixo são históricos; em caso de divergência, vale o marco Atlas acima.
 
 ## Retomada de 04/12/2026 — integração da padronização do catálogo
 
@@ -65,7 +77,7 @@ Runtime corrente: `HEAD` validado de `main`. O checkpoint público 58 anterior a
 
 O marco histórico `VITRINE_STATIC_51_STABLE` continua válido como checkpoint do núcleo 51, mas **não é mais a descrição suficiente do runtime público atual**. O estado público vigente é o catálogo 59 com páginas individuais.
 
-A fase ativa é a **entrega do novo site**, atualmente na produção e validação do conteúdo científico, após a conclusão do repositório, arquitetura, auditoria orbital, reconciliação do catálogo e fundação de interface. QA/QC e manutenção do catálogo publicado permanecem requisitos contínuos. A expansão automática/em lote permanece **pausada**; inclusões pontuais exigem instrução humana explícita e gate curatorial.
+A fase ativa é a **consolidação pós-publicação do Atlas**, com refinamento científico-didático e funcional, reconciliação documental e aceite do marco MEI-20. QA/QC e manutenção do catálogo publicado permanecem requisitos contínuos. A expansão automática/em lote permanece **pausada**; inclusões pontuais exigem instrução humana explícita e gate curatorial.
 
 ## Estado das frentes
 
@@ -263,6 +275,6 @@ Esta ordem descreve exclusivamente a evolução futura da via API/federação; n
 5. Template editorial reutilizável.
 6. Protótipo funcional de navegação com quatro etapas aplicado às páginas publicadas da investigação de Lavras.
 
-**Sequência pública do piloto:** Na vida real → Como funciona → O que os dados mostram → De onde vêm os dados. A navegação global e as URLs existentes foram preservadas; a ordem interna foi corrigida para que a demonstração venha antes da rastreabilidade.
+**Sequência histórica do piloto (substituída em 07/12/2026):** Na vida real → Como funciona → O que os dados mostram → De onde vêm os dados. A navegação global e as URLs existentes foram preservadas; a ordem interna foi corrigida para que a demonstração venha antes da rastreabilidade.
 
 **Pendente para a etapa seguinte:** aplicar os limites de extensão ao texto integral dos capítulos, revisar cada figura/legenda contra o padrão e realizar teste de compreensão com usuários que não participaram da produção. Esta entrega não declara a revisão integral do conteúdo científico concluída.

@@ -1,6 +1,6 @@
 # Template editorial reutilizável — investigações científicas
 
-**Versão:** 1.1
+**Versão:** 1.2
 **Data:** 7 de dezembro de 2026
 **Documento normativo associado:** `INVESTIGATION_EDITORIAL_STANDARD.md`
 
@@ -18,13 +18,14 @@ Este documento é o roteiro de produção de uma investigação. Deve ser copiad
 - **Síntese em uma frase:** [o que o visitante deve compreender ao terminar]
 - **O que esta investigação não pretende demonstrar:** [limites de escopo]
 
-## 2. Etapa 01 — Na vida real
+## 2. Etapa 01 — O fenômeno
 
-**Objetivo:** fazer o visitante reconhecer o fenômeno e entender por que a pergunta importa.
+**Objetivo:** fazer o visitante reconhecer o fenômeno, compreender os princípios gerais do processo e entender por que a pergunta importa.
 
 - **Título/pergunta de abertura:** [pergunta compreensível]
 - **Situação, cena ou observação:** [situação real ou descrição concreta]
 - **O que observar:** [elemento da paisagem, processo ou experiência]
+- **Princípio geral:** [mecanismo físico, biológico ou ecológico necessário para compreender o fenômeno, sem repetir os fatores de controle da etapa 02]
 - **Por que importa:** [relevância ambiental, ecológica ou social]
 - **Território/escala:** [se necessário]
 - **Imagem principal:** [fotografia documentada ou diagrama estritamente contextual]
@@ -34,7 +35,7 @@ Este documento é o roteiro de produção de uma investigação. Deve ser copiad
 
 Não incluir inventário de sensores, lista de arquivos, scripts, logs ou detalhes de processamento. Não usar imagem genérica como se fosse uma cena local.
 
-## 3. Etapa 02 — Como funciona
+## 3. Etapa 02 — Como a paisagem regula o fenômeno
 
 **Objetivo:** explicar os mecanismos que produzem ou modificam o fenômeno.
 
@@ -65,6 +66,7 @@ Não transformar esta etapa em tutorial de processamento, sequência de scripts 
 - **O que as evidências sustentam:** [afirmações proporcionais aos dados]
 - **O que não sustentam:** [limites, incertezas e inferências não autorizadas]
 - **Próxima evidência necessária:** [o que falta para responder perguntas em aberto]
+- **Atividade investigativa:** [pergunta, instrução para localizar e comparar evidências, forma de registrar observações, limites e próximo teste; admitir resultado contrário à hipótese]
 
 **Extensão-alvo:** 250–450 palavras, além das legendas.
 
@@ -82,7 +84,7 @@ Cada figura deve acrescentar informação independente. Não apresentar como res
 
 **Extensão-alvo:** 250–450 palavras.
 
-## Conteúdo complementar — De onde vêm os dados
+## Conteúdo complementar — Fontes e dados
 
 **Objetivo:** permitir que o visitante identifique e consulte os recursos que sustentam a investigação.
 
@@ -159,9 +161,11 @@ Para cada ativo:
 
 A navegação pública usa os rótulos estáveis:
 
-1. **Na vida real**
-2. **Como funciona**
-3. **O que os dados mostram**
-4. **De onde vêm os dados**
+1. **O fenômeno**
+2. **Como a paisagem regula o fenômeno** (especificar o fenômeno no título)
+3. **O que os dados mostram** (pode nomear o território, como Termorregulação em Lavras)
+4. **O que podemos fazer?**
+
+**Fontes e dados** é complemento, fora das quatro etapas.
 
 Os endereços podem variar entre investigações, mas a ordem semântica deve permanecer. Não publicar links quebrados nem etapas futuras fictícias. Se uma etapa ainda não puder ser apresentada, combinar sua função com outra etapa ou manter a lacuna documentada até que exista conteúdo verificável.
