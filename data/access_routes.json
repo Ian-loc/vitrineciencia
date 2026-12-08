@@ -649,10 +649,10 @@
       "license": null,
       "attribution_required": null,
       "subset_support": null,
-      "notes": "A página reúne estatísticas, pontos de validação e instruções para acessar os mapas pelo Google Earth Engine.",
-      "verified_at": "2026-11-16",
+      "notes": "A página reúne estatísticas, pontos de validação e instruções para acessar os mapas pelo Google Earth Engine. Em consulta de 07/12/2026, o provedor informa suspensão temporária do download de mapas GeoTIFF pela função direta e indica acesso aos assets e exportação de recortes via GEE; a exportação requer conta. Verificação documental da página, sem execução de download.",
+      "verified_at": "2026-12-07",
       "status": "active",
-      "source": "official_access_review_2026-11-16"
+      "source": "official_access_review_2026-12-07"
     },
     {
       "route_id": "DR0010-SITE",

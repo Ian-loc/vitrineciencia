@@ -120,3 +120,8 @@ A rota IEDE-MG permanece explicitamente em classe E; a edição e a rota atual d
 ## 10. Revalidação de 08/12/2026 — independência entre origem e cobertura
 
 A seção 5 registra a interpretação histórica adotada em 04/12. A exigência P0/P1 ali descrita foi corrigida: P0 depende da origem brasileira curada e admite qualquer valor válido de `covers_brazil`, inclusive `não`; P1, P2 e P3 mantêm os controles anteriores. A distinção entre presença no território e extensão nacional permanece; nenhuma informação de cobertura dos registros foi modificada. O schema, o registro de prioridade, a política e o contrato de apresentação foram alinhados; o validador contém casos determinísticos de regressão. A validação no novo SHA e a reconciliação com a main permanecem necessárias antes do fechamento do gate.
+
+
+## 11. Reconciliação incremental com produção — 08/12/2026
+
+Origem: `main` em `d26a481fca05174a5976c1561b128523eaa56a98`. Incorporadas seletivamente três correções posteriores à base comum: (1) a rota principal explicitamente não aplicável não deve aparecer como classe E; (2) a interface deve rotular proveniência institucional não resolvida como vínculo institucional informado, não responsabilidade verificada; (3) a nota documental de acesso MapBiomas `DR0010-ACCESS-DOC` de 07/12/2026, sem inferir download executado. O mapa de papéis DD por ID e as 199 rotas permanecem preservados. A matriz de rotas foi reconciliada com essa evidência e suas idades de verificação recalculadas com data de corte 08/12/2026; a matriz de entidades continua como snapshot de 04/12/2026. As demais alterações concorrentes e a CI integral ainda precisam de reconciliação; este commit não fecha a Entrega 1.

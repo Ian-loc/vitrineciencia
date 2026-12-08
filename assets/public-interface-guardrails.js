@@ -75,7 +75,7 @@
           const product = productById.get(card.dataset.productId);
           if (!product) return;
           const provenanceLabel = card.querySelector(".provenance-line strong");
-          if (provenanceLabel && provenanceLabel.textContent !== "Responsável: ") provenanceLabel.textContent = "Responsável: ";
+          if (provenanceLabel && provenanceLabel.textContent !== "Vínculo institucional informado: ") provenanceLabel.textContent = "Vínculo institucional informado: ";
           const route = window.VitrineProductDataLink(product, routeRoles);
           const dataUrl = ["A", "B"].includes(route?.access_class) ? route.access_url : "";
           const siteUrl = [product.product_page_url, product.source?.homepage_url]
