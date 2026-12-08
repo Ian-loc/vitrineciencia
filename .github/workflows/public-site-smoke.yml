@@ -114,6 +114,8 @@ jobs:
           fetch "$SITE/investigacoes/ilhas-de-calor/caso-lavras/?v=$TARGET_SHA" "$tmp/caso-lavras.html"
           fetch "$SITE/assets/investigacoes/lavras-landsat-lst.webp?v=$TARGET_SHA" "$tmp/lavras-landsat-lst.webp"
           fetch "$SITE/assets/investigacoes/lavras-mapbiomas-c11.webp?v=$TARGET_SHA" "$tmp/lavras-mapbiomas-c11.webp"
+          fetch "$SITE/assets/investigacoes/lavras-landsat-referencia.webp?v=$TARGET_SHA" "$tmp/lavras-landsat-referencia.webp"
+          fetch "$SITE/assets/investigacoes/lavras-mapbiomas-referencia.webp?v=$TARGET_SHA" "$tmp/lavras-mapbiomas-referencia.webp"
           fetch "$SITE/assets/investigation-story.css?v=$TARGET_SHA" "$tmp/investigation-story.css"
           fetch "$SITE/sitemap.xml?v=$TARGET_SHA" "$tmp/sitemap.xml"
           fetch "$SITE/assets/discovery-guardrails.js?v=$TARGET_SHA" "$tmp/discovery-guardrails.js"
@@ -201,7 +203,7 @@ jobs:
           done
           grep -q 'assets/atlas/balanco-energia.svg' "$tmp/ilhas-de-calor.html"
           grep -q 'assets/investigacoes/sombra-agua-pavimento.webp' "$tmp/fenomeno.html"
-          for map in lavras-landsat-lst lavras-mapbiomas-c11; do
+          for map in lavras-landsat-lst lavras-mapbiomas-c11 lavras-landsat-referencia lavras-mapbiomas-referencia; do
             grep -q "assets/investigacoes/$map.webp" "$tmp/caso-lavras.html"
             test "$(dd if="$tmp/$map.webp" bs=1 skip=8 count=4 status=none)" = WEBP
           done
