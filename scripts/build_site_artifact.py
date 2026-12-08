@@ -16,6 +16,20 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "_site"
 
 REQUIRED_FILES = (
+    "assets/atlas/abrigo-animais.svg",
+    "assets/atlas/balanco-energia.svg",
+    "assets/atlas/camadas.webp",
+    "assets/atlas/composicao-configuracao.svg",
+    "assets/atlas/floresta.webp",
+    "assets/atlas/paisagem.webp",
+    "assets/atlas/refugios-fauna.svg",
+    "assets/atlas/rua.webp",
+    "assets/atlas/ruas-sombra.svg",
+    "assets/atlas/sombra.webp",
+    "assets/atlas-catalog.css",
+    "assets/atlas-shell.css",
+    "assets/marca/vitrine-atlas-icon.png",
+    "assets/marca/vitrine-atlas.webp",
     "index.html", "policrise-planetaria/index.html", "investigacoes/index.html", "solucoes/index.html", "investigacoes/ilhas-de-calor/index.html", "investigacoes/ilhas-de-calor/fenomeno/index.html", "investigacoes/ilhas-de-calor/impactos/index.html", "investigacoes/ilhas-de-calor/dados-orbitais/index.html", "investigacoes/ilhas-de-calor/caso-lavras/index.html", "products.html", "products-list.html", "sources.html", "analytics.html", "analytics-products.html", "about.html",
     "LICENSE", "LICENSE-DATA.md", "robots.txt", "sitemap.xml",
     "assets/institutional-support.css", "assets/investigations.css", "assets/thermal-editorial.css", "assets/investigation-story.css",

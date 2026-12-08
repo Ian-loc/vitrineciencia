@@ -1,16 +1,17 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f6f8f7">
-  <meta name="description" content="Entenda a policrise planetária, as soluções baseadas na natureza, a governança e o papel dos dados científicos na tomada de decisão.">
-  <link rel="canonical" href="https://ian-loc.github.io/vitrineciencia/policrise-planetaria/">
-  <link rel="icon" type="image/svg+xml" href="../assets/marca/rede-da-paisagem.svg">
-  <link rel="stylesheet" href="../assets/ecosystem.css?v=20261207-c2">
-  <title>Uma policrise planetária | Vitrine Ciência</title>
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="#101716" name="theme-color"/>
+<meta content="Entenda a policrise planetária, as soluções baseadas na natureza, a governança e o papel dos dados científicos na tomada de decisão." name="description"/>
+<link href="https://ian-loc.github.io/vitrineciencia/policrise-planetaria/" rel="canonical"/>
+<link href="../assets/marca/vitrine-atlas-icon.png" rel="icon" type="image/png"/>
+<link href="../assets/ecosystem.css?v=20261207-c2" rel="stylesheet"/>
+<title>Uma policrise planetária | Vitrine Ciência</title>
+<style>
     :root{
       --ink:#202d35;
       --ink-soft:#40515a;
@@ -196,427 +197,366 @@
       a{color:inherit;text-decoration:none}
     }
   </style>
-</head>
-<body>
-  <a class="skip" href="#conteudo">Ir ao conteúdo</a>
-  <nav class="site-nav" aria-label="Navegação principal"><div class="wrap nav-inner">
-    <a class="brand" href="../index.html" aria-label="Vitrine Ciência — página inicial"><img class="brand-mark" src="../assets/marca/rede-da-paisagem.svg" width="48" height="48" alt=""><span class="brand-name"><strong>Vitrine Ciência</strong><small>Compreender. Investigar. Agir.</small></span></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links"><span aria-hidden="true">☰</span><span>Menu</span></button>
-    <div class="nav-links" id="site-nav-links"><a href="../investigacoes/" data-section="investigacoes">Investigações</a><a href="../sources.html" data-section="catalogo">Dados científicos</a><a href="../solucoes/" data-section="solucoes">Soluções e adaptação</a><a href="../about.html" data-section="sobre">Sobre a Vitrine</a></div>
-  </div></nav>
-
-  <main id="conteudo">
-    <section class="hero wrap anchor" id="conceito">
-      <div class="hero-grid">
-        <div>
-          <span class="eyebrow">Contexto científico · uma leitura dos socioecossistemas</span>
-          <h1>Uma policrise planetária</h1>
-          <p class="dek">Crises conectadas. Riscos desiguais. Decisões que precisam enxergar o sistema inteiro.</p>
-          <p class="hero-copy">Calor extremo, perda de biodiversidade, água sob pressão, degradação ambiental, insegurança alimentar e desigualdade podem parecer problemas separados. Mas eles se relacionam: mudanças em um sistema alteram as condições de outros, ampliam vulnerabilidades e distribuem custos e benefícios de maneira desigual.</p>
-          <p class="hero-copy">Essa leitura não atribui todas as crises a uma causa única. Ela mostra como processos ecológicos, sistemas econômicos e decisões políticas podem interagir, reforçar vulnerabilidades e produzir consequências que atravessam setores e territórios.</p>
-          <div class="hero-actions">
-            <a class="action primary" href="#conexoes">Entenda as conexões</a>
-            <a class="action" href="#evidencias">Por que precisamos de dados?</a>
-          </div>
-        </div>
-        <div class="hero-art">
-          <svg viewBox="0 0 640 440" role="img" aria-labelledby="heroTitle heroDesc">
-            <title id="heroTitle">Sistemas interligados em uma policrise</title>
-            <desc id="heroDesc">Diagrama conceitual com clima, biodiversidade, água, alimentação, saúde, economia e governança conectados em torno de pessoas, territórios e ecossistemas.</desc>
-            <defs>
-              <radialGradient id="core" cx="50%" cy="45%" r="65%">
-                <stop offset="0" stop-color="#f6c57a" stop-opacity=".95"/>
-                <stop offset=".7" stop-color="#e78b58" stop-opacity=".62"/>
-                <stop offset="1" stop-color="#e78b58" stop-opacity=".08"/>
-              </radialGradient>
-              <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#4e8796" stop-opacity=".7"/>
-                <stop offset="1" stop-color="#d98f4a" stop-opacity=".7"/>
-              </linearGradient>
-            </defs>
-            <circle cx="320" cy="215" r="181" fill="none" stroke="#d6e2e1" stroke-width="1.5"/>
-            <circle cx="320" cy="215" r="139" fill="none" stroke="url(#ring)" stroke-width="2"/>
-            <circle cx="320" cy="215" r="96" fill="none" stroke="#b8cbca" stroke-width="1.5" stroke-dasharray="4 7"/>
-            <g stroke="#9ab2b5" stroke-width="2" opacity=".8">
-              <path d="M320 215L320 55 M320 215L475 126 M320 215L484 304 M320 215L320 377 M320 215L153 304 M320 215L160 126"/>
-              <path d="M320 215L320 105 M320 215L425 160 M320 215L425 270 M320 215L320 325 M320 215L215 270 M320 215L215 160" opacity=".45"/>
-            </g>
-            <circle cx="320" cy="215" r="71" fill="url(#core)"/>
-            <circle cx="320" cy="215" r="51" fill="#fff" stroke="#d98f4a" stroke-width="2"/>
-            <text x="320" y="207" text-anchor="middle" font-size="15" font-weight="800" fill="#173d58">PESSOAS</text>
-            <text x="320" y="227" text-anchor="middle" font-size="13" font-weight="700" fill="#47606b">TERRITÓRIOS</text>
-            <text x="320" y="245" text-anchor="middle" font-size="11" fill="#65747a">ECOSSISTEMAS</text>
-            <g font-size="13" font-weight="800" text-anchor="middle">
-              <g><circle cx="320" cy="55" r="35" fill="#e9f1f3" stroke="#527f99" stroke-width="2"/><text x="320" y="60" fill="#315d75">CLIMA</text></g>
-              <g><circle cx="475" cy="126" r="43" fill="#edf4ee" stroke="#5c8a68" stroke-width="2"/><text x="475" y="131" fill="#42694c">BIODIVERSIDADE</text></g>
-              <g><circle cx="484" cy="304" r="35" fill="#eaf3f2" stroke="#397f78" stroke-width="2"/><text x="484" y="309" fill="#28645e">ÁGUA</text></g>
-              <g><circle cx="320" cy="377" r="40" fill="#fbf2e5" stroke="#d99a3e" stroke-width="2"/><text x="320" y="382" fill="#98682b">ALIMENTOS</text></g>
-              <g><circle cx="153" cy="304" r="35" fill="#f8ece9" stroke="#b95d52" stroke-width="2"/><text x="153" y="309" fill="#93473f">SAÚDE</text></g>
-              <g><circle cx="160" cy="126" r="39" fill="#edf0f5" stroke="#6d83a0" stroke-width="2"/><text x="160" y="131" fill="#4b627e">ECONOMIA</text></g>
-            </g>
-            <g fill="#d56f43"><circle cx="320" cy="215" r="5"/><circle cx="320" cy="55" r="4"/><circle cx="475" cy="126" r="4"/><circle cx="484" cy="304" r="4"/><circle cx="320" cy="377" r="4"/><circle cx="153" cy="304" r="4"/><circle cx="160" cy="126" r="4"/></g>
-            <text x="320" y="424" text-anchor="middle" fill="#65747a" font-size="11">Nenhum sistema funciona isoladamente</text>
-          </svg>
-          <p class="art-caption">Representação conceitual: as conexões variam conforme o território, o período e o processo investigado.</p>
-        </div>
-      </div>
-
-      <div class="evidence-band" aria-label="Indicador climático global">
-        <div class="evidence-number">1,43 ± 0,13 °C</div>
-        <p><strong>Temperatura média global em 2025</strong>, em relação a 1850–1900, segundo a síntese de nove conjuntos de dados da Organização Meteorológica Mundial. A OMM classificou 2025 como o segundo ou terceiro ano mais quente do registro; 2015–2025 foram os onze anos mais quentes. <a href="https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025" target="_blank" rel="noopener">Consultar a fonte</a>. Uma anomalia anual não deve ser confundida com a média de longo prazo usada para avaliar a meta de temperatura do Acordo de Paris.</p>
-      </div>
-    </section>
-
-    <nav class="page-index wrap" aria-label="Nesta página">
-      <span class="page-index-label">Nesta página</span>
-      <a href="#conceito">A policrise</a>
-      <a href="#conexoes">Conexões</a>
-      <a href="#territorios">Territórios</a>
-      <a href="#governanca">Governança</a>
-      <a href="#sbn">Soluções baseadas na natureza</a>
-      <a href="#evidencias">Evidências científicas</a>
-      <a href="#vitrine">A Vitrine</a>
-      <a href="#fontes">Referências</a>
-    </nav>
-
-    <section class="wrap anchor" id="conexoes">
-      <div class="section-head">
-        <div class="section-no">01</div>
-        <div>
-          <h2>Não é uma lista de problemas. É uma rede de interações.</h2>
-          <p>O termo <em>policrise</em> ajuda a descrever situações em que crises distintas se conectam, se amplificam ou deslocam riscos entre sistemas. Não significa que tudo tenha uma única causa, nem que todas as crises estejam ligadas da mesma forma em todos os lugares.</p>
-        </div>
-      </div>
-      <p class="lead">A crise climática interage com a perda de biodiversidade, a transformação do uso da terra, a poluição e a degradação de solos e águas. Essas mudanças afetam a produção de alimentos, a saúde, a infraestrutura, a renda e a estabilidade de atividades econômicas. As respostas também podem produzir efeitos positivos ou novos problemas.</p>
-
-      <div class="network-panel">
-        <svg viewBox="0 0 980 330" role="img" aria-labelledby="networkTitle networkDesc">
-          <title id="networkTitle">Como as crises se conectam</title>
-          <desc id="networkDesc">Clima, biodiversidade, água, alimentação, saúde, energia, economia e desigualdade formam uma rede de relações. Governança e decisões públicas influenciam as respostas.</desc>
-          <defs>
-            <marker id="arrowN" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#78979d" stroke-width="1.3"/></marker>
-          </defs>
-          <g stroke="#9bb2b4" stroke-width="2" fill="none" marker-end="url(#arrowN)">
-            <path d="M175 78L365 148"/><path d="M175 252L365 184"/><path d="M490 78L490 125"/>
-            <path d="M490 205L490 252"/><path d="M615 148L805 78"/><path d="M615 184L805 252"/>
-            <path d="M175 78L805 78" opacity=".28"/><path d="M175 252L805 252" opacity=".28"/>
-            <path d="M175 78L175 252" opacity=".25"/><path d="M805 78L805 252" opacity=".25"/>
-          </g>
-          <g>
-            <rect x="45" y="42" width="260" height="72" rx="16" fill="#eaf1f4" stroke="#b9cbd3"/>
-            <text x="175" y="72" text-anchor="middle" fill="#315d75" font-size="16" font-weight="800">Clima e energia</text>
-            <text x="175" y="93" text-anchor="middle" fill="#61747c" font-size="12">aquecimento, emissões, extremos</text>
-            <rect x="45" y="216" width="260" height="72" rx="16" fill="#edf4ee" stroke="#c3d6c6"/>
-            <text x="175" y="246" text-anchor="middle" fill="#42694c" font-size="16" font-weight="800">Biodiversidade e território</text>
-            <text x="175" y="267" text-anchor="middle" fill="#61747c" font-size="12">habitats, uso da terra, degradação</text>
-            <rect x="365" y="125" width="250" height="80" rx="18" fill="#fff4e6" stroke="#e7cda5" stroke-width="1.5"/>
-            <text x="490" y="158" text-anchor="middle" fill="#8a5b27" font-size="17" font-weight="850">Água e alimentos</text>
-            <text x="490" y="181" text-anchor="middle" fill="#786b59" font-size="12">disponibilidade, produção, acesso</text>
-            <rect x="675" y="42" width="260" height="72" rx="16" fill="#f8eeeb" stroke="#e3c5bd"/>
-            <text x="805" y="72" text-anchor="middle" fill="#93473f" font-size="16" font-weight="800">Saúde e bem-estar</text>
-            <text x="805" y="93" text-anchor="middle" fill="#786d69" font-size="12">calor, poluição, nutrição, doenças</text>
-            <rect x="675" y="216" width="260" height="72" rx="16" fill="#edf0f5" stroke="#c9d1de"/>
-            <text x="805" y="246" text-anchor="middle" fill="#4b627e" font-size="16" font-weight="800">Economia e desigualdade</text>
-            <text x="805" y="267" text-anchor="middle" fill="#68737f" font-size="12">trabalho, renda, infraestrutura, poder</text>
-          </g>
-          <rect x="390" y="8" width="200" height="35" rx="17" fill="#173d58"/>
-          <text x="490" y="31" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">GOVERNANÇA E DECISÕES</text>
-          <path d="M490 43V125" stroke="#173d58" stroke-width="2" stroke-dasharray="4 5"/>
-          <text x="490" y="319" text-anchor="middle" fill="#65747a" font-size="11">As conexões dependem das condições ecológicas, sociais e institucionais de cada lugar.</text>
-        </svg>
-        <div class="network-note"><b>Importante:</b><span>o diagrama sintetiza relações possíveis; não é um modelo causal universal. Cada conexão precisa ser investigada com evidências adequadas ao contexto.</span></div>
-      </div>
-
-      <div class="grid-3 three-ideas">
-        <article class="card">
-          <span class="kicker">Interação</span>
-          <h3>Uma mudança pode alterar outra</h3>
-          <p>O desmatamento pode modificar o ciclo da água, fragmentar habitats, afetar estoques de carbono e aumentar a exposição de comunidades a determinados riscos.</p>
-        </article>
-        <article class="card">
-          <span class="kicker">Cascata</span>
-          <h3>O impacto atravessa setores</h3>
-          <p>Uma seca pode reduzir a disponibilidade hídrica, afetar a produção agrícola, pressionar preços, comprometer a geração de energia e reduzir a renda de famílias.</p>
-        </article>
-        <article class="card">
-          <span class="kicker">Desigualdade</span>
-          <h3>O mesmo evento não produz o mesmo dano</h3>
-          <p>Moradia, renda, idade, saúde, infraestrutura, acesso a serviços e capacidade de resposta alteram quem fica exposto e quem consegue se recuperar.</p>
-        </article>
-      </div>
-
-      <div class="callout" style="margin-top:18px;padding:20px 22px;border-left:4px solid var(--amber);box-shadow:none">
-        <h3>O risco não depende apenas do perigo físico</h3>
-        <p style="margin:0;color:var(--muted);font-size:14px">Uma onda de calor, uma inundação ou uma seca se transforma em risco por meio da interação entre o perigo, a exposição de pessoas e ecossistemas e sua vulnerabilidade. A condição dos ecossistemas e a capacidade institucional de prevenir, responder e recuperar também importam. Essa abordagem é consistente com o enquadramento de riscos do IPCC e com a abordagem de nexos da IPBES.<sup><a href="#ref-ipcc">1</a></sup><sup><a href="#ref-ipbes-nexus">2</a></sup></p>
-      </div>
-    </section>
-
-    <section class="wrap anchor" id="territorios">
-      <div class="section-head">
-        <div class="section-no">02</div>
-        <div>
-          <h2>A policrise é vivida nos territórios</h2>
-          <p>Processos globais se tornam concretos em lugares específicos. É no território que perigos ambientais encontram moradias, atividades econômicas, infraestrutura, ecossistemas e desigualdades existentes.</p>
-        </div>
-      </div>
-      <div class="grid-3">
-        <article class="card territory-card" style="--wash:#f2d8c2;--accent:#c66b42">
-          <span class="symbol">01 / CIDADE</span>
-          <h3>Calor, enchentes e desigualdade urbana</h3>
-          <p>Superfícies impermeabilizadas, pouca arborização, drenagem insuficiente, moradias precárias e trabalho ao ar livre podem se combinar. A exposição ao calor e à inundação não é distribuída igualmente entre bairros e grupos sociais.</p>
-        </article>
-        <article class="card territory-card" style="--wash:#d6e6d7;--accent:#548260">
-          <span class="symbol">02 / CAMPO</span>
-          <h3>Água, solo, produção e renda</h3>
-          <p>Secas, chuvas intensas, erosão, perda de polinizadores e mudanças no calendário agrícola afetam a produção e os meios de vida. Manejo do solo, disponibilidade de água, diversidade produtiva e acesso a políticas alteram a capacidade de resposta.</p>
-        </article>
-        <article class="card territory-card" style="--wash:#d7e6eb;--accent:#4c8095">
-          <span class="symbol">03 / COSTA E ÁGUAS</span>
-          <h3>Ecossistemas, infraestrutura e proteção</h3>
-          <p>Elevação do nível do mar, erosão costeira, tempestades, alterações em rios e perda de áreas úmidas afetam comunidades, infraestrutura, pesca, turismo e biodiversidade. A proteção natural depende da integridade e do espaço disponível aos ecossistemas.</p>
-        </article>
-      </div>
-      <p class="small" style="margin-top:13px">Exemplos ilustrativos de relações socioecológicas. A intensidade e a direção dos efeitos devem ser verificadas com dados e conhecimento local.</p>
-    </section>
-
-    <section class="wrap anchor" id="governanca">
-      <div class="section-head">
-        <div class="section-no">03</div>
-        <div>
-          <h2>A crise também é política: quem decide, quem se beneficia e quem suporta os custos?</h2>
-          <p>Política, aqui, não significa apenas disputa partidária. Refere-se às regras, instituições, relações de poder e escolhas coletivas que organizam o uso do território, a distribuição de recursos e a resposta aos riscos.</p>
-        </div>
-      </div>
-      <div class="politics-band">
-        <p class="statement">Não basta perguntar o que está acontecendo com o ambiente. Também precisamos perguntar quem está exposto, quem tem poder para decidir, quem participa e quem recebe proteção.</p>
-        <p class="muted" style="font-size:14px">A avaliação de mudança transformadora da IPBES chama atenção para fatores estruturais da perda da natureza, como a desconexão entre pessoas e natureza, a concentração de poder e riqueza e a prioridade dada a ganhos materiais de curto prazo. Isso ajuda a compreender por que respostas ambientais também dependem de mudanças institucionais, econômicas e distributivas. <sup><a href="#ref-ipbes-change">5</a></sup></p>
-        <div class="governance-grid">
-          <article class="governance-item">
-            <h4>Coordenação</h4>
-            <p>Integrar políticas de clima, água, saúde, agricultura, habitação, infraestrutura e conservação entre escalas de governo.</p>
-          </article>
-          <article class="governance-item">
-            <h4>Justiça e distribuição</h4>
-            <p>Identificar quem recebe benefícios, quem arca com custos e quais grupos enfrentam maior exposição ou menor capacidade de resposta.</p>
-          </article>
-          <article class="governance-item">
-            <h4>Participação e direitos</h4>
-            <p>Incluir comunidades afetadas, povos indígenas e comunidades tradicionais, respeitando direitos, conhecimentos e processos legítimos de decisão.</p>
-          </article>
-          <article class="governance-item">
-            <h4>Transparência e responsabilidade</h4>
-            <p>Explicitar critérios, recursos, responsabilidades, resultados e mecanismos de acompanhamento e correção.</p>
-          </article>
-        </div>
-      </div>
-      <div class="grid-2" style="margin-top:17px">
-        <article class="card">
-          <h3>Conhecimento não substitui participação</h3>
-          <p>Mapas, indicadores e modelos ajudam a revelar padrões e alternativas, mas não definem sozinhos quais riscos são aceitáveis ou como os benefícios devem ser distribuídos. Decisões legítimas precisam combinar evidência, direitos, experiência territorial e deliberação pública.</p>
-        </article>
-        <article class="card">
-          <h3>Participação não substitui responsabilidade pública</h3>
-          <p>A ação comunitária é importante, mas não deve transferir às pessoas afetadas obrigações de governos, empresas e instituições responsáveis por prevenir danos, regular atividades, prover serviços e financiar respostas.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="wrap anchor" id="sbn">
-      <div class="section-head">
-        <div class="section-no">04</div>
-        <div>
-          <h2>Soluções baseadas na natureza: responder às crises fortalecendo os ecossistemas</h2>
-          <p>As soluções baseadas na natureza conectam a integridade dos ecossistemas à redução de desafios sociais. Elas podem contribuir para adaptação, mitigação, conservação, saúde e bem-estar, desde que sejam adequadas ao contexto ecológico e construídas com as pessoas afetadas.</p>
-        </div>
-      </div>
-
-      <div class="definition">
-        <p><strong>Definição internacional:</strong> a Assembleia das Nações Unidas para o Meio Ambiente descreve soluções baseadas na natureza como ações de proteção, conservação, restauração e manejo sustentável de ecossistemas naturais ou modificados, capazes de enfrentar desafios sociais, econômicos e ambientais de forma eficaz e adaptativa, ao mesmo tempo que promovem bem-estar humano, serviços ecossistêmicos, resiliência e benefícios para a biodiversidade.<sup><a href="#ref-unea">3</a></sup></p>
-      </div>
-
-      <div class="grid-4" style="margin-top:17px">
-        <article class="card nbs-card" style="--accent:#548260">
-          <span class="number">01</span>
-          <h3>Proteger</h3>
-          <p>Conservar florestas, campos nativos, áreas úmidas, nascentes, manguezais e outros ecossistemas que ainda mantêm funções ecológicas importantes.</p>
-        </article>
-        <article class="card nbs-card" style="--accent:#4c8095">
-          <span class="number">02</span>
-          <h3>Restaurar</h3>
-          <p>Recuperar processos, estrutura, diversidade e conectividade em ecossistemas degradados, considerando as condições de referência e o contexto local.</p>
-        </article>
-        <article class="card nbs-card" style="--accent:#b47a35">
-          <span class="number">03</span>
-          <h3>Gerir sustentavelmente</h3>
-          <p>Adotar práticas produtivas e de manejo que mantenham funções ecológicas, reduzam pressões e sustentem os meios de vida.</p>
-        </article>
-        <article class="card nbs-card" style="--accent:#c66b42">
-          <span class="number">04</span>
-          <h3>Integrar natureza e infraestrutura</h3>
-          <p>Planejar áreas verdes e azuis, arborização, parques inundáveis, jardins de chuva e espaços permeáveis em paisagens urbanas e periurbanas.</p>
-        </article>
-      </div>
-
-      <h3 style="margin-top:30px">Como podem responder a diferentes desafios?</h3>
-      <div class="grid-2">
-        <article class="card">
-          <span class="kicker">Calor e saúde urbana</span>
-          <h3>Vegetação, sombra e conectividade verde</h3>
-          <p>Árvores, parques e corredores verdes podem reduzir temperaturas locais, oferecer sombra e melhorar a experiência térmica. O resultado depende de espécie, estrutura da vegetação, disponibilidade de água, desenho urbano, manutenção e distribuição dos espaços.</p>
-        </article>
-        <article class="card">
-          <span class="kicker">Água e inundação</span>
-          <h3>Áreas úmidas, várzeas e matas ciliares</h3>
-          <p>Conservar e recuperar áreas que armazenam e desaceleram fluxos de água pode contribuir para reduzir determinados riscos de inundação, proteger margens e manter funções hidrológicas. A eficácia depende da bacia, do evento e da ocupação do território.</p>
-        </article>
-        <article class="card">
-          <span class="kicker">Produção e solo</span>
-          <h3>Diversidade produtiva e cobertura do solo</h3>
-          <p>Sistemas agroflorestais, consórcios, cobertura vegetal e manejo conservacionista podem favorecer a proteção do solo, a ciclagem de nutrientes, a infiltração de água e a diversidade biológica, conforme o sistema e o manejo adotado.</p>
-        </article>
-        <article class="card">
-          <span class="kicker">Costa e proteção</span>
-          <h3>Manguezais, dunas e ecossistemas costeiros</h3>
-          <p>Ecossistemas costeiros íntegros podem amortecer ondas, reduzir erosão e sustentar pesca e biodiversidade. Sua contribuição depende de espaço para a dinâmica costeira e não elimina a necessidade de planejamento e proteção civil.</p>
-        </article>
-      </div>
-
-      <h3 style="margin-top:30px">Uma solução baseada na natureza precisa atender a critérios exigentes</h3>
-      <p class="muted">O Padrão Global da IUCN organiza a avaliação em oito critérios. Em conjunto, eles ajudam a evitar que uma intervenção seja chamada de solução apenas porque inclui vegetação ou uma obra verde.<sup><a href="#ref-iucn">4</a></sup></p>
-      <div class="criteria-grid">
-        <div class="criterion"><b>1. Desafio social claro</b><span>Definir qual problema vivido pelas pessoas e pelo território a intervenção pretende enfrentar.</span></div>
-        <div class="criterion"><b>2. Visão de sistema e escala</b><span>Considerar conexões ecológicas, sociais, econômicas, culturais e espaciais.</span></div>
-        <div class="criterion"><b>3. Ganho para a biodiversidade</b><span>Melhorar a integridade ecológica, a diversidade e a conectividade, com resultados verificáveis.</span></div>
-        <div class="criterion"><b>4. Viabilidade econômica</b><span>Considerar custos, benefícios, financiamento, manutenção e continuidade.</span></div>
-        <div class="criterion"><b>5. Governança inclusiva</b><span>Incluir titulares de direitos e grupos afetados em decisões e gestão.</span></div>
-        <div class="criterion"><b>6. Equilíbrio de impactos</b><span>Identificar trade-offs, salvaguardas e efeitos negativos não pretendidos.</span></div>
-        <div class="criterion"><b>7. Gestão adaptativa</b><span>Monitorar resultados, testar pressupostos e corrigir a intervenção com base em evidências.</span></div>
-        <div class="criterion"><b>8. Sustentabilidade institucional</b><span>Integrar a solução a políticas, regras, planejamento e condições duradouras de implementação.</span></div>
-      </div>
-
-      <div class="warning-panel">
-        <div>
-          <h3>O que não deve ser chamado automaticamente de solução</h3>
-          <ul>
-            <li>Plantar árvores sem avaliar o ecossistema original, a disponibilidade hídrica e a biodiversidade local.</li>
-            <li>Substituir campos nativos, savanas ou outros ecossistemas abertos por monoculturas arbóreas.</li>
-            <li>Implantar projetos que restrinjam direitos territoriais ou excluam comunidades afetadas.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Limites que precisam permanecer explícitos</h3>
-          <ul>
-            <li>Usar compensações de carbono para justificar a continuidade de emissões evitáveis.</li>
-            <li>Prometer benefícios sem linha de base, indicadores, monitoramento e manutenção.</li>
-            <li>Tratar SbN como substitutas universais de infraestrutura, regulação, proteção social ou redução rápida de emissões.</li>
-          </ul>
-        </div>
-      </div>
-      <p class="small" style="margin-top:12px">Uma SbN não é automaticamente justa, eficaz ou ecologicamente adequada. A definição do problema, a escolha do ecossistema, os direitos envolvidos, os resultados e os trade-offs precisam ser avaliados.</p>
-    </section>
-
-    <section class="wrap anchor" id="evidencias">
-      <div class="section-head">
-        <div class="section-no">05</div>
-        <div>
-          <h2>Por que precisamos de dados científicos para decidir?</h2>
-          <p>Porque uma resposta adequada começa por compreender o que está acontecendo, onde, quando, por quais processos, com quais consequências e para quem.</p>
-        </div>
-      </div>
-      <p class="lead">Em uma policrise, uma única base de dados raramente descreve o problema inteiro. Precisamos combinar observações de campo, sensoriamento remoto, séries climáticas, modelos, registros de biodiversidade e informações sobre população, infraestrutura e condições sociais.</p>
-
-      <div class="cycle" aria-label="Ciclo de decisão apoiada por evidências">
-        <article class="cycle-item"><b>1. Observar</b><p>Identificar mudanças no clima, na água, no solo, na vegetação, na biodiversidade e nas condições sociais.</p></article>
-        <article class="cycle-item"><b>2. Integrar</b><p>Cruzar fontes e escalas compatíveis, sem confundir observações, estimativas, modelos e indicadores.</p></article>
-        <article class="cycle-item"><b>3. Diagnosticar</b><p>Localizar perigos, exposição, vulnerabilidade, funções ecossistêmicas e grupos afetados.</p></article>
-        <article class="cycle-item"><b>4. Comparar</b><p>Avaliar alternativas, viabilidade, benefícios, custos, direitos e possíveis efeitos adversos.</p></article>
-        <article class="cycle-item"><b>5. Acompanhar</b><p>Medir resultados, identificar efeitos não previstos e ajustar políticas e intervenções.</p></article>
-      </div>
-
-      <h3 style="margin-top:30px">Diferentes perguntas exigem diferentes evidências</h3>
-      <div class="data-types">
-        <div class="data-type"><b>Clima e tempo</b><span>Temperatura, precipitação, vento, umidade, extremos e tendências. Exemplos: <a href="https://portal.inmet.gov.br/" target="_blank" rel="noopener">INMET</a> e <a href="https://cds.climate.copernicus.eu/" target="_blank" rel="noopener">Copernicus/ERA5</a>.</span></div>
-        <div class="data-type"><b>Vegetação e uso da terra</b><span>Cobertura, conversão, fragmentação, fogo e mudanças na paisagem. Exemplos: <a href="https://brasil.mapbiomas.org/" target="_blank" rel="noopener">MapBiomas</a> e <a href="https://terrabrasilis.dpi.inpe.br/" target="_blank" rel="noopener">INPE/TerraBrasilis</a>.</span></div>
-        <div class="data-type"><b>Água</b><span>Chuva, vazão, níveis, reservatórios e qualidade da água. Exemplo: <a href="https://www.snirh.gov.br/hidroweb/" target="_blank" rel="noopener">ANA/HidroWeb</a>.</span></div>
-        <div class="data-type"><b>Biodiversidade</b><span>Ocorrências, distribuição de espécies, ameaças e estado de conservação. Exemplos: <a href="https://www.gov.br/icmbio/" target="_blank" rel="noopener">ICMBio</a>, <a href="https://sibbr.gov.br/" target="_blank" rel="noopener">SiBBr</a> e <a href="https://www.gbif.org/" target="_blank" rel="noopener">GBIF</a>.</span></div>
-        <div class="data-type"><b>População e desigualdade</b><span>População, idade, renda, condições de moradia, saneamento e malhas territoriais. Exemplo: <a href="https://www.ibge.gov.br/" target="_blank" rel="noopener">IBGE</a>.</span></div>
-        <div class="data-type"><b>Qualidade do ar e saúde</b><span>Poluentes atmosféricos, exposição e indicadores de saúde. Exemplos: <a href="https://dados.mma.gov.br/" target="_blank" rel="noopener">dados do MMA/MonitorAr</a> e <a href="https://www.who.int/data/gho" target="_blank" rel="noopener">OMS</a>.</span></div>
-      </div>
-
-      <div class="caution">
-        <strong>Integrar não é simplesmente sobrepor mapas.</strong> É preciso verificar se as variáveis representam o mesmo fenômeno, se suas escalas espaciais e temporais são compatíveis, como foram produzidas, quais áreas ou grupos não estão bem representados e quanta incerteza existe. Um mapa de temperatura da superfície, por exemplo, não equivale automaticamente à temperatura do ar nem mede, sozinho, a exposição humana ao calor.
-      </div>
-
-      <div class="grid-2" style="margin-top:18px">
-        <article class="card">
-          <h3>Dados não são uma verdade completa</h3>
-          <p>Todo conjunto tem finalidade, cobertura, resolução, período, método, limitações e incertezas. Ausência de registro não significa necessariamente ausência do fenômeno. Uma estimativa modelada não é uma observação direta.</p>
-        </article>
-        <article class="card">
-          <h3>Dados não decidem sozinhos</h3>
-          <p>Evidências ajudam a comparar cenários e tornar escolhas transparentes. A decisão também envolve valores, direitos, prioridades, recursos, responsabilidades e participação social. A ciência informa o debate; não elimina a dimensão pública e política da decisão.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="wrap anchor" id="vitrine">
-      <div class="vitrine-panel">
-        <div>
-          <span class="eyebrow" style="color:#a9d1c9">Da compreensão ao acesso</span>
-          <h2>É aqui que a Vitrine Ciência entra.</h2>
-          <p>A Vitrine Ciência aproxima perguntas sobre fenômenos socioecológicos das evidências disponíveis para investigá-los. Ela organiza e contextualiza fontes de dados, explica o que elas permitem observar e orienta o acesso aos provedores originais.</p>
-          <p>Seu papel não é substituir os institutos, bases de dados ou equipes científicas que produzem conhecimento. É reduzir a distância entre uma pergunta relevante, os dados que podem ajudar a respondê-la e a compreensão de seus limites.</p>
-          <div class="hero-actions">
-            <a class="action primary" href="../sources.html">Consultar o catálogo científico</a>
-            <a class="action" href="../investigacoes/">Explorar investigações científicas</a>
-            <a class="action" href="../investigacoes/ilhas-de-calor/caso-lavras/">Ver os dados de Lavras em uso</a>
-            <a class="action" href="../solucoes/">Explorar soluções e adaptação</a>
-            <a class="action" href="#fontes">Consultar referências desta página</a>
-          </div>
-        </div>
-        <div class="vitrine-list">
-          <div><b>Começar pelo fenômeno</b><br>O que está acontecendo e por que isso importa?</div>
-          <div><b>Encontrar evidências</b><br>Quais dados ajudam a observar o processo, em que território e período?</div>
-          <div><b>Entender o alcance</b><br>O que cada fonte mede, quais são suas limitações e incertezas?</div>
-          <div><b>Chegar ao dado</b><br>Onde consultar, baixar ou explorar a informação original?</div>
-        </div>
-      </div>
-
-      <div class="closing">
-        <h2>Compreender as conexões é o primeiro passo para agir sem perder o contexto.</h2>
-        <p>Dados científicos bem contextualizados ajudam a reconhecer mudanças, localizar riscos, explicitar desigualdades, comparar alternativas e verificar se as respostas estão funcionando. Em uma policrise, precisamos de conhecimento que conecte sistemas — e de governança capaz de transformar esse conhecimento em decisões responsáveis.</p>
-      </div>
-    </section>
-
-    <section class="wrap anchor" id="fontes">
-      <div class="section-head">
-        <div class="section-no">06</div>
-        <div>
-          <h2>Referências e leituras para aprofundamento</h2>
-          <p>Fontes institucionais e científicas que sustentam a contextualização apresentada nesta página.</p>
-        </div>
-      </div>
-      <div class="sources">
-        <ol>
-          <li id="ref-ipcc"><strong>IPCC (2023).</strong> <em>Climate Change 2023: Synthesis Report — Summary for Policymakers.</em> Base para a discussão sobre interdependência entre clima, ecossistemas, biodiversidade e sociedades; riscos compostos e em cascata; governança inclusiva e desenvolvimento resiliente ao clima. <a href="https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/" target="_blank" rel="noopener">Acessar relatório</a>.</li>
-          <li id="ref-ipbes-nexus"><strong>IPBES (2024).</strong> <em>Thematic Assessment Report on the Interlinkages among Biodiversity, Water, Food and Health (Nexus Assessment).</em> Avalia as interdependências entre biodiversidade, água, alimentação e saúde, incluindo relações com a mudança climática e implicações para políticas e governança. <a href="https://www.ipbes.net/nexus-assessment" target="_blank" rel="noopener">Acessar avaliação</a>.</li>
-          <li id="ref-unea"><strong>United Nations Environment Assembly (2022).</strong> Resolution 5/5, <em>Nature-based solutions for supporting sustainable development.</em> Referência multilateral para a definição de soluções baseadas na natureza. <a href="https://digitallibrary.un.org/record/3999268" target="_blank" rel="noopener">Acessar resolução</a>.</li>
-          <li id="ref-iucn"><strong>IUCN (2020; padrão global).</strong> <em>IUCN Global Standard for Nature-based Solutions.</em> Oito critérios e indicadores para orientar desenho, avaliação, governança inclusiva, biodiversidade, trade-offs e gestão adaptativa. <a href="https://inbs.iucn.org/understand/8-criteria/" target="_blank" rel="noopener">Consultar os oito critérios</a>.</li>
-          <li id="ref-ipbes-change"><strong>IPBES (2024).</strong> <em>Thematic Assessment Report on the Underlying Causes of Biodiversity Loss and the Determinants of Transformative Change.</em> Discute causas estruturais da perda de biodiversidade e condições para mudanças transformadoras. <a href="https://www.ipbes.net/tca" target="_blank" rel="noopener">Acessar avaliação</a>.</li>
-          <li id="ref-wmo"><strong>World Meteorological Organization (2026).</strong> <em>State of the Global Climate 2025.</em> Síntese das observações climáticas globais de 2025 e da série recente de temperatura. <a href="https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025" target="_blank" rel="noopener">Acessar relatório</a>.</li>
-          <li id="ref-guide"><strong>C de Cultura; Outra Onda Conteúdo; Vivência Lab (2026).</strong> <em>O fim do mês chega antes do fim do mundo: guia prático para comunicar futuros.</em> Material de referência fornecido ao projeto. A abordagem editorial desta página incorpora a recomendação de conectar fenômenos climáticos à experiência cotidiana, reconhecer vozes e conhecimentos dos territórios e aproximar informação de caminhos concretos de ação.</li>
-        </ol>
-        <p class="source-note">Esta página apresenta uma síntese introdutória, não uma revisão sistemática da literatura nem um diagnóstico de risco para um território específico. As afirmações sobre cada lugar devem ser verificadas com dados, referências e conhecimento local apropriados.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="wrap footer">
-    <div class="footer-inner">
-      <span>Vitrine Ciência · Contexto científico: policrise planetária, soluções baseadas na natureza e evidências.</span>
-      <a class="backtop" href="#conceito">Voltar ao início ↑</a>
-    </div>
-  </footer>
-  <script src="../assets/navigation.js?v=20261207-c2" defer></script>
+<link href="../assets/atlas-shell.css" rel="stylesheet"/></head>
+<body class="atlas-site atlas-crisis">
+<a class="skip" href="#conteudo">Ir ao conteúdo</a>
+<nav class="site-nav" aria-label="Navegação principal"><div class="wrap nav-inner">
+<a aria-label="Vitrine Ciência — página inicial" class="brand" href="../index.html"><img alt="" class="brand-mark" height="247" src="../assets/marca/vitrine-atlas.webp" width="700"/><span class="brand-name"><strong>Vitrine Ciência</strong><small>Compreender. Investigar. Agir.</small></span></a>
+<button aria-controls="site-nav-links" aria-expanded="false" class="nav-toggle" type="button"><span aria-hidden="true">☰</span><span>Menu</span></button>
+<div class="nav-links" id="site-nav-links"><a href="../investigacoes/" data-section="investigacoes">Investigações</a><a href="../sources.html" data-section="catalogo">Dados científicos</a><a href="../solucoes/" data-section="solucoes">Soluções e adaptação</a><a href="../about.html" data-section="sobre">Sobre a Vitrine</a></div>
+</div></nav>
+<main id="conteudo">
+<section class="hero wrap anchor" id="conceito">
+<div class="hero-grid">
+<div>
+<span class="eyebrow">Contexto de fundo · Vitrine Ciência</span>
+<h1>Uma policrise planetária</h1>
+<p class="dek">Crises conectadas exigem perguntas científicas e evidências contextualizadas.</p>
+<p class="hero-copy">Mudanças climáticas, perda de biodiversidade, degradação ambiental e desigualdades interagem de maneiras diferentes em cada território. Esse é o contexto que motiva a Vitrine Ciência.</p>
+<p class="hero-copy">A função da plataforma é ajudar você a investigar a natureza com dados científicos e avaliar respostas, não explicar exaustivamente todas as crises.</p>
+<div class="hero-actions"><a class="action primary" href="../investigacoes/">Começar uma investigação</a><a class="action" href="../sources.html">Encontrar dados</a><a class="action" href="#conexoes">Entender o contexto</a></div>
+</div>
+<div class="hero-art">
+<svg aria-labelledby="heroTitle heroDesc" role="img" viewbox="0 0 640 440">
+<title id="heroTitle">Sistemas interligados em uma policrise</title>
+<desc id="heroDesc">Diagrama conceitual com clima, biodiversidade, água, alimentação, saúde, economia e governança conectados em torno de pessoas, territórios e ecossistemas.</desc>
+<defs>
+<radialgradient cx="50%" cy="45%" id="core" r="65%">
+<stop offset="0" stop-color="#f6c57a" stop-opacity=".95"></stop>
+<stop offset=".7" stop-color="#e78b58" stop-opacity=".62"></stop>
+<stop offset="1" stop-color="#e78b58" stop-opacity=".08"></stop>
+</radialgradient>
+<lineargradient id="ring" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0" stop-color="#4e8796" stop-opacity=".7"></stop>
+<stop offset="1" stop-color="#d98f4a" stop-opacity=".7"></stop>
+</lineargradient>
+</defs>
+<circle cx="320" cy="215" fill="none" r="181" stroke="#d6e2e1" stroke-width="1.5"></circle>
+<circle cx="320" cy="215" fill="none" r="139" stroke="url(#ring)" stroke-width="2"></circle>
+<circle cx="320" cy="215" fill="none" r="96" stroke="#b8cbca" stroke-dasharray="4 7" stroke-width="1.5"></circle>
+<g opacity=".8" stroke="#9ab2b5" stroke-width="2">
+<path d="M320 215L320 55 M320 215L475 126 M320 215L484 304 M320 215L320 377 M320 215L153 304 M320 215L160 126"></path>
+<path d="M320 215L320 105 M320 215L425 160 M320 215L425 270 M320 215L320 325 M320 215L215 270 M320 215L215 160" opacity=".45"></path>
+</g>
+<circle cx="320" cy="215" fill="url(#core)" r="71"></circle>
+<circle cx="320" cy="215" fill="#fff" r="51" stroke="#d98f4a" stroke-width="2"></circle>
+<text fill="#173d58" font-size="15" font-weight="800" text-anchor="middle" x="320" y="207">PESSOAS</text>
+<text fill="#47606b" font-size="13" font-weight="700" text-anchor="middle" x="320" y="227">TERRITÓRIOS</text>
+<text fill="#65747a" font-size="11" text-anchor="middle" x="320" y="245">ECOSSISTEMAS</text>
+<g font-size="13" font-weight="800" text-anchor="middle">
+<g><circle cx="320" cy="55" fill="#e9f1f3" r="35" stroke="#527f99" stroke-width="2"></circle><text fill="#315d75" x="320" y="60">CLIMA</text></g>
+<g><circle cx="475" cy="126" fill="#edf4ee" r="43" stroke="#5c8a68" stroke-width="2"></circle><text fill="#42694c" x="475" y="131">BIODIVERSIDADE</text></g>
+<g><circle cx="484" cy="304" fill="#eaf3f2" r="35" stroke="#397f78" stroke-width="2"></circle><text fill="#28645e" x="484" y="309">ÁGUA</text></g>
+<g><circle cx="320" cy="377" fill="#fbf2e5" r="40" stroke="#d99a3e" stroke-width="2"></circle><text fill="#98682b" x="320" y="382">ALIMENTOS</text></g>
+<g><circle cx="153" cy="304" fill="#f8ece9" r="35" stroke="#b95d52" stroke-width="2"></circle><text fill="#93473f" x="153" y="309">SAÚDE</text></g>
+<g><circle cx="160" cy="126" fill="#edf0f5" r="39" stroke="#6d83a0" stroke-width="2"></circle><text fill="#4b627e" x="160" y="131">ECONOMIA</text></g>
+</g>
+<g fill="#d56f43"><circle cx="320" cy="215" r="5"></circle><circle cx="320" cy="55" r="4"></circle><circle cx="475" cy="126" r="4"></circle><circle cx="484" cy="304" r="4"></circle><circle cx="320" cy="377" r="4"></circle><circle cx="153" cy="304" r="4"></circle><circle cx="160" cy="126" r="4"></circle></g>
+<text fill="#65747a" font-size="11" text-anchor="middle" x="320" y="424">Nenhum sistema funciona isoladamente</text>
+</svg>
+<p class="art-caption">Representação conceitual: as conexões variam conforme o território, o período e o processo investigado.</p>
+</div>
+</div>
+<div aria-label="Indicador climático global" class="evidence-band">
+<div class="evidence-number">1,43 ± 0,13 °C</div>
+<p><strong>Temperatura média global em 2025</strong>, em relação a 1850–1900, segundo a síntese de nove conjuntos de dados da Organização Meteorológica Mundial. A OMM classificou 2025 como o segundo ou terceiro ano mais quente do registro; 2015–2025 foram os onze anos mais quentes. <a href="https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025" rel="noopener" target="_blank">Consultar a fonte</a>. Uma anomalia anual não deve ser confundida com a média de longo prazo usada para avaliar a meta de temperatura do Acordo de Paris.</p>
+</div>
+</section>
+<nav class="page-index wrap" aria-label="Nesta página">
+<span class="page-index-label">Nesta página</span>
+<a href="#conceito">A policrise</a><a href="#conexoes">Conexões</a><a href="#evidencias">Evidências científicas</a><a href="#sbn">Soluções baseadas na natureza</a><a href="#territorios">Territórios</a><a href="#governanca">Governança</a><a href="#vitrine">A Vitrine</a><a href="#fontes">Referências</a></nav>
+<section class="wrap anchor" id="conexoes">
+<div class="section-head">
+<div class="section-no">01</div>
+<div>
+<h2>Por que os problemas precisam ser investigados em conjunto?</h2>
+<p>O termo <em>policrise</em> ajuda a descrever situações em que crises distintas se conectam, se amplificam ou deslocam riscos entre sistemas. Não significa que tudo tenha uma única causa, nem que todas as crises estejam ligadas da mesma forma em todos os lugares.</p>
+<p>As relações ilustradas são mecanismos possíveis, não uma cadeia causal universal. O sentido e a intensidade de cada relação precisam ser examinados no território.</p></div>
+</div>
+<details class="atlas-depth"><summary>Aprofundar as conexões, a rede de relações e o conceito de risco</summary><div class="atlas-depth-body"><p class="lead">A crise climática interage com a perda de biodiversidade, a transformação do uso da terra, a poluição e a degradação de solos e águas. Essas mudanças afetam a produção de alimentos, a saúde, a infraestrutura, a renda e a estabilidade de atividades econômicas. As respostas também podem produzir efeitos positivos ou novos problemas.</p><div class="network-panel">
+<svg aria-labelledby="networkTitle networkDesc" role="img" viewbox="0 0 980 330">
+<title id="networkTitle">Como as crises se conectam</title>
+<desc id="networkDesc">Clima, biodiversidade, água, alimentação, saúde, energia, economia e desigualdade formam uma rede de relações. Governança e decisões públicas influenciam as respostas.</desc>
+<defs>
+<marker id="arrowN" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="3"><path d="M0 0L6 3L0 6" fill="none" stroke="#78979d" stroke-width="1.3"></path></marker>
+</defs>
+<g fill="none" marker-end="url(#arrowN)" stroke="#9bb2b4" stroke-width="2">
+<path d="M175 78L365 148"></path><path d="M175 252L365 184"></path><path d="M490 78L490 125"></path>
+<path d="M490 205L490 252"></path><path d="M615 148L805 78"></path><path d="M615 184L805 252"></path>
+<path d="M175 78L805 78" opacity=".28"></path><path d="M175 252L805 252" opacity=".28"></path>
+<path d="M175 78L175 252" opacity=".25"></path><path d="M805 78L805 252" opacity=".25"></path>
+</g>
+<g>
+<rect fill="#eaf1f4" height="72" rx="16" stroke="#b9cbd3" width="260" x="45" y="42"></rect>
+<text fill="#315d75" font-size="16" font-weight="800" text-anchor="middle" x="175" y="72">Clima e energia</text>
+<text fill="#61747c" font-size="12" text-anchor="middle" x="175" y="93">aquecimento, emissões, extremos</text>
+<rect fill="#edf4ee" height="72" rx="16" stroke="#c3d6c6" width="260" x="45" y="216"></rect>
+<text fill="#42694c" font-size="16" font-weight="800" text-anchor="middle" x="175" y="246">Biodiversidade e território</text>
+<text fill="#61747c" font-size="12" text-anchor="middle" x="175" y="267">habitats, uso da terra, degradação</text>
+<rect fill="#fff4e6" height="80" rx="18" stroke="#e7cda5" stroke-width="1.5" width="250" x="365" y="125"></rect>
+<text fill="#8a5b27" font-size="17" font-weight="850" text-anchor="middle" x="490" y="158">Água e alimentos</text>
+<text fill="#786b59" font-size="12" text-anchor="middle" x="490" y="181">disponibilidade, produção, acesso</text>
+<rect fill="#f8eeeb" height="72" rx="16" stroke="#e3c5bd" width="260" x="675" y="42"></rect>
+<text fill="#93473f" font-size="16" font-weight="800" text-anchor="middle" x="805" y="72">Saúde e bem-estar</text>
+<text fill="#786d69" font-size="12" text-anchor="middle" x="805" y="93">calor, poluição, nutrição, doenças</text>
+<rect fill="#edf0f5" height="72" rx="16" stroke="#c9d1de" width="260" x="675" y="216"></rect>
+<text fill="#4b627e" font-size="16" font-weight="800" text-anchor="middle" x="805" y="246">Economia e desigualdade</text>
+<text fill="#68737f" font-size="12" text-anchor="middle" x="805" y="267">trabalho, renda, infraestrutura, poder</text>
+</g>
+<rect fill="#173d58" height="35" rx="17" width="200" x="390" y="8"></rect>
+<text fill="#fff" font-size="12" font-weight="800" text-anchor="middle" x="490" y="31">GOVERNANÇA E DECISÕES</text>
+<path d="M490 43V125" stroke="#173d58" stroke-dasharray="4 5" stroke-width="2"></path>
+<text fill="#65747a" font-size="11" text-anchor="middle" x="490" y="319">As conexões dependem das condições ecológicas, sociais e institucionais de cada lugar.</text>
+</svg>
+<div class="network-note"><b>Importante:</b><span>o diagrama sintetiza relações possíveis; não é um modelo causal universal. Cada conexão precisa ser investigada com evidências adequadas ao contexto.</span></div>
+</div><div class="grid-3 three-ideas">
+<article class="card">
+<span class="kicker">Interação</span>
+<h3>Uma mudança pode alterar outra</h3>
+<p>O desmatamento pode modificar o ciclo da água, fragmentar habitats, afetar estoques de carbono e aumentar a exposição de comunidades a determinados riscos.</p>
+</article>
+<article class="card">
+<span class="kicker">Cascata</span>
+<h3>O impacto atravessa setores</h3>
+<p>Uma seca pode reduzir a disponibilidade hídrica, afetar a produção agrícola, pressionar preços, comprometer a geração de energia e reduzir a renda de famílias.</p>
+</article>
+<article class="card">
+<span class="kicker">Desigualdade</span>
+<h3>O mesmo evento não produz o mesmo dano</h3>
+<p>Moradia, renda, idade, saúde, infraestrutura, acesso a serviços e capacidade de resposta alteram quem fica exposto e quem consegue se recuperar.</p>
+</article>
+</div><div class="callout" style="margin-top:18px;padding:20px 22px;border-left:4px solid var(--amber);box-shadow:none">
+<h3>O risco não depende apenas do perigo físico</h3>
+<p style="margin:0;color:var(--muted);font-size:14px">Uma onda de calor, uma inundação ou uma seca se transforma em risco por meio da interação entre o perigo, a exposição de pessoas e ecossistemas e sua vulnerabilidade. A condição dos ecossistemas e a capacidade institucional de prevenir, responder e recuperar também importam. Essa abordagem é consistente com o enquadramento de riscos do IPCC e com a abordagem de nexos da IPBES.<sup><a href="#ref-ipcc">1</a></sup><sup><a href="#ref-ipbes-nexus">2</a></sup></p>
+</div></div></details></section><section class="wrap anchor" id="evidencias">
+<div class="section-head">
+<div class="section-no">02</div>
+<div>
+<h2>Como transformar uma pergunta em investigação?</h2>
+<p>Porque uma resposta adequada começa por compreender o que está acontecendo, onde, quando, por quais processos, com quais consequências e para quem.</p>
+</div>
+</div>
+<p class="lead">Em uma policrise, uma única base de dados raramente descreve o problema inteiro. Precisamos combinar observações de campo, sensoriamento remoto, séries climáticas, modelos, registros de biodiversidade e informações sobre população, infraestrutura e condições sociais.</p>
+<div aria-label="Ciclo de decisão apoiada por evidências" class="cycle">
+<article class="cycle-item"><b>1. Observar</b><p>Identificar mudanças no clima, na água, no solo, na vegetação, na biodiversidade e nas condições sociais.</p></article>
+<article class="cycle-item"><b>2. Integrar</b><p>Cruzar fontes e escalas compatíveis, sem confundir observações, estimativas, modelos e indicadores.</p></article>
+<article class="cycle-item"><b>3. Diagnosticar</b><p>Localizar perigos, exposição, vulnerabilidade, funções ecossistêmicas e grupos afetados.</p></article>
+<article class="cycle-item"><b>4. Comparar</b><p>Avaliar alternativas, viabilidade, benefícios, custos, direitos e possíveis efeitos adversos.</p></article>
+<article class="cycle-item"><b>5. Acompanhar</b><p>Medir resultados, identificar efeitos não previstos e ajustar políticas e intervenções.</p></article>
+</div>
+<div class="hero-actions"><a class="action primary" href="../investigacoes/ilhas-de-calor/caso-lavras/">Ver os dados de Lavras em uso</a><a class="action" href="../sources.html">Localizar fontes para uma pergunta</a></div><details class="atlas-depth"><summary>Explorar tipos de dados, exemplos de fontes e limites da integração</summary><div class="atlas-depth-body"><h3 style="margin-top:30px">Diferentes perguntas exigem diferentes evidências</h3><div class="data-types">
+<div class="data-type"><b>Clima e tempo</b><span>Temperatura, precipitação, vento, umidade, extremos e tendências. Exemplos: <a href="https://portal.inmet.gov.br/" rel="noopener" target="_blank">INMET</a> e <a href="https://cds.climate.copernicus.eu/" rel="noopener" target="_blank">Copernicus/ERA5</a>.</span></div>
+<div class="data-type"><b>Vegetação e uso da terra</b><span>Cobertura, conversão, fragmentação, fogo e mudanças na paisagem. Exemplos: <a href="https://brasil.mapbiomas.org/" rel="noopener" target="_blank">MapBiomas</a> e <a href="https://terrabrasilis.dpi.inpe.br/" rel="noopener" target="_blank">INPE/TerraBrasilis</a>.</span></div>
+<div class="data-type"><b>Água</b><span>Chuva, vazão, níveis, reservatórios e qualidade da água. Exemplo: <a href="https://www.snirh.gov.br/hidroweb/" rel="noopener" target="_blank">ANA/HidroWeb</a>.</span></div>
+<div class="data-type"><b>Biodiversidade</b><span>Ocorrências, distribuição de espécies, ameaças e estado de conservação. Exemplos: <a href="https://www.gov.br/icmbio/" rel="noopener" target="_blank">ICMBio</a>, <a href="https://sibbr.gov.br/" rel="noopener" target="_blank">SiBBr</a> e <a href="https://www.gbif.org/" rel="noopener" target="_blank">GBIF</a>.</span></div>
+<div class="data-type"><b>População e desigualdade</b><span>População, idade, renda, condições de moradia, saneamento e malhas territoriais. Exemplo: <a href="https://www.ibge.gov.br/" rel="noopener" target="_blank">IBGE</a>.</span></div>
+<div class="data-type"><b>Qualidade do ar e saúde</b><span>Poluentes atmosféricos, exposição e indicadores de saúde. Exemplos: <a href="https://dados.mma.gov.br/" rel="noopener" target="_blank">dados do MMA/MonitorAr</a> e <a href="https://www.who.int/data/gho" rel="noopener" target="_blank">OMS</a>.</span></div>
+</div><div class="caution">
+<strong>Integrar não é simplesmente sobrepor mapas.</strong> É preciso verificar se as variáveis representam o mesmo fenômeno, se suas escalas espaciais e temporais são compatíveis, como foram produzidas, quais áreas ou grupos não estão bem representados e quanta incerteza existe. Um mapa de temperatura da superfície, por exemplo, não equivale automaticamente à temperatura do ar nem mede, sozinho, a exposição humana ao calor.
+      </div><div class="grid-2" style="margin-top:18px">
+<article class="card">
+<h3>Dados não são uma verdade completa</h3>
+<p>Todo conjunto tem finalidade, cobertura, resolução, período, método, limitações e incertezas. Ausência de registro não significa necessariamente ausência do fenômeno. Uma estimativa modelada não é uma observação direta.</p>
+</article>
+<article class="card">
+<h3>Dados não decidem sozinhos</h3>
+<p>Evidências ajudam a comparar cenários e tornar escolhas transparentes. A decisão também envolve valores, direitos, prioridades, recursos, responsabilidades e participação social. A ciência informa o debate; não elimina a dimensão pública e política da decisão.</p>
+</article>
+</div></div></details></section><section class="wrap anchor" id="sbn">
+<div class="section-head">
+<div class="section-no">03</div>
+<div>
+<h2>Soluções baseadas na natureza: o que investigar?</h2>
+<p>As soluções baseadas na natureza conectam a integridade dos ecossistemas à redução de desafios sociais. Elas podem contribuir para adaptação, mitigação, conservação, saúde e bem-estar, desde que sejam adequadas ao contexto ecológico e construídas com as pessoas afetadas.</p>
+</div>
+</div>
+<div class="definition">
+<p><strong>Definição internacional:</strong> a Assembleia das Nações Unidas para o Meio Ambiente descreve soluções baseadas na natureza como ações de proteção, conservação, restauração e manejo sustentável de ecossistemas naturais ou modificados, capazes de enfrentar desafios sociais, econômicos e ambientais de forma eficaz e adaptativa, ao mesmo tempo que promovem bem-estar humano, serviços ecossistêmicos, resiliência e benefícios para a biodiversidade.<sup><a href="#ref-unea">3</a></sup></p>
+</div>
+<p class="lead">Uma intervenção é uma oportunidade de investigar mecanismos, benefícios e efeitos adversos. Pergunte o que foi implantado, quais resultados foram medidos e quais dados ainda faltam.</p><div class="hero-actions"><a class="action primary" href="../solucoes/">Examinar experiências brasileiras</a><a class="action" href="../investigacoes/ilhas-de-calor/impactos/">Investigar respostas ao calor</a></div><details class="atlas-depth"><summary>Consultar definição, critérios da IUCN e limites das intervenções</summary><div class="atlas-depth-body"><div class="grid-4" style="margin-top:17px">
+<article class="card nbs-card" style="--accent:#548260">
+<span class="number">01</span>
+<h3>Proteger</h3>
+<p>Conservar florestas, campos nativos, áreas úmidas, nascentes, manguezais e outros ecossistemas que ainda mantêm funções ecológicas importantes.</p>
+</article>
+<article class="card nbs-card" style="--accent:#4c8095">
+<span class="number">02</span>
+<h3>Restaurar</h3>
+<p>Recuperar processos, estrutura, diversidade e conectividade em ecossistemas degradados, considerando as condições de referência e o contexto local.</p>
+</article>
+<article class="card nbs-card" style="--accent:#b47a35">
+<span class="number">03</span>
+<h3>Gerir sustentavelmente</h3>
+<p>Adotar práticas produtivas e de manejo que mantenham funções ecológicas, reduzam pressões e sustentem os meios de vida.</p>
+</article>
+<article class="card nbs-card" style="--accent:#c66b42">
+<span class="number">04</span>
+<h3>Integrar natureza e infraestrutura</h3>
+<p>Planejar áreas verdes e azuis, arborização, parques inundáveis, jardins de chuva e espaços permeáveis em paisagens urbanas e periurbanas.</p>
+</article>
+</div><h3 style="margin-top:30px">Como podem responder a diferentes desafios?</h3><div class="grid-2">
+<article class="card">
+<span class="kicker">Calor e saúde urbana</span>
+<h3>Vegetação, sombra e conectividade verde</h3>
+<p>Árvores, parques e corredores verdes podem reduzir temperaturas locais, oferecer sombra e melhorar a experiência térmica. O resultado depende de espécie, estrutura da vegetação, disponibilidade de água, desenho urbano, manutenção e distribuição dos espaços.</p>
+</article>
+<article class="card">
+<span class="kicker">Água e inundação</span>
+<h3>Áreas úmidas, várzeas e matas ciliares</h3>
+<p>Conservar e recuperar áreas que armazenam e desaceleram fluxos de água pode contribuir para reduzir determinados riscos de inundação, proteger margens e manter funções hidrológicas. A eficácia depende da bacia, do evento e da ocupação do território.</p>
+</article>
+<article class="card">
+<span class="kicker">Produção e solo</span>
+<h3>Diversidade produtiva e cobertura do solo</h3>
+<p>Sistemas agroflorestais, consórcios, cobertura vegetal e manejo conservacionista podem favorecer a proteção do solo, a ciclagem de nutrientes, a infiltração de água e a diversidade biológica, conforme o sistema e o manejo adotado.</p>
+</article>
+<article class="card">
+<span class="kicker">Costa e proteção</span>
+<h3>Manguezais, dunas e ecossistemas costeiros</h3>
+<p>Ecossistemas costeiros íntegros podem amortecer ondas, reduzir erosão e sustentar pesca e biodiversidade. Sua contribuição depende de espaço para a dinâmica costeira e não elimina a necessidade de planejamento e proteção civil.</p>
+</article>
+</div><h3 style="margin-top:30px">Uma solução baseada na natureza precisa atender a critérios exigentes</h3><p class="muted">O Padrão Global da IUCN organiza a avaliação em oito critérios. Em conjunto, eles ajudam a evitar que uma intervenção seja chamada de solução apenas porque inclui vegetação ou uma obra verde.<sup><a href="#ref-iucn">4</a></sup></p><div class="criteria-grid">
+<div class="criterion"><b>1. Desafio social claro</b><span>Definir qual problema vivido pelas pessoas e pelo território a intervenção pretende enfrentar.</span></div>
+<div class="criterion"><b>2. Visão de sistema e escala</b><span>Considerar conexões ecológicas, sociais, econômicas, culturais e espaciais.</span></div>
+<div class="criterion"><b>3. Ganho para a biodiversidade</b><span>Melhorar a integridade ecológica, a diversidade e a conectividade, com resultados verificáveis.</span></div>
+<div class="criterion"><b>4. Viabilidade econômica</b><span>Considerar custos, benefícios, financiamento, manutenção e continuidade.</span></div>
+<div class="criterion"><b>5. Governança inclusiva</b><span>Incluir titulares de direitos e grupos afetados em decisões e gestão.</span></div>
+<div class="criterion"><b>6. Equilíbrio de impactos</b><span>Identificar trade-offs, salvaguardas e efeitos negativos não pretendidos.</span></div>
+<div class="criterion"><b>7. Gestão adaptativa</b><span>Monitorar resultados, testar pressupostos e corrigir a intervenção com base em evidências.</span></div>
+<div class="criterion"><b>8. Sustentabilidade institucional</b><span>Integrar a solução a políticas, regras, planejamento e condições duradouras de implementação.</span></div>
+</div><div class="warning-panel">
+<div>
+<h3>O que não deve ser chamado automaticamente de solução</h3>
+<ul>
+<li>Plantar árvores sem avaliar o ecossistema original, a disponibilidade hídrica e a biodiversidade local.</li>
+<li>Substituir campos nativos, savanas ou outros ecossistemas abertos por monoculturas arbóreas.</li>
+<li>Implantar projetos que restrinjam direitos territoriais ou excluam comunidades afetadas.</li>
+</ul>
+</div>
+<div>
+<h3>Limites que precisam permanecer explícitos</h3>
+<ul>
+<li>Usar compensações de carbono para justificar a continuidade de emissões evitáveis.</li>
+<li>Prometer benefícios sem linha de base, indicadores, monitoramento e manutenção.</li>
+<li>Tratar SbN como substitutas universais de infraestrutura, regulação, proteção social ou redução rápida de emissões.</li>
+</ul>
+</div>
+</div><p class="small" style="margin-top:12px">Uma SbN não é automaticamente justa, eficaz ou ecologicamente adequada. A definição do problema, a escolha do ecossistema, os direitos envolvidos, os resultados e os trade-offs precisam ser avaliados.</p></div></details></section>
+<section class="wrap anchor" id="territorios">
+<div class="section-head">
+<div class="section-no">04</div>
+<div>
+<h2>A policrise é vivida nos territórios</h2>
+<p>Processos globais se tornam concretos em lugares específicos. É no território que perigos ambientais encontram moradias, atividades econômicas, infraestrutura, ecossistemas e desigualdades existentes.</p>
+</div>
+</div>
+<details class="atlas-depth"><summary>Ver exemplos urbanos, rurais e costeiros</summary><div class="atlas-depth-body"><div class="grid-3">
+<article class="card territory-card" style="--wash:#f2d8c2;--accent:#c66b42">
+<span class="symbol">01 / CIDADE</span>
+<h3>Calor, enchentes e desigualdade urbana</h3>
+<p>Superfícies impermeabilizadas, pouca arborização, drenagem insuficiente, moradias precárias e trabalho ao ar livre podem se combinar. A exposição ao calor e à inundação não é distribuída igualmente entre bairros e grupos sociais.</p>
+</article>
+<article class="card territory-card" style="--wash:#d6e6d7;--accent:#548260">
+<span class="symbol">02 / CAMPO</span>
+<h3>Água, solo, produção e renda</h3>
+<p>Secas, chuvas intensas, erosão, perda de polinizadores e mudanças no calendário agrícola afetam a produção e os meios de vida. Manejo do solo, disponibilidade de água, diversidade produtiva e acesso a políticas alteram a capacidade de resposta.</p>
+</article>
+<article class="card territory-card" style="--wash:#d7e6eb;--accent:#4c8095">
+<span class="symbol">03 / COSTA E ÁGUAS</span>
+<h3>Ecossistemas, infraestrutura e proteção</h3>
+<p>Elevação do nível do mar, erosão costeira, tempestades, alterações em rios e perda de áreas úmidas afetam comunidades, infraestrutura, pesca, turismo e biodiversidade. A proteção natural depende da integridade e do espaço disponível aos ecossistemas.</p>
+</article>
+</div><p class="small" style="margin-top:13px">Exemplos ilustrativos de relações socioecológicas. A intensidade e a direção dos efeitos devem ser verificadas com dados e conhecimento local.</p></div></details></section>
+<section class="wrap anchor" id="governanca">
+<div class="section-head">
+<div class="section-no">05</div>
+<div>
+<h2>A crise também é política: quem decide, quem se beneficia e quem suporta os custos?</h2>
+<p>Política, aqui, não significa apenas disputa partidária. Refere-se às regras, instituições, relações de poder e escolhas coletivas que organizam o uso do território, a distribuição de recursos e a resposta aos riscos.</p>
+</div>
+</div>
+<details class="atlas-depth"><summary>Aprofundar governança, participação e responsabilidades</summary><div class="atlas-depth-body"><div class="politics-band">
+<p class="statement">Não basta perguntar o que está acontecendo com o ambiente. Também precisamos perguntar quem está exposto, quem tem poder para decidir, quem participa e quem recebe proteção.</p>
+<p class="muted" style="font-size:14px">A avaliação de mudança transformadora da IPBES chama atenção para fatores estruturais da perda da natureza, como a desconexão entre pessoas e natureza, a concentração de poder e riqueza e a prioridade dada a ganhos materiais de curto prazo. Isso ajuda a compreender por que respostas ambientais também dependem de mudanças institucionais, econômicas e distributivas. <sup><a href="#ref-ipbes-change">5</a></sup></p>
+<div class="governance-grid">
+<article class="governance-item">
+<h4>Coordenação</h4>
+<p>Integrar políticas de clima, água, saúde, agricultura, habitação, infraestrutura e conservação entre escalas de governo.</p>
+</article>
+<article class="governance-item">
+<h4>Justiça e distribuição</h4>
+<p>Identificar quem recebe benefícios, quem arca com custos e quais grupos enfrentam maior exposição ou menor capacidade de resposta.</p>
+</article>
+<article class="governance-item">
+<h4>Participação e direitos</h4>
+<p>Incluir comunidades afetadas, povos indígenas e comunidades tradicionais, respeitando direitos, conhecimentos e processos legítimos de decisão.</p>
+</article>
+<article class="governance-item">
+<h4>Transparência e responsabilidade</h4>
+<p>Explicitar critérios, recursos, responsabilidades, resultados e mecanismos de acompanhamento e correção.</p>
+</article>
+</div>
+</div><div class="grid-2" style="margin-top:17px">
+<article class="card">
+<h3>Conhecimento não substitui participação</h3>
+<p>Mapas, indicadores e modelos ajudam a revelar padrões e alternativas, mas não definem sozinhos quais riscos são aceitáveis ou como os benefícios devem ser distribuídos. Decisões legítimas precisam combinar evidência, direitos, experiência territorial e deliberação pública.</p>
+</article>
+<article class="card">
+<h3>Participação não substitui responsabilidade pública</h3>
+<p>A ação comunitária é importante, mas não deve transferir às pessoas afetadas obrigações de governos, empresas e instituições responsáveis por prevenir danos, regular atividades, prover serviços e financiar respostas.</p>
+</article>
+</div></div></details></section>
+<section class="wrap anchor" id="vitrine">
+<div class="vitrine-panel">
+<div>
+<span class="eyebrow" style="color:#a9d1c9">Da compreensão ao acesso</span>
+<h2>É aqui que a Vitrine Ciência entra.</h2>
+<p>A Vitrine Ciência aproxima perguntas sobre fenômenos socioecológicos das evidências disponíveis para investigá-los. Ela organiza e contextualiza fontes de dados, explica o que elas permitem observar e orienta o acesso aos provedores originais.</p>
+<p>Seu papel não é substituir os institutos, bases de dados ou equipes científicas que produzem conhecimento. É reduzir a distância entre uma pergunta relevante, os dados que podem ajudar a respondê-la e a compreensão de seus limites.</p>
+<div class="hero-actions">
+<a class="action primary" href="../sources.html">Consultar o catálogo científico</a>
+<a class="action" href="../investigacoes/">Explorar investigações científicas</a>
+<a class="action" href="../investigacoes/ilhas-de-calor/caso-lavras/">Ver os dados de Lavras em uso</a>
+<a class="action" href="../solucoes/">Explorar soluções e adaptação</a>
+<a class="action" href="#fontes">Consultar referências desta página</a>
+</div>
+</div>
+<div class="vitrine-list">
+<div><b>Começar pelo fenômeno</b><br/>O que está acontecendo e por que isso importa?</div>
+<div><b>Encontrar evidências</b><br/>Quais dados ajudam a observar o processo, em que território e período?</div>
+<div><b>Entender o alcance</b><br/>O que cada fonte mede, quais são suas limitações e incertezas?</div>
+<div><b>Chegar ao dado</b><br/>Onde consultar, baixar ou explorar a informação original?</div>
+</div>
+</div>
+</section>
+<section class="wrap anchor" id="fontes">
+<div class="section-head">
+<div class="section-no">06</div>
+<div>
+<h2>Referências e leituras para aprofundamento</h2>
+<p>Fontes institucionais e científicas que sustentam a contextualização apresentada nesta página.</p>
+</div>
+</div>
+<div class="sources">
+<ol>
+<li id="ref-ipcc"><strong>IPCC (2023).</strong> <em>Climate Change 2023: Synthesis Report — Summary for Policymakers.</em> Base para a discussão sobre interdependência entre clima, ecossistemas, biodiversidade e sociedades; riscos compostos e em cascata; governança inclusiva e desenvolvimento resiliente ao clima. <a href="https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/" rel="noopener" target="_blank">Acessar relatório</a>.</li>
+<li id="ref-ipbes-nexus"><strong>IPBES (2024).</strong> <em>Thematic Assessment Report on the Interlinkages among Biodiversity, Water, Food and Health (Nexus Assessment).</em> Avalia as interdependências entre biodiversidade, água, alimentação e saúde, incluindo relações com a mudança climática e implicações para políticas e governança. <a href="https://www.ipbes.net/nexus-assessment" rel="noopener" target="_blank">Acessar avaliação</a>.</li>
+<li id="ref-unea"><strong>United Nations Environment Assembly (2022).</strong> Resolution 5/5, <em>Nature-based solutions for supporting sustainable development.</em> Referência multilateral para a definição de soluções baseadas na natureza. <a href="https://digitallibrary.un.org/record/3999268" rel="noopener" target="_blank">Acessar resolução</a>.</li>
+<li id="ref-iucn"><strong>IUCN (2020; padrão global).</strong> <em>IUCN Global Standard for Nature-based Solutions.</em> Oito critérios e indicadores para orientar desenho, avaliação, governança inclusiva, biodiversidade, trade-offs e gestão adaptativa. <a href="https://inbs.iucn.org/understand/8-criteria/" rel="noopener" target="_blank">Consultar os oito critérios</a>.</li>
+<li id="ref-ipbes-change"><strong>IPBES (2024).</strong> <em>Thematic Assessment Report on the Underlying Causes of Biodiversity Loss and the Determinants of Transformative Change.</em> Discute causas estruturais da perda de biodiversidade e condições para mudanças transformadoras. <a href="https://www.ipbes.net/tca" rel="noopener" target="_blank">Acessar avaliação</a>.</li>
+<li id="ref-wmo"><strong>World Meteorological Organization (2026).</strong> <em>State of the Global Climate 2025.</em> Síntese das observações climáticas globais de 2025 e da série recente de temperatura. <a href="https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025" rel="noopener" target="_blank">Acessar relatório</a>.</li>
+<li id="ref-guide"><strong>C de Cultura; Outra Onda Conteúdo; Vivência Lab (2026).</strong> <em>O fim do mês chega antes do fim do mundo: guia prático para comunicar futuros.</em> Material de referência fornecido ao projeto. A abordagem editorial desta página incorpora a recomendação de conectar fenômenos climáticos à experiência cotidiana, reconhecer vozes e conhecimentos dos territórios e aproximar informação de caminhos concretos de ação.</li>
+</ol>
+<p class="source-note">Esta página apresenta uma síntese introdutória, não uma revisão sistemática da literatura nem um diagnóstico de risco para um território específico. As afirmações sobre cada lugar devem ser verificadas com dados, referências e conhecimento local apropriados.</p>
+</div>
+</section>
+</main>
+<footer class="wrap footer">
+<div class="footer-inner">
+<span>Vitrine Ciência · Contexto científico: policrise planetária, soluções baseadas na natureza e evidências.</span>
+<a class="backtop" href="#conceito">Voltar ao início ↑</a>
+</div>
+</footer>
+<script defer="" src="../assets/navigation.js?v=20261207-c2"></script>
 </body>
 </html>

@@ -45,8 +45,8 @@ jobs:
           for attempt in {1..20}; do
             if fetch "$SITE/?v=$TARGET_SHA-$attempt" "$tmp/index.html" \
               && grep -q 'id="home-products">18<' "$tmp/index.html" \
-              && grep -q 'Compreender as mudanças ambientais para decidir melhor' "$tmp/index.html" \
-              && grep -q 'Três habitats. Uma trajetória de conhecimento.' "$tmp/index.html"; then
+              && grep -q 'Investigue a natureza. Use dados científicos para agir.' "$tmp/index.html" \
+              && grep -q 'Da pergunta científica à ação' "$tmp/index.html"; then
               ready=1
               break
             fi
@@ -142,15 +142,23 @@ jobs:
           fetch "$SITE/data/registros/dr0139.json?v=$TARGET_SHA" "$tmp/dr0139.json"
           fetch "$SITE/data/registros/dr0143.json?v=$TARGET_SHA" "$tmp/dr0143.json"
 
-          grep -q 'Compreender as mudanças ambientais para decidir melhor' "$tmp/index.html"
+          grep -q 'Investigue a natureza. Use dados científicos para agir.' "$tmp/index.html"
           grep -q 'data-section="investigacoes">Investigações</a>' "$tmp/index.html"
           grep -q 'data-section="catalogo">Dados científicos</a>' "$tmp/index.html"
-          grep -q 'class="brand-mark" src="assets/marca/rede-da-paisagem.svg"' "$tmp/index.html"
+          grep -q 'src="assets/marca/vitrine-atlas.webp"' "$tmp/index.html"
           grep -q 'Compreender. Investigar. Agir.' "$tmp/index.html"
           grep -q '<svg' "$tmp/rede-da-paisagem.svg"
+          fetch "$SITE/assets/marca/vitrine-atlas.webp?v=$TARGET_SHA" "$tmp/vitrine-atlas.webp"
+          test "$(dd if="$tmp/vitrine-atlas.webp" bs=1 skip=8 count=4 status=none)" = WEBP
+          fetch "$SITE/assets/marca/vitrine-atlas-icon.png?v=$TARGET_SHA" "$tmp/vitrine-atlas-icon.png"
+          test -s "$tmp/vitrine-atlas-icon.png"
+          fetch "$SITE/assets/atlas-shell.css?v=$TARGET_SHA" "$tmp/atlas-shell.css"
+          test -s "$tmp/atlas-shell.css"
+          fetch "$SITE/assets/atlas/balanco-energia.svg?v=$TARGET_SHA" "$tmp/balanco-energia.svg"
+          grep -q '<svg' "$tmp/balanco-energia.svg"
           grep -q 'data-section="solucoes">Soluções e adaptação</a>' "$tmp/index.html"
-          grep -q 'Três habitats. Uma trajetória de conhecimento.' "$tmp/index.html"
-          grep -q 'Como navegar' "$tmp/index.html"
+          grep -q 'Da pergunta científica à ação' "$tmp/index.html"
+          grep -q 'Comece por uma pergunta' "$tmp/index.html"
           grep -q 'href="investigacoes/ilhas-de-calor/"' "$tmp/index.html"
           grep -q 'Investigar um fenômeno' "$tmp/investigacoes.html"
           grep -q 'Da experiência cotidiana às evidências e às decisões' "$tmp/investigacoes.html"
@@ -169,8 +177,8 @@ jobs:
           grep -q 'Como a paisagem regula o calor?' "$tmp/fenomeno.html"
           grep -q 'O que podemos fazer?' "$tmp/impactos.html"
           grep -q 'Termorregulação em Lavras' "$tmp/caso-lavras.html"
-          grep -q 'Etapa 03 · As evidências' "$tmp/caso-lavras.html"
-          grep -q 'Etapa 04 · Respostas e avaliação' "$tmp/impactos.html"
+          grep -q 'Etapa 03 · Termorregulação em Lavras' "$tmp/caso-lavras.html"
+          grep -q 'Etapa 04 · O que podemos fazer?' "$tmp/impactos.html"
           grep -q 'id="comparacao-lavras"' "$tmp/caso-lavras.html"
           grep -q 'href="https://clima.saude.gov.br/?modo=ehf"' "$tmp/impactos.html"
           grep -q 'href="../../../solucoes/"' "$tmp/impactos.html"
@@ -191,7 +199,7 @@ jobs:
             fetch "$SITE/assets/investigacoes/$figure.webp?v=$TARGET_SHA" "$tmp/$figure.webp"
             test "$(dd if="$tmp/$figure.webp" bs=1 skip=8 count=4 status=none)" = WEBP
           done
-          grep -q 'assets/investigacoes/prancha-termorregulacao-lavras.webp' "$tmp/ilhas-de-calor.html"
+          grep -q 'assets/atlas/balanco-energia.svg' "$tmp/ilhas-de-calor.html"
           grep -q 'assets/investigacoes/sombra-agua-pavimento.webp' "$tmp/fenomeno.html"
           for map in lavras-landsat-lst lavras-mapbiomas-c11; do
             grep -q "assets/investigacoes/$map.webp" "$tmp/caso-lavras.html"
