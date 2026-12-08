@@ -206,7 +206,7 @@ jobs:
                       return {foreground:style.color,background,border:style.borderRightColor};
                     });
                     const ratio=contrastRatio(colors.foreground,colors.background);
-                    if (!Number.isFinite(ratio) || ratio<4.5) { console.error(`Contraste Atlas insuficiente: ${name} ${selector} — ${ratio.toFixed(2)}:1`); failed=true; }
+                    if (!Number.isFinite(ratio) || ratio<7) { console.error(`Contraste Atlas insuficiente: ${name} ${selector} — ${ratio.toFixed(2)}:1`); failed=true; }
                     if (selector==='#product-q' && contrastRatio(colors.border,colors.background)<3) { console.error('Contorno insuficiente no campo de busca'); failed=true; }
                   }
                   if (name === 'home') {
