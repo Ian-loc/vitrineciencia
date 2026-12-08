@@ -115,3 +115,8 @@ O teste de navegador passou a verificar as contagens da candidata, a paginação
 O smoke foi executado contra o artefato estático da candidata e confirmou os modelos de leitura e as páginas públicas. A execução em produção pertence à Entrega 4. A conclusão da Entrega 1 depende da verificação do commit no PR e do resultado dos workflows do GitHub.
 
 A rota IEDE-MG permanece explicitamente em classe E; a edição e a rota atual de download precisam de recertificação. Nenhum endereço incerto deve ser promovido a download confirmado.
+
+
+## 10. Revalidação de 08/12/2026 — independência entre origem e cobertura
+
+A seção 5 registra a interpretação histórica adotada em 04/12. A exigência P0/P1 ali descrita foi corrigida: P0 depende da origem brasileira curada e admite qualquer valor válido de `covers_brazil`, inclusive `não`; P1, P2 e P3 mantêm os controles anteriores. A distinção entre presença no território e extensão nacional permanece; nenhuma informação de cobertura dos registros foi modificada. O schema, o registro de prioridade, a política e o contrato de apresentação foram alinhados; o validador contém casos determinísticos de regressão. A validação no novo SHA e a reconciliação com a main permanecem necessárias antes do fechamento do gate.

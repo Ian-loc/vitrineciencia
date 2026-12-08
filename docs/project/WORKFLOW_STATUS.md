@@ -14,6 +14,12 @@
 
 A automação horária Vitrine Site Delivery foi atualizada para continuar este mesmo fluxo, sempre na branch indicada e sem abrir branches concorrentes. Se uma entrega não fechar, a próxima execução retoma o mesmo gate. Não alterar `main` diretamente.
 
+### Retomada de 08/12/2026 — Entrega 1
+
+Produção observada: `d26a481fca05174a5976c1561b128523eaa56a98` (build, QA e smoke aprovados nos runs 47985932915, 47985932896 e 47985991232). PR #307 observado em `eb9abe53a3ab2484c068da5a5fb236c08b43502e`, com conflito de integração, build aprovado e QA cancelado (47398298760 e 47398298682). As validações de 04/12 são históricas, não comprovam o novo gate.
+
+Unidade: corrigir independência entre prioridade P0 e cobertura territorial, sem alterar CSVs ou quarentena. Critério: domínio de cobertura válido em P0, restrições P1–P3 preservadas, regressões explícitas no validador e política/schema/contrato coerentes. Próximo passo: confirmar CI do novo SHA e reconciliar seletivamente a divergência com main, preservando as decisões editoriais posteriores. Entrega 1 permanece aberta; não iniciar Entrega 2.
+
 ### Estado material da Entrega 1
 
 **Estado físico da branch candidata (não publicado):** 64 fontes, 25 produtos, 43 distribuições; 199 rotas (156 de recurso e 43 DD), 8 versões promovidas e 64 declarações de proveniência. Validadores de dados e proveniência aprovados no run 47348611151; gate integral ainda pendente. As contagens de 59/18/33 abaixo descrevem a produção anterior à integração, não a branch candidata.

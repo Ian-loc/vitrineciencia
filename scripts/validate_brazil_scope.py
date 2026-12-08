@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CANONICAL = ROOT / "data" / "data_resources.csv"
 REGISTRY = ROOT / "data" / "brazil_scope_priorities.json"
+CATALOG_SCHEMA = ROOT / "schema" / "product-catalog-v0.1.json"
 MINIMUM_BASELINE_SOURCES = 51
 EXPECTED_COLUMNS = 34
 
@@ -44,6 +45,7 @@ REQUIRED_RULES = {
     "prioridade_de_escopo_não_certifica_qualidade_científica_do_produto",
     "classificação_é_curatorial_e_não_deve_ser_inferida_apenas_pelo_domínio_da_url",
     "covers_brazil_indicates_any_spatial_overlap_with_brazil_not_national_coverage",
+    "p0_source_origin_independent_of_covers_brazil",
 }
 
 
@@ -58,6 +60,35 @@ def read_csv(path: Path) -> tuple[list[str], list[dict[str, str]]]:
         reader = csv.DictReader(handle)
         return list(reader.fieldnames or []), list(reader)
 
+
+def coverage_allowed(priority: str, covers: str, valid_values: set[str]) -> bool:
+    """P0 is determined by curated institutional origin, not spatial coverage."""
+    if covers not in valid_values:
+        return False
+    if priority == "P0":
+        return True
+    if priority == "P1":
+        return covers == "sim"
+    if priority == "P2":
+        return covers in {"sim", "parcial", "não se aplica"}
+    if priority == "P3":
+        return covers == "não"
+    return False
+
+
+# Explicit regression cases: P0 accepts valid coverage states independently;
+# the other tiers retain their former restrictions and invalid values fail.
+coverage_values = set(json.loads(CATALOG_SCHEMA.read_text(encoding="utf-8"))["controlled_values"]["covers_brazil"])
+expected_coverage = {
+    "P0": {"sim", "parcial", "não", "desconhecido", "não se aplica"},
+    "P1": {"sim"},
+    "P2": {"sim", "parcial", "não se aplica"},
+    "P3": {"não"},
+}
+for tier, expected_values in expected_coverage.items():
+    for value in coverage_values | {"", "invalid"}:
+        if coverage_allowed(tier, value, coverage_values) != (value in expected_values):
+            fail(f"regressão de prioridade territorial: {tier}/{value!r}")
 
 if not REGISTRY.exists():
     fail("registro de prioridade Brasil ausente")
@@ -121,12 +152,10 @@ for tier in tiers:
         counts[priority] += 1
 
         covers = canonical[resource_id]["covers_brazil"].strip()
-        if priority in {"P0", "P1"} and covers != "sim":
-            fail(f"{resource_id}: {priority} exige covers_brazil=sim")
-        if priority == "P2" and covers not in {"sim", "parcial", "não se aplica"}:
-            fail(f"{resource_id}: P2 exige covers_brazil sim, parcial ou não se aplica")
-        if priority == "P3" and covers != "não":
-            fail(f"{resource_id}: P3 exige covers_brazil=não")
+        if covers not in coverage_values:
+            fail(f"{resource_id}: covers_brazil inválido: {covers!r}")
+        if not coverage_allowed(priority, covers, coverage_values):
+            fail(f"{resource_id}: {priority} incompatível com covers_brazil={covers}")
 
 if seen != set(canonical):
     missing = sorted(set(canonical) - seen)

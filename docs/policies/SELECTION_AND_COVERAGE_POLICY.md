@@ -80,6 +80,8 @@ Estado atual: P0=18, P1=24, P2=14, P3=2.
 
 A classificação territorial orienta descoberta e prioridade de curadoria; não mede qualidade científica.
 
+**Regra de reconciliação (08/12/2026):** P0 decorre da origem institucional brasileira curada, independentemente de `covers_brazil`. Uma fonte estadual ou municipal pode permanecer P0 mesmo quando `covers_brazil=não`; não se deve alterar o valor para satisfazer a prioridade. O campo conserva seu domínio controlado e `geographic_coverage` registra a extensão documentada. P1 continua exigindo `covers_brazil=sim`; as restrições de P2 e P3 permanecem. A presença no Brasil não implica cobertura nacional integral.
+
 ## 6. Acesso
 
 Distinguir sempre:

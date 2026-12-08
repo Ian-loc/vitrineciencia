@@ -42,7 +42,7 @@ A classificação de rota principal das 64 fontes é A=2, B=43, C=0, D=15 e E=4.
 
 `DD000916` é documentação do painel SICAR e permanece na classe D; o PDF do dicionário não é um arquivo de microdados nem download do dataset. A classe D inclui visualização ou documentação. A classe E identifica acesso não confirmado, como a rota da base territorial IEDE-MG.
 
-A política de prioridade territorial distingue origem da fonte e extensão geográfica. `covers_brazil=sim` significa que há cobertura espacial em território brasileiro, não que a fonte cubra todo o país. A abrangência efetiva continua descrita em `geographic_coverage`. Uma fonte brasileira de abrangência estadual pode ser P0 e ter `covers_brazil=sim`.
+A política de prioridade territorial distingue origem da fonte e extensão geográfica. `covers_brazil=sim` significa que há cobertura espacial em território brasileiro, não que a fonte cubra todo o país. A abrangência efetiva continua descrita em `geographic_coverage`. Uma fonte brasileira de abrangência estadual pode ser P0 independentemente do valor controlado de `covers_brazil`; a prioridade não autoriza alterar esse metadado.
 
 A auditoria de entidades e rotas desta baseline está registrada em `docs/audits/CATALOG_ENTITY_AUDIT_2026-12-04.csv` e `docs/audits/CATALOG_ACCESS_ROUTE_AUDIT_2026-12-04.csv`. Os snapshots de 03/12 permanecem preservados como evidência histórica.
 
@@ -156,7 +156,7 @@ Não converter desconhecido em “não”, nem ausência de documentação em pr
 - `covers_brazil` registra se existe cobertura espacial em território brasileiro; não significa cobertura nacional integral.
 - `geographic_coverage` descreve o recorte efetivo: municipal, estadual, regional, nacional, global ou outro escopo documentado.
 - Origem institucional brasileira, presença de dados no Brasil e extensão nacional da cobertura são dimensões distintas.
-- A prioridade P0 pode ser atribuída a uma fonte brasileira estadual ou municipal. Não se deve exigir cobertura nacional para reconhecer sua origem brasileira.
+- A prioridade P0 é determinada pela origem institucional brasileira curada, mesmo quando `covers_brazil=não`. P1 continua exigindo `covers_brazil=sim`; P2 e P3 conservam suas restrições. Não se deve exigir cobertura nacional para reconhecer a origem brasileira.
 - Não inferir a extensão territorial a partir de `covers_brazil` nem substituir a descrição geográfica pelo booleano.
 
 ## 6. Regras de acesso

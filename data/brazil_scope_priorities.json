@@ -15,7 +15,7 @@
       "brazil_scope_class": "fonte_brasileira",
       "display_label": "Fonte brasileira",
       "inclusion_role": "núcleo",
-      "description": "Núcleo do catálogo: fontes mantidas por instituições, programas ou redes brasileiras e com dados sobre o Brasil. Cinco fontes adicionais foram incorporadas após revisão oficial em dezembro de 2026.",
+      "description": "Núcleo do catálogo: fontes mantidas por instituições, programas ou redes brasileiras, com prioridade definida pela origem institucional e não pelo valor de covers_brazil. Cinco fontes adicionais foram incorporadas após revisão oficial em dezembro de 2026.",
       "resource_ids": [
         "DR0001",
         "DR0002",
@@ -120,6 +120,7 @@
     "ausência_de_cobertura_brasileira_não_autoriza_exclusão_automática",
     "prioridade_de_escopo_não_certifica_qualidade_científica_do_produto",
     "classificação_é_curatorial_e_não_deve_ser_inferida_apenas_pelo_domínio_da_url",
-    "covers_brazil_indicates_any_spatial_overlap_with_brazil_not_national_coverage"
+    "covers_brazil_indicates_any_spatial_overlap_with_brazil_not_national_coverage",
+    "p0_source_origin_independent_of_covers_brazil"
   ]
 }

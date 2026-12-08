@@ -190,6 +190,7 @@
     "covers_brazil_indicates_any_spatial_overlap_not_national_extent",
     "geographic_coverage_is_authority_for_actual_spatial_extent",
     "source_origin_is_distinct_from_geographic_coverage",
+    "p0_source_origin_independent_of_covers_brazil",
     "source_and_product_research_areas_share_one_controlled_vocabulary"
   ],
   "search_index": {
