@@ -189,3 +189,10 @@ section[aria-labelledby="percurso-investigacao"] { margin-top:1.25rem; }
 }
 @media(max-width:760px){.atlas-everyday-grid,.atlas-health-fact{grid-template-columns:1fr}.atlas-health-fact{gap:.75rem;padding:1.1rem}.atlas-everyday-grid{gap:1rem}}
 @media print{.atlas-health-fact{background:white;color:#18251d}.atlas-health-fact strong,.atlas-thermal-values .story-evidence-card h3{color:#18251d!important}.atlas-everyday-grid article{break-inside:avoid}}
+
+
+/* Recuos e H1 exclusivos da experiência desktop. Tablet e celular conservam sua escala responsiva. */
+@media screen and (min-width:961px) and (hover:hover) and (pointer:fine) {
+  .atlas-site { --atlas-heading-1:clamp(32px,3.1vw,42px); }
+  .atlas-site :is(.wrap,.vc-container,.investigation-container) { width:min(1200px,calc(100% - 6rem)); }
+}
