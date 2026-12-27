@@ -85,5 +85,3 @@ A etapa 01 de Lavras inicia por uma paisagem concreta (prancha original de 1.500
 
 
 **Margens desktop:** cabeçalho, navegação, seções e rodapé de todos os habitats e fichas usam a mesma largura externa (1.200 px, recuo mínimo de 3 rem). Textos longos mantêm medida de leitura interna de até 76 caracteres por linha; não criar larguras externas excepcionais para capítulos ou páginas de prosa. A versão de tablet e celular não recebe a mudança.
-
-**Leitura cartográfica guiada:** os mesmos marcadores, posicionados em porcentagem da prancha, identificam três locais de cobertura distinta em ambas as imagens originais. As figuras são estáticas; o controle visual amplia as pranchas, não consulta pixels. Os intervalos correspondem às marcas da legenda; nunca confundir com estimativas, parcelas ou sensação térmica.
