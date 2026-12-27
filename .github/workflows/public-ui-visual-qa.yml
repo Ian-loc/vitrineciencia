@@ -159,7 +159,6 @@ jobs:
                 if (name==='investigations-index') {
                   const previews=page.locator('.atlas-route-art img[src*="-preview.webp"]');
                   if(await previews.count()!==4){console.error('Prévia leve ausente no roteiro');failed=true;}
-                  for(const img of await page.locator('.atlas-route-art img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());}
                 }
                 if (name === 'product-index-legacy') await page.waitForURL(target => target.pathname.endsWith('/products.html') && target.searchParams.get('view') === 'compact', {timeout:10000});
                 if (name === 'catalog-products-legacy') await page.waitForURL(target => target.pathname.endsWith('/analytics.html') && target.hash === '#produtos', {timeout:10000});
@@ -529,9 +528,11 @@ jobs:
                   for (const img of await routeImages.all()) {
                     await img.scrollIntoViewIfNeeded();
                     await img.evaluate(el => el.decode());
-                    const state = await img.evaluate(el => ({w:el.naturalWidth,h:el.naturalHeight,alt:el.alt}));
+                    const state = await img.evaluate(el => ({w:el.naturalWidth,h:el.naturalHeight,alt:el.alt,mapPreview:!!el.closest('.atlas-route-maps')&&el.src.endsWith('-preview.webp')}));
                     const box = await img.boundingBox();
-                    if (state.w < 700 || state.h < 350 || !state.alt.trim() || !box || box.width < 70 || box.x < 0 || box.x + box.width > viewport.width + 1) { console.error('Imagem de percurso ilegível ou ausente'); failed=true; }
+                    // Map previews are shown at half a card's width, unlike the full scientific plates.
+                    const minW=state.mapPreview?Math.max(400,1.5*(box?.width||0)):700;
+                    if (state.w < minW || state.h < 350 || !state.alt.trim() || !box || box.width < 70 || box.x < 0 || box.x + box.width > viewport.width + 1) { console.error('Imagem de percurso ilegível ou ausente'); failed=true; }
                   }
                   const routeCols = await page.locator('.atlas-investigation-route').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
                   if (routeCols !== (mode === 'mobile' ? 1 : mode === 'tablet' ? 2 : 4)) { console.error('Grade do percurso não adaptada ao viewport'); failed=true; }
