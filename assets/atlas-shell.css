@@ -154,3 +154,12 @@ section[aria-labelledby="percurso-investigacao"] { margin-top:1.25rem; }
 .atlas-reading-note { padding:1rem 1.15rem; border-left:3px solid #e8b267; background:#302b20; border-radius:0 6px 6px 0; }
 @media(max-width:760px){.atlas-thermal-compare{grid-template-columns:1fr}.atlas-landscape-sector{padding:1rem}}
 @media print {.atlas-landscape-sector{background:white;color:#18251d;break-inside:avoid}.atlas-reading-note{background:#f1f1f1;color:#18251d}.atlas-thermal-compare{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* On light scientific plates, links need the same contrast as their surrounding caption. */
+@media screen {
+  .atlas-site .thermal-infographic figcaption a {
+    color:#205a43!important;
+    text-decoration:underline;
+    text-underline-offset:.16em;
+  }
+}
