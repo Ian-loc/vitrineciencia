@@ -386,7 +386,7 @@ jobs:
                     if (await page.locator(id).count() !== 1) { console.error(`Bloco editorial ausente: ${id}`); failed=true; }
                   }
                   if (await page.locator('.lavras-profile-grid article').count() !== 3) { console.error('Três contextos de comparação devem estar disponíveis'); failed=true; }
-                  if (await page.getByRole('link', {name:'Retomar a leitura guiada dos mapas',exact:true}).count() !== 1) { console.error('Retorno à comparação espacial ausente'); failed=true; }
+                  if (await page.getByRole('link', {name:'Voltar aos mapas para comparar',exact:true}).count() !== 1) { console.error('Retorno à comparação espacial ausente'); failed=true; }
                   const seasonalDetails=page.locator('#sazonalidade-detalhe');
                   if (await seasonalDetails.count() !== 1 || await seasonalDetails.evaluate(el=>el.open)) { console.error('Gráfico sazonal deve ser aprofundamento opcional'); failed=true; }
                   else { await seasonalDetails.locator('summary').click(); }
@@ -402,29 +402,6 @@ jobs:
                   if (await seasonalDetails.count()===1 && await seasonalDetails.evaluate(el=>el.open)) await seasonalDetails.locator('summary').click();
                   const maps = page.locator('.investigation-map img');
                   if (await maps.count() !== 2) { console.error('A página deve apresentar os dois mapas municipais'); failed=true; }
-                  const guide = JSON.parse(fs.readFileSync('reproducibility/lavras/guided_map_examples.json','utf8'));
-                  if (await page.locator('#mapa-leitura-guiada .lavras-guide-grid article').count() !== 3) { console.error('Guia de três pontos ausente'); failed=true; }
-                  for (let i=0; i<2; i++) {
-                    const image=maps.nth(i);
-                    await image.scrollIntoViewIfNeeded(); await image.evaluate(el=>el.decode());
-                    const test=await image.evaluate((el,args)=>{
-                      const canvas=document.createElement('canvas');canvas.width=el.naturalWidth;canvas.height=el.naturalHeight;const ctx=canvas.getContext('2d');ctx.drawImage(el,0,0);
-                      const box=el.getBoundingClientRect(), parent=el.closest('.lavras-annotated-map');
-                      return args.points.map(p=>{
-                        const mark=parent.querySelector('[data-marker="'+p.marker+'"]'),rgb=Array.from(ctx.getImageData(Math.floor(p.left_pct/100*canvas.width),Math.floor(p.top_pct/100*canvas.height),1,1).data).slice(0,3);
-                        const mb=mark?.getBoundingClientRect(), expected=args.i===0?p.thermal_pixel_rgb:p.cover_pixel_rgb;
-                        return Boolean(mb)&&rgb.join(',')===expected.join(',')&&Math.abs(((mb.x+mb.width/2)-box.x)/box.width*100-p.left_pct)<.6&&Math.abs(((mb.y+mb.height/2)-box.y)/box.height*100-p.top_pct)<.6;
-                      });
-                    },{points:guide.points,i});
-                    if (!test.every(Boolean)) { console.error('Marcadores ou cores divergentes na prancha '+i); failed=true; }
-                  }
-                  const expand=page.locator('#lavras-map-expand');
-                  if (mode==='desktop') {
-                    await expand.check();
-                    const cols=await page.locator('.lavras-map-pair').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
-                    if (cols!==1) { console.error('Ampliação das pranchas não funcional');failed=true; }
-                    await expand.uncheck();
-                  }
                   for (const map of await maps.all()) {
                     await map.scrollIntoViewIfNeeded();
                     await map.evaluate(image => image.decode());

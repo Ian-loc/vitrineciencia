@@ -225,8 +225,6 @@ jobs:
           grep -q 'atlas-thermal-compare' "$tmp/fenomeno.html"
           grep -q 'assets/atlas/paisagem.webp' "$tmp/ilhas-de-calor.html"
           grep -q 'id="sazonalidade-detalhe"' "$tmp/caso-lavras.html"
-          grep -q 'id="mapa-leitura-guiada"' "$tmp/caso-lavras.html"
-          grep -q 'data-marker="F"' "$tmp/caso-lavras.html"
           for map in lavras-landsat-lst lavras-mapbiomas-c11 lavras-landsat-referencia lavras-mapbiomas-referencia lavras-landsat-atlas lavras-mapbiomas-atlas; do
             grep -q "assets/investigacoes/$map.webp" "$tmp/caso-lavras.html"
             test "$(dd if="$tmp/$map.webp" bs=1 skip=8 count=4 status=none)" = WEBP
