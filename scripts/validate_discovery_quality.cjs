@@ -6,7 +6,11 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const json = name => JSON.parse(read(name));
-const context = vm.createContext({window:{}});
+const requests = new Map();
+const context = vm.createContext({window:{}, fetch: async name => {
+  requests.set(name, (requests.get(name) || 0) + 1);
+  return {ok:true, json:async () => json(name)};
+}});
 vm.runInContext(read('assets/public-access.js'), context);
 const access = context.window.VitrinePublicAccess;
 const items = json('data/applied_priority_gate.json').items;
@@ -17,6 +21,9 @@ for (const item of items) {
 assert.equal(access({access_role:'B',access_url:'javascript:alert(1)'}), null);
 assert.equal(access({access_role:'B',documentation_url:'https://example.org/'}).label, 'Acessar site');
 vm.runInContext(read('assets/source-discovery-v2.js').replace(/\n  initialize\(\);\n/, '\n'), context);
+const sharedFetch = context.window.VitrineFetchJSON;
+assert.equal(sharedFetch('data/access_routes.json'), sharedFetch('data/access_routes.json'));
+assert.equal(requests.get('data/access_routes.json'), 1, 'A mesma consulta concorrente deve compartilhar a promessa');
 const facets = context.window.VitrineSourceFacets;
 const resources = json('data/data_resources.json');
 const byId = id => resources.find(r => r.resource_id === id);

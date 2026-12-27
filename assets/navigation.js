@@ -5,7 +5,7 @@
   const assetBase = new URL(".", script.src);
   const assetUrl = name => new URL(name, assetBase).href;
 
-  if (!document.querySelector('link[href*="ux-v3.css"]')) {
+  if (!document.querySelector('link[href*="ux-v3.css"], link[data-atlas-style-bundle]')) {
     const link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = assetUrl("ux-v3.css?v=20260827-3");

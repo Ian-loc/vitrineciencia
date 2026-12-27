@@ -64,7 +64,7 @@ O diretório _site/ é saída gerada. Não editar manualmente nem usar como font
 - navigation.js: navegação responsiva global;
 - source-discovery-v2.js: busca e filtros de fontes;
 - products.js: busca, filtros e comparação de produtos;
-- home.js: resumo e atalhos da página inicial;
+- página inicial: contagens materializadas por build_site_artifact.py, sem fetch para números estáticos; CSS consolidado por composição na publicação, com chaves de cache por conteúdo;
 - novos módulos de investigação devem ter escopo próprio e reutilizar helpers compartilhados quando houver necessidade real;
 - não adicionar lógica de domínio científico diretamente ao módulo global de navegação.
 

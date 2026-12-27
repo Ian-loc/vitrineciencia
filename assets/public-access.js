@@ -1,5 +1,16 @@
 (() => {
   "use strict";
+  const jsonRequests = new Map();
+  window.VitrineFetchJSON = path => {
+    if (!jsonRequests.has(path)) {
+      const request = fetch(path).then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}: ${path}`);
+        return response.json();
+      }).catch(error => { jsonRequests.delete(path); throw error; });
+      jsonRequests.set(path, request);
+    }
+    return jsonRequests.get(path);
+  };
   const https = value => /^https:\/\//i.test(String(value || ""));
   window.VitrinePublicAccess = item => {
     const url = https(item.access_url) ? item.access_url : (https(item.documentation_url) ? item.documentation_url : "");

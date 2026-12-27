@@ -64,8 +64,8 @@
     if (!list) return;
     try {
       const [products, rolePayload] = await Promise.all([
-        fetch("data/data_products.json", {cache: "no-store"}).then(r => r.ok ? r.json() : Promise.reject()),
-        fetch("data/product_distribution_roles.json", {cache: "no-store"}).then(r => r.ok ? r.json() : Promise.reject())
+        window.VitrineFetchJSON("data/data_products.json"),
+        window.VitrineFetchJSON("data/product_distribution_roles.json")
       ]);
       const productById = new Map((products || []).map(item => [item.product_id, item]));
       const routeRoles = rolePayload.routes || {};

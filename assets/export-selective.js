@@ -30,9 +30,7 @@
   async function initSourceExports() {
     const list = document.querySelector("#list");
     if (!list) return;
-    const response = await fetch("data/data_resources.json");
-    if (!response.ok) return;
-    const resources = await response.json();
+    const resources = await window.VitrineFetchJSON("data/data_resources.json");
     const byId = new Map(resources.map(resource => [resource.resource_id, resource]));
     const selected = new Set();
 

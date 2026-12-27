@@ -341,7 +341,7 @@ def validate_required_assets() -> None:
     required = (
         "assets/style.css", "assets/accessibility.css", "assets/brazil-scope.css", "assets/products.css", "assets/investigations.css",
         "assets/visual-refinement.css", "assets/ux-v2.css", "assets/ux-simple.css", "assets/product-card-refinement.css", "assets/record-page.css", "assets/print.css",
-        "assets/discovery-guardrails.css", "assets/app.js", "assets/ptbr.js", "assets/products.js", "assets/home.js",
+        "assets/discovery-guardrails.css", "assets/app.js", "assets/ptbr.js", "assets/products.js",
         "assets/navigation.js", "assets/ecosystem.css", "assets/ecosystem.js", "assets/analytics.js", "assets/compat-redirect.js", "assets/export-selective.js",
         "assets/source-comparison.js", "assets/discovery-guardrails.js", "assets/static-catalog-51.js",
         "assets/source-discovery-v2.js", "assets/applied-priority.js",

@@ -58,9 +58,7 @@
     const status = document.querySelector("#priority-applied-status");
     if (!list) return;
     try {
-      const response = await fetch("data/applied_priority_gate.json", {cache: "no-store"});
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const payload = await response.json();
+      const payload = await window.VitrineFetchJSON("data/applied_priority_gate.json");
       const items = Array.isArray(payload.items) ? payload.items : [];
       const q = document.querySelector("#q");
 
