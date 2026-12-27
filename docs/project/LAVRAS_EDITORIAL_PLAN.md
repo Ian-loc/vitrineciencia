@@ -49,3 +49,15 @@ Arquitetura: HTML/CSS/JS estático, componentes já existentes e GitHub Pages; s
 **Estado de entrega:** plano autorizado para execução incremental. O conteúdo já público e os derivados agregados presentes em #344 podem ser revisados como candidato. Autorizado em 27/12 o recorte descritivo do piloto: 22 pares anônimos e três perfis, sem coordenadas, IDs originais, tabelas brutas ou inferências. Uma nova série, resultados inferenciais ou outros dados inéditos seguem fora de escopo. Critério de parada: encerrar o incremento técnico quando verificado, registrar o gate remanescente, não repetir validações sem mudança.
 
 **Incremento VC-L03/04 (27/12):** recorte autorizado incorporado como projeção arredondada, gráfico SVG reprodutível, perfis, seleção ambiental e transições entre as quatro etapas. Documentação de reprodução e QA no pacote Lavras. Preservados os mapas municipais, as rotas e o acervo. Aceite científico/visual final e merge continuam separados.
+
+
+## Ajuste de trajetória aprovado em 27/12/2026 — experiência, mecanismo, evidência e resposta
+
+A experiência térmica cotidiana passa a abrir a investigação. Mantêm-se quatro rotas e navegação, o Atlas, as figuras e os resultados descritivos autorizados. O objetivo é explicar a heterogeneidade térmica das paisagens e sua relação com a vida, não reproduzir um estudo científico.
+
+1. O fenômeno começa pelo calor percebido na rua, em áreas agrícolas e na floresta. Panorama conceitual; estimativa nacional de óbitos associados a ondas de calor de 2000–2019 divulgada pela Fiocruz em 2026; painel de Excesso de Calor do Ministério da Saúde. Distinguir temperatura de superfície, do ar e sensação.
+2. A explicação ecológica reúne prancha realista, cinco conceitos no fluxo, setores comparativos e esquema físico redesenhado em formato vetorial como aprofundamento. Ilhas de calor urbanas são um contraste com referência definida, não sinônimo de qualquer mancha quente.
+3. Lavras: mapas reais em destaque; comparação primária dos três exemplos de 2025 (medianas de LST por unidade de 10 ha, não médias de classe ou temperatura do ar). Contraste sazonal dos 22 pares permanece acessível em aprofundamento. Fontes e QA técnico mantidos no complemento, sem divulgar dados inéditos adicionais, modelos ou manuscrito.
+4. Respostas retomam a experiência inicial e conectam sombra, água, refúgios, uso dos espaços e acompanhamento de resultados.
+
+Mantêm-se as correções de qualidade visual, hierarquia de títulos, respiro e contraste. [Fiocruz, 2026](https://efa2030.fiocruz.br/brasil-registrou-120-mil-mortes-associadas-a-ondas-de-calor-em-20-anos/) · [Painel do Ministério da Saúde](https://clima.saude.gov.br/?modo=ehf) · [EPA, ilhas de calor](https://www.epa.gov/heatislands/what-are-heat-islands).

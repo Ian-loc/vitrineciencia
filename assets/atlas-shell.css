@@ -163,3 +163,29 @@ section[aria-labelledby="percurso-investigacao"] { margin-top:1.25rem; }
     text-underline-offset:.16em;
   }
 }
+
+/* Experience-first trajectory: visually distinguish real evidence, illustrative contexts, and optional technical depth. */
+.atlas-landscape-panorama { width:min(100%,750px); margin:1.35rem auto 1.5rem; }
+.atlas-landscape-panorama img { display:block; width:100%; height:auto; border-radius:8px; }
+.atlas-landscape-panorama figcaption { margin-top:.65rem; font-size:.86rem; line-height:1.55; }
+.atlas-everyday-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; margin:1.35rem 0 1.2rem; }
+.atlas-everyday-grid article { border-top:2px solid #91ae98; padding:1rem 0 0; min-width:0; }
+.atlas-everyday-grid h3 { margin:0 0 .55rem; }
+.atlas-everyday-grid p { margin:0; line-height:1.65; }
+.atlas-health-fact { background:#193029; border-left:3px solid #e8b267; border-radius:0 8px 8px 0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); align-items:center; gap:1.5rem; padding:1.2rem 1.5rem; max-width:970px; margin:1.5rem 0; }
+.atlas-health-fact strong { display:block; color:#e8b267; font-size:clamp(2rem,4vw,2.8rem); line-height:1.1; font-variant-numeric:tabular-nums; margin-bottom:.5rem; }
+.atlas-health-fact span { font-weight:650; }
+.atlas-health-fact p { margin:0; line-height:1.6; }
+.atlas-thermal-values .story-evidence-card h3 { font-size:clamp(1.65rem,2.4vw,2.05rem); font-variant-numeric:tabular-nums; margin:.4rem 0 .45rem; }
+.atlas-thermal-values .story-evidence-card:nth-child(1) h3 { color:#a8da8d; }
+.atlas-thermal-values .story-evidence-card:nth-child(2) h3 { color:#f7cb70; }
+.atlas-thermal-values .story-evidence-card:nth-child(3) h3 { color:#f5aa92; }
+.atlas-site .atlas-theory-figure { max-width:1050px!important; }
+@media screen {
+  .atlas-site .atlas-theory-figure { background:#101716!important; border-color:#91ae98!important; }
+  .atlas-site .atlas-theory-figure :is(figcaption,figcaption span) { color:#edf5ec!important; background:#101716!important; }
+  .atlas-site .atlas-theory-figure figcaption a { color:#d8ffbd!important; }
+  .atlas-site .atlas-theory-figure figcaption a:focus-visible { outline-color:#ffd17c!important; }
+}
+@media(max-width:760px){.atlas-everyday-grid,.atlas-health-fact{grid-template-columns:1fr}.atlas-health-fact{gap:.75rem;padding:1.1rem}.atlas-everyday-grid{gap:1rem}}
+@media print{.atlas-health-fact{background:white;color:#18251d}.atlas-health-fact strong,.atlas-thermal-values .story-evidence-card h3{color:#18251d!important}.atlas-everyday-grid article{break-inside:avoid}}

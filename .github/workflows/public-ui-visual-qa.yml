@@ -322,35 +322,21 @@ jobs:
                   if (await page.locator('a[href="ilhas-de-calor/"]').count() < 1) { console.error('Entrada para a investigação de Lavras ausente'); failed=true; }
                 }
                 if (name === 'investigation-heat') {
-                  if (!await page.getByRole('heading', {name:/Por que alguns lugares ficam mais quentes do que outros/}).count()) { console.error('Pergunta central da investigação ausente'); failed=true; }
-                  if (!await page.locator('#contexto-lavras').count()) { console.error('Contexto territorial da investigação ausente'); failed=true; }
-                  const energyFigure = page.locator('.thermal-infographic img').first();
-                  await energyFigure.scrollIntoViewIfNeeded();
-                  await energyFigure.evaluate(image => image.decode());
-                  const state = await energyFigure.evaluate(image => ({width:image.naturalWidth,complete:image.complete,alt:image.alt}));
-                  if (!state.complete || state.width < 900 || !state.alt.trim()) { console.error('Prancha de balanço de energia não carregou corretamente'); failed=true; }
+                  if (!await page.getByRole('heading', {name:/Por que sentimos tanto calor em alguns lugares e menos em outros/}).count()) { console.error('Pergunta central da experiência térmica ausente'); failed=true; }
+                  for (const id of ['#contexto-lavras','#limites-interpretacao','#medidas-heading','#paisagem-cotidiana']) {
+                    if (await page.locator(id).count() !== 1) { console.error('Contexto humano ou distinção de medidas ausente: '+id); failed=true; }
+                  }
+                  const scene=page.locator('#paisagem-cotidiana img');
+                  await scene.scrollIntoViewIfNeeded(); await scene.evaluate(img=>img.decode());
+                  if (await scene.evaluate(img=>img.naturalWidth)<700 || !await page.getByText('120 mil',{exact:true}).count()) { console.error('Ilustração de contexto ou estimativa pública ausente'); failed=true; }
+                  if (!await page.locator('a[href="https://clima.saude.gov.br/?modo=ehf"]').count()) { console.error('Painel de saúde ausente da abertura'); failed=true; }
+                  const titleSize=await page.locator('h1').evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+                  if (titleSize>46 || titleSize<30) { console.error('Escala do título fora da régua Atlas'); failed=true; }
+                  await page.evaluate(()=>scrollTo(0,0));
                 }
                 if (['investigations-index','investigation-heat','phenomenon','impacts','satellite-data','case-lavras'].includes(name)) {
                   if (await page.locator('.institutional-logos img').count() !== 3) { console.error('Os três logos institucionais devem aparecer nas páginas de investigação'); failed=true; }
                   if (await page.locator('#site-nav-links a').filter({hasText:'Investigações'}).count() !== 1) { console.error('Entrada Investigações ausente na navegação global'); failed=true; }
-                }
-                if (name === 'investigation-heat') {
-                  for (const id of ['#albedo','#emissividade','#calor-sensivel','#calor-latente','#conducao-armazenamento']) {
-                    if (await page.locator(id).count() !== 1) { console.error('Conceito físico não integrado ao percurso: '+id); failed=true; }
-                  }
-                  if (await page.locator('#energia-paisagem-realista img').count() !== 1 || await page.locator('#esquema-balanco img').count() !== 1) { console.error('Cena de paisagem ou esquema teórico ausente'); failed=true; }
-                  for (const img of await page.locator('#energia-paisagem-realista img,#esquema-balanco img').all()) {
-                    await img.scrollIntoViewIfNeeded(); await img.evaluate(el=>el.decode());
-                    const box=await img.boundingBox();
-                    if (!box || box.x<0 || box.x+box.width>viewport.width+1) { console.error('Prancha ultrapassa a viewport'); failed=true; }
-                  }
-                  const sectors=page.locator('.atlas-thermal-compare .atlas-landscape-sector');
-                  if (await sectors.count() !== 3 || (await sectors.locator('h3').allTextContents()).join('|') !== 'Floresta|Pastagens e lavouras|Área urbana') { console.error('Quadro de três paisagens incompleto'); failed=true; }
-                  const titleSize=await page.locator('h1').evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
-                  if (titleSize>46 || titleSize<30) { console.error('Escala do título fora da régua Atlas'); failed=true; }
-                  await page.evaluate(()=>scrollTo(0,0));
-                  if (await page.locator('#limites-interpretacao').count() !== 1) { console.error('A abertura deve explicitar o alcance da investigação'); failed=true; }
-                  if (await page.locator('.story-evidence-grid article').count() !== 0) { console.error('A abertura não deve duplicar cartões de fontes; a rastreabilidade acompanha as evidências'); failed=true; }
                 }
                 if (name === 'satellite-data') {
                   if (await page.locator('.story-source-card').count() !== 2) { console.error('A página de fontes deve apresentar Landsat e MapBiomas'); failed=true; }
@@ -359,11 +345,21 @@ jobs:
                 if (name === 'phenomenon') {
                   if (!await page.getByRole('heading', {name:/Como a paisagem regula o calor/}).count()) { console.error('Explicação ecológica do fenômeno ausente'); failed=true; }
                   if (await page.locator('.investigation-chapter-nav a[aria-current="step"]').count() !== 1) { console.error('Navegação contextual do capítulo do fenômeno ausente'); failed=true; }
-                  const landscapeFigure = page.locator('.thermal-infographic img').first();
-                  await landscapeFigure.scrollIntoViewIfNeeded();
-                  await landscapeFigure.evaluate(image => image.decode());
-                  const state = await landscapeFigure.evaluate(image => ({width:image.naturalWidth,complete:image.complete,alt:image.alt}));
-                  if (!state.complete || state.width < 1000 || !state.alt.trim()) { console.error('Ilustração de sombra e evapotranspiração não carregou corretamente'); failed=true; }
+                  for (const id of ['#albedo','#emissividade','#calor-sensivel','#calor-latente','#conducao-armazenamento','#ilha-calor-heading']) {
+                    if (await page.locator(id).count() !== 1) { console.error('Conceito não integrado à etapa de mecanismos: '+id); failed=true; }
+                  }
+                  const sectors=page.locator('.atlas-thermal-compare .atlas-landscape-sector');
+                  if (await sectors.count() !== 3 || (await sectors.locator('h3').allTextContents()).join('|') !== 'Floresta|Pastagens e lavouras|Área urbana') { console.error('Quadro de três paisagens incompleto'); failed=true; }
+                  const theory=page.locator('#esquema-balanco');
+                  if (await theory.count() !== 1 || await theory.evaluate(el=>el.open)) { console.error('Esquema físico deve ser aprofundamento opcional'); failed=true; }
+                  else { await theory.locator('summary').click(); }
+                  for (const img of await page.locator('#energia-paisagem-realista img,#esquema-balanco img').all()) {
+                    await img.scrollIntoViewIfNeeded(); await img.evaluate(el=>el.decode());
+                    const box=await img.boundingBox();
+                    if (!box || box.x<0 || box.x+box.width>viewport.width+1 || await img.evaluate(el=>el.naturalWidth)<1000) { console.error('Prancha de mecanismo ou esquema físico ilegível'); failed=true; }
+                  }
+                  if (await theory.evaluate(el=>el.open)) await theory.locator('summary').click();
+                  await page.evaluate(()=>scrollTo(0,0));
                 }
                 if (name === 'impacts') {
                   const figures = page.locator('.atlas-impact-figure');
@@ -375,7 +371,7 @@ jobs:
                     await image.evaluate(node => node.decode());
                     const state = await image.evaluate(node => ({width:node.naturalWidth,complete:node.complete,alt:node.alt}));
                     if (!state.complete || state.width < 350 || !state.alt.trim()) { console.error(`Ilustração contextual ${i+1} não carregou ou não possui texto alternativo`); failed=true; }
-                    if (!/Esquema conceitual/.test(await figure.locator('figcaption').innerText())) { console.error(`Ilustração contextual ${i+1} não foi identificada como esquemática`); failed=true; }
+                    if (!/(Esquema|Ilustração) conceitual/.test(await figure.locator('figcaption').innerText())) { console.error(`Ilustração contextual ${i+1} não foi identificada como esquemática`); failed=true; }
                   }
                 }
                 if (name === 'satellite-data') {
@@ -384,13 +380,16 @@ jobs:
                   if (await page.locator('a[href="../../../registros/dr0010/#dp000862"]').count() < 1) { console.error('Referência ao registro MapBiomas ausente no capítulo de dados'); failed=true; }
                 }
                 if (name === 'case-lavras') {
-                  if (!await page.getByRole('heading', {name:"Termorregulação em Lavras",exact:true}).count()) { console.error('Capítulo de evidências de Lavras ausente'); failed=true; }
+                  if (!await page.getByRole('heading', {name:"Como isso aparece em Lavras?",exact:true}).count()) { console.error('Capítulo de evidências de Lavras ausente'); failed=true; }
                   if (!await page.getByText('74,23%', {exact:true}).count()) { console.error('Cobertura válida não está visível no caso Lavras'); failed=true; }
                   for (const id of ['#observed-patterns','#perfis-paisagem','#sazonalidade-lavras','#interpretation-lavras']) {
                     if (await page.locator(id).count() !== 1) { console.error(`Bloco editorial ausente: ${id}`); failed=true; }
                   }
                   if (await page.locator('.lavras-profile-grid article').count() !== 3) { console.error('Três contextos de comparação devem estar disponíveis'); failed=true; }
                   if (await page.getByRole('link', {name:'Voltar aos mapas para comparar',exact:true}).count() !== 1) { console.error('Retorno à comparação espacial ausente'); failed=true; }
+                  const seasonalDetails=page.locator('#sazonalidade-detalhe');
+                  if (await seasonalDetails.count() !== 1 || await seasonalDetails.evaluate(el=>el.open)) { console.error('Gráfico sazonal deve ser aprofundamento opcional'); failed=true; }
+                  else { await seasonalDetails.locator('summary').click(); }
                   const seasonal = page.locator('.lavras-seasonal-figure img');
                   if (await seasonal.count() !== 1) { console.error('Gráfico pareado ausente'); failed=true; }
                   else {
@@ -400,6 +399,7 @@ jobs:
                   }
                   if (await page.locator('.lavras-profile-facts').count() !== 3 || !await page.getByText('22 das 27 áreas candidatas', {exact:false}).count()) { console.error('Perfis ou denominador do piloto ausentes'); failed=true; }
                   if (!await page.getByRole('link',{name:'Ampliar gráfico (SVG)',exact:true}).count()) { console.error('Ampliação do gráfico ausente'); failed=true; }
+                  if (await seasonalDetails.count()===1 && await seasonalDetails.evaluate(el=>el.open)) await seasonalDetails.locator('summary').click();
                   const maps = page.locator('.investigation-map img');
                   if (await maps.count() !== 2) { console.error('A página deve apresentar os dois mapas municipais'); failed=true; }
                   for (const map of await maps.all()) {
@@ -426,7 +426,7 @@ jobs:
                   if (stageLabels.join('|') !== 'O fenômeno|Como a paisagem regula o calor|Termorregulação em Lavras|O que podemos fazer?') { console.error('Ordem ou rótulos das quatro etapas divergentes'); failed=true; }
                 }
                 if (name === 'impacts') {
-                  if (!await page.getByRole('heading', {name:"O que podemos fazer?",exact:true}).count()) { console.error('Capítulo de respostas ausente'); failed=true; }
+                  if (!await page.getByRole('heading', {name:"O que isso significa para a vida e o que podemos fazer?",exact:true}).count()) { console.error('Capítulo de respostas ausente'); failed=true; }
                   if (await page.locator('.vc-impact-card').count() !== 3) { console.error('Três situações de resposta ausentes'); failed=true; }
                   if (!await page.locator('#impactos-pessoas').count() || !await page.locator('#impactos-decisoes').count()) { console.error('Conteúdo de saúde humana ou conexão com decisões ausente'); failed=true; }
                 }
