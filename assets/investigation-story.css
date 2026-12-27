@@ -103,3 +103,20 @@
     align-items:start;
   }
 }
+
+/* Perfis de leitura da paisagem: três contextos, sem hierarquia térmica presumida. */
+.lavras-profile-grid { grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:1rem; }
+.lavras-profile-grid article { border-top:3px solid #8fbd78; }
+.lavras-profile-grid article:nth-child(2) { border-top-color:#e8b267; }
+.lavras-profile-grid article:nth-child(3) { border-top-color:#cc9989; }
+@media(max-width:760px) { .lavras-profile-grid { grid-template-columns:1fr; } }
+
+/* O piloto usa a mesma gramática visual Atlas, sem duplicar a navegação. */
+#perfis-paisagem, #sazonalidade-lavras, #interpretation-lavras { margin-block:1.5rem; }
+.lavras-profile-facts { display:grid; gap:.65rem; margin:1rem 0 0; font-variant-numeric:tabular-nums; }
+.lavras-profile-facts div { padding-top:.55rem; border-top:1px solid currentColor; }
+.lavras-profile-facts dt { font-size:.8rem; }
+.lavras-profile-facts dd { margin:.15rem 0 0; font-size:1.2rem; font-weight:750; }
+.lavras-seasonal-figure { margin:1.25rem auto; max-width:760px; }
+.lavras-seasonal-figure img { display:block; width:100%; height:auto; border-radius:12px; }
+.lavras-seasonal-figure figcaption { font-size:.9rem; margin:.7rem 0; line-height:1.55; }

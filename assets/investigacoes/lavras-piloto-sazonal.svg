@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 400" width="620" height="400" role="img" aria-labelledby="title desc">
+<title id="title">As mesmas áreas, duas janelas sazonais</title>
+<desc id="desc">Temperatura da superfície em 22 unidades de 10 hectares. Cada linha conecta duas medianas da mesma unidade; três perfis estão destacados por cor e símbolo. Todos os pares deste piloto têm maior mediana na janela chuvosa.</desc>
+<rect width="620" height="400" rx="12" fill="#193029"/>
+<g font-family="system-ui, sans-serif" font-size="17" fill="#edf5ec">
+<text x="25" y="19" font-size="14">°C</text>
+<line x1="70" x2="548" y1="277.80" y2="277.80" stroke="#6e8b7e" stroke-opacity=".42"/>
+<text x="56" y="282.80" text-anchor="end">20</text>
+<line x1="70" x2="548" y1="220.80" y2="220.80" stroke="#6e8b7e" stroke-opacity=".42"/>
+<text x="56" y="225.80" text-anchor="end">25</text>
+<line x1="70" x2="548" y1="163.80" y2="163.80" stroke="#6e8b7e" stroke-opacity=".42"/>
+<text x="56" y="168.80" text-anchor="end">30</text>
+<line x1="70" x2="548" y1="106.80" y2="106.80" stroke="#6e8b7e" stroke-opacity=".42"/>
+<text x="56" y="111.80" text-anchor="end">35</text>
+<line x1="70" x2="548" y1="49.80" y2="49.80" stroke="#6e8b7e" stroke-opacity=".42"/>
+<text x="56" y="54.80" text-anchor="end">40</text>
+<g opacity=".43"><line x1="148" y1="273.24" x2="472" y2="178.62" stroke="#b2c4bb" stroke-width="1.4"/>
+<circle cx="148" cy="273.24" r="2.4" fill="#b2c4bb"/>
+<circle cx="472" cy="178.62" r="2.4" fill="#b2c4bb"/>
+</g>
+<g opacity=".43"><line x1="148" y1="225.36" x2="472" y2="154.68" stroke="#b2c4bb" stroke-width="1.4" stroke-dasharray="7 5"/>
+<circle cx="148" cy="225.36" r="2.4" fill="#b2c4bb"/>
+<circle cx="472" cy="154.68" r="2.4" fill="#b2c4bb"/>
+</g>
+<g opacity=".43"><line x1="148" y1="250.44" x2="472" y2="150.12" stroke="#b2c4bb" stroke-width="1.4"/>
+<circle cx="148" cy="250.44" r="2.4" fill="#b2c4bb"/>
+<circle cx="472" cy="150.12" r="2.4" fill="#b2c4bb"/>
+</g>
+<g opacity=".43"><line x1="148" y1="235.62" x2="472" y2="153.54" stroke="#b2c4bb" stroke-width="1.4"/>
+<circle cx="148" cy="235.62" r="2.4" fill="#b2c4bb"/>
+<circle cx="472" cy="153.54" r="2.4" fill="#b2c4bb"/>
+</g>
+<g opacity=".43"><line x1="148" y1="218.52" x2="472" y2="122.76" stroke="#b2c4bb" stroke-width="1.4"/>
+<circle cx="148" cy="218.52" r="2.4" fill="#b2c4bb"/>
+<circle cx="472" cy="122.76" r="2.4" fill="#b2c4bb"/>
+</g>
+<g opacity=".43"><line x1="148" y1="205.98" x2="472" y2="109.08" stroke="#b2c4bb" stroke-width="1.4"/>
+<circle cx="148" cy="205.98" r="2.4" fill="#b2c4bb"/>
+<circle cx="472" cy="109.08" r="2.4" fill="#b2c4bb"/>
+</g>
+<g opacity=".43"><line x1="148" y1="220.80" x2="472" y2="90.84" stroke="#b2c4bb" stroke-width="1.4"/>
+<circle cx="148" cy="220.80" r="2.4" fill="#b2c4bb"/>
+<circle cx="472" cy="90.84" r="2.4" fill="#b2c4bb"/>
+</g>
+<g opacity=".43"><line x1="148" y1="203.70" x2="472" y2="84.00" stroke="#b2c4bb" stroke-width="1.4"/>
+<circle cx="148" cy="203.70" r="2.4" fill="#b2c4bb"/>
+<circle cx="472" cy="84.00" r="2.4" fill="#b2c4bb"/>
+</g>
+<g opacity=".43"><line x1="148" y1="221.94" x2="472" y2="129.60" stroke="#b2c4bb" stroke-width="1.4"/>
+<circle cx="148" cy="221.94" r="2.4" fill="#b2c4bb"/>
+<circle cx="472" cy="129.60" r="2.4" fill="#b2c4bb"/>
+</g>
+<g opacity=".43"><line x1="148" y1="210.54" x2="472" y2="87.42" stroke="#b2c4bb" stroke-width="1.4"/>
+<circle cx="148" cy="210.54" r="2.4" fill="#b2c4bb"/>
+<circle cx="472" cy="87.42" r="2.4" fill="#b2c4bb"/>
+</g>
+<g opacity=".43"><line x1="148" y1="224.22" x2="472" y2="91.98" stroke="#b2c4bb" stroke-width="1.4"/>
+<circle cx="148" cy="224.22" r="2.4" fill="#b2c4bb"/>
+<circle cx="472" cy="91.98" r="2.4" fill="#b2c4bb"/>
+</g>
+<g opacity=".43"><line x1="148" y1="209.40" x2="472" y2="109.08" stroke="#b2c4bb" stroke-width="1.4"/>
+<circle cx="148" cy="209.40" r="2.4" fill="#b2c4bb"/>
+<circle cx="472" cy="109.08" r="2.4" fill="#b2c4bb"/>
+</g>
+<g opacity=".43"><line x1="148" y1="212.82" x2="472" y2="73.74" stroke="#b2c4bb" stroke-width="1.4"/>
+<circle cx="148" cy="212.82" r="2.4" fill="#b2c4bb"/>
+<circle cx="472" cy="73.74" r="2.4" fill="#b2c4bb"/>
+</g>
+<g opacity=".43"><line x1="148" y1="232.20" x2="472" y2="127.32" stroke="#b2c4bb" stroke-width="1.4"/>
+<circle cx="148" cy="232.20" r="2.4" fill="#b2c4bb"/>
+<circle cx="472" cy="127.32" r="2.4" fill="#b2c4bb"/>
+</g>
+<g opacity=".43"><line x1="148" y1="267.54" x2="472" y2="148.98" stroke="#b2c4bb" stroke-width="1.4"/>
+<circle cx="148" cy="267.54" r="2.4" fill="#b2c4bb"/>
+<circle cx="472" cy="148.98" r="2.4" fill="#b2c4bb"/>
+</g>
+<g opacity=".43"><line x1="148" y1="250.44" x2="472" y2="147.84" stroke="#b2c4bb" stroke-width="1.4"/>
+<circle cx="148" cy="250.44" r="2.4" fill="#b2c4bb"/>
+<circle cx="472" cy="147.84" r="2.4" fill="#b2c4bb"/>
+</g>
+<g opacity=".43"><line x1="148" y1="209.40" x2="472" y2="97.68" stroke="#b2c4bb" stroke-width="1.4"/>
+<circle cx="148" cy="209.40" r="2.4" fill="#b2c4bb"/>
+<circle cx="472" cy="97.68" r="2.4" fill="#b2c4bb"/>
+</g>
+<g opacity=".43"><line x1="148" y1="209.40" x2="472" y2="121.62" stroke="#b2c4bb" stroke-width="1.4"/>
+<circle cx="148" cy="209.40" r="2.4" fill="#b2c4bb"/>
+<circle cx="472" cy="121.62" r="2.4" fill="#b2c4bb"/>
+</g>
+<g opacity=".43"><line x1="148" y1="267.54" x2="472" y2="176.34" stroke="#b2c4bb" stroke-width="1.4" stroke-dasharray="7 5"/>
+<circle cx="148" cy="267.54" r="2.4" fill="#b2c4bb"/>
+<circle cx="472" cy="176.34" r="2.4" fill="#b2c4bb"/>
+</g>
+<g opacity="1"><line x1="148" y1="268.68" x2="472" y2="195.72" stroke="#a8da8d" stroke-width="3.5"/>
+<circle cx="148" cy="268.68" r="5" fill="#a8da8d"/>
+<circle cx="472" cy="195.72" r="5" fill="#a8da8d"/>
+</g>
+<g opacity="1"><line x1="148" y1="203.70" x2="472" y2="58.92" stroke="#f5aa92" stroke-width="3.5"/>
+<path d="M148 198.70l5 5 -5 5 -5 -5z" fill="#f5aa92"/>
+<path d="M472 53.92l5 5 -5 5 -5 -5z" fill="#f5aa92"/>
+</g>
+<g opacity="1"><line x1="148" y1="207.12" x2="472" y2="119.34" stroke="#f7cb70" stroke-width="3.5"/>
+<rect x="143" y="202.12" width="10" height="10" fill="#f7cb70"/>
+<rect x="467" y="114.34" width="10" height="10" fill="#f7cb70"/>
+</g>
+<text x="148" y="312" text-anchor="middle" font-size="20" font-weight="700">Seca</text>
+<text x="148" y="334" text-anchor="middle" font-size="16">abr–set 2025</text>
+<text x="472" y="312" text-anchor="middle" font-size="20" font-weight="700">Chuvosa</text>
+<text x="472" y="334" text-anchor="middle" font-size="16">out 2024–mar 2025</text>
+<circle cx="28" cy="366.00" r="6" fill="#a8da8d"/>
+<text x="41" y="371" font-size="17" fill="#a8da8d">Floresta nativa</text>
+<rect x="212" y="360.00" width="12" height="12" fill="#f7cb70"/>
+<text x="231" y="371" font-size="17" fill="#f7cb70">Agropecuária</text>
+<path d="M411 360.00l6 6 -6 6 -6 -6z" fill="#f5aa92"/>
+<text x="424" y="371" font-size="17" fill="#f5aa92">Área urbanizada</text>
+<text x="310" y="391" text-anchor="middle" font-size="13">Cinza: demais unidades · tracejado: controles contextuais</text>
+</g></svg>
