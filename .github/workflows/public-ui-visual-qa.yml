@@ -819,10 +819,14 @@ jobs:
 
                 if (name === 'sources') {
                   if (await page.locator('#list .card').count() !== 12) { console.error('Lote inicial deve conter 12 cards'); failed=true; }
-                  const fact=page.locator('#list .discovery-facts > div').first();
-                  const factBorder=await fact.evaluate(el=>{const st=getComputedStyle(el);return {top:parseFloat(st.borderTopWidth),left:parseFloat(st.borderLeftWidth),right:parseFloat(st.borderRightWidth),bottom:parseFloat(st.borderBottomWidth),style:st.borderTopStyle};});
-                  // CSS pixels are rounded at noninteger device scale; require the actual separator, not a pixel-perfect width.
-                  if (factBorder.top<=0||factBorder.top>2||factBorder.left>0||factBorder.right>0||factBorder.bottom>0||factBorder.style!=='solid') {console.error('Metadados ainda aninhados em caixas: '+JSON.stringify(factBorder));failed=true;}
+                  // Source decoration replaces the initial list asynchronously. Observe a connected item
+                  // and its separator in one browser evaluation, not a detached element handle.
+                  await page.waitForFunction(()=>{
+                    const el=document.querySelector('#list .discovery-facts > div');
+                    if(!el?.isConnected) return false;
+                    const st=getComputedStyle(el), top=parseFloat(st.borderTopWidth);
+                    return top>0&&top<=2&&parseFloat(st.borderLeftWidth)===0&&parseFloat(st.borderRightWidth)===0&&parseFloat(st.borderBottomWidth)===0&&st.borderTopStyle==='solid';
+                  },null,{timeout:10000});
                   const selectSources=page.locator('[data-select-source]');
                   await selectSources.nth(0).check();await selectSources.nth(1).check();
                   const compareSources=page.locator('#source-compare-open');

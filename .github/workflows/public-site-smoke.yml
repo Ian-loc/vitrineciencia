@@ -305,7 +305,13 @@ jobs:
           fi
           grep -q 'disabled = unavailable' "$tmp/product-filter-ux.js"
           grep -q 'hidden = unavailable' "$tmp/product-filter-ux.js"
-          grep -q 'assets/print.css' "$tmp/products.html"
+          # Print styles are included in the content-addressed bundle rather than a second blocking link.
+          bundle="$(grep -oE 'assets/atlas-style-[0-9a-f]{16}\.css' "$tmp/products.html" | head -1)"
+          test -n "$bundle"
+          fetch "$SITE/$bundle?v=$TARGET_SHA" "$tmp/products-bundle.css"
+          grep -Fq '/* print.css; media=print */' "$tmp/products-bundle.css"
+          bundle_hash="$(sha256sum "$tmp/products-bundle.css" | cut -c1-16)"
+          test "$bundle" = "assets/atlas-style-$bundle_hash.css"
           ! grep -q 'Detalhes científicos e acesso' "$tmp/products.html"
 
           ! grep -E -q 'arquitetura científica interna|Fonte → Produto → Distribuição|snapshot candidato|Decisão arquitetural|Direção experimental|termos controlados|busca textual livre' \
