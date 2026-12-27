@@ -77,6 +77,8 @@ body.atlas-site>header.hero .discovery-search button{background:#c2ef9f!importan
 
 
 /* Percurso ilustrado Atlas: imagem como evidência ou contexto, não como ícone decorativo. */
+#percurso-investigacao { scroll-margin-top:6rem; }
+section[aria-labelledby="percurso-investigacao"] { margin-top:1.25rem; }
 .atlas-investigation-route { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; margin-block:1.25rem .5rem; align-items:stretch; }
 .atlas-investigation-route .atlas-step-link { display:flex; flex-direction:column; padding:0; min-width:0; overflow:hidden; text-decoration:none; }
 .atlas-investigation-route .atlas-step-link::after { display:none!important; }
