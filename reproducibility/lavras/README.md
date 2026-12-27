@@ -40,13 +40,23 @@ O script confere máscaras, projeção, resolução, contagens e estatísticas, 
 
 Fontes: [USGS Landsat Collection 2 Surface Temperature](https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature) e [MapBiomas Brasil](https://brasil.mapbiomas.org/), Coleção 11, ano 2025. Atribuição e termos dos provedores permanecem aplicáveis. As pranchas preservam as cores das classes MapBiomas, a escala inferno 18–44 °C, o cinza de lacunas e a geometria. A quadrícula de 5 km localiza, não amostra.
 
-## 3. Próximos produtos — não apresentados como resultados definitivos
+## 3. Piloto de 2025 — contraste sazonal descritivo
+
+O gráfico e os três perfis utilizam o recorte autorizado de 22 pares completos (de 27 candidatos). As unidades são anônimas; os valores são arredondados a 0,1 °C, os percentuais a 0,1 ponto percentual. As duas janelas correspondem a outubro de 2024–março de 2025 e abril–setembro de 2025. O procedimento de seleção, QA e as fontes constam na [projeção editorial](pilot_seasonal_projection.json). A seleção dos exemplos usa composição ambiental e superfície construída, não a resposta térmica.
+
+```sh
+python reproducibility/lavras/render_pilot_seasonal.py reproducibility/lavras/pilot_seasonal_projection.json /tmp/lavras-piloto-sazonal.svg
+```
+
+[Produto gráfico](../../assets/investigacoes/lavras-piloto-sazonal.svg) · [Manifesto](manifest.json). A projeção não inclui coordenadas, identificação original, tabelas brutas ou inferências; reproduz-se o gráfico, não a aquisição e curadoria originais. Os pares não representam o município nem um resultado definitivo da pesquisa multianual.
+
+## 4. Próximos produtos — não apresentados como resultados definitivos
 
 | Produto | Gate para incorporação |
 |---|---|
 | Morfologia construída (GHSL) | Confirmar delineamento, unidades e suporte Built-S/H/V; separar descrição dos candidatos de resultados finais |
 | Indicadores espectrais | Verificar máscaras, suporte de 10/20 m, janelas e cobertura conjuntamente aceita |
-| Contrastes sazonais | Série de pares válidos; incerteza e denominadores por área |
+| Contrastes sazonais multianuais | Série de pares válida; incerteza e denominadores por área; o piloto de 2025 não a substitui |
 | Composição–temperatura | Delineamento aprovado; controle de suporte, dependência espacial, incerteza e limites de inferência |
 
 Não disponibilizar versões não revisadas do manuscrito ou resultados inferenciais. Os scripts de aquisição e análise ampliada serão incorporados quando identificados, auditados e aptos para uso independente, sem credenciais ou dependências privadas implícitas. A reprodução de figuras não equivale a reproduzir toda a pesquisa.

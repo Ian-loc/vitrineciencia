@@ -378,6 +378,15 @@ jobs:
                   }
                   if (await page.locator('.lavras-profile-grid article').count() !== 3) { console.error('Três contextos de comparação devem estar disponíveis'); failed=true; }
                   if (await page.getByRole('link', {name:'Voltar aos mapas para comparar',exact:true}).count() !== 1) { console.error('Retorno à comparação espacial ausente'); failed=true; }
+                  const seasonal = page.locator('.lavras-seasonal-figure img');
+                  if (await seasonal.count() !== 1) { console.error('Gráfico pareado ausente'); failed=true; }
+                  else {
+                    await seasonal.scrollIntoViewIfNeeded(); await seasonal.evaluate(image => image.decode());
+                    const box = await seasonal.boundingBox();
+                    if (!box || box.x < 0 || box.x + box.width > viewport.width + 1) { console.error('Gráfico sazonal fora da página'); failed=true; }
+                  }
+                  if (await page.locator('.lavras-profile-facts').count() !== 3 || !await page.getByText('22 das 27 áreas candidatas', {exact:false}).count()) { console.error('Perfis ou denominador do piloto ausentes'); failed=true; }
+                  if (!await page.getByRole('link',{name:'Ampliar gráfico (SVG)',exact:true}).count()) { console.error('Ampliação do gráfico ausente'); failed=true; }
                   const maps = page.locator('.investigation-map img');
                   if (await maps.count() !== 2) { console.error('A página deve apresentar os dois mapas municipais'); failed=true; }
                   for (const map of await maps.all()) {

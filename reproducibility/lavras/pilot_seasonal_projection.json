@@ -1,0 +1,159 @@
+{
+  "scope": "Recorte descritivo autorizado do piloto orbital V4.4.4, ano de referência 2025; não representa amostra municipal.",
+  "source": {
+    "thermal": "Landsat 8/9 Collection 2 Surface Temperature",
+    "cover": "MapBiomas 10 m, Coleção 4, 2025",
+    "built": "GHSL Built-S, 2018",
+    "processing_version": "4.4.4",
+    "processing_date": "2026-12-07",
+    "effective_thermal_support_m": 100,
+    "unit_area_ha": 10,
+    "statistic": "mediana da temperatura superficial em °C",
+    "eligibility": "Cobertura válida >=80% em cada janela, em Landsat e Sentinel-2 (10/20 m); Landsat com pelo menos duas observações claras por célula. Pares conjuntos completos."
+  },
+  "windows": {
+    "seca": "abril a setembro de 2025",
+    "chuvosa": "outubro de 2024 a março de 2025"
+  },
+  "n_candidates": 27,
+  "n_pairs": 22,
+  "precision_C": 0.1,
+  "selection": "Maior fração de floresta nativa e agropecuária; maior fração construída GHSL de 2018 entre unidades com pelo menos 50% de área urbanizada em 2025. Seleção sem utilizar LST; controles contextuais não selecionados como perfis.",
+  "records": [
+    {
+      "alias": "U01",
+      "seca_C": 20.4,
+      "chuvosa_C": 28.7
+    },
+    {
+      "alias": "U02",
+      "seca_C": 20.8,
+      "chuvosa_C": 27.2,
+      "perfil": "Floresta nativa"
+    },
+    {
+      "alias": "U03",
+      "seca_C": 24.6,
+      "chuvosa_C": 30.8,
+      "controle_contextual": "controle histórico"
+    },
+    {
+      "alias": "U04",
+      "seca_C": 22.4,
+      "chuvosa_C": 31.2
+    },
+    {
+      "alias": "U05",
+      "seca_C": 23.7,
+      "chuvosa_C": 30.9
+    },
+    {
+      "alias": "U06",
+      "seca_C": 25.2,
+      "chuvosa_C": 33.6
+    },
+    {
+      "alias": "U07",
+      "seca_C": 26.3,
+      "chuvosa_C": 34.8
+    },
+    {
+      "alias": "U08",
+      "seca_C": 25.0,
+      "chuvosa_C": 36.4
+    },
+    {
+      "alias": "U09",
+      "seca_C": 26.5,
+      "chuvosa_C": 39.2,
+      "perfil": "Área urbanizada"
+    },
+    {
+      "alias": "U10",
+      "seca_C": 26.5,
+      "chuvosa_C": 37.0
+    },
+    {
+      "alias": "U11",
+      "seca_C": 26.2,
+      "chuvosa_C": 33.9,
+      "perfil": "Agropecuária"
+    },
+    {
+      "alias": "U12",
+      "seca_C": 24.9,
+      "chuvosa_C": 33.0
+    },
+    {
+      "alias": "U13",
+      "seca_C": 25.9,
+      "chuvosa_C": 36.7
+    },
+    {
+      "alias": "U14",
+      "seca_C": 24.7,
+      "chuvosa_C": 36.3
+    },
+    {
+      "alias": "U15",
+      "seca_C": 26.0,
+      "chuvosa_C": 34.8
+    },
+    {
+      "alias": "U16",
+      "seca_C": 25.7,
+      "chuvosa_C": 37.9
+    },
+    {
+      "alias": "U17",
+      "seca_C": 24.0,
+      "chuvosa_C": 33.2
+    },
+    {
+      "alias": "U18",
+      "seca_C": 20.9,
+      "chuvosa_C": 31.3
+    },
+    {
+      "alias": "U19",
+      "seca_C": 22.4,
+      "chuvosa_C": 31.4
+    },
+    {
+      "alias": "U20",
+      "seca_C": 26.0,
+      "chuvosa_C": 35.8
+    },
+    {
+      "alias": "U21",
+      "seca_C": 26.0,
+      "chuvosa_C": 33.7
+    },
+    {
+      "alias": "U22",
+      "seca_C": 20.9,
+      "chuvosa_C": 28.9,
+      "controle_contextual": "água"
+    }
+  ],
+  "profiles": [
+    {
+      "alias": "U02",
+      "perfil": "Floresta nativa",
+      "cobertura_dominante_pct_2025": 98.0,
+      "construido_pct_2018": 0.0
+    },
+    {
+      "alias": "U11",
+      "perfil": "Agropecuária",
+      "cobertura_dominante_pct_2025": 93.6,
+      "construido_pct_2018": 0.6
+    },
+    {
+      "alias": "U09",
+      "perfil": "Área urbanizada",
+      "cobertura_dominante_pct_2025": 100.0,
+      "construido_pct_2018": 47.1
+    }
+  ]
+}
