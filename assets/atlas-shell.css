@@ -99,3 +99,58 @@ section[aria-labelledby="percurso-investigacao"] { margin-top:1.25rem; }
   .atlas-investigation-route .atlas-step-link { break-inside:avoid; }
   .atlas-investigation-route .atlas-route-kind { color:#483a20!important; }
 }
+
+
+/* Escala editorial Atlas: menos dominância de títulos, sem reduzir microtipografia ou usar zoom CSS. */
+@media screen {
+  .atlas-site {
+    --atlas-heading-1:clamp(32px,3.35vw,46px);
+    --atlas-heading-2:clamp(22px,2.15vw,27px);
+    --atlas-heading-3:18px;
+    --atlas-section-space:clamp(1.5rem,3vw,2.75rem);
+    --atlas-text-measure:76ch;
+  }
+  .atlas-site h1 { font-size:var(--atlas-heading-1)!important; line-height:1.15!important; max-width:29ch; }
+  .atlas-site :is(.vc-section-head h2,.vc-panel > h2,.investigation-section-heading h2,.atlas-reading-section > h2,.atlas-context-strip h2) {
+    font-size:var(--atlas-heading-2)!important; line-height:1.25;
+  }
+  .atlas-site h2 { font-size:var(--atlas-heading-2); line-height:1.25; }
+  .atlas-site h3 { font-size:var(--atlas-heading-3); line-height:1.35; }
+  .atlas-site :is(.vc-page-intro p,.record-hero p,.investigation-hero p,.hero .lead,.vc-home-hero .vc-lead) { font-size:16px!important; line-height:1.6; }
+  .atlas-site .vc-page-intro .vc-breadcrumbs { font-size:.8rem!important; margin-bottom:.65rem; }
+  .atlas-site :is(.vc-page-intro,.record-hero,.investigation-hero) { padding-block:clamp(1.5rem,3vw,2.4rem)!important; }
+  .atlas-site .vc-main > section + section { margin-block-start:var(--atlas-section-space)!important; }
+  .atlas-site .vc-main > .investigation-chapter-nav + section { margin-block-start:var(--atlas-section-space); }
+  .atlas-site .vc-main > section > p { max-width:var(--atlas-text-measure); line-height:1.65; }
+  .atlas-site .vc-main > section > .vc-section-head { margin-block-end:1.5rem; }
+  .atlas-site .vc-main :is(.vc-panel,.atlas-reading-section) > h2 { margin-block-end:.85rem; }
+  .atlas-site .vc-main .thermal-infographic { margin-block:1.35rem 0; }
+  .atlas-site .vc-main .thermal-infographic figcaption { line-height:1.55; }
+  @media(max-width:620px) {
+    .atlas-site { --atlas-heading-1:clamp(30px,7vw,35px); --atlas-section-space:1.65rem; }
+    .atlas-site h1 { font-size:var(--atlas-heading-1)!important; }
+  }
+}
+/* Da cena concreta ao esquema e ao quadro comparativo. */
+.atlas-reading-section { margin-block:2rem; }
+.atlas-reading-section > h2 { margin-top:.5rem; }
+.atlas-context-figure { max-width:920px!important; }
+.atlas-theory-figure { max-width:740px!important; }
+.atlas-explanation-list { max-width:900px; margin:1.5rem auto 2rem; display:grid; gap:1.1rem; }
+.atlas-explanation-list article { display:grid; grid-template-columns:2.25rem minmax(0,1fr); align-items:start; gap:1rem; border-bottom:1px solid #91ae98; padding-bottom:1rem; }
+.atlas-explanation-list article:last-child { border-bottom:0; padding-bottom:0; }
+.atlas-explanation-list h3 { margin:.1rem 0 .35rem; }
+.atlas-explanation-list p { margin:0; line-height:1.65; }
+.atlas-explanation-number { display:grid; place-items:center; width:2.15rem; height:2.15rem; color:#193029; background:#e8b267; border-radius:50%; font-weight:750; }
+.atlas-thermal-compare { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:1.5rem 0; }
+.atlas-landscape-sector { border:1px solid #91ae98; border-top:4px solid #a8da8d; border-radius:8px; min-width:0; padding:1.15rem; background:#193029; }
+.atlas-landscape-sector[data-context="rural"] { border-top-color:#f7cb70; }
+.atlas-landscape-sector[data-context="urban"] { border-top-color:#f5aa92; }
+.atlas-landscape-sector h3 { margin:0 0 1rem; }
+.atlas-landscape-sector dl { margin:0; display:grid; gap:.8rem; }
+.atlas-landscape-sector dl > div { padding-top:.75rem; border-top:1px solid #789783; }
+.atlas-landscape-sector dt { font-weight:700; margin:0 0 .25rem; }
+.atlas-landscape-sector dd { margin:0; line-height:1.52; }
+.atlas-reading-note { padding:1rem 1.15rem; border-left:3px solid #e8b267; background:#302b20; border-radius:0 6px 6px 0; }
+@media(max-width:760px){.atlas-thermal-compare{grid-template-columns:1fr}.atlas-landscape-sector{padding:1rem}}
+@media print {.atlas-landscape-sector{background:white;color:#18251d;break-inside:avoid}.atlas-reading-note{background:#f1f1f1;color:#18251d}.atlas-thermal-compare{grid-template-columns:repeat(3,minmax(0,1fr))}}
