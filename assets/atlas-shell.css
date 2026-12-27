@@ -104,7 +104,7 @@ section[aria-labelledby="percurso-investigacao"] { margin-top:1.25rem; }
 /* Escala editorial Atlas: menos dominância de títulos, sem reduzir microtipografia ou usar zoom CSS. */
 @media screen {
   .atlas-site {
-    --atlas-heading-1:clamp(32px,3.35vw,46px);
+    --atlas-heading-1:clamp(32px,3.1vw,42px);
     --atlas-heading-2:clamp(22px,2.15vw,27px);
     --atlas-heading-3:18px;
     --atlas-section-space:clamp(1.5rem,3vw,2.75rem);
@@ -127,7 +127,7 @@ section[aria-labelledby="percurso-investigacao"] { margin-top:1.25rem; }
   .atlas-site .vc-main .thermal-infographic { margin-block:1.35rem 0; }
   .atlas-site .vc-main .thermal-infographic figcaption { line-height:1.55; }
   @media(max-width:620px) {
-    .atlas-site { --atlas-heading-1:clamp(30px,7vw,35px); --atlas-section-space:1.65rem; }
+    .atlas-site { --atlas-heading-1:clamp(30px,6.5vw,33px); --atlas-section-space:1.65rem; }
     .atlas-site h1 { font-size:var(--atlas-heading-1)!important; }
   }
 }
