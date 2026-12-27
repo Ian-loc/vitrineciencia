@@ -472,6 +472,20 @@ jobs:
                 if (name === 'investigations-index') {
                   if (await page.locator('#investigacao-ilhas-calor').count() !== 1) { console.error('Estudo de caso de Lavras ausente no índice'); failed=true; }
                   if (await page.locator('.vc-flow-step').count() !== 4) { console.error('Percurso de aprendizagem das investigações ausente'); failed=true; }
+                  const routeCards = page.locator('.atlas-investigation-route .atlas-step-link');
+                  const routeImages = page.locator('.atlas-investigation-route img');
+                  if (await routeCards.count() !== 4 || await routeImages.count() !== 5) { console.error('Percurso ilustrado incompleto'); failed=true; }
+                  for (const img of await routeImages.all()) {
+                    await img.scrollIntoViewIfNeeded();
+                    await img.evaluate(el => el.decode());
+                    const state = await img.evaluate(el => ({w:el.naturalWidth,h:el.naturalHeight,alt:el.alt}));
+                    const box = await img.boundingBox();
+                    if (state.w < 700 || state.h < 350 || !state.alt.trim() || !box || box.width < 70 || box.x < 0 || box.x + box.width > viewport.width + 1) { console.error('Imagem de percurso ilegível ou ausente'); failed=true; }
+                  }
+                  const routeCols = await page.locator('.atlas-investigation-route').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+                  if (routeCols !== (mode === 'mobile' ? 1 : mode === 'tablet' ? 2 : 4)) { console.error('Grade do percurso não adaptada ao viewport'); failed=true; }
+                  await page.evaluate(() => scrollTo(0,0));
+
                   if (await page.locator('.vc-crosslink a[href="../solucoes/"]').count() !== 1) { console.error('Conexão com o habitat de soluções ausente'); failed=true; }
                 }
                 if (name === 'home') {
