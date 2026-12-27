@@ -799,7 +799,9 @@ jobs:
                 if (name === 'sources') {
                   if (await page.locator('#list .card').count() !== 12) { console.error('Lote inicial deve conter 12 cards'); failed=true; }
                   const fact=page.locator('#list .discovery-facts > div').first();
-                  if (await fact.evaluate(el=>parseFloat(getComputedStyle(el).borderLeftWidth)!==0||parseFloat(getComputedStyle(el).borderTopWidth)!==1)) {console.error('Metadados ainda aninhados em caixas');failed=true;}
+                  const factBorder=await fact.evaluate(el=>{const st=getComputedStyle(el);return {top:parseFloat(st.borderTopWidth),left:parseFloat(st.borderLeftWidth),right:parseFloat(st.borderRightWidth),bottom:parseFloat(st.borderBottomWidth),style:st.borderTopStyle};});
+                  // CSS pixels are rounded at noninteger device scale; require the actual separator, not a pixel-perfect width.
+                  if (factBorder.top<=0||factBorder.top>2||factBorder.left>0||factBorder.right>0||factBorder.bottom>0||factBorder.style!=='solid') {console.error('Metadados ainda aninhados em caixas: '+JSON.stringify(factBorder));failed=true;}
                   const selectSources=page.locator('[data-select-source]');
                   await selectSources.nth(0).check();await selectSources.nth(1).check();
                   const compareSources=page.locator('#source-compare-open');

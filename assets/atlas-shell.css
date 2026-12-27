@@ -236,12 +236,15 @@ section[aria-labelledby="percurso-investigacao"] { margin-top:1.25rem; }
     border:0!important;border-top:1px solid var(--atlas-divider)!important;
     border-radius:0!important;padding:.65rem 0!important;min-width:0;
   }
-  .atlas-site .record-grid,.atlas-site .triage-strip {column-gap:1.15rem;row-gap:.35rem}
+  .atlas-site .record-grid,.atlas-site .triage-strip {column-gap:1.15rem;row-gap:.55rem}
+  .atlas-site .record-fact {margin:0}
   .atlas-site .record-fact dt,.atlas-site .triage-strip dt {color:#edf5ec!important;font-size:.78rem;font-weight:700}
   .atlas-site .record-fact dd,.atlas-site .triage-strip dd {
     color:#f3f8ef!important;font-size:.9rem;font-weight:500;line-height:1.5;
     display:block;overflow:visible;-webkit-line-clamp:unset;overflow-wrap:anywhere;
   }
+  .atlas-site .record-fact dt {font-size:.9rem}
+  .atlas-site .record-fact dd {font-size:1rem}
   .atlas-site .record-nav a {background:none!important;border:0!important;border-radius:0!important;text-decoration:underline;text-underline-offset:.16em}
   .atlas-site .record-nav a:hover {color:#d8ffbd!important}
   .atlas-site .card-actions button[data-download-source] {
