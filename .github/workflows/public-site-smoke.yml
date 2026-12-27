@@ -216,11 +216,13 @@ jobs:
           grep -q '74,23%' "$tmp/caso-lavras.html"
           grep -q '.story-process-list' "$tmp/investigation-story.css"
           ! grep -E -q 'execução V3|produtos abaixo constam|rasters de drone processados|manifesto de drone' "$tmp/ilhas-de-calor.html" "$tmp/fenomeno.html" "$tmp/impactos.html" "$tmp/dados-orbitais.html" "$tmp/caso-lavras.html"
-          for figure in prancha-termorregulacao-lavras sombra-agua-pavimento; do
+          for figure in prancha-termorregulacao-lavras sombra-agua-pavimento lavras-energia-na-paisagem; do
             fetch "$SITE/assets/investigacoes/$figure.webp?v=$TARGET_SHA" "$tmp/$figure.webp"
             test "$(dd if="$tmp/$figure.webp" bs=1 skip=8 count=4 status=none)" = WEBP
           done
           grep -q 'assets/atlas/balanco-energia.svg' "$tmp/ilhas-de-calor.html"
+          grep -q 'assets/investigacoes/lavras-energia-na-paisagem.webp' "$tmp/ilhas-de-calor.html"
+          grep -q 'atlas-thermal-compare' "$tmp/ilhas-de-calor.html"
           grep -q 'assets/investigacoes/sombra-agua-pavimento.webp' "$tmp/fenomeno.html"
           for map in lavras-landsat-lst lavras-mapbiomas-c11 lavras-landsat-referencia lavras-mapbiomas-referencia lavras-landsat-atlas lavras-mapbiomas-atlas; do
             grep -q "assets/investigacoes/$map.webp" "$tmp/caso-lavras.html"

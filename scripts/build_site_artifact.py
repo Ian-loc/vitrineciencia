@@ -35,7 +35,7 @@ REQUIRED_FILES = (
     "assets/institutional-support.css", "assets/investigations.css", "assets/thermal-editorial.css", "assets/investigation-story.css",
     "assets/lavras-visuais.css",
     "assets/marca/rede-da-paisagem.svg",
-    "assets/investigacoes/prancha-termorregulacao-lavras.webp", "assets/investigacoes/sombra-agua-pavimento.webp", "assets/investigacoes/calor-paisagem-urbana.webp",
+    "assets/investigacoes/prancha-termorregulacao-lavras.webp", "assets/investigacoes/sombra-agua-pavimento.webp", "assets/investigacoes/calor-paisagem-urbana.webp", "assets/investigacoes/lavras-energia-na-paisagem.webp",
     "assets/investigacoes/lavras-landsat-lst.webp", "assets/investigacoes/lavras-mapbiomas-c11.webp",
     "assets/investigacoes/lavras-landsat-referencia.webp", "assets/investigacoes/lavras-mapbiomas-referencia.webp",
     "assets/investigacoes/lavras-landsat-atlas.webp", "assets/investigacoes/lavras-mapbiomas-atlas.webp", "assets/investigacoes/lavras-disponibilidade-atlas.svg", "assets/investigacoes/lavras-piloto-sazonal.svg",

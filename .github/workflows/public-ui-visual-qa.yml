@@ -335,7 +335,20 @@ jobs:
                   if (await page.locator('#site-nav-links a').filter({hasText:'Investigações'}).count() !== 1) { console.error('Entrada Investigações ausente na navegação global'); failed=true; }
                 }
                 if (name === 'investigation-heat') {
-                  if (await page.locator('.story-question-grid article').count() !== 5 || await page.locator('.story-question-grid').evaluate(grid => getComputedStyle(grid).display) !== 'grid') { console.error('A abertura deve apresentar os cinco conceitos físicos'); failed=true; }
+                  for (const id of ['#albedo','#emissividade','#calor-sensivel','#calor-latente','#conducao-armazenamento']) {
+                    if (await page.locator(id).count() !== 1) { console.error('Conceito físico não integrado ao percurso: '+id); failed=true; }
+                  }
+                  if (await page.locator('#energia-paisagem-realista img').count() !== 1 || await page.locator('#esquema-balanco img').count() !== 1) { console.error('Cena de paisagem ou esquema teórico ausente'); failed=true; }
+                  for (const img of await page.locator('#energia-paisagem-realista img,#esquema-balanco img').all()) {
+                    await img.scrollIntoViewIfNeeded(); await img.evaluate(el=>el.decode());
+                    const box=await img.boundingBox();
+                    if (!box || box.x<0 || box.x+box.width>viewport.width+1) { console.error('Prancha ultrapassa a viewport'); failed=true; }
+                  }
+                  const sectors=page.locator('.atlas-thermal-compare .atlas-landscape-sector');
+                  if (await sectors.count() !== 3 || (await sectors.locator('h3').allTextContents()).join('|') !== 'Floresta|Pastagens e lavouras|Área urbana') { console.error('Quadro de três paisagens incompleto'); failed=true; }
+                  const titleSize=await page.locator('h1').evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+                  if (titleSize>46 || titleSize<30) { console.error('Escala do título fora da régua Atlas'); failed=true; }
+                  await page.evaluate(()=>scrollTo(0,0));
                   if (await page.locator('#limites-interpretacao').count() !== 1) { console.error('A abertura deve explicitar o alcance da investigação'); failed=true; }
                   if (await page.locator('.story-evidence-grid article').count() !== 0) { console.error('A abertura não deve duplicar cartões de fontes; a rastreabilidade acompanha as evidências'); failed=true; }
                 }
