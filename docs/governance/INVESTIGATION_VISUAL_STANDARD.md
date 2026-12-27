@@ -85,3 +85,9 @@ A etapa 01 de Lavras inicia por uma paisagem concreta (prancha original de 1.500
 
 
 **Margens desktop:** cabeçalho, navegação, seções e rodapé de todos os habitats e fichas usam a mesma largura externa (1.200 px, recuo mínimo de 3 rem). Textos longos mantêm medida de leitura interna de até 76 caracteres por linha; não criar larguras externas excepcionais para capítulos ou páginas de prosa. A versão de tablet e celular não recebe a mudança.
+
+### Hierarquia visual Atlas — 27/12/2026
+
+- Plano de página grafite, apoio #13251F, painéis #203A30 e controles #304C3D; borda funcional #A1BE9F. A sequência é organização editorial, não um novo tema. O verde claro identifica a ação principal, e o âmbar indica atenção/etapa ativa. Separadores simples substituem caixas internas de metadados; controles permanecem reconhecíveis, com foco visível. Sem alterar o grid externo, tipografia mínima, rotas ou dados.
+- As fichas e os cartões preservam os campos e as ações; metadados em grupos não são cartões independentes. As descrições de evidências e os controles de acesso são separados visualmente. A ampliação de cada mapa abre o arquivo estático integral e não sugere interação cartográfica. Texto, escalas, unidades, imagens e proveniência permanecem intactos.
+- Referências: [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [Carbon Design System — camadas](https://www.carbondesignsystem.com/building-blocks/foundations/color/overview), [USWDS — cartões](https://designsystem.digital.gov/components/card/) e [ONS — visualização de dados](https://service-manual.ons.gov.uk/data-visualisation/guidance/principles). Critérios: contraste textual AA (objetivo ≥7 para texto comum em superfícies principais), contornos funcionais ≥3, alvos de ampliação ≥44px, sem perda de metadados, QA responsivo; nenhuma inferência científica nova.

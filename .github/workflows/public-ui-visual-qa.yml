@@ -402,6 +402,14 @@ jobs:
                   if (await seasonalDetails.count()===1 && await seasonalDetails.evaluate(el=>el.open)) await seasonalDetails.locator('summary').click();
                   const maps = page.locator('.investigation-map img');
                   if (await maps.count() !== 2) { console.error('A página deve apresentar os dois mapas municipais'); failed=true; }
+                  const mapLinks = page.locator('.investigation-map .atlas-figure-open');
+                  if (await mapLinks.count()!==2) { console.error('Ampliação explícita de ambas as pranchas ausente');failed=true; }
+                  else for (let i=0;i<2;i++) {
+                    const link=mapLinks.nth(i);
+                    const a=await link.evaluate(el=>({href:el.href,height:el.getBoundingClientRect().height,foreground:getComputedStyle(el).color,background:getComputedStyle(el).backgroundColor,border:getComputedStyle(el).borderTopColor}));
+                    const src=await maps.nth(i).evaluate(el=>el.src);
+                    if (a.href!==src||a.height<43.9||contrastRatio(a.foreground,a.background)<7||contrastRatio(a.border,a.background)<3) { console.error('Ampliação de mapa sem legibilidade ou destino original');failed=true; }
+                  }
                   for (const map of await maps.all()) {
                     await map.scrollIntoViewIfNeeded();
                     await map.evaluate(image => image.decode());
@@ -790,6 +798,24 @@ jobs:
 
                 if (name === 'sources') {
                   if (await page.locator('#list .card').count() !== 12) { console.error('Lote inicial deve conter 12 cards'); failed=true; }
+                  const fact=page.locator('#list .discovery-facts > div').first();
+                  const factBorder=await fact.evaluate(el=>{const st=getComputedStyle(el);return {top:parseFloat(st.borderTopWidth),left:parseFloat(st.borderLeftWidth),right:parseFloat(st.borderRightWidth),bottom:parseFloat(st.borderBottomWidth),style:st.borderTopStyle};});
+                  // CSS pixels are rounded at noninteger device scale; require the actual separator, not a pixel-perfect width.
+                  if (factBorder.top<=0||factBorder.top>2||factBorder.left>0||factBorder.right>0||factBorder.bottom>0||factBorder.style!=='solid') {console.error('Metadados ainda aninhados em caixas: '+JSON.stringify(factBorder));failed=true;}
+                  const selectSources=page.locator('[data-select-source]');
+                  await selectSources.nth(0).check();await selectSources.nth(1).check();
+                  const compareSources=page.locator('#source-compare-open');
+                  await compareSources.click();
+                  await page.locator('#source-compare-dialog[open]').waitFor({state:'visible'});
+                  for(const selector of ['#source-compare-title','#source-compare-close','#source-compare-download']) {
+                    const color=await page.locator(selector).evaluate(el=>{
+                       const st=getComputedStyle(el);const bg=st.backgroundColor==='rgba(0, 0, 0, 0)'?getComputedStyle(el.closest('.source-compare-dialog-header')).backgroundColor:st.backgroundColor;
+                       return {fg:st.color,bg};
+                    });
+                    if (contrastRatio(color.fg,color.bg)<4.5) {console.error('Contraste insuficiente na comparação de fontes: '+selector);failed=true;}
+                  }
+                  await page.locator('#source-compare-close').click();
+                  await page.locator('#source-export-clear').click();
                   const theme = page.locator('#source-theme-shortcut');
                   if (await theme.count() !== 1 || await theme.evaluate(el => el.tagName) !== 'SELECT') { console.error('Filtro temático ausente'); failed=true; }
                   for (const selector of ['#coverage','#information','#access-role']) {
