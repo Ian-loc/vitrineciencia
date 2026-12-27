@@ -744,13 +744,12 @@ function bind() {
 
 async function init() {
   try {
-    const [response, rolesResponse] = await Promise.all([
-      fetch("data/data_products.json"),
-      fetch("data/product_distribution_roles.json")
+    const [products, roles] = await Promise.all([
+      window.VitrineFetchJSON("data/data_products.json"),
+      window.VitrineFetchJSON("data/product_distribution_roles.json")
     ]);
-    if (!response.ok || !rolesResponse.ok) throw new Error("Não foi possível carregar os dados e suas formas de acesso.");
-    all = await response.json();
-    distributionRoles = (await rolesResponse.json()).routes;
+    all = products.map(product => ({...product}));
+    distributionRoles = roles.routes;
     all.forEach(product => {
       product._search = productSearchBase(product);
       product._temporalRange = temporalRange(product);

@@ -136,11 +136,31 @@ jobs:
               for (const [name, path] of pages) {
                 const page = await context.newPage();
                 const browserErrors = [];
+                const initialRequests=[];
+                page.on('request',request=>initialRequests.push(new URL(request.url()).pathname));
                 page.on('pageerror', error => browserErrors.push(`pageerror: ${error.message}`));
                 page.on('console', message => { if (message.type() === 'error') browserErrors.push(`console: ${message.text()}`); });
                 const url = base + path;
                 const response = await page.goto(url,{waitUntil:'networkidle',timeout:60000});
                 if (!response || !response.ok()) { console.error(`HTTP inválido: ${url}`); failed=true; await page.close(); continue; }
+                if (!['policrise','product-index-legacy','catalog-products-legacy'].includes(name)) {
+                  const sheets = await page.locator('link[rel="stylesheet"]').count();
+                  if (sheets!==1 || !await page.locator('link[data-atlas-style-bundle]').count()) { console.error('CSS bloqueante não consolidado: '+name); failed=true; }
+                }
+                const requestsFor=filename=>initialRequests.filter(path=>path.endsWith('/data/'+filename)).length;
+                const loadMetrics=await page.evaluate(()=>({
+                  requests:performance.getEntriesByType('resource').length,
+                  bytes:performance.getEntriesByType('resource').reduce((sum,r)=>sum+r.transferSize,0),
+                  domReady:Math.round(performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd||0)
+                }));
+                if (name==='home' && ['data_resources.json','data_products.json','access_routes.json'].some(file=>requestsFor(file)!==0)) {console.error('Abertura não deve baixar contagens já materializadas');failed=true;}
+                if (name==='sources' && requestsFor('data_resources.json')!==1) {console.error('Catálogo consultou o mesmo JSON mais de uma vez: '+requestsFor('data_resources.json'));failed=true;}
+                if (name==='products' && (requestsFor('data_products.json')!==1 || requestsFor('product_distribution_roles.json')!==1)) {console.error('Dados detalhados com consultas JSON redundantes');failed=true;}
+                if (name==='investigations-index') {
+                  const previews=page.locator('.atlas-route-art img[src*="-preview.webp"]');
+                  if(await previews.count()!==4){console.error('Prévia leve ausente no roteiro');failed=true;}
+                  for(const img of await page.locator('.atlas-route-art img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());}
+                }
                 if (name === 'product-index-legacy') await page.waitForURL(target => target.pathname.endsWith('/products.html') && target.searchParams.get('view') === 'compact', {timeout:10000});
                 if (name === 'catalog-products-legacy') await page.waitForURL(target => target.pathname.endsWith('/analytics.html') && target.hash === '#produtos', {timeout:10000});
                 {
@@ -470,7 +490,7 @@ jobs:
                   if (gutters.length) { console.error('Margens desktop divergentes em '+name+': '+JSON.stringify(gutters));failed=true; }
                 }
                 const metrics = await page.evaluate(() => ({title:document.title,viewportWidth:window.innerWidth,documentWidth:document.documentElement.scrollWidth,h1:(document.querySelector('h1')?.textContent||'').trim(),hasMain:Boolean(document.querySelector('main')),visibleFreeSearch:[...document.querySelectorAll('input[type="search"],input[type="text"]')].filter(el=>{const s=getComputedStyle(el); return s.display!=='none'&&s.visibility!=='hidden'&&el.getClientRects().length;}).length}));
-                report.push({mode,page:name,...metrics,browserErrors});
+                report.push({mode,page:name,...metrics,initialLoad:loadMetrics,browserErrors});
                 if (!metrics.hasMain || !metrics.h1) failed=true;
                 const publicText = await page.locator('body').innerText();
                 if (/snapshot estático curado|atualizações futuras por API|sem inventar produtos|interface viva|ainda falta auditoria|revisar acesso/i.test(publicText)) { console.error(`Linguagem de desenvolvimento em ${mode}/${name}`); failed=true; }

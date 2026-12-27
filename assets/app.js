@@ -362,15 +362,12 @@ function populateFilters() {
 
 async function init() {
   try {
-    const [resourcesResponse, scopeResponse] = await Promise.all([
-      fetch("data/data_resources.json"),
-      fetch("data/brazil_scope_priorities.json")
+    const [resources, scope] = await Promise.all([
+      window.VitrineFetchJSON("data/data_resources.json"),
+      window.VitrineFetchJSON("data/brazil_scope_priorities.json")
     ]);
-    if (!resourcesResponse.ok) throw Error("Não foi possível carregar os dados.");
-    if (!scopeResponse.ok) throw Error("Não foi possível carregar a classificação de cobertura.");
-
-    scopeRegistry = await scopeResponse.json();
-    all = attachScope(await resourcesResponse.json(), scopeRegistry);
+    scopeRegistry = scope;
+    all = attachScope(resources, scopeRegistry);
     populateFilters();
     renderAreas();
     readUrl();

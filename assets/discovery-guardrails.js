@@ -69,7 +69,7 @@
 
   const productList = document.querySelector("#product-list");
   if (productList) {
-    fetch("data/data_products.json").then(r => r.ok ? r.json() : Promise.reject()).then(products => {
+    window.VitrineFetchJSON("data/data_products.json").then(products => {
       const apply = () => reviewProductCards(products);
       apply();
       new MutationObserver(apply).observe(productList, {childList: true});

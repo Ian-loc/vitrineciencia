@@ -351,11 +351,13 @@
     }
   }
 
+  const verifiedAccess = window.VitrineFetchJSON("data/access_routes.json")
+    .then(payload => ({payload}), error => ({error}));
   async function loadVerifiedAccess() {
     try {
-      const response = await fetch("data/access_routes.json");
-      if (!response.ok) throw new Error("Rotas de acesso indisponíveis");
-      verifiedRoutes = sourceAccess.index((await response.json()).routes);
+      const {payload, error} = await verifiedAccess;
+      if (error) throw error;
+      verifiedRoutes = sourceAccess.index(payload.routes);
     } catch (error) {
       accessSelect.disabled = true;
       console.error("Falha ao carregar as rotas de acesso", error);

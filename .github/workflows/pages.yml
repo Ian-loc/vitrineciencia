@@ -56,7 +56,6 @@ jobs:
           node --check assets/navigation.js
           node --check assets/compat-redirect.js
           node --check assets/public-access.js
-          node --check assets/home.js
           node --check assets/source-discovery-v2.js
           node --check assets/semantic-roles.js
           node --check assets/applied-priority.js

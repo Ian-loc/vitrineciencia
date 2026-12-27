@@ -94,9 +94,7 @@
   async function init() {
     if (!document.querySelector("#list")) return;
 
-    const response = await fetch("data/data_resources.json");
-    if (!response.ok) throw new Error(`Falha ao carregar fontes: HTTP ${response.status}`);
-    const resources = await response.json();
+    const resources = await window.VitrineFetchJSON("data/data_resources.json");
     const byId = new Map(resources.map(resource => [resource.resource_id, resource]));
     const selected = new Set();
 

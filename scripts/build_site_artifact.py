@@ -5,6 +5,9 @@ from __future__ import annotations
 import re
 import json
 import shutil
+import hashlib
+import os
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -37,6 +40,8 @@ REQUIRED_FILES = (
     "assets/marca/rede-da-paisagem.svg",
     "assets/investigacoes/prancha-termorregulacao-lavras.webp", "assets/investigacoes/sombra-agua-pavimento.webp", "assets/investigacoes/calor-paisagem-urbana.webp", "assets/investigacoes/lavras-energia-na-paisagem.webp",
     "assets/investigacoes/lavras-landsat-lst.webp", "assets/investigacoes/lavras-mapbiomas-c11.webp",
+    "assets/investigacoes/sombra-agua-pavimento-preview.webp", "assets/investigacoes/calor-paisagem-urbana-preview.webp",
+    "assets/investigacoes/lavras-landsat-atlas-preview.webp", "assets/investigacoes/lavras-mapbiomas-atlas-preview.webp",
     "assets/investigacoes/lavras-landsat-referencia.webp", "assets/investigacoes/lavras-mapbiomas-referencia.webp",
     "assets/investigacoes/lavras-landsat-atlas.webp", "assets/investigacoes/lavras-mapbiomas-atlas.webp", "assets/investigacoes/lavras-disponibilidade-atlas.svg", "assets/investigacoes/lavras-piloto-sazonal.svg",
     "assets/institutions/ufla.png", "assets/institutions/ppg-ecologia-aplicada-ufla.png", "assets/institutions/fapemig.png",
@@ -44,7 +49,7 @@ REQUIRED_FILES = (
     "assets/visual-refinement.css", "assets/export-selective.css", "assets/ux-v2.css", "assets/ux-v3.css", "assets/ux-simple.css",
     "assets/product-card-refinement.css", "assets/discovery-guardrails.css", "assets/record-page.css", "assets/print.css",
     "assets/public-access.js", "assets/app.js", "assets/ptbr.js", "assets/products.js", "assets/product-filter-ux.js", "assets/compat-redirect.js", "assets/product-ui-fixes.js",
-    "assets/product-label-fix.js", "assets/product-distribution-roles.js", "assets/home.js", "assets/navigation.js",
+    "assets/product-label-fix.js", "assets/product-distribution-roles.js", "assets/navigation.js",
     "assets/analytics.js", "assets/export-selective.js", "assets/source-comparison.js",
     "assets/discovery-guardrails.js", "assets/static-catalog-51.js", "assets/source-discovery-v2.js",
     "assets/semantic-roles.js", "assets/applied-priority.js", "assets/public-interface-guardrails.js",
@@ -64,7 +69,7 @@ FORBIDDEN_PUBLIC_PATHS = (
 )
 
 HTML_REF_RE = re.compile(r"(?:src|href)=[\"']([^\"']+)[\"']", re.IGNORECASE)
-FETCH_REF_RE = re.compile(r"fetch\(\s*[\"']([^\"']+)[\"']")
+FETCH_REF_RE = re.compile(r"(?:fetch|VitrineFetchJSON)\(\s*[\"']([^\"']+)[\"']")
 
 
 def copy_file(relative_path: str, *, required: bool) -> None:
@@ -146,6 +151,93 @@ def stamp_home_counts() -> None:
     page.write_text(text, encoding="utf-8")
 
 
+class TagAttributes(HTMLParser):
+    """Read attributes without assuming the markup uses one quote or attribute order."""
+    def __init__(self, tag: str):
+        super().__init__()
+        self.attrs: dict[str, str | None] = {}
+        self.feed(tag)
+
+    def handle_starttag(self, tag, attrs):
+        self.attrs = dict(attrs)
+
+
+def optimize_public_load() -> None:
+    """Collapse render-blocking CSS requests without changing cascade, media, or source files."""
+    assets = OUTPUT / "assets"
+    emitted: set[str] = set()
+    for page in sorted(OUTPUT.rglob("*.html")):
+        text = page.read_text(encoding="utf-8")
+        # Stable content-based JS cache keys across pages; never serve old JS against a new HTML build.
+        def version_script(match):
+            tag = match.group()
+            attrs = TagAttributes(tag).attrs
+            src = attrs.get("src")
+            if not src:
+                return tag
+            target = local_target(src, base_dir=page.parent)
+            if not target or target.parent != assets or not target.is_file() or target.suffix != ".js":
+                return tag
+            version = hashlib.sha256(target.read_bytes()).hexdigest()[:16]
+            value = src.split("?", 1)[0] + "?v=" + version
+            return re.sub(r'(src=["\'])([^"\']+)(["\'])', lambda m: m[1]+value+m[3], tag, count=1)
+        head_end = text.lower().find("</head>")
+        if head_end < 0:
+            continue
+        head = text[:head_end]
+        styles = []
+        for match in re.finditer(r"<link\b[^>]*>", head, re.I):
+            attr = TagAttributes(match.group()).attrs
+            if attr.get("rel") != "stylesheet":
+                continue
+            target = local_target(attr["href"], base_dir=page.parent)
+            if target is None or target.parent != assets or not target.is_file():
+                raise SystemExit(f"ERRO: CSS fora dos ativos locais de {page}: {attr['href']}")
+            if set(attr) - {"rel", "href", "media", "type"}:
+                raise SystemExit(f"ERRO: atributos de CSS não contemplados em {page}: {attr}")
+            styles.append((match, target, attr.get("media") or "all"))
+        if not styles:
+            continue
+        first, last = styles[0][0], styles[-1][0]
+        between = head[first.start():last.end()]
+        if re.search(r"<style\b", between, re.I) or any(
+            TagAttributes(tag.group()).attrs.get("type") != "application/ld+json"
+            for tag in re.finditer(r"<script\b[^>]*>", between, re.I)
+        ):
+            # The policrise page has two stylesheets surrounding its authored inline CSS.
+            # Preserve their relative order rather than changing its cascade.
+            if page.relative_to(OUTPUT).as_posix() != "policrise-planetaria/index.html":
+                raise SystemExit(f"ERRO: CSS intercalado com código executável no cabeçalho de {page}")
+            page.write_text(re.sub(r"<script\b[^>]*>", version_script, text, flags=re.I), encoding="utf-8")
+            continue
+        parts = []
+        nav = "assets/navigation.js" in text
+        for _, file, media in styles:
+            if nav and file.name == "ecosystem.css" and not any(f.name == "ux-v3.css" for _, f, _ in styles):
+                parts.append(("ux-v3.css", (assets / "ux-v3.css").read_text(), "all"))
+            parts.append((file.name, file.read_text(encoding="utf-8"), media))
+        if nav and not any(name == "ux-v3.css" for name, _, _ in parts):
+            parts.append(("ux-v3.css", (assets / "ux-v3.css").read_text(), "all"))
+        chunks = []
+        for name, css, media in parts:
+            if re.search(r"@(?:import|charset)\b", css, re.I):
+                raise SystemExit(f"ERRO: CSS {name} requer processamento especial")
+            chunks.append(f"/* {name}; media={media} */\n" +
+                          (css if media == "all" else f"@media {media} {{\n{css}\n}}"))
+        content = "\n".join(chunks) + "\n"
+        filename = "atlas-style-" + hashlib.sha256(content.encode()).hexdigest()[:16] + ".css"
+        if filename not in emitted:
+            (assets / filename).write_text(content, encoding="utf-8")
+            emitted.add(filename)
+        href = os.path.relpath(assets / filename, page.parent)
+        # Reverse replacements preserve offsets and all non-stylesheet tags.
+        for i, (match, _, _) in reversed(list(enumerate(styles))):
+            link = f'<link rel="stylesheet" href="{href}" data-atlas-style-bundle>' if i == 0 else ""
+            text = text[:match.start()] + link + text[match.end():]
+        text = re.sub(r"<script\b[^>]*>", version_script, text, flags=re.I)
+        page.write_text(text, encoding="utf-8")
+    print(f"OK: {len(emitted)} bundles CSS por composição; JavaScript com versão de conteúdo")
+
 def main() -> None:
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
@@ -159,6 +251,7 @@ def main() -> None:
     build_record_pages(OUTPUT)
     build_public_records_v2(OUTPUT)
     build_record_pages_v2(OUTPUT)
+    optimize_public_load()
 
     leaked = [name for name in FORBIDDEN_PUBLIC_PATHS if (OUTPUT / name).exists()]
     if leaked:
