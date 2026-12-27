@@ -194,5 +194,13 @@ section[aria-labelledby="percurso-investigacao"] { margin-top:1.25rem; }
 /* Recuos e H1 exclusivos da experiência desktop. Tablet e celular conservam sua escala responsiva. */
 @media screen and (min-width:961px) and (hover:hover) and (pointer:fine) {
   .atlas-site { --atlas-heading-1:clamp(32px,3.1vw,42px); }
-  .atlas-site :is(.wrap,.vc-container,.investigation-container) { width:min(1200px,calc(100% - 6rem)); }
+  .atlas-site { --atlas-page-width:1200px; --atlas-page-gutter:3rem; }
+  .atlas-site :is(.wrap,.vc-container,.investigation-container),
+  .atlas-site > header:is(.hero,.record-hero) .wrap {
+    width:min(var(--atlas-page-width),calc(100% - 2 * var(--atlas-page-gutter)));
+    max-width:var(--atlas-page-width);
+    margin-inline:auto;
+  }
+  /* Conservar a medida de leitura sem criar uma margem externa diferente. */
+  .atlas-site main.prose :is(p,ul,ol,blockquote) { max-width:76ch; }
 }

@@ -60,3 +60,7 @@ python reproducibility/lavras/render_pilot_seasonal.py reproducibility/lavras/pi
 | Composição–temperatura | Delineamento aprovado; controle de suporte, dependência espacial, incerteza e limites de inferência |
 
 Não disponibilizar versões não revisadas do manuscrito ou resultados inferenciais. Os scripts de aquisição e análise ampliada serão incorporados quando identificados, auditados e aptos para uso independente, sem credenciais ou dependências privadas implícitas. A reprodução de figuras não equivale a reproduzir toda a pesquisa.
+
+## Leitura guiada das pranchas municipais
+
+[Marcadores e amostras de cor das duas imagens publicadas](guided_map_examples.json). Os marcadores F, P e U são sobrepostos às pranchas sem modificar seus bytes, geometrias, escalas ou legenda. Posições normalizadas comuns foram conferidas no mesmo ponto das duas imagens. As faixas são aproximações visuais entre marcas da legenda contínua, não estimativas novas de temperatura, nem pontos do estudo-piloto. O dado orbital original não integra o pacote.
