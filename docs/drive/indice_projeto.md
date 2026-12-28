@@ -28,7 +28,7 @@ Esta manutenção não modifica as três tabelas científicas, a planilha de 08/
 - LEMAG — Laboratório de Ecologia de Ecossistemas e Mudanças Ambientais Globais — unidade de pesquisa da UFLA, listada pelo [Departamento de Ecologia e Conservação](https://dec.ufla.br/setores-funcionais/65-setores).
 - FAPEMIG — agência de fomento.
 
-Atualização pontual de 03/12/2026: o LEMAG foi acrescentado à identificação institucional. Os logotipos disponíveis nas páginas públicas continuam sendo os da UFLA, do PPG em Ecologia Aplicada e da FAPEMIG; o LEMAG é identificado textualmente até que seja disponibilizado um arquivo isolado de sua marca oficial. As demais informações deste índice permanecem vinculadas ao snapshot documental de 12/10/2026.
+Atualização pontual de 03/12/2026: o LEMAG foi acrescentado à identificação institucional. Em 28/12/2026, a marca do LEMAG foi acrescentada à assinatura pública, ao lado das marcas da UFLA, do PPG em Ecologia Aplicada e da FAPEMIG. As demais informações deste índice permanecem vinculadas ao snapshot documental de 12/10/2026.
 
 
 ## Organização e arquivos vigentes

@@ -44,7 +44,7 @@ REQUIRED_FILES = (
     "assets/investigacoes/lavras-landsat-atlas-preview.webp", "assets/investigacoes/lavras-mapbiomas-atlas-preview.webp",
     "assets/investigacoes/lavras-landsat-referencia.webp", "assets/investigacoes/lavras-mapbiomas-referencia.webp",
     "assets/investigacoes/lavras-landsat-atlas.webp", "assets/investigacoes/lavras-mapbiomas-atlas.webp", "assets/investigacoes/lavras-disponibilidade-atlas.svg", "assets/investigacoes/lavras-piloto-sazonal.svg",
-    "assets/institutions/ufla.png", "assets/institutions/ppg-ecologia-aplicada-ufla.png", "assets/institutions/fapemig.png",
+    "assets/institutions/ufla.png", "assets/institutions/ppg-ecologia-aplicada-ufla.png", "assets/institutions/fapemig.png", "assets/institutions/lemag.jpg",
     "assets/ecosystem.css", "assets/ecosystem.js", "assets/style.css", "assets/accessibility.css", "assets/brazil-scope.css", "assets/products.css",
     "assets/visual-refinement.css", "assets/export-selective.css", "assets/ux-v2.css", "assets/ux-v3.css", "assets/ux-simple.css",
     "assets/product-card-refinement.css", "assets/discovery-guardrails.css", "assets/record-page.css", "assets/print.css",
@@ -162,6 +162,42 @@ class TagAttributes(HTMLParser):
         self.attrs = dict(attrs)
 
 
+INSTITUTIONAL_MARKS = (
+    ("ufla.png", "Universidade Federal de Lavras", 229, 103),
+    ("ppg-ecologia-aplicada-ufla.png", "Programa de Pós-Graduação em Ecologia Aplicada da UFLA", 121, 118),
+    ("lemag.jpg", "Laboratório de Ecologia de Ecossistemas e Mudanças Ambientais Globais (LEMAG)", 150, 150),
+    ("fapemig.png", "FAPEMIG", 140, 117),
+)
+
+
+def add_institutional_signature() -> None:
+    """Render a single, shared institutional signature on every public footer."""
+    count = 0
+    for page in sorted(OUTPUT.rglob("*.html")):
+        text = page.read_text(encoding="utf-8")
+        if "</footer>" not in text:
+            continue
+        if text.count("</footer>") != 1 or 'class="institutional-logos"' in text:
+            raise SystemExit(f"ERRO: assinatura institucional duplicada em {page}")
+        prefix = os.path.relpath(OUTPUT / "assets", page.parent)
+        images = "".join(
+            f'<img src="{prefix}/institutions/{name}" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async">'
+            for name, alt, w, h in INSTITUTIONAL_MARKS
+        )
+        signature = ('<div class="institutional-support" aria-label="Instituições vinculadas ao projeto">'
+                     '<p class="institutional-support-label">Instituições vinculadas ao projeto</p>'
+                     f'<div class="institutional-logos">{images}</div></div>')
+        text = text.replace("</footer>", signature + "</footer>", 1)
+        if "assets/institutional-support.css" not in text:
+            style = re.search(r'<link\b[^>]*rel=["\']stylesheet["\'][^>]*>', text, re.I)
+            if not style:
+                raise SystemExit(f"ERRO: página sem CSS para assinatura: {page}")
+            text = text[:style.end()] + f'<link rel="stylesheet" href="{prefix}/institutional-support.css">' + text[style.end():]
+        page.write_text(text, encoding="utf-8")
+        count += 1
+    print(f"OK: assinatura institucional compartilhada em {count} páginas")
+
+
 def optimize_public_load() -> None:
     """Collapse render-blocking CSS requests without changing cascade, media, or source files."""
     assets = OUTPUT / "assets"
@@ -251,6 +287,7 @@ def main() -> None:
     build_record_pages(OUTPUT)
     build_public_records_v2(OUTPUT)
     build_record_pages_v2(OUTPUT)
+    add_institutional_signature()
     optimize_public_load()
 
     leaked = [name for name in FORBIDDEN_PUBLIC_PATHS if (OUTPUT / name).exists()]

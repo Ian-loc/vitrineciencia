@@ -7,14 +7,14 @@ Repositório canônico: https://github.com/Ian-loc/vitrineciencia
 
 ## Instituições vinculadas ao projeto
 
-<p><img src="assets/institutions/ufla.png" alt="Universidade Federal de Lavras" height="80"> &nbsp; <img src="assets/institutions/ppg-ecologia-aplicada-ufla.png" alt="Programa de Pós-Graduação em Ecologia Aplicada da UFLA" height="80"> &nbsp; <img src="assets/institutions/fapemig.png" alt="FAPEMIG" height="80"></p>
+<p><img src="assets/institutions/ufla.png" alt="Universidade Federal de Lavras" height="80"> &nbsp; <img src="assets/institutions/ppg-ecologia-aplicada-ufla.png" alt="Programa de Pós-Graduação em Ecologia Aplicada da UFLA" height="80"> &nbsp; <img src="assets/institutions/lemag.jpg" alt="LEMAG" height="80"> &nbsp; <img src="assets/institutions/fapemig.png" alt="FAPEMIG" height="80"></p>
 
 - **UFLA:** instituição-sede.
 - **Programa de Pós-Graduação em Ecologia Aplicada da UFLA:** programa acadêmico associado.
 - **LEMAG — Laboratório de Ecologia de Ecossistemas e Mudanças Ambientais Globais:** unidade de pesquisa da UFLA, listada pelo [Departamento de Ecologia e Conservação](https://dec.ufla.br/setores-funcionais/65-setores).
 - **FAPEMIG:** agência de fomento.
 
-O LEMAG é identificado textualmente nas páginas públicas. O repositório não contém um arquivo isolado de seu logotipo oficial; não foi criado nem adaptado um símbolo. Os três logotipos disponíveis são aplicados conforme a [identidade institucional](docs/governance/INSTITUTIONAL_IDENTITY.md).
+As quatro marcas são aplicadas no rodapé público conforme a [identidade institucional](docs/governance/INSTITUTIONAL_IDENTITY.md).
 
 Aplicação dos logos: [identidade institucional](docs/governance/INSTITUTIONAL_IDENTITY.md).  
 
