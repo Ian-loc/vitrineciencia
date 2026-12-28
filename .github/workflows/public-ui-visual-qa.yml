@@ -299,8 +299,14 @@ jobs:
                 }
                 if (await page.locator('footer').count() === 1) {
                   const logos = page.locator('.institutional-logos img');
-                  await logos.evaluateAll(images => Promise.all(images.map(image => image.decode().catch(() => null))));
+                  // Offscreen lazy images may never decode until explicitly scheduled; bound this check.
+                  await logos.evaluateAll(images => Promise.all(images.map(image => {
+                    image.loading = 'eager';
+                    return Promise.race([image.decode().catch(() => null), new Promise(resolve => setTimeout(resolve, 5000))]);
+                  })));
                   if (!await logos.evaluateAll(images => images.length === 4 && images.every(image => image.naturalWidth > 0))) { console.error('Logos institucionais ausentes ou não carregados'); failed=true; }
+                  const signature = page.locator('.institutional-support');
+                  if (await signature.locator('.institutional-support-label').textContent() !== 'Apoio' || await signature.evaluate(el => getComputedStyle(el).backgroundColor) !== 'rgb(255, 255, 255)') { console.error('Assinatura institucional deve ter rótulo Apoio e fundo branco uniforme'); failed=true; }
                 }
                 if (name === 'home') {
                   const landscape = page.locator('.atlas-hero-art img');
