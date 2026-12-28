@@ -184,9 +184,9 @@ def add_institutional_signature() -> None:
             f'<img src="{prefix}/institutions/{name}" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async">'
             for name, alt, w, h in INSTITUTIONAL_MARKS
         )
-        signature = ('<div class="institutional-support" aria-label="Apoio">'
+        signature = ('<div class="institutional-support-row"><div class="institutional-support" aria-label="Apoio">'
                      '<p class="institutional-support-label">Apoio</p>'
-                     f'<div class="institutional-logos">{images}</div></div>')
+                     f'<div class="institutional-logos">{images}</div></div></div>')
         text = text.replace("</footer>", signature + "</footer>", 1)
         if "assets/institutional-support.css" not in text:
             style = re.search(r'<link\b[^>]*rel=["\']stylesheet["\'][^>]*>', text, re.I)
