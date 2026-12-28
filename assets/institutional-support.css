@@ -1,16 +1,17 @@
-/* Assinatura institucional compartilhada: cores e proporções originais, fundo neutro. */
+/* Assinatura institucional compartilhada, compacta e centralizada. */
 footer.wrap { flex-wrap:wrap; }
-.institutional-support { flex:0 0 100%; width:100%; box-sizing:border-box; margin-top:1.25rem; padding:1rem; background:#fff; border:1px solid #91ae98; border-radius:8px; color:#243c2c; }
-.institutional-support-label { margin:0 0 .75rem; font-size:.875rem; font-weight:600; color:#243c2c; }
-.institutional-logos { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:1rem 2rem; background:transparent; padding:.25rem 0; }
-.institutional-logos img { display:block; width:auto; height:58px; max-width:165px; object-fit:contain; }
+.institutional-support-row { flex:0 0 100%; width:100%; min-width:0; display:flex; justify-content:center; margin-top:.25rem; }
+.institutional-support { width:max-content; max-width:100%; box-sizing:border-box; padding:.65rem 1.35rem .75rem; background:#fff; border:1px solid #91ae98; border-radius:8px; color:#243c2c; }
+.institutional-support-label { margin:0 0 .45rem; font-size:.875rem; font-weight:600; color:#243c2c; text-align:center; }
+.institutional-logos { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.75rem 1.6rem; }
+.institutional-logos img { display:block; width:auto; height:54px; max-width:165px; object-fit:contain; }
 @media (max-width:480px) {
-  .institutional-support { padding:.85rem; }
-  .institutional-logos { gap:1rem 1.25rem; padding:.25rem 0; }
-  .institutional-logos img { height:50px; max-width:140px; }
+  .institutional-support { padding:.65rem 1rem .75rem; }
+  .institutional-logos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); justify-items:center; gap:.7rem 1rem; }
+  .institutional-logos img { height:46px; max-width:100%; }
 }
 @media print {
-  .institutional-support { break-inside:avoid; border-radius:0; padding:5mm 0 0; }
+  .institutional-support { break-inside:avoid; border-radius:0; padding:5mm; }
   .institutional-logos { gap:8mm; }
   .institutional-logos img { height:15mm; max-width:45mm; }
 }

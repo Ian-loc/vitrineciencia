@@ -307,6 +307,13 @@ jobs:
                   if (!await logos.evaluateAll(images => images.length === 4 && images.every(image => image.naturalWidth > 0))) { console.error('Logos institucionais ausentes ou não carregados'); failed=true; }
                   const signature = page.locator('.institutional-support');
                   if (await signature.locator('.institutional-support-label').textContent() !== 'Apoio' || await signature.evaluate(el => getComputedStyle(el).backgroundColor) !== 'rgb(255, 255, 255)') { console.error('Assinatura institucional deve ter rótulo Apoio e fundo branco uniforme'); failed=true; }
+                  const supportLayout = await signature.evaluate(el => {
+                    const panel = el.getBoundingClientRect(), row = el.parentElement.getBoundingClientRect();
+                    return {centered: Math.abs((panel.left + panel.right - row.left - row.right)/2) < 1,
+                            fits: panel.width <= row.width + 1 && el.scrollWidth <= el.clientWidth + 1,
+                            compact: row.width < 600 || panel.width < row.width * .85};
+                  });
+                  if (!supportLayout.centered || !supportLayout.fits || !supportLayout.compact) { console.error('Assinatura institucional fora do centro ou sem ajuste responsivo', supportLayout); failed=true; }
                 }
                 if (name === 'home') {
                   const landscape = page.locator('.atlas-hero-art img');
